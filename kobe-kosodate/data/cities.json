@@ -1,0 +1,194 @@
+{
+ "meta": {
+  "checked": "2026-12-17",
+  "note": "件数は各市公式ページ・一覧を2026-12-17に開いて実数カウントしたもの。空き情報は全市とも公開されておらず載せていない。施設一覧の転記は、ライセンスで利用可と確認できたもの（尼崎市CC0 CSV、明石市CC-BY互換CSV）から順に行い、無断二次利用禁止の市は所管確認後に行う。"
+ },
+ "cities": [
+  {
+   "city": "神戸市",
+   "status": "表示中",
+   "daretsu": 138,
+   "hub": "児童館121館",
+   "events": "東灘区の日程（園庭開放32園・児童館2館）",
+   "note": "区を跨いで表示中。日程は東灘区のみ、他区は施設一覧。",
+   "links": [
+    [
+     "このサイトの地図",
+     "index.html"
+    ],
+    [
+     "誰でも通園一覧",
+     "daretsu.html"
+    ],
+    [
+     "児童館一覧",
+     "jidokan.html"
+    ]
+   ]
+  },
+  {
+   "city": "西宮市",
+   "status": "準備中",
+   "daretsu": 10,
+   "hub": "児童館・児童センター9館／子育てひろば20か所",
+   "events": "公立22園の園庭開放曜日表、児童館だより月刊PDF集約",
+   "note": "施設一覧はHTML表で取れるが、市サイトポリシーは無断複製・転用不可。転記前に所管確認が必要。",
+   "links": [
+    [
+     "誰でも通園（公式）",
+     "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html"
+    ],
+    [
+     "児童館（公式）",
+     "https://www.nishi.or.jp/kosodate/kosodate/asobiba/jidokan/index.html"
+    ],
+    [
+     "子育てひろば（公式）",
+     "https://www.nishi.or.jp/kosodate/kosodate/asobiba/hiroba.html"
+    ]
+   ]
+  },
+  {
+   "city": "尼崎市",
+   "status": "準備中",
+   "daretsu": 17,
+   "hub": "つどいの広場10か所＋すこやかプラザ1館",
+   "events": "市立保育所15所の案内、実施日時は年度PDF内",
+   "note": "子育て施設一覧CSVはCC0（住所・座標入り）で利用可。施設データの取り込みが次の作業。",
+   "links": [
+    [
+     "誰でも通園（公式）",
+     "https://www.city.amagasaki.hyogo.jp/kosodate-kyoiku/service/1042445/1041522.html"
+    ],
+    [
+     "子育て施設一覧CSV・CC0（公式）",
+     "https://www.city.amagasaki.hyogo.jp/op_data/1000923/1029119.html"
+    ]
+   ]
+  },
+  {
+   "city": "姫路市",
+   "status": "準備中",
+   "daretsu": 17,
+   "hub": "児童館・児童センター11か所／支援拠点24か所",
+   "events": "市立幼稚園「ようちえんで遊ぼうDAY」原則月1回",
+   "note": "施設一覧はHTML表で全市一括できるが、市サイトは無断二次利用禁止。転記前に所管確認が必要。",
+   "links": [
+    [
+     "誰でも通園（公式）",
+     "https://www.city.himeji.lg.jp/waku2child/0000027300.html"
+    ]
+   ]
+  },
+  {
+   "city": "明石市",
+   "status": "準備中",
+   "daretsu": 4,
+   "hub": "児童館は設置なし／支援センター5か所・ぽかぽか親子ひろば28か所",
+   "events": "市立認定こども園28園「ふれあいキッズ」月1〜2回、日程一覧は非公開",
+   "note": "子育て施設一覧CSV 208件はCC-BY互換で利用可（座標は空欄、住所から位置付けが必要）。",
+   "links": [
+    [
+     "誰でも通園（公式）",
+     "https://www.city.akashi.lg.jp/kodomo/ikusei_shitsu/hoiku/kodomodaredemotuen.html"
+    ],
+    [
+     "オープンデータ（公式）",
+     "https://www.city.akashi.lg.jp/soumu/j_kanri_ka/shise/opendata/index.html"
+    ]
+   ]
+  },
+  {
+   "city": "伊丹市",
+   "status": "準備中",
+   "daretsu": 7,
+   "hub": "地域子育て支援拠点8か所",
+   "events": "「みんなのひろば」年間日程PDF（市横断）",
+   "note": "拠点・行事とも市横断ページあり。誰でも通園はPDF一覧。",
+   "links": [
+    [
+     "誰でも通園（公式）",
+     "https://www.city.itami.lg.jp/SOSIKI/KODOMO/HOIKU/43941.html"
+    ],
+    [
+     "支援拠点（公式）",
+     "https://www.city.itami.lg.jp/sukusuku/1/4/4/21429.html"
+    ]
+   ]
+  },
+  {
+   "city": "宝塚市",
+   "status": "準備中",
+   "daretsu": 5,
+   "hub": "地域児童館7ブロック＋大型児童センター／支援センター2か所",
+   "events": "保育所・幼稚園の子育て支援一覧PDF＋Excel（園庭開放含む）",
+   "note": "園庭開放はExcelがあり取りやすい。",
+   "links": [
+    [
+     "子育て支援一覧（公式）",
+     "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061559/1011317.html"
+    ]
+   ]
+  },
+  {
+   "city": "加古川市",
+   "status": "準備中",
+   "daretsu": 6,
+   "hub": "子育てプラザ2か所＋志方児童館1か所",
+   "events": "市横断一覧は確認できず、園ごとに分散",
+   "note": "施設数は少なく一覧化は容易。行事日程は薄い。",
+   "links": [
+    [
+     "誰でも通園（公式）",
+     "https://www.city.kakogawa.lg.jp/kosodate_site/genre/4/4/49773.html"
+    ]
+   ]
+  },
+  {
+   "city": "芦屋市",
+   "status": "準備中",
+   "daretsu": 7,
+   "hub": "つどいのひろば6か所＋なかよしひろば2会場",
+   "events": "なかよしひろば週2会場、月次カレンダーPDF",
+   "note": "一覧はHTMLで取りやすいが、市サイトポリシーは商用複製不可・無断改変不可。所管確認が必要。",
+   "links": [
+    [
+     "誰でも通園（公式）",
+     "https://www.city.ashiya.lg.jp/kodomoseisaku/daredemotuen/documents.html"
+    ]
+   ]
+  },
+  {
+   "city": "川西市",
+   "status": "準備中",
+   "daretsu": 5,
+   "hub": "プレイルーム13か所／児童館2か所",
+   "events": "園庭開放一覧PDF（市横断）",
+   "note": "誰でも通園の詳細は総合支援システム内のみ。市サイトは二次利用禁止が原則。",
+   "links": [
+    [
+     "園庭開放一覧（公式）",
+     "https://www.city.kawanishi.hyogo.jp/kurashi/kosodate/1000689/1019836.html"
+    ],
+    [
+     "プレイルーム（公式）",
+     "https://www.city.kawanishi.hyogo.jp/kurashi/kosodate/1000689/1013006.html"
+    ]
+   ]
+  },
+  {
+   "city": "三田市",
+   "status": "準備中",
+   "daretsu": 14,
+   "hub": "子育て交流ひろば（総数は未確認）",
+   "events": "市立認定こども園ごとの未就園児広場・園庭開放",
+   "note": "誰でも通園は神戸以外の調査市で最多。拠点・園庭開放の総覧は弱い。",
+   "links": [
+    [
+     "子育て交流ひろば（公式）",
+     "https://www.city.sanda.lg.jp/life_scene/7/14284.html"
+    ]
+   ]
+  }
+ ]
+}

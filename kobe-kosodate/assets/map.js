@@ -27,7 +27,7 @@ var JIDO={facilities:[]}; try{JIDO=JSON.parse(document.getElementById("jidokan-d
 
 // ---- 施設統合：同一施設（同名）の園庭開放・児童館・誰でも通園を1つに ----
 var FAC=[],byName={};
-function fac(o){var key=o.name+"|"+(o.ward||"");if(byName[key]){var f=byName[key];
+function fac(o){o.city=o.city||"神戸市";var key=o.city+"|"+o.name+"|"+(o.ward||"");if(byName[key]){var f=byName[key];
   if(o.events)f.events=f.events.concat(o.events); if(o.daretsu)f.daretsu=o.daretsu; if(o.jidokan)f.jidokan=o.jidokan;
   if(!f.phone&&o.phone)f.phone=o.phone; return f}
   o.events=o.events||[];FAC.push(o);byName[key]=o;return o}
@@ -89,7 +89,7 @@ function dareAgeMatch(f,age){if(!age)return true;if(age==="elem"||age==="3")retu
 
 // ---- 状態（URL・端末内保存） ----
 var qs=new URLSearchParams(location.search);
-var state={when:qs.get("when")||"today",kinds:{},age:qs.get("age")||"",ward:qs.get("ward")||"",q:qs.get("q")||"",
+var state={when:qs.get("when")||"today",kinds:{},age:qs.get("age")||"",ward:qs.get("ward")||"",city:qs.get("city")||"",q:qs.get("q")||"",
  freeOnly:qs.get("free")==="1",indoorOnly:qs.get("indoor")==="1",favOnly:qs.get("fav")==="1",sort:"time",radius:qs.get("radius")||"",facility:qs.get("facility")||""};
 (qs.get("kind")||"").split(",").forEach(function(k){if(k)state.kinds[k]=true});
 if(!qs.get("when")&&((state.ward&&state.ward!=="東灘区")||state.q))state.when="all";
@@ -102,7 +102,7 @@ var favs={};try{favs=JSON.parse(localStorage.getItem("kosodate-favs")||"{}")}cat
 function savePlaces(){try{localStorage.setItem("kosodate-places",JSON.stringify(places.slice(0,3)))}catch(e){}}
 function saveFavs(){try{localStorage.setItem("kosodate-favs",JSON.stringify(favs))}catch(e){}}
 function syncUrl(){var p=new URLSearchParams();
- if(state.when!=="today")p.set("when",state.when);if(state.ward)p.set("ward",state.ward);
+ if(state.when!=="today")p.set("when",state.when);if(state.ward)p.set("ward",state.ward);if(state.city)p.set("city",state.city);
  if(state.age)p.set("age",state.age);if(state.q)p.set("q",state.q);
  var ks=Object.keys(state.kinds).filter(function(k){return state.kinds[k]});if(ks.length)p.set("kind",ks.join(","));
  if(state.freeOnly)p.set("free","1");if(state.indoorOnly)p.set("indoor","1");if(state.favOnly)p.set("fav","1");if(state.radius)p.set("radius",state.radius);if(state.facility)p.set("facility",state.facility);
@@ -127,6 +127,7 @@ function indoorEvent(e){if(!e)return false;if(e.kind==="児童館")return true;v
 function rows(){
  var out=[];
  FAC.forEach(function(f){
+  if(state.city&&f.city!==state.city)return;
   if(state.ward&&f.ward!==state.ward)return;
   var nq=state.q?normQ(state.q):"",facMatch=!nq||normQ(f.name+f.address+f.ward).indexOf(nq)>=0;
   function evMatch(e){return !nq||facMatch||normQ(e.title+" "+(e.note||"")+" "+(e.booking||"")+" "+e.kind).indexOf(nq)>=0}
@@ -287,6 +288,7 @@ function footHtml(){
  return "<div class='foot' id='wards'><b>参加・申込みの前に、電話で確認をしてください。</b>天候・感染症などで当日中止になることがあります。"+
  "「定例」の曜日開催は各日の実施が未確認で、"+REGULAR_UNTIL+"まで表示します。誰でも通園の空き状況は載せていません。<br>"+
  "日程があるのは東灘区の園庭開放32園と児童館2館です。他の区は、誰でも通園138施設と児童館121館を地図・一覧で探せます（行事日程は準備中）。<br>"+
+ "兵庫の市を跨いで探す：<a href='cities.html'>神戸市・西宮市・尼崎市・姫路市・明石市ほか</a>（他市は公式入口と準備状況）<br>"+
  "区から探す："+wards.map(function(w){return"<a href='index.html?ward="+encodeURIComponent(w)+"'>"+w+"</a>"}).join("　")+"<br>"+
  "出典：神戸市公式ページおよび各園・児童館の公式情報（各行事の出典リンク）／児童館の座標は国土地理院住所検索（2026-12-17、11館は概略位置）／最終確認：2026-12-13（東灘32園）・2026-12-17（児童館・誰でも通園）<br>"+
  "登録した地点・生年月・お気に入りはこの端末の中だけに保存されます。住所検索の入力は、検索のためにGoogle／国土地理院へ送信されます。閲覧状況の把握にGoogle Analyticsを利用し、Cookie等で端末を識別します。登録地点・住所入力・生年月は解析に送信しません。距離は直線距離、徒歩時間は分速80mの目安です。<br>"+
