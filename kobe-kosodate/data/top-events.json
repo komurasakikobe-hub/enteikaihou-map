@@ -9,7 +9,14 @@
   },
   "jidokan_events": "東灘区 北青木児童館・本庄児童館 2026年12月号だより転記17件",
   "booking_status": "booking原文から機械判定（free/required/unknown）。定員のみ・要再確認はunknownとし推測しない。deadline_days_beforeは原文に明記がある分のみ。",
-  "coverage": "行事日程は東灘区（園庭開放32園・児童館2館）が中心。2026-12-17に神戸市全9区を確認し、一次情報で確認できた灘・中央・兵庫・北・須磨・西の一部を追加（明日12/18は35件）。長田区・垂水区など他区・他施設は未収録で、行事が無いわけではない。"
+  "coverage": "行事日程は東灘区（園庭開放32園・児童館2館）が中心。2026-12-17に神戸市全9区を確認し、一次情報で確認できた灘・中央・兵庫・北・須磨・西の一部を追加（明日12/18は35件）。長田区・垂水区など他区・他施設は未収録で、行事が無いわけではない。",
+  "v21": {
+   "updated": "2026-12-18",
+   "jidokan_events_added": "26館・41件（2026年12月号だより転記、v21-work/jidokan-events-v21.json）",
+   "entei_added": "兵庫18・長田22・中央29＝69園（神戸市公式区別PDF目視転記、v21-work/entei-wards-v21.json）",
+   "facilities_total": 146,
+   "events_total": 189
+  }
  },
  "facilities": [
   {
@@ -1722,6 +1729,30 @@
      "source": "https://pc.tamemap.net/2810511/event/152054/2026-12-18",
      "time": "午前（時刻の明記なし）",
      "title": "おしゃべりほっとタイム"
+    },
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "9:30～12:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：毎週月～土曜日 9:30～12:30、0歳から就学前の乳幼児親子。既存top-eventsの御崎12/18行事とは別行事。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://kobe-jido.com/misaki/news/news.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown"
     }
    ],
    "id": "tmp-hyogo-misaki-jidokan",
@@ -1749,6 +1780,45 @@
      "source": "https://pc.tamemap.net/2810511/event/164675/2026-12-18",
      "time": "午前（時刻の明記なし）",
      "title": "絵本とあそぼう！おはなしの部屋"
+    },
+    {
+     "title": "こどもっとひろば",
+     "kind": "児童館",
+     "time": "",
+     "dates": [],
+     "days": [
+      4,
+      5,
+      6
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：対象0歳から就学前。カレンダー欄で木・金・土にこどもっとひろば表示（月すこやか・火ベビー・水よちよち）。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://jidokan.jp/pdf/news_matubara.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "ベビークラス（0歳児）",
+     "kind": "児童館",
+     "time": "10:30～11:00",
+     "dates": [],
+     "days": [
+      2
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：ベビークラス（0歳児対象）10:30～11:00。曜日はカレンダー欄の火曜表示。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://jidokan.jp/pdf/news_matubara.pdf",
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "unknown"
     }
    ],
    "id": "tmp-hyogo-matsubara-jidokan",
@@ -1941,6 +2011,3054 @@
    "name": "子育て広場そよ風",
    "phone": "078-220-4685",
    "ward": "北区"
+  },
+  {
+   "id": "jidokan-001",
+   "ward": "東灘区",
+   "name": "魚崎児童館",
+   "address": "神戸市東灘区魚崎中町4丁目3-16",
+   "phone": "078-453-2662",
+   "lat": 34.714066,
+   "lng": 135.271271,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "9:30～12:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "当日先着20組",
+     "note": "原文：実施曜日 月・火・金、実施時間9:30～12:30、0歳から就学前、参加組数 当日先着20組。12月だより。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://kobe-jido.com/uozaki/news/news.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "なかよしひろば 手形カレンダー作り（1歳児以上）",
+     "kind": "児童館",
+     "time": "10:30～",
+     "dates": [
+      "2026-12-18"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：18日（金）10:30～ 手形カレンダー作り 1歳児以上。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://kobe-jido.com/uozaki/news/news.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "J-Family（乳幼児向け親子遊び）",
+     "kind": "児童館",
+     "time": "10:30～11:30",
+     "dates": [
+      "2026-12-22"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "申込：12月7日より来館または二次元コード",
+     "note": "原文：12月22日（火）10:30～11:30、申込12月7日より。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://kobe-jido.com/uozaki/news/news.pdf",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-012",
+   "ward": "灘区",
+   "name": "上野児童館",
+   "address": "神戸市灘区赤坂通6丁目1-18",
+   "phone": "078-871-3333",
+   "lat": 34.715382,
+   "lng": 135.218216,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "",
+     "dates": [
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-04",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-11",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-18",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-25"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "自由参加・無料",
+     "note": "原文：毎週火・水・金、自由参加（無料）、0歳～就学前。日付は12月カレンダー欄のなかよしひろば表示日（12/29以降は年末年始のため除外）。時刻は原文抽出で確定できず空欄。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://www.eonet.ne.jp/~ueno-jidokan/news/news.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-013",
+   "ward": "灘区",
+   "name": "河原児童館",
+   "address": "神戸市灘区上河原通4丁目1-1",
+   "phone": "078-882-3886",
+   "lat": 34.711071,
+   "lng": 135.230881,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "9:30～12:30",
+     "dates": [],
+     "days": [
+      1,
+      3,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "自由参加",
+     "note": "原文：なかよしひろば（自由参加）毎週月・水・金曜日 9:30～12:30。12月だより。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://kobe-jido.com/kawara/news/news.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-024",
+   "ward": "中央区",
+   "name": "神戸諏訪山児童館",
+   "address": "神戸市中央区北長狭通4-9-5",
+   "phone": "078-332-5987",
+   "lat": 34.690968,
+   "lng": 135.185715,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "9:30～12:30",
+     "dates": [],
+     "days": [
+      2,
+      3,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "予約不要",
+     "note": "原文：なかよしひろば 火・水・金 9:30～12:30。12月のなかよしひろばは18日のクリスマス会で終わりと記載のため、12/19以降の実施は要確認。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://kobe-jido.com/kobesuwayama/news/news.pdf",
+     "ages": [],
+     "booking_status": "free"
+    },
+    {
+     "title": "なかよしミニひろば",
+     "kind": "児童館",
+     "time": "～12:00",
+     "dates": [],
+     "days": [
+      1,
+      4,
+      6
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：なかよしミニひろば 月・木・土 12:00まで。開始時刻は抽出で確定できず。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://kobe-jido.com/kobesuwayama/news/news.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-025",
+   "ward": "中央区",
+   "name": "清風児童館",
+   "address": "神戸市中央区楠町8-10-3",
+   "phone": "078-371-2818",
+   "lat": 34.686089,
+   "lng": 135.174927,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "自由参加",
+     "note": "原文：なかよしひろば（自由参加）。曜日は12月カレンダー欄（月・火・水・金に表示、木はすこやかクラブ、土はミニひろば）。時刻は抽出で確定できず空欄。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://kobe-jido.com/seifu/news/news.pdf",
+     "ages": [],
+     "booking_status": "free"
+    },
+    {
+     "title": "なかよしミニひろば（土曜日）",
+     "kind": "児童館",
+     "time": "",
+     "dates": [],
+     "days": [
+      6
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：土曜日 なかよしミニひろば。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://kobe-jido.com/seifu/news/news.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-032",
+   "ward": "中央区",
+   "name": "八雲児童館",
+   "address": "神戸市中央区八雲通1-1-7",
+   "phone": "078-251-1653",
+   "lat": 34.700928,
+   "lng": 135.207153,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：12月のなかよしひろば（通常）は24日（木）まで。曜日はカレンダー欄（月・火・水・金、木はすこやかクラブ等）。時刻抽出不可。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://kobe-jido.com/yagumo/news/news.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "すこやかクラブ・なかよしひろば合同クリスマス会",
+     "kind": "児童館",
+     "time": "",
+     "dates": [
+      "2026-12-17"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "自由参加",
+     "note": "原文：17日（木）すこやかクラブ・なかよしひろば合同クリスマス会（自由参加）。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://kobe-jido.com/yagumo/news/news.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-035",
+   "ward": "兵庫区",
+   "name": "平野児童館",
+   "address": "神戸市兵庫区下祇園町6丁目22",
+   "phone": "078-371-6167",
+   "lat": 34.687557,
+   "lng": 135.16954,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "12月カレンダー欄に月～土なかよしひろば表示。12月24日はクリスマス会のためお休みと明記。時刻抽出不可。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://hirano.kyoseikai.org/wp-content/uploads/2026/11/news.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-039",
+   "ward": "兵庫区",
+   "name": "雪御所児童館",
+   "address": "神戸市兵庫区雪御所町1-8",
+   "phone": "078-521-7602",
+   "lat": 34.689434,
+   "lng": 135.165771,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "自由参加",
+     "note": "原文：なかよしひろば（毎週月曜～土曜日開催）自由参加。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://yuki.kyoseikai.org/wp-content/uploads/2026/11/news.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-042",
+   "ward": "北区",
+   "name": "有野台児童館",
+   "address": "神戸市北区有野台6丁目22-1",
+   "phone": "078-982-3728",
+   "lat": 34.81131,
+   "lng": 135.232849,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "プラレールであそぼう",
+     "kind": "児童館",
+     "time": "9:30～",
+     "dates": [
+      "2026-12-14"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：14日（月）プラレールであそぼう 9:30～（行事のあるなかよしひろば）。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://arinodaijidokan.jp/news/news.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "じどうかんクリスマスコンサート",
+     "kind": "児童館",
+     "time": "10:30～",
+     "dates": [
+      "2026-12-17"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "申込必要・先着乳幼児60名と保護者",
+     "note": "原文：17日じどうかんクリスマスコンサート、12/1～先着乳幼児60名。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://arinodaijidokan.jp/news/news.pdf",
+     "ages": [],
+     "booking_status": "required"
+    },
+    {
+     "title": "身体測定",
+     "kind": "児童館",
+     "time": "10:30～",
+     "dates": [
+      "2026-12-23"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：23日（水）身体測定 10:30～。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://arinodaijidokan.jp/news/news.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-047",
+   "ward": "北区",
+   "name": "小部児童館",
+   "address": "神戸市北区鈴蘭台北町7丁目11-40",
+   "phone": "078-594-8645",
+   "lat": 34.727596,
+   "lng": 135.157288,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "9:30～12:00",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：毎週月・火・水・金曜日 9:30～12:00、0歳から未就学幼児の親子。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://okkouyama-fukushikai.or.jp/obu/12gatu.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "土曜なかよし",
+     "kind": "児童館",
+     "time": "",
+     "dates": [
+      "2026-12-26"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：26日（土）土曜なかよし。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://okkouyama-fukushikai.or.jp/obu/12gatu.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-049",
+   "ward": "北区",
+   "name": "鹿の子台児童館",
+   "address": "神戸市北区鹿の子台北町6丁目34-3",
+   "phone": "078-220-4565",
+   "lat": 34.861115,
+   "lng": 135.21817,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "だれでもひろば",
+     "kind": "児童館",
+     "time": "",
+     "dates": [
+      "2026-12-01",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-25",
+      "2026-12-26"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "登録制自由参加",
+     "note": "原文：登録制自由参加のひろば。日付は12月カレンダー欄のだれでもひろば表示日。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://www.aishinkai.ne.jp/cms/wp-content/uploads/2026/01/kanoko_letter_202612.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "よちよちひろば（0・1歳児）",
+     "kind": "児童館",
+     "time": "",
+     "dates": [
+      "2026-12-02",
+      "2026-12-09",
+      "2026-12-16",
+      "2026-12-23"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "登録制自由参加",
+     "note": "原文：0・1歳児とお母さんの登録制自由参加ひろば。日付はカレンダー欄。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://www.aishinkai.ne.jp/cms/wp-content/uploads/2026/01/kanoko_letter_202612.pdf",
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "なかよしひろば（2歳児～未就園児）",
+     "kind": "児童館",
+     "time": "",
+     "dates": [
+      "2026-12-03",
+      "2026-12-10",
+      "2026-12-17",
+      "2026-12-24"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "登録制自由参加",
+     "note": "原文：2歳児～未就園児のお母さんの登録制自由参加ひろば。日付はカレンダー欄。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://www.aishinkai.ne.jp/cms/wp-content/uploads/2026/01/kanoko_letter_202612.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-054",
+   "ward": "北区",
+   "name": "桜の宮児童館",
+   "address": "神戸市北区甲栄台2丁目2-10",
+   "phone": "078-594-3720",
+   "lat": 34.741665,
+   "lng": 135.149536,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "9:30～12:00",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：毎週月・火・水・金曜日 9:30～12:00、0歳から未就学幼児の親子。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://okkouyama-fukushikai.or.jp/sakuranomiya-jidoukan/news/index.html",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "なかよしクリスマス",
+     "kind": "児童館",
+     "time": "11:00～",
+     "dates": [
+      "2026-12-08"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：8日（火）なかよしクリスマス11:00～。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://okkouyama-fukushikai.or.jp/sakuranomiya-jidoukan/news/index.html",
+     "ages": [],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "赤ちゃんタイム（ハイハイレース）",
+     "kind": "児童館",
+     "time": "11:00～11:30",
+     "dates": [
+      "2026-12-09"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：9日（水）赤ちゃんタイム11:00～11:30。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://okkouyama-fukushikai.or.jp/sakuranomiya-jidoukan/news/index.html",
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-059",
+   "ward": "北区",
+   "name": "八多児童館",
+   "address": "神戸市北区八多町附物字下殿関393-1",
+   "phone": "078-982-3569",
+   "lat": 34.805458,
+   "lng": 135.189529,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "9:30～12:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "初回のみ登録",
+     "note": "原文：なかよしひろば 9:30～12:30、初回のみ登録。曜日はおべんとうひろば毎週月～金の記載とカレンダー欄による。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://kobe-jido.com/hata/news/news.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-065",
+   "ward": "長田区",
+   "name": "池田児童館",
+   "address": "神戸市長田区池田広町41-10",
+   "phone": "078-691-7019",
+   "lat": 34.669956,
+   "lng": 135.145462,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "9:30～12:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：毎週月～土曜日 9:30～12:30。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://kobe-jido.com/ikeda/news/news.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-066",
+   "ward": "長田区",
+   "name": "片山児童館",
+   "address": "神戸市長田区片山町3丁目2-11",
+   "phone": "078-631-8366",
+   "lat": 34.674957,
+   "lng": 135.149445,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "9:30～12:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      5,
+      6
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：なかよしひろば 9:30～12:30（乳幼児対象）、毎週月・火・水・金・土曜日。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://kobe-jido.com/katayama/news/news.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-080",
+   "ward": "須磨区",
+   "name": "菅の台児童館",
+   "address": "神戸市須磨区菅の台4丁目5",
+   "phone": "078-791-4612",
+   "lat": 34.673508,
+   "lng": 135.084106,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "9:30～12:00",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：なかよしひろば 毎日 9:30～12:00（休館日除く）。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://www.eonet.ne.jp/~suganodai/news/news.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-082",
+   "ward": "須磨区",
+   "name": "高倉台児童館",
+   "address": "神戸市須磨区高倉台1丁目2-1",
+   "phone": "078-733-6844",
+   "lat": 34.655296,
+   "lng": 135.109177,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "9:30～12:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：毎週月・火・金曜日 9:30～12:30。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://www.kobeymca.org/program/suma/pdf/R8_12.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-087",
+   "ward": "須磨区",
+   "name": "若草児童館",
+   "address": "神戸市須磨区若草町3丁目14-9",
+   "phone": "078-741-0688",
+   "lat": 34.689968,
+   "lng": 135.112457,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "9:30～12:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "申込み不要",
+     "note": "原文：毎週月～金曜日（水曜日は除く）9:30～12:30、申込み不要。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://kobe-jido.com/wakakusa/news/news.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-104",
+   "ward": "西区",
+   "name": "有瀬児童館",
+   "address": "神戸市西区伊川谷町有瀬字金井場1137-8",
+   "phone": "078-974-6318",
+   "lat": 34.663364,
+   "lng": 135.020401,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "9:30～12:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：毎週月～金 9:30～12:30。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://kobe-jido.com/arise/news/news.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-111",
+   "ward": "西区",
+   "name": "春日台児童館",
+   "address": "神戸市西区春日台4丁目6-2",
+   "phone": "078-961-6370",
+   "lat": 34.707489,
+   "lng": 134.995361,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "9:30～11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：毎週月・火・金 9:30～11:30。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "http://www.eonet.ne.jp/~kasugadaijidou/202612jidoukandayori.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-103",
+   "ward": "西区",
+   "name": "秋葉台児童館",
+   "address": "神戸市西区秋葉台3丁目2-29",
+   "phone": "078-994-8429",
+   "lat": 34.746471,
+   "lng": 135.067093,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "マフラー・毛糸工作",
+     "kind": "児童館",
+     "time": "",
+     "dates": [
+      "2026-12-11"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "申し込み不要",
+     "note": "原文：申し込み不要『マフラー・毛糸工作』11日。対象・時刻は抽出で確定できず。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://www.akibadai-jidokan.jp/uploads/秋葉台児童館だより_12月号Ａ４-2.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-090",
+   "ward": "垂水区",
+   "name": "乙木児童館",
+   "address": "神戸市垂水区美山台2丁目1-2",
+   "phone": "078-753-1127",
+   "lat": 34.639587,
+   "lng": 135.070236,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "",
+     "dates": [
+      "2026-12-01",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-24"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "日付は12月カレンダー欄のなかよしひろば表示日。時刻抽出不可。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://otogijidoukan.com/wp-content/uploads/2026/11/2026-おとぎじどうかんだより12月-2.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-099",
+   "ward": "垂水区",
+   "name": "本多聞児童館",
+   "address": "神戸市垂水区本多聞4丁目1-2",
+   "phone": "078-784-0212",
+   "lat": 34.65556,
+   "lng": 135.049728,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよし広場",
+     "kind": "児童館",
+     "time": "",
+     "dates": [
+      "2026-12-02",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-09",
+      "2026-12-11",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "日付は12月行事予定カレンダー欄のなかよし広場表示日。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://hontamonjidoukan.com/wp-content/uploads/2026/12/じどうかんだより（令和8年12月号.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "クリスマス会（幼児さんと保護者）",
+     "kind": "児童館",
+     "time": "",
+     "dates": [
+      "2026-12-19"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "原文：19日クリスマス会（幼児さんと保護者）。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://hontamonjidoukan.com/wp-content/uploads/2026/12/じどうかんだより（令和8年12月号.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-105",
+   "ward": "西区",
+   "name": "伊川谷児童館",
+   "address": "神戸市西区北別府3丁目6-9",
+   "phone": "078-974-8433",
+   "lat": 34.672413,
+   "lng": 135.013947,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "",
+     "dates": [
+      "2026-12-07",
+      "2026-12-14"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "日付は12月カレンダー欄（月曜）。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://ikawadani-jidoukan.jp/cms/wp-content/uploads/2026/11/d87cced7702f43bfa8b01ee79ea0ad44.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "おやこひろば",
+     "kind": "児童館",
+     "time": "",
+     "dates": [
+      "2026-12-05",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "日付は12月カレンダー欄のおやこひろば表示日。 出典は2026年12月号だより（2026-12-18取得・テキスト抽出）。",
+     "source": "https://ikawadani-jidoukan.jp/cms/wp-content/uploads/2026/11/d87cced7702f43bfa8b01ee79ea0ad44.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-001",
+   "ward": "兵庫区",
+   "name": "幼保連携型認定こども園 神戸夢野幼稚園",
+   "address": "神戸市兵庫区東山町4-20",
+   "phone": "078-511-8837",
+   "lat": 34.681683,
+   "lng": 135.161316,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "不定期。詳細は園のHP。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-002",
+   "ward": "兵庫区",
+   "name": "幼保連携型認定こども園 みさきこども園",
+   "address": "神戸市兵庫区浜山通2-2-7",
+   "phone": "078-671-4000",
+   "lat": 34.656376,
+   "lng": 135.171509,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:15",
+     "dates": [],
+     "days": [
+      3
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-003",
+   "ward": "兵庫区",
+   "name": "幼保連携型認定こども園 宝地院保育園",
+   "address": "神戸市兵庫区荒田町3-17-1",
+   "phone": "078-511-0167",
+   "lat": 34.684574,
+   "lng": 135.168198,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～13:00",
+     "dates": [],
+     "days": [
+      1,
+      4
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "雨天中止。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-004",
+   "ward": "兵庫区",
+   "name": "幼保連携型認定こども園 大同保育園",
+   "address": "神戸市兵庫区大同町2-2-16",
+   "phone": "078-521-5081",
+   "lat": 34.687866,
+   "lng": 135.163071,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      1,
+      2
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-005",
+   "ward": "兵庫区",
+   "name": "幼保連携型認定こども園 モーツァルト兵庫こども園",
+   "address": "神戸市兵庫区大開通10-1-4",
+   "phone": "078-575-6666",
+   "lat": 34.668583,
+   "lng": 135.160172,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      2,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "事前申込み要",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-006",
+   "ward": "兵庫区",
+   "name": "幼保連携型認定こども園 神港みどり幼稚園",
+   "address": "神戸市兵庫区会下山町2-5-32",
+   "phone": "078-521-1834",
+   "lat": 34.67701,
+   "lng": 135.160324,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "9:00～11:00",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "不定期（月に4～5日）。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-007",
+   "ward": "兵庫区",
+   "name": "幼保連携型認定こども園 ゆりかごこども園",
+   "address": "神戸市兵庫区氷室町2-14-1",
+   "phone": "078-521-1122",
+   "lat": 34.686626,
+   "lng": 135.157349,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:30～11:30",
+     "dates": [],
+     "days": [
+      3,
+      4
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-008",
+   "ward": "兵庫区",
+   "name": "大慈ひょうご幼保連携型認定こども園",
+   "address": "神戸市兵庫区東出町2-12-9",
+   "phone": "078-671-0173",
+   "lat": 34.67384,
+   "lng": 135.180313,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00／15:30～16:30",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "申込制・HP予約フォーム",
+     "note": "第1・第3水曜10:00～11:00、第2・第3・第4水曜・木曜15:30～16:30。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-009",
+   "ward": "兵庫区",
+   "name": "幼保連携型認定こども園 神徳館こども園",
+   "address": "神戸市兵庫区御崎本町1-1-31",
+   "phone": "078-671-6442",
+   "lat": 34.661819,
+   "lng": 135.169952,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      3
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "事前申し込み要",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-010",
+   "ward": "兵庫区",
+   "name": "モーツァルトパーク＆ライドこども園",
+   "address": "神戸市兵庫区駅南通5-2-15",
+   "phone": "078-652-4444",
+   "lat": null,
+   "lng": null,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "事前申込み要",
+     "note": "不定期。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-011",
+   "ward": "兵庫区",
+   "name": "運南保育所",
+   "address": "神戸市兵庫区浜中町1-17-11",
+   "phone": "078-651-3111",
+   "lat": 34.656208,
+   "lng": 135.165298,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "13:30～14:30",
+     "dates": [],
+     "days": [
+      2,
+      4
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "雨天中止。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-012",
+   "ward": "兵庫区",
+   "name": "松原保育所",
+   "address": "神戸市兵庫区松原通4-2-27",
+   "phone": "078-651-5521",
+   "lat": 34.664543,
+   "lng": 135.166183,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-013",
+   "ward": "兵庫区",
+   "name": "羽坂保育所",
+   "address": "神戸市兵庫区羽坂通4-1-1",
+   "phone": "078-575-5790",
+   "lat": 34.669193,
+   "lng": 135.165161,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "5月から2月末まで。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-014",
+   "ward": "兵庫区",
+   "name": "平野保育所",
+   "address": "神戸市兵庫区下祇園町6-24",
+   "phone": "078-341-5348",
+   "lat": 34.687893,
+   "lng": 135.169724,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "毎週月曜～金曜（5月～2月）。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-015",
+   "ward": "兵庫区",
+   "name": "小河保育所",
+   "address": "神戸市兵庫区小河通3-2-14",
+   "phone": "078-651-1830",
+   "lat": 34.665909,
+   "lng": 135.168015,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "午前中",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "毎日午前中（日曜の実施は要確認のためdaysは月～土）。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-016",
+   "ward": "兵庫区",
+   "name": "みなとがわ保育園",
+   "address": "神戸市兵庫区湊川町9-2-16",
+   "phone": "078-521-4363",
+   "lat": 34.680744,
+   "lng": 135.158508,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "事前問い合わせ要",
+     "note": "随時受付。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-017",
+   "ward": "兵庫区",
+   "name": "ルンビニー愛児園",
+   "address": "神戸市兵庫区中道通9-1-8",
+   "phone": "078-577-1598",
+   "lat": 34.670815,
+   "lng": 135.159195,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      4
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-018",
+   "ward": "兵庫区",
+   "name": "ちびくろ保育園",
+   "address": "神戸市兵庫区松原通4-4-7",
+   "phone": "078-651-6151",
+   "lat": 34.66431,
+   "lng": 135.164383,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "9:30～11:00",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "事前に園へ問い合わせ",
+     "note": "第2・3・4土曜。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_hyougo.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-019",
+   "ward": "長田区",
+   "name": "幼保連携型認定こども園 けやき保育園",
+   "address": "神戸市長田区大日丘町3-10-9",
+   "phone": "078-643-0112",
+   "lat": 34.689693,
+   "lng": 135.135132,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "毎月1回（不定期）。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-020",
+   "ward": "長田区",
+   "name": "認定こども園 神戸保育園",
+   "address": "神戸市長田区水笠通3-4-14",
+   "phone": "078-621-2855",
+   "lat": 34.659824,
+   "lng": 135.14241,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [
+      1,
+      4
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-021",
+   "ward": "長田区",
+   "name": "幼保連携型認定こども園 たから保育園",
+   "address": "神戸市長田区東尻池町4-13-11",
+   "phone": "078-651-5211",
+   "lat": 34.659412,
+   "lng": 135.157013,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      3,
+      6
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "祝祭日を除く。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-022",
+   "ward": "長田区",
+   "name": "認定こども園 神楽こども園",
+   "address": "神戸市長田区神楽町2-2-29",
+   "phone": "078-691-4600",
+   "lat": 34.660912,
+   "lng": 135.150223,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [
+      1,
+      3
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-023",
+   "ward": "長田区",
+   "name": "神戸エンゼル認定こども園",
+   "address": "神戸市長田区長楽町4-4-3",
+   "phone": "078-732-7887",
+   "lat": 34.649475,
+   "lng": 135.137436,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [
+      1
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-024",
+   "ward": "長田区",
+   "name": "幼保連携型認定こども園 名倉幼稚園",
+   "address": "神戸市長田区長田天神町1-17-13",
+   "phone": "078-691-0473",
+   "lat": 34.680454,
+   "lng": 135.146011,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "不定期。詳細は園HP。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-025",
+   "ward": "長田区",
+   "name": "幼保連携型認定こども園 近田幼稚園",
+   "address": "神戸市長田区駒栄町4-1-11",
+   "phone": "078-611-1344",
+   "lat": 34.652184,
+   "lng": 135.150314,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      6
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "毎週土曜。月曜不定期のきりんちゃん教室もあり。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-026",
+   "ward": "長田区",
+   "name": "幼保連携型認定こども園 新生こども園",
+   "address": "神戸市長田区平和台町2-1-23",
+   "phone": "078-621-3954",
+   "lat": 34.666668,
+   "lng": 135.134811,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "雨天中止。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-027",
+   "ward": "長田区",
+   "name": "幼保連携型認定こども園 五位の池こども園",
+   "address": "神戸市長田区五位ノ池町2-1-9",
+   "phone": "078-621-1801",
+   "lat": 34.664974,
+   "lng": 135.136597,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      2,
+      3,
+      4
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-028",
+   "ward": "長田区",
+   "name": "幼保連携型認定こども園 ほそだ",
+   "address": "神戸市長田区細田町5-2-4",
+   "phone": "078-641-6666",
+   "lat": 34.66095,
+   "lng": 135.146118,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      1,
+      3
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "雨天中止・祝祭日を除く。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-029",
+   "ward": "長田区",
+   "name": "幼保連携型認定こども園 名倉みふね幼稚園",
+   "address": "神戸市長田区名倉町2-5-5",
+   "phone": "078-691-8440",
+   "lat": 34.677773,
+   "lng": 135.144775,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "第1・3月曜。雨天中止・長期休み期間は実施なし。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-030",
+   "ward": "長田区",
+   "name": "長田保育所",
+   "address": "神戸市長田区大塚町1-1-31",
+   "phone": "078-691-7243",
+   "lat": 34.670422,
+   "lng": 135.150635,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-031",
+   "ward": "長田区",
+   "name": "菅原保育所",
+   "address": "神戸市長田区菅原通1-72-1",
+   "phone": "078-576-0234",
+   "lat": 34.666122,
+   "lng": 135.158188,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-032",
+   "ward": "長田区",
+   "name": "本庄保育所",
+   "address": "神戸市長田区本庄町6-6-3",
+   "phone": "078-731-5803",
+   "lat": 34.648937,
+   "lng": 135.14003,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-033",
+   "ward": "長田区",
+   "name": "駒栄保育所",
+   "address": "神戸市長田区駒栄町3-1-17",
+   "phone": "078-641-7555",
+   "lat": 34.652668,
+   "lng": 135.151077,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-034",
+   "ward": "長田区",
+   "name": "房王寺保育所",
+   "address": "神戸市長田区房王寺町5-1-5-100",
+   "phone": "078-643-2301",
+   "lat": 34.680363,
+   "lng": 135.148682,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-035",
+   "ward": "長田区",
+   "name": "明泉寺保育所",
+   "address": "神戸市長田区明泉寺町1-6-8",
+   "phone": "078-641-4700",
+   "lat": 34.679401,
+   "lng": 135.144318,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～16:00ごろ",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-036",
+   "ward": "長田区",
+   "name": "長田東保育所",
+   "address": "神戸市長田区四番町3-4-49",
+   "phone": "078-577-7536",
+   "lat": 34.671013,
+   "lng": 135.155884,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-037",
+   "ward": "長田区",
+   "name": "しりいけ保育所",
+   "address": "神戸市長田区東尻池町6-3-37",
+   "phone": "078-651-4192",
+   "lat": 34.657089,
+   "lng": 135.157639,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-038",
+   "ward": "長田区",
+   "name": "ふたば保育所",
+   "address": "神戸市長田区二葉町7-1-30",
+   "phone": "078-621-8561",
+   "lat": 34.652195,
+   "lng": 135.146072,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-039",
+   "ward": "長田区",
+   "name": "神視保育園",
+   "address": "神戸市長田区三番町4-8",
+   "phone": "078-576-4249",
+   "lat": 34.668385,
+   "lng": 135.154541,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      1,
+      3
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-040",
+   "ward": "長田区",
+   "name": "みすまる保育園",
+   "address": "神戸市長田区池田広町3",
+   "phone": "078-691-6220",
+   "lat": 34.66824,
+   "lng": 135.147217,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "毎月第2木曜。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_nagata.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-041",
+   "ward": "中央区",
+   "name": "幼保連携型みのり認定こども園",
+   "address": "神戸市中央区脇浜町2-5-13",
+   "phone": "078-221-4154",
+   "lat": 34.700756,
+   "lng": 135.213531,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      3,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-042",
+   "ward": "中央区",
+   "name": "聖ミカエル幼保連携型認定こども園",
+   "address": "神戸市中央区中山手通6-5-1",
+   "phone": "078-341-8167",
+   "lat": 34.692013,
+   "lng": 135.180878,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [
+      3
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "雨天中止・園行事の場合中止。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-043",
+   "ward": "中央区",
+   "name": "幼保連携型認定こども園 はたつかこども園",
+   "address": "神戸市中央区旗塚通4-4-1",
+   "phone": "078-221-5100",
+   "lat": 34.704327,
+   "lng": 135.202209,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [
+      1,
+      4
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "事前予約要",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-044",
+   "ward": "中央区",
+   "name": "大慈ほまれ幼保連携型認定こども園",
+   "address": "神戸市中央区古湊通1-1-16",
+   "phone": "078-351-0667",
+   "lat": 34.678135,
+   "lng": 135.175888,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "事前予約要",
+     "note": "毎月第2・第4木曜。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-045",
+   "ward": "中央区",
+   "name": "幼保連携型認定こども園 塩原学園幼稚園",
+   "address": "神戸市中央区上筒井通4-3-30",
+   "phone": "078-241-8010",
+   "lat": 34.708946,
+   "lng": 135.209381,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "水13:30～15:00／木10:30～11:30",
+     "dates": [],
+     "days": [
+      3,
+      4
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "雨天中止。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-046",
+   "ward": "中央区",
+   "name": "幼保連携型認定こども園 友愛幼児園",
+   "address": "神戸市中央区吾妻通5-2-20",
+   "phone": "078-231-5818",
+   "lat": 34.697826,
+   "lng": 135.20401,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "11:00～12:30",
+     "dates": [],
+     "days": [
+      1,
+      4
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "雨天中止。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-047",
+   "ward": "中央区",
+   "name": "大慈幼保連携型認定こども園",
+   "address": "神戸市中央区東川崎町6-2-6",
+   "phone": "078-671-0684",
+   "lat": 34.674927,
+   "lng": 135.180008,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "申込制・HP予約フォーム",
+     "note": "毎月第1・第3水曜（原則）。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-048",
+   "ward": "中央区",
+   "name": "大慈幼保連携型認定こども園 とも分園",
+   "address": "神戸市中央区東川崎町1-5-8",
+   "phone": "078-341-1080",
+   "lat": null,
+   "lng": null,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [
+      2
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "申込制・HP予約フォーム",
+     "note": "毎週火曜（原則）。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-049",
+   "ward": "中央区",
+   "name": "幼保連携型認定こども園 ポートピア",
+   "address": "神戸市中央区港島中町3-2-8",
+   "phone": "078-302-1234",
+   "lat": 34.669033,
+   "lng": 135.211105,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:30～11:30",
+     "dates": [],
+     "days": [
+      3,
+      4
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-050",
+   "ward": "中央区",
+   "name": "幼保連携型認定こども園 成晃ひかり保育園",
+   "address": "神戸市中央区港島中町4-6",
+   "phone": "078-303-3315",
+   "lat": 34.668835,
+   "lng": 135.208908,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:30～12:00",
+     "dates": [],
+     "days": [
+      6
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "雨天中止・園行事の場合中止。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-051",
+   "ward": "中央区",
+   "name": "幼保連携型認定こども園 真生きらきら保育園",
+   "address": "神戸市中央区中山手通7-25-24",
+   "phone": "078-341-5858",
+   "lat": 34.68895,
+   "lng": 135.17424,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      3
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "雨天中止（3・4月除く）。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-052",
+   "ward": "中央区",
+   "name": "幼保連携型認定こども園 神戸ゆたか園",
+   "address": "神戸市中央区栄町通6-1-10",
+   "phone": "078-382-0031",
+   "lat": 34.683289,
+   "lng": 135.182068,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [
+      3
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "事前問い合わせ要",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-053",
+   "ward": "中央区",
+   "name": "幼保連携型認定こども園 神戸ゆたか園ホテルオークラ神戸分園",
+   "address": "神戸市中央区波止場町2-1 5階",
+   "phone": "078-381-6333",
+   "lat": 34.684692,
+   "lng": 135.189758,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "事前問い合わせ要",
+     "note": "月1～2回 水曜。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-054",
+   "ward": "中央区",
+   "name": "くすのき愛児園",
+   "address": "神戸市中央区楠町6-11-1-3-101",
+   "phone": "078-381-9271",
+   "lat": 34.682785,
+   "lng": 135.171936,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [
+      1
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "雨天中止。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-055",
+   "ward": "中央区",
+   "name": "葺合保育所",
+   "address": "神戸市中央区八雲通1-1-6",
+   "phone": "078-221-3910",
+   "lat": 34.70097,
+   "lng": 135.20726,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～12:00",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "保育所に問い合わせ",
+     "note": "第2・第4金曜日。年間で数日実施しない日あり。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-056",
+   "ward": "中央区",
+   "name": "生田保育所",
+   "address": "神戸市中央区楠町8-10-2",
+   "phone": "078-341-0425",
+   "lat": 34.686089,
+   "lng": 135.174927,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "第2・第4火曜。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-057",
+   "ward": "中央区",
+   "name": "たちばな保育所",
+   "address": "神戸市中央区橘通3-4-1",
+   "phone": "078-341-0911",
+   "lat": 34.681423,
+   "lng": 135.174149,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～13:00",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "雨天中止。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-058",
+   "ward": "中央区",
+   "name": "みなと保育所",
+   "address": "神戸市中央区波止場町6-2",
+   "phone": "078-371-4131",
+   "lat": 34.684395,
+   "lng": 135.18483,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      1,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "電話予約不要",
+     "note": "雨天中止。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-059",
+   "ward": "中央区",
+   "name": "宮本保育所",
+   "address": "神戸市中央区宮本通1-5-21",
+   "phone": "078-221-5242",
+   "lat": 34.707745,
+   "lng": 135.212769,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～12:00",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "雨天中止。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-060",
+   "ward": "中央区",
+   "name": "神若保育所",
+   "address": "神戸市中央区神若通2-3-7",
+   "phone": "078-222-3424",
+   "lat": 34.703846,
+   "lng": 135.20369,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      3,
+      4
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-061",
+   "ward": "中央区",
+   "name": "古湊保育所",
+   "address": "神戸市中央区古湊通2-3-23",
+   "phone": "078-361-0761",
+   "lat": 34.678143,
+   "lng": 135.174942,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [
+      1
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-062",
+   "ward": "中央区",
+   "name": "めぐみ愛児園",
+   "address": "神戸市中央区八雲通2-3-23",
+   "phone": "078-221-7473",
+   "lat": 34.700794,
+   "lng": 135.205841,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      3
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-063",
+   "ward": "中央区",
+   "name": "神女中山手保育園",
+   "address": "神戸市中央区中山手通2-23-2",
+   "phone": "078-261-0361",
+   "lat": 34.696175,
+   "lng": 135.188599,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:30",
+     "dates": [],
+     "days": [
+      1
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-064",
+   "ward": "中央区",
+   "name": "北野坂保育園",
+   "address": "神戸市中央区北野町3-1-7",
+   "phone": "078-222-1150",
+   "lat": 34.6992,
+   "lng": 135.189972,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [
+      2,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "事前予約要",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-065",
+   "ward": "中央区",
+   "name": "神戸元町ちどり保育園",
+   "address": "神戸市中央区北長狭通8-5-5",
+   "phone": "078-341-5580",
+   "lat": 34.683456,
+   "lng": 135.177567,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [
+      3
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "事前予約",
+     "note": "園庭開放は毎週水曜。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
+  },
+  {
+   "id": "entei-v21-066",
+   "ward": "中央区",
+   "name": "二宮保育園",
+   "address": "神戸市中央区二宮町1-5-2",
+   "phone": "078-803-8866",
+   "lat": 34.699612,
+   "lng": 135.198776,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [
+      4
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "事前に電話で予約",
+     "note": "雨天中止。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-067",
+   "ward": "中央区",
+   "name": "若菜はーもにい保育園",
+   "address": "神戸市中央区若菜通5-2-24",
+   "phone": "078-803-8057",
+   "lat": null,
+   "lng": null,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～12:00",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "第2・第4木曜、7～10月は除く、雨天中止。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-068",
+   "ward": "中央区",
+   "name": "認定こども園みなとじまCOCORO",
+   "address": "神戸市中央区港島中町1-4-3",
+   "phone": "078-302-0080",
+   "lat": null,
+   "lng": null,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2027-01-31",
+     "booking": "記載なし",
+     "note": "毎月第3水曜、雨天中止。神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "entei-v21-069",
+   "ward": "中央区",
+   "name": "聖ミカエル北野園",
+   "address": "神戸市中央区北野町4-10-19",
+   "phone": "078-221-5311",
+   "lat": 34.698391,
+   "lng": 135.186493,
+   "checked": "2026-12-18",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00～11:00",
+     "dates": [],
+     "days": [
+      3
+     ],
+     "undated": false,
+     "valid_until": "2027-01-31",
+     "booking": "要予約・各日2組",
+     "note": "神戸市公式園庭開放実施園一覧（2026-04-15版PDF、画像PDFを目視転記）。定例情報のため各日の実施・変更は園に確認。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260415_chuou.pdf",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ],
+   "coord_source": "kobe-en.json（神戸市公式教育・保育施設一覧由来）の同名園座標"
   }
  ]
 }

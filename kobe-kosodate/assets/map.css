@@ -449,3 +449,131 @@ body.largefont .badge{font-size:15px}
 }
 #detailpanel{flex:0 0 auto}
 #list{flex:1 1 auto;min-height:0}
+
+/* v21 余白削減（2026-12-18 本人スマホ実画面「無駄な余白が多い。マップの比率が小さく見える」）
+   上部は題名1行＋入口・日付・絞り込みの横スクロール1行＝合計約83px。
+   下部シート初期は見出し1行＋一覧の先頭（132px）。地図を画面高の7割以上見せる。
+   赤い常時注意書きは廃止し、鮮度はシート展開時の小さい1行へ。 */
+#top{padding:calc(2px + env(safe-area-inset-top)) 16px 0}
+#top h1{min-height:36px;font-size:15px}
+#top h1 nav{display:flex;align-items:center}
+#searchtoggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;min-height:36px;padding:0;color:var(--sub)}
+#searchtoggle:hover{color:var(--blue)}
+#topbar2{display:flex;align-items:stretch;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+ border-top:1px solid var(--hair);padding-right:84px;margin:0 -16px;padding-left:16px}
+#topbar2::-webkit-scrollbar{display:none}
+#purpose{display:flex;flex:0 0 auto;margin:0;border:none;max-width:none}
+#purpose button{flex:0 0 auto;min-height:44px;padding:0 10px 0 0;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#purpose button+button{border-left:none;padding-left:10px}
+#purpose .plabel{display:inline;font-size:14.5px}
+#purpose .pcount{display:inline;font-size:11.5px;margin-top:0;color:var(--blue)}
+#whenchips{display:flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;column-gap:16px;
+ min-height:44px;max-width:none;padding:0 0 0 14px;margin-left:4px;border-left:1px solid var(--hair)}
+#whenchips .chip{font-size:15px;min-height:44px;padding:10px 0 8px}
+#whenchips #sortbtn{margin-left:0;color:var(--sub);font-size:13px}
+#filterbox>summary{position:absolute;right:16px;top:calc(38px + env(safe-area-inset-top));min-height:44px;padding:10px 0 8px;
+ font-size:15px;font-weight:400;background:#fff;z-index:2}
+#filterbox>summary::after{content:" ›";font-size:15px}
+#filterbox[open]>summary::after{content:" −"}
+.flinks{display:flex;gap:22px}
+.flinks a{color:var(--blue);text-decoration:none;font-size:15px;padding:8px 0;min-height:40px;display:inline-flex;align-items:center}
+#searchrow{margin:6px 0 8px}
+#maplegend{left:8px;top:calc(90px + env(safe-area-inset-top));padding:3px 8px;font-size:11.5px;
+ border-radius:6px;white-space:nowrap;max-width:calc(100vw - 64px);overflow:hidden;text-overflow:ellipsis}
+#zoomctl{right:8px;top:calc(122px + env(safe-area-inset-top));transform:none;gap:6px}
+#zoomctl button{width:38px;height:38px;font-size:22px;border-radius:8px}
+#mapnotice{top:auto;bottom:calc(140px + env(safe-area-inset-bottom));left:8px;transform:none;
+ max-width:min(78vw,420px);padding:6px 10px;font-size:12.5px;line-height:1.45;border-radius:8px}
+#mapnotice button{font-size:13px;padding:2px 0;min-height:32px}
+#updatebar{bottom:calc(140px + env(safe-area-inset-bottom))}
+@media(max-width:899px){
+ #sheet{height:132px}
+ #sheethead{padding:0 16px 4px;align-items:center}
+ .grabber{margin:4px auto 0;height:4px}
+ #sheethead h2{font-size:16px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #sheetexpand{font-size:13px;min-height:36px;padding:4px 0;flex:0 0 auto}
+ #sheethead .sub{display:none}
+ #sheet.mid #sheethead .sub,#sheet.expanded #sheethead .sub{display:block;white-space:normal;
+  font-size:12.5px;line-height:1.5;margin-top:0}
+ /* 詳細表示中は一覧見出しを重ねず、シートは内容分だけ（上限48dvhで地図を4割以上残す） */
+ #sheet.hasdetail{height:auto;max-height:48dvh}
+ #sheet.hasdetail #sheethead{display:none}
+ #sheet.hasdetail #list{display:none}
+ #sheet.hasdetail #detailpanel{flex:0 1 auto;min-height:0;overflow:auto}
+ .evrow{padding:10px 0}
+}
+@media(min-width:900px){
+ #top{right:400px;padding-left:20px;padding-right:20px}
+ #topbar2{margin:0 -20px;padding-left:20px}
+ #filterbox>summary{right:20px}
+ #maplegend{left:12px}
+ #zoomctl{right:408px}
+ #mapnotice{left:12px;bottom:16px}
+ #updatebar{bottom:16px;left:calc((100vw - 400px)/2)}
+ #sheethead{padding:calc(10px + env(safe-area-inset-top)) 20px 8px}
+ #sheethead h2{font-size:17px}
+ #sheethead .sub{font-size:12.5px;line-height:1.5}
+}
+/* v21 施設詳細の圧縮：名前→直近行事→住所1行→小さいボタン行→詳しく見る */
+#detailpanel{padding:8px 16px 10px}
+.iw{font-size:14.5px;line-height:1.5;max-width:340px}
+.iwhead h3{font-size:17px;margin:0}
+.iwfav{width:36px;height:36px;font-size:20px}
+#detailclose{padding:4px 0 4px 10px;min-height:36px;font-size:13.5px}
+.iwnote{margin-top:2px;font-size:12.5px}
+.iwstatus{font-size:15.5px;margin-top:2px;line-height:1.35}
+.iwjudge{font-size:13.5px;margin-top:1px;line-height:1.45}
+.iw .iwaddr{margin-top:4px;font-size:13px;line-height:1.45}
+.iwactions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.iwbtn{flex:1 1 auto;min-height:38px;font-size:14px;padding:6px 10px;border-radius:8px;white-space:nowrap}
+button.iwbtn{cursor:pointer}
+.iwsub{margin-top:0;gap:18px}
+.iwsub a,.iwsub .favbtn{font-size:13.5px;padding:6px 0;min-height:36px}
+.iwmore{margin-top:2px}
+.iwmore>summary{font-size:13.5px;padding:8px 0;min-height:38px}
+.iwsec{padding:8px 0;font-size:14px;line-height:1.6}
+
+/* v21 実相談反映: 100dvh・ページ自体はスクロールさせない／タップ領域44px／鮮度はⓘで到達 */
+html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
+#sheetinfo{flex:0 0 auto;width:44px;height:44px;min-height:44px;padding:0;font-size:18px;color:var(--sub);margin-left:auto}
+#sheetinfo:hover{color:var(--blue)}
+#sheetexpand{margin-left:0}
+@media(max-width:899px){
+ #sheetexpand{min-height:44px;padding:0}
+ #sheet.showsub #sheethead .sub{display:block;white-space:normal;font-size:12.5px;line-height:1.5}
+ .iwbtn{min-height:44px}
+ .iwfav{width:44px;height:44px}
+ #detailclose{min-height:44px}
+ .iwsub a,.iwsub .favbtn{min-height:44px}
+ .iwmore>summary{min-height:44px}
+}
+@media(min-width:900px){#sheetinfo{display:none}.iwbtn{min-height:44px}.iwfav{width:44px;height:44px}}
+/* ズームは見た目40px以下、当たり判定は44px以上 */
+#zoomctl button{position:relative;width:40px;height:40px}
+#zoomctl button::after{content:"";position:absolute;inset:-3px}
+#searchtoggle{position:relative}
+#searchtoggle::after{content:"";position:absolute;inset:-4px -2px}
+#sheetinfo{width:32px;position:relative}
+#sheetinfo::after{content:"";position:absolute;inset:0 -6px}
+@media(max-width:899px){#sheethead h2{font-size:15.5px;letter-spacing:-.02em;flex:1 1 auto;min-width:0}}
+
+/* v21 目視修正: 絞り込みは題名行へ（2行目の横スクロールを入口3つ＋今日から見せる） */
+#filterbox>summary{top:calc(2px + env(safe-area-inset-top));right:58px;min-height:36px;padding:6px 0}
+#topbar2{padding-right:16px}
+@media(min-width:900px){#filterbox>summary{right:64px}}
+@media(max-width:899px){
+ #sheethead{flex-wrap:nowrap;gap:4px}
+ #sheethead h2{font-size:15px}
+ #sheetinfo{width:28px}
+ #sheetexpand{white-space:nowrap}
+}
+#filterbox>summary{height:36px;align-items:center;padding:0}
+#purpose button{padding-right:6px}
+#purpose button+button{padding-left:8px}
+#purpose .plabel{font-size:14px}
+#purpose .pcount{font-size:11px}
+#whenchips{padding-left:10px;column-gap:14px}
+@media(max-width:899px){
+ #sheethead{flex-wrap:wrap}
+ #sheethead h2{font-size:14.5px;letter-spacing:-.03em}
+}

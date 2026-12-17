@@ -18,7 +18,16 @@
   },
   "city_announced_total": 120,
   "note": "一覧実数121件。市の案内120館との差1件は垂水区・西脇こどもひろば分と推定（公式理由未確認）。公開用データではない。",
-  "coords": "121件全件に座標付与（国土地理院住所検索API、2026-12-17。うち11件は町名レベルで概略位置）"
+  "coords": "121件全件に座標付与（国土地理院住所検索API、2026-12-17。うち11件は町名レベルで概略位置）",
+  "v21_links": {
+   "checked": "2026-12-18",
+   "hall_url": 105,
+   "event_url": 100,
+   "newsletter_url": 89,
+   "total": 121,
+   "source": "神戸市公式 区別児童館一覧の外部リンクから各館HP本文で館名確認（v21-work/jidokan-event-links.json）",
+   "note": "東灘区別一覧ページは404のため official_ward_url を外した。未確定館は推測URLを作らず null のまま。"
+  }
  },
  "facilities": [
   {
@@ -29,16 +38,18 @@
    "address": "神戸市東灘区魚崎中町4丁目3-16",
    "phone": "078-453-2662",
    "operator": "神戸市社会福祉協議会",
-   "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/h_nada.html",
-   "site_url": null,
-   "newsletter_url": "https://www.instagram.com/p/DgeCYT-jXez/",
+   "official_ward_url": null,
+   "site_url": "http://kobe-jido.com/uozaki/",
+   "newsletter_url": "http://kobe-jido.com/uozaki/news/news.pdf",
    "newsletter_issue": "2026年12月号（魚崎児童館 １２月館だより）",
    "newsletter_status": "found_image_only",
    "checked_at": "2026-12-17",
    "lat": 34.714066,
    "lng": 135.271271,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/uozaki/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-002",
@@ -48,8 +59,8 @@
    "address": "神戸市東灘区渦森台1丁目2-1",
    "phone": "078-821-1500",
    "operator": "社会福祉法人同朋福祉会",
-   "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/h_nada.html",
-   "site_url": "https://uzumoridai.doho.or.jp/gyoji.html",
+   "official_ward_url": null,
+   "site_url": "https://uzumoridai.doho.or.jp/",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "latest_not_found",
@@ -57,7 +68,9 @@
    "lat": 34.738312,
    "lng": 135.25235,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://uzumoridai.doho.or.jp/gyoji.html",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-003",
@@ -69,14 +82,16 @@
    "lat": 34.71751,
    "lng": 135.279053,
    "operator": "社会福祉法人フジの会",
-   "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/h_nada.html",
-   "site_url": null,
+   "official_ward_url": null,
+   "site_url": "https://jidokan.jp/kitaogi/",
    "newsletter_url": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
    "newsletter_issue": "2026年12月号（きたおおぎ じどうかんだより）",
    "newsletter_status": "found_pdf_text",
    "checked_at": "2026-12-17",
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://jidokan.jp/kitaogi/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-004",
@@ -86,7 +101,7 @@
    "address": "神戸市東灘区向洋町中6丁目3-2",
    "phone": "078-857-7421",
    "operator": "NPO法人RICこどもCLUB",
-   "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/h_nada.html",
+   "official_ward_url": null,
    "site_url": null,
    "newsletter_url": null,
    "newsletter_issue": null,
@@ -95,7 +110,8 @@
    "lat": 34.688873,
    "lng": 135.263641,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-005",
@@ -105,8 +121,8 @@
    "address": "神戸市東灘区住吉宮町1丁目2-15",
    "phone": "078-851-2769",
    "operator": "社会福祉法人愛児会",
-   "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/h_nada.html",
-   "site_url": null,
+   "official_ward_url": null,
+   "site_url": "https://ayumi.or.jp/suminoejido/",
    "newsletter_url": "https://pc.tamemap.net/2810001/event/164429/2026-12-25?locale=en",
    "newsletter_issue": "じどうかんだより１２月号",
    "newsletter_status": "found_image_only",
@@ -114,7 +130,9 @@
    "lat": 34.712757,
    "lng": 135.264557,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://ayumi.or.jp/suminoejido/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-006",
@@ -124,16 +142,18 @@
    "address": "神戸市東灘区田中町4丁目11-24",
    "phone": "078-452-3182",
    "operator": "社会福祉法人同朋福祉会",
-   "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/h_nada.html",
-   "site_url": null,
-   "newsletter_url": "https://pc.tamemap.net/2810001/event/164549/2026-12-19",
+   "official_ward_url": null,
+   "site_url": "https://www.doho.or.jp/",
+   "newsletter_url": "https://www.instagram.com/p/DgYytHno1Wb/",
    "newsletter_issue": "12月じどうかんだより",
    "newsletter_status": "found_image_only",
    "checked_at": "2026-12-17",
    "lat": 34.722706,
    "lng": 135.270218,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://pc.tamemap.net/2810001/event/164549/2026-12-07",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-007",
@@ -143,7 +163,7 @@
    "address": "神戸市東灘区御影本町6丁目5-8",
    "phone": "078-811-4014",
    "operator": "NPO法人みかげ元気っ子",
-   "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/h_nada.html",
+   "official_ward_url": null,
    "site_url": "http://www.eonet.ne.jp/~hamamikage/info/",
    "newsletter_url": null,
    "newsletter_issue": null,
@@ -152,7 +172,9 @@
    "lat": 34.712566,
    "lng": 135.255249,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://www.eonet.ne.jp/~hamamikage/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-008",
@@ -164,14 +186,16 @@
    "lat": 34.726078,
    "lng": 135.291611,
    "operator": "NPO法人本庄ゆかいな仲間たち",
-   "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/h_nada.html",
-   "site_url": null,
+   "official_ward_url": null,
+   "site_url": "https://www.honjyo-jidokan.jp/",
    "newsletter_url": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
    "newsletter_issue": "2026年12月号（じどうかんだより）",
    "newsletter_status": "found_pdf_text",
    "checked_at": "2026-12-17",
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.honjyo-jidokan.jp/event.html",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-009",
@@ -181,7 +205,7 @@
    "address": "神戸市東灘区御影2-20-10",
    "phone": "078-842-6118",
    "operator": "NPO法人みかげきたっこ",
-   "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/h_nada.html",
+   "official_ward_url": null,
    "site_url": null,
    "newsletter_url": null,
    "newsletter_issue": null,
@@ -190,7 +214,8 @@
    "lat": 34.723236,
    "lng": 135.250061,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-010",
@@ -200,7 +225,7 @@
    "address": "神戸市東灘区本山北町3丁目10-2",
    "phone": "078-453-1144",
    "operator": "NPO法人もといちっ子",
-   "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/h_nada.html",
+   "official_ward_url": null,
    "site_url": null,
    "newsletter_url": null,
    "newsletter_issue": null,
@@ -209,7 +234,8 @@
    "lat": 34.728806,
    "lng": 135.278885,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-011",
@@ -219,7 +245,7 @@
    "address": "神戸市東灘区森南町2丁目8-25",
    "phone": "078-431-2244",
    "operator": "特定非営利活動法人もとさん子",
-   "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/h_nada.html",
+   "official_ward_url": null,
    "site_url": null,
    "newsletter_url": "https://www.instagram.com/p/DgWMXAMH5-x/",
    "newsletter_issue": "本山東児童館12月だより",
@@ -228,7 +254,8 @@
    "lat": 34.729343,
    "lng": 135.2901,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-012",
@@ -239,15 +266,17 @@
    "phone": "078-871-3333",
    "operator": "NPO法人上野っ子",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nada.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://www.eonet.ne.jp/~ueno-jidokan/",
+   "newsletter_url": "http://www.eonet.ne.jp/~ueno-jidokan/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.715382,
    "lng": 135.218216,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://www.eonet.ne.jp/~ueno-jidokan/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-013",
@@ -258,15 +287,17 @@
    "phone": "078-882-3886",
    "operator": "神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nada.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://kobe-jido.com/kawara/",
+   "newsletter_url": "https://kobe-jido.com/kawara/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.711071,
    "lng": 135.230881,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://kobe-jido.com/kawara/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-014",
@@ -277,7 +308,7 @@
    "phone": "078-801-9400",
    "operator": "社会福祉法人同朋福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nada.html",
-   "site_url": null,
+   "site_url": "https://www.doho.or.jp/",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -285,7 +316,8 @@
    "lat": 34.722488,
    "lng": 135.228516,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-015",
@@ -296,7 +328,7 @@
    "phone": "078-841-8821",
    "operator": "学校法人高羽幼稚園",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nada.html",
-   "site_url": null,
+   "site_url": "https://takaha-youchien.ed.jp/jidokan",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -304,7 +336,9 @@
    "lat": 34.73843,
    "lng": 135.238754,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://takaha-youchien.ed.jp/toppage#news",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-016",
@@ -323,7 +357,8 @@
    "lat": 34.735523,
    "lng": 135.23378,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-017",
@@ -334,15 +369,17 @@
    "phone": "078-881-5030",
    "operator": "株式会社セリオ",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nada.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://www.serio-corp.com/after_school/public_school/kobe/",
+   "newsletter_url": "https://www.serio-corp.com/management/hyogo/itayado/itayado-kandayori.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.70507,
    "lng": 135.233536,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.serio-corp.com/nursery/parents/list/kk_kids/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-018",
@@ -353,15 +390,17 @@
    "phone": "078-801-5205",
    "operator": "社会福祉法人種の会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nada.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://tanenokai.ed.jp/harada-jidoukan/",
+   "newsletter_url": "https://tanenokai.ed.jp/harada-jidoukan/wp-content/uploads/sites/17/2026/11/2a1e30096713531cd5e5f4ae6fb1d8e4.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.711189,
    "lng": 135.218445,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://tanenokai.ed.jp/harada-jidoukan/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-019",
@@ -372,7 +411,7 @@
    "phone": "078-861-0617",
    "operator": "社会福祉法人光朔会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nada.html",
-   "site_url": null,
+   "site_url": "https://www.olympia.or.jp/child-care/miyako-jidoukan/",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -380,7 +419,9 @@
    "lat": 34.716404,
    "lng": 135.233551,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.olympia.or.jp/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-020",
@@ -391,7 +432,7 @@
    "phone": "078-821-0385",
    "operator": "社会福祉法人同朋福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nada.html",
-   "site_url": null,
+   "site_url": "http://yahata.doho.or.jp/",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -399,7 +440,9 @@
    "lat": 34.718754,
    "lng": 135.237564,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://yahata.doho.or.jp/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-021",
@@ -418,7 +461,8 @@
    "lat": 34.714493,
    "lng": 135.239487,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-022",
@@ -429,15 +473,17 @@
    "phone": "078-251-6635",
    "operator": "社会福祉法人神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/chuoh.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/ikutagawa/",
+   "newsletter_url": "http://kobe-jido.com/ikutagawa/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.695103,
    "lng": 135.204727,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/ikutagawa/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-023",
@@ -448,7 +494,7 @@
    "phone": "078-222-5267",
    "operator": "社会福祉法人神戸婦人同情会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/chuoh.html",
-   "site_url": null,
+   "site_url": "http://www.eonet.ne.jp/~kagoike/",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -456,7 +502,8 @@
    "lat": 34.711449,
    "lng": 135.210342,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-024",
@@ -467,15 +514,17 @@
    "phone": "078-332-5987",
    "operator": "社会福祉法人神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/chuoh.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/kobesuwayama/",
+   "newsletter_url": "http://kobe-jido.com/kobesuwayama/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.690968,
    "lng": 135.185715,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/kobesuwayama/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-025",
@@ -486,15 +535,17 @@
    "phone": "078-371-2818",
    "operator": "社会福祉法人神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/chuoh.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/seifu/",
+   "newsletter_url": "http://kobe-jido.com/seifu/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.686089,
    "lng": 135.174927,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/seifu/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-026",
@@ -505,15 +556,17 @@
    "phone": "078-341-5811",
    "operator": "社会福祉法人大慈厚生事業会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/chuoh.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://daiji-family-tachibana.com/",
+   "newsletter_url": "https://daiji-family-tachibana.com/uncategorized/868/",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.681423,
    "lng": 135.174149,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://daiji-family-tachibana.com/uncategorized/879/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-027",
@@ -524,7 +577,7 @@
    "phone": "078-261-1811",
    "operator": "社会福祉法人種の会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/chuoh.html",
-   "site_url": null,
+   "site_url": "http://tanenokai.ed.jp/nagisa-jidoukan/",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -532,7 +585,9 @@
    "lat": 34.696774,
    "lng": 135.209045,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://tanenokai.ed.jp/nagisa-jidoukan/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-028",
@@ -543,15 +598,17 @@
    "phone": "078-242-6411",
    "operator": "社会福祉法人イエス団",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/chuoh.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://public.renraku-ru.com/94/top",
+   "newsletter_url": "https://public.renraku-ru.com/94/notices/137",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.699829,
    "lng": 135.19928,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://public.renraku-ru.com/94/top",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-029",
@@ -562,7 +619,7 @@
    "phone": "078-221-6487",
    "operator": "社会福祉法人同朋福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/chuoh.html",
-   "site_url": null,
+   "site_url": "https://hatatsuka.jidoukan.doho.or.jp/",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -570,7 +627,9 @@
    "lat": 34.704155,
    "lng": 135.201691,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://hatatsuka.jidoukan.doho.or.jp/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-030",
@@ -581,15 +640,17 @@
    "phone": "078-681-8333",
    "operator": "NPO法人ひがしかわさき",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/chuoh.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://vwp331431.kagoyacloud.com/",
+   "newsletter_url": "https://vwp331431.kagoyacloud.com/355/",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.675194,
    "lng": 135.179489,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://vwp331431.kagoyacloud.com/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-031",
@@ -600,15 +661,17 @@
    "phone": "078-303-3266",
    "operator": "社会福祉法人イエス団",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/chuoh.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://public.renraku-ru.com/95/top",
+   "newsletter_url": "https://public.renraku-ru.com/95/notices/143932",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.670017,
    "lng": 135.215088,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://public.renraku-ru.com/95/top",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-032",
@@ -619,15 +682,17 @@
    "phone": "078-251-1653",
    "operator": "社会福祉法人神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/chuoh.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/yagumo/",
+   "newsletter_url": "http://kobe-jido.com/yagumo/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.700928,
    "lng": 135.207153,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/yagumo/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-033",
@@ -638,15 +703,17 @@
    "phone": "078-577-4599",
    "operator": "神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/hyogo2.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://kobe-jido.com/nakamichi/",
+   "newsletter_url": "https://kobe-jido.com/nakamichi/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.674778,
    "lng": 135.164108,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://kobe-jido.com/nakamichi/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-034",
@@ -657,15 +724,17 @@
    "phone": "078-576-4072",
    "operator": "神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/hyogo2.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://kobe-jido.com/hyogo/",
+   "newsletter_url": "https://kobe-jido.com/hyogo/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.667198,
    "lng": 135.158859,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://kobe-jido.com/hyogo/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-035",
@@ -676,15 +745,17 @@
    "phone": "078-371-6167",
    "operator": "社会福祉法人共生会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/hyogo2.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://hirano.kyoseikai.org/",
+   "newsletter_url": "https://hirano.kyoseikai.org/wp-content/uploads/2026/11/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.687557,
    "lng": 135.16954,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://hirano.kyoseikai.org/index.php/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-036",
@@ -695,15 +766,17 @@
    "phone": "078-651-5522",
    "operator": "社会福祉法人フジの会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/hyogo2.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://jidokan.jp/",
+   "newsletter_url": "http://jidokan.jp/pdf/news_matubara.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.664543,
    "lng": 135.166183,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://jidokan.jp/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-037",
@@ -714,15 +787,17 @@
    "phone": "078-651-5903",
    "operator": "神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/hyogo2.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://kobe-jido.com/misaki/",
+   "newsletter_url": "https://kobe-jido.com/misaki/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.657486,
    "lng": 135.167465,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://kobe-jido.com/misaki/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-038",
@@ -733,15 +808,17 @@
    "phone": "078-521-9115",
    "operator": "神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/hyogo2.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://kobe-jido.com/minatogawa/",
+   "newsletter_url": "https://kobe-jido.com/minatogawa/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.681683,
    "lng": 135.161316,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://kobe-jido.com/minatogawa/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-039",
@@ -752,15 +829,17 @@
    "phone": "078-521-7602",
    "operator": "社会福祉法人共生会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/hyogo2.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://yuki.kyoseikai.org/",
+   "newsletter_url": "https://yuki.kyoseikai.org/wp-content/uploads/2026/11/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.689434,
    "lng": 135.165771,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://yuki.kyoseikai.org/index.php/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-040",
@@ -771,7 +850,7 @@
    "phone": "078-531-2198",
    "operator": "社会福祉法人神戸光有会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/hyogo2.html",
-   "site_url": null,
+   "site_url": "https://kobekouyuukai.or.jp/jidokan.html",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -779,7 +858,9 @@
    "lat": 34.68301,
    "lng": 135.158432,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://kobekouyuukai.or.jp/jidokan.html",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-041",
@@ -798,7 +879,8 @@
    "lat": 34.82621,
    "lng": 135.224731,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-042",
@@ -809,15 +891,17 @@
    "phone": "078-982-3728",
    "operator": "社会福祉法人みのり福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://arinodaijidokan.jp/",
+   "newsletter_url": "https://arinodaijidokan.jp/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.81131,
    "lng": 135.232849,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://arinodaijidokan.jp/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-043",
@@ -828,15 +912,17 @@
    "phone": "078-592-3768",
    "operator": "NPO法人北区子育て支援センター",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kitakukosodate.com/izumidaijidokan/",
+   "newsletter_url": "https://kitakukosodate.com/wp/wp-content/uploads/9f62be9b0648d6f8fdc5daadba67a47f.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.73859,
    "lng": 135.139435,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://calendar.google.com/calendar/u/0/embed?height=600&wkst=1&bgcolor=%23ffffff&ctz=Asia%2FTokyo&src=MXIydjYzOXZtN3JkdjAxdjBmZzJiZDQzdGdAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&src=amEuamFwYW5lc2UjaG9saWRheUBncm91cC52LmNhbGVuZGFyLmdvb2dsZS5jb20&color=%2333B679&color=%230B8043",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-044",
@@ -855,7 +941,8 @@
    "lat": 34.811176,
    "lng": 135.10936,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": true
+   "coord_approx": true,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-045",
@@ -866,15 +953,17 @@
    "phone": "078-982-3729",
    "operator": "NPO法人大池",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://public.renraku-ru.com/98/top",
+   "newsletter_url": "https://public.renraku-ru.com/98/notices/173045",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.780193,
    "lng": 135.199707,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://public.renraku-ru.com/98/top",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-046",
@@ -885,15 +974,17 @@
    "phone": "078-954-0307",
    "operator": "社会福祉法人神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/ozo/",
+   "newsletter_url": "http://kobe-jido.com/ozo/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.854877,
    "lng": 135.165115,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/ozo/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-047",
@@ -904,15 +995,17 @@
    "phone": "078-594-8645",
    "operator": "社会福祉法人雄岡山福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://okkouyama-fukushikai.or.jp/obu/",
+   "newsletter_url": "https://okkouyama-fukushikai.or.jp/obu/12gatu.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.727596,
    "lng": 135.157288,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://okkouyama-fukushikai.or.jp/obu/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-048",
@@ -923,15 +1016,17 @@
    "phone": "078-583-8850",
    "operator": "NPO法人かつらぎ・こどものやかた",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://www.kobe-okjidoukan.com/",
+   "newsletter_url": "https://www.kobe-okjidoukan.com/cgi-bin/info/list.cgi?eid=1794792775",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.747169,
    "lng": 135.145035,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.kobe-okjidoukan.com/cgi-bin/info/list.cgi",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-049",
@@ -942,15 +1037,17 @@
    "phone": "078-220-4565",
    "operator": "社会福祉法人愛心会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://www.aishinkai.ne.jp/facilities/kanokodai-jidoukan/",
+   "newsletter_url": "https://www.aishinkai.ne.jp/cms/wp-content/uploads/2026/01/kanoko_letter_202612.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.861115,
    "lng": 135.21817,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.aishinkai.ne.jp/hoshinokodayori_category/hoshinoko-schedule/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-050",
@@ -961,15 +1058,17 @@
    "phone": "078-201-0090",
    "operator": "社会福祉法人愛心会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://www.aishinkai.ne.jp/facilities/karato-jidoukan/",
+   "newsletter_url": "https://www.aishinkai.ne.jp/hoshinokodayori/",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.789719,
    "lng": 135.215149,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.aishinkai.ne.jp/hoshinokodayori_category/hoshinoko-schedule/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-051",
@@ -980,15 +1079,17 @@
    "phone": "078-595-1119",
    "operator": "社会福祉法人頌栄会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://shoei-hoikuen.ed.jp/jidokan-gakudo/",
+   "newsletter_url": "https://shoei-hoikuen.ed.jp/jidokan-gakudo/jidokandayori/",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.727676,
    "lng": 135.134552,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://shoei-hoikuen.ed.jp/jidokan-gakudo/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-052",
@@ -1007,7 +1108,8 @@
    "lat": 34.804977,
    "lng": 135.149261,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": true
+   "coord_approx": true,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-053",
@@ -1018,7 +1120,7 @@
    "phone": "078-583-0252",
    "operator": "NPO法人KTOS",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
+   "site_url": "https://www.koryojidokan.com/",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -1026,7 +1128,9 @@
    "lat": 34.747627,
    "lng": 135.167389,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.koryojidokan.com/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-054",
@@ -1037,15 +1141,17 @@
    "phone": "078-594-3720",
    "operator": "社会福祉法人雄岡山福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://okkouyama-fukushikai.or.jp/sakuranomiya-jidoukan/",
+   "newsletter_url": "https://okkouyama-fukushikai.or.jp/sakuranomiya-jidoukan/news/index.html",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.741665,
    "lng": 135.149536,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://okkouyama-fukushikai.or.jp/sakuranomiya-jidoukan/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-055",
@@ -1056,15 +1162,17 @@
    "phone": "078-592-0353",
    "operator": "社会福祉法人神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/suzurandai/",
+   "newsletter_url": "http://kobe-jido.com/suzurandai/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.727188,
    "lng": 135.144012,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/suzurandai/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-056",
@@ -1075,15 +1183,17 @@
    "phone": "078-951-4020",
    "operator": "NPO法人みらいネット道場",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://public.renraku-ru.com/99/top",
+   "newsletter_url": "https://public.renraku-ru.com/99/notices/173194",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.862198,
    "lng": 135.227493,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://public.renraku-ru.com/99/top",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-057",
@@ -1094,15 +1204,17 @@
    "phone": "078-986-1639",
    "operator": "社会福祉法人神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/nagao/",
+   "newsletter_url": "http://kobe-jido.com/nagao/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.865574,
    "lng": 135.209244,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": true
+   "coord_approx": true,
+   "event_url": "http://kobe-jido.com/nagao/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-058",
@@ -1113,15 +1225,17 @@
    "phone": "078-951-7221",
    "operator": "NPO法人にしやま",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://public.renraku-ru.com/437/top",
+   "newsletter_url": "https://public.renraku-ru.com/437/notices/172638",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.839222,
    "lng": 135.217743,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://public.renraku-ru.com/437/top",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-059",
@@ -1132,15 +1246,17 @@
    "phone": "078-982-3569",
    "operator": "社会福祉法人神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/hata/",
+   "newsletter_url": "http://kobe-jido.com/hata/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.805458,
    "lng": 135.189529,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": true
+   "coord_approx": true,
+   "event_url": "http://kobe-jido.com/hata/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-060",
@@ -1151,15 +1267,17 @@
    "phone": "078-741-9880",
    "operator": "社会福祉法人神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/hiyodoridai/",
+   "newsletter_url": "http://kobe-jido.com/hiyodoridai/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.69812,
    "lng": 135.120743,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/hiyodoridai/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-061",
@@ -1170,15 +1288,17 @@
    "phone": "078-982-4594",
    "operator": "NPO法人fuらんど",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://public.renraku-ru.com/96/top",
+   "newsletter_url": "https://public.renraku-ru.com/96/notices/171829",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.813824,
    "lng": 135.215561,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://public.renraku-ru.com/96/top",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-062",
@@ -1189,15 +1309,17 @@
    "phone": "078-593-3751",
    "operator": "社会福祉法人頌栄会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://shoei-hoikuen.ed.jp/jidokan-gakudo/",
+   "newsletter_url": "https://shoei-hoikuen.ed.jp/jidokan-gakudo/news/https-shoei-hoikuen-ed-jp-jidokan-gakudo-wp-content-uploads-2026-11-12%e6%9c%88%e3%81%ae%e5%85%90%e7%ab%a5%e9%a4%a8%e3%81%a0%e3%82%88%e3%82%8a%e5%9c%b0%e5%9f%9f%e7%89%88%ef%bc%89-pdf/",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.719799,
    "lng": 135.133728,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://shoei-hoikuen.ed.jp/jidokan-gakudo/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-063",
@@ -1208,15 +1330,17 @@
    "phone": "078-581-1919",
    "operator": "社会福祉法人翠福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://midori-fukushikai.or.jp/minotani/",
+   "newsletter_url": "https://midori-fukushikai.or.jp/minotani/wp-content/uploads/sites/3/2026/12/7246516da18cda33efed4f4d32ca1b72.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.759468,
    "lng": 135.147263,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://midori-fukushikai.or.jp/minotani/life/year/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-064",
@@ -1227,15 +1351,17 @@
    "phone": "078-592-7253",
    "operator": "社会福祉法人頌栄会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/kita.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://shoei-hoikuen.ed.jp/jidokan-gakudo/",
+   "newsletter_url": "https://shoei-hoikuen.ed.jp/jidokan-gakudo/news/%e3%80%90%e9%a0%8c%e6%a0%84%e5%85%90%e7%ab%a5%e9%a4%a8%e3%80%91%e3%81%98%e3%81%a9%e3%81%86%e3%81%8b%e3%82%93%e3%81%a0%e3%82%88%e3%82%8a12%e6%9c%88%e5%8f%b7/",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.721928,
    "lng": 135.126266,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://shoei-hoikuen.ed.jp/jidokan-gakudo/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-065",
@@ -1246,15 +1372,17 @@
    "phone": "078-691-7019",
    "operator": "神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nagata.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/ikeda/",
+   "newsletter_url": "http://kobe-jido.com/ikeda/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.669956,
    "lng": 135.145462,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/ikeda/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-066",
@@ -1265,15 +1393,17 @@
    "phone": "078-631-8366",
    "operator": "神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nagata.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/katayama/",
+   "newsletter_url": "http://kobe-jido.com/katayama/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.674957,
    "lng": 135.149445,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/katayama/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-067",
@@ -1285,14 +1415,15 @@
    "operator": "社会福祉法人神戸新生福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nagata.html",
    "site_url": null,
-   "newsletter_url": null,
+   "newsletter_url": "https://www.instagram.com/p/DgozidzHbW7/",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.666492,
    "lng": 135.136353,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-068",
@@ -1303,7 +1434,7 @@
    "phone": "078-641-7550",
    "operator": "学校法人近田幼稚園",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nagata.html",
-   "site_url": null,
+   "site_url": "https://jido-kan.jp/",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -1311,7 +1442,9 @@
    "lat": 34.652668,
    "lng": 135.151077,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://jido-kan.jp/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-069",
@@ -1322,15 +1455,17 @@
    "phone": "078-671-3791",
    "operator": "神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nagata.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/shiriike/",
+   "newsletter_url": "http://kobe-jido.com/shiriike/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.659569,
    "lng": 135.152069,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/shiriike/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-070",
@@ -1341,15 +1476,17 @@
    "phone": "078-631-3715",
    "operator": "社会福祉法人雲雀ケ丘福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nagata.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://www.keyaki-kobe.or.jp/dainichigaoka.html",
+   "newsletter_url": "http://www.keyaki-kobe.or.jp/custom_contents/cms/linkfile/2026.12.1.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.688946,
    "lng": 135.135971,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://www.keyaki-kobe.or.jp/dainichigaoka.html",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-071",
@@ -1360,15 +1497,17 @@
    "phone": "078-576-9732",
    "operator": "神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nagata.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/nagata/",
+   "newsletter_url": "http://kobe-jido.com/nagata/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.670177,
    "lng": 135.154312,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/nagata/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-072",
@@ -1379,15 +1518,17 @@
    "phone": "078-734-1810",
    "operator": "神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nagata.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/nagara/",
+   "newsletter_url": "http://kobe-jido.com/nagara/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.648674,
    "lng": 135.142227,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/nagara/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-073",
@@ -1398,15 +1539,17 @@
    "phone": "078-612-3797",
    "operator": "社会福祉法人神戸保育会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nagata.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://www.hosoda-jidoukan.com/",
+   "newsletter_url": "https://www.hosoda-jidoukan.com/wp_cms/wp-content/uploads/2026/11/31e66d284888a4950a0c6bf919ee7394-1.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.660076,
    "lng": 135.144791,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.hosoda-jidoukan.com/schedule/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-074",
@@ -1417,15 +1560,17 @@
    "phone": "078-681-6391",
    "operator": "神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nagata.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/mano/",
+   "newsletter_url": "http://kobe-jido.com/mano/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.656628,
    "lng": 135.15654,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/mano/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-075",
@@ -1436,15 +1581,17 @@
    "phone": "078-731-2230",
    "operator": "株式会社セリオ",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/suma.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://www.serio-corp.com/after_school/public_school/kobe/",
+   "newsletter_url": "https://www.serio-corp.com/management/hyogo/itayado/itayado-kandayori.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.662441,
    "lng": 135.130722,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.serio-corp.com/nursery/parents/list/kk_kids/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-076",
@@ -1455,15 +1602,17 @@
    "phone": "078-791-7644",
    "operator": "株式会社セリオ",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/suma.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://www.serio-corp.com/after_school/public_school/kobe/",
+   "newsletter_url": "https://www.serio-corp.com/management/hyogo/itayado/itayado-kandayori.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.677925,
    "lng": 135.097626,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.serio-corp.com/nursery/parents/list/kk_kids/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-077",
@@ -1474,7 +1623,7 @@
    "phone": "078-794-0520",
    "operator": "NPO法人かみのたに",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/suma.html",
-   "site_url": null,
+   "site_url": "http://www.eonet.ne.jp/~kaminotani/",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -1482,7 +1631,8 @@
    "lat": 34.689274,
    "lng": 135.084747,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-078",
@@ -1493,15 +1643,17 @@
    "phone": "078-791-6259",
    "operator": "社会福祉法人北須磨保育センター",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/suma.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://www.kitasumahoiku-center.or.jp/jidokan/index.htm",
+   "newsletter_url": "https://www.kitasumahoiku-center.or.jp/jidokan/pdf_db/jidoukan01.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.669125,
    "lng": 135.097076,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.kitasumahoiku-center.or.jp/jidokan/index.htm",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-079",
@@ -1512,15 +1664,17 @@
    "phone": "078-791-4613",
    "operator": "社会福祉法人泰福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/suma.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://www.eonet.ne.jp/~sirakawadai/",
+   "newsletter_url": "http://www.eonet.ne.jp/~sirakawadai/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.696968,
    "lng": 135.100922,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://www.eonet.ne.jp/~sirakawadai/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-080",
@@ -1531,15 +1685,17 @@
    "phone": "078-791-4612",
    "operator": "NPO法人すがのだい",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/suma.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://www.eonet.ne.jp/~suganodai/",
+   "newsletter_url": "http://www.eonet.ne.jp/~suganodai/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.673508,
    "lng": 135.084106,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://www.eonet.ne.jp/~suganodai/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-081",
@@ -1550,15 +1706,17 @@
    "phone": "078-733-3451",
    "operator": "株式会社セリオ",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/suma.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://www.serio-corp.com/after_school/public_school/kobe/",
+   "newsletter_url": "https://www.serio-corp.com/management/hyogo/itayado/itayado-kandayori.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.659786,
    "lng": 135.134842,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.serio-corp.com/nursery/parents/list/kk_kids/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-082",
@@ -1569,15 +1727,17 @@
    "phone": "078-733-6844",
    "operator": "公益財団法人神戸YMCA",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/suma.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://www.kobeymca.org/program/suma/",
+   "newsletter_url": "https://www.kobeymca.org/program/suma/pdf/R8_12.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.655296,
    "lng": 135.109177,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.kobeymca.org/program/suma/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-083",
@@ -1588,15 +1748,17 @@
    "phone": "078-735-6230",
    "operator": "社会福祉法人神戸YMCA福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/suma.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobeymca.org/fukushikai/facility/takatori",
+   "newsletter_url": "http://kobeymca.org/fukushikai/facility/takatori#point",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.649601,
    "lng": 135.133316,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://kobeymca.org/fukushikai/news",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-084",
@@ -1615,7 +1777,8 @@
    "lat": 34.655983,
    "lng": 135.124298,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-085",
@@ -1627,14 +1790,15 @@
    "operator": "社会福祉法人持子福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/suma.html",
    "site_url": null,
-   "newsletter_url": null,
+   "newsletter_url": "https://www.instagram.com/p/DfOgATZSy6y/",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.675289,
    "lng": 135.115143,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-086",
@@ -1645,7 +1809,7 @@
    "phone": "078-742-0990",
    "operator": "社会福祉法人愛児会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/suma.html",
-   "site_url": null,
+   "site_url": "https://ayumi.or.jp/yokoojido/",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -1653,7 +1817,9 @@
    "lat": 34.673843,
    "lng": 135.110886,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://ayumi.or.jp/yokoojido/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-087",
@@ -1664,15 +1830,17 @@
    "phone": "078-741-0688",
    "operator": "社会福祉法人神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/suma.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/wakakusa/",
+   "newsletter_url": "http://kobe-jido.com/wakakusa/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.689968,
    "lng": 135.112457,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/wakakusa/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-088",
@@ -1683,7 +1851,7 @@
    "phone": "078-735-0707",
    "operator": "社会福祉法人豊友会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/suma.html",
-   "site_url": null,
+   "site_url": "https://houyuukai.jp/",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -1691,7 +1859,9 @@
    "lat": 34.644863,
    "lng": 135.124298,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://houyuukai.jp/category/topics",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-089",
@@ -1702,15 +1872,17 @@
    "phone": "078-707-4527",
    "operator": "社会福祉法人神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/tarumi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/tarumi/",
+   "newsletter_url": "http://kobe-jido.com/tarumi/wp-content/uploads/2026/11/b529c14ad0f41e28c97588a94c37c0f5.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.630329,
    "lng": 135.056931,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/tarumi/wp-content/uploads/2026/11/c17030bcc00eb922b303adb95d37f10a.pdf",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-090",
@@ -1721,15 +1893,17 @@
    "phone": "078-753-1127",
    "operator": "NPO法人おとぎ",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/tarumi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://otogijidoukan.com/",
+   "newsletter_url": "https://otogijidoukan.com/wp-content/uploads/2026/11/2026-おとぎじどうかんだより12月-2.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.639587,
    "lng": 135.070236,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://otogijidoukan.com/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-091",
@@ -1740,15 +1914,17 @@
    "phone": "078-708-9446",
    "operator": "社会福祉法人泰福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/tarumi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://www.eonet.ne.jp/~kasumigaoka/",
+   "newsletter_url": "http://www.eonet.ne.jp/~kasumigaoka/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.63142,
    "lng": 135.04361,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://www.eonet.ne.jp/~kasumigaoka/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-092",
@@ -1760,14 +1936,15 @@
    "operator": "社会福祉法人あゆみ会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/tarumi.html",
    "site_url": null,
-   "newsletter_url": null,
+   "newsletter_url": "https://www.instagram.com/p/Dgq6lX4GyfO/",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.666908,
    "lng": 135.063019,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": true
+   "coord_approx": true,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-093",
@@ -1778,15 +1955,17 @@
    "phone": "078-753-4750",
    "operator": "NPO法人SIOYA408",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/tarumi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://www.eonet.ne.jp/~shioya-jidokan/",
+   "newsletter_url": "http://www.eonet.ne.jp/~shioya-jidokan/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.63443,
    "lng": 135.081619,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://www.eonet.ne.jp/~shioya-jidokan/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-094",
@@ -1797,15 +1976,17 @@
    "phone": "078-781-8737",
    "operator": "社会福祉法人みかり会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/tarumi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://www.mikarikai.jp/sinryoudai",
+   "newsletter_url": "https://www.mikarikai.jp/sinryoudai/blog/1675",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.657494,
    "lng": 135.032318,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.mikarikai.jp/sinryoudai#event",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-095",
@@ -1816,15 +1997,17 @@
    "phone": "078-784-3255",
    "operator": "社会福祉法人みかり会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/tarumi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://www.mikarikai.jp/seiryoudai",
+   "newsletter_url": "https://kodomo.mikarikai.jp/uploads/c036e26752fcd19d8342b96fca8a3b1b.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.638706,
    "lng": 135.046143,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.mikarikai.jp/seiryoudai#event",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-096",
@@ -1836,14 +2019,15 @@
    "operator": "社会福祉法人三愛会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/tarumi.html",
    "site_url": null,
-   "newsletter_url": null,
+   "newsletter_url": "https://www.instagram.com/p/DghOFQAEjsm/",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.661884,
    "lng": 135.039734,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-097",
@@ -1854,7 +2038,7 @@
    "phone": "078-705-2430",
    "operator": "社会福祉法人みかり会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/tarumi.html",
-   "site_url": null,
+   "site_url": "https://www.mikarikai.jp/chidorigaoka",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -1862,7 +2046,9 @@
    "lat": 34.645645,
    "lng": 135.057785,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.mikarikai.jp/chidorigaoka/#event",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-098",
@@ -1874,14 +2060,15 @@
    "operator": "有限会社エムツーコーポレーション",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/tarumi.html",
    "site_url": null,
-   "newsletter_url": null,
+   "newsletter_url": "https://www.instagram.com/p/DgRhoKoGj_N/",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.637009,
    "lng": 135.068283,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-099",
@@ -1892,15 +2079,17 @@
    "phone": "078-784-0212",
    "operator": "NPO法人ほんたもん",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/tarumi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://hontamonjidoukan.com/",
+   "newsletter_url": "https://hontamonjidoukan.com/wp-content/uploads/2026/12/じどうかんだより（令和8年12月号.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.65556,
    "lng": 135.049728,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://hontamonjidoukan.com/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-100",
@@ -1911,7 +2100,7 @@
    "phone": "078-782-1338",
    "operator": "社会福祉法人舞子福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/tarumi.html",
-   "site_url": null,
+   "site_url": "https://www.instagram.com/maiko.jidoukan",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -1919,7 +2108,8 @@
    "lat": 34.645977,
    "lng": 135.027588,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-101",
@@ -1930,15 +2120,17 @@
    "phone": "078-753-6277",
    "operator": "NPO法人ももやまだい",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/tarumi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://momoyamadaijidoukan.com/",
+   "newsletter_url": "https://momoyamadaijidoukan.com/wp-content/uploads/2026/11/１２月児童館だより.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.656277,
    "lng": 135.081055,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://momoyamadaijidoukan.com/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-102",
@@ -1957,7 +2149,8 @@
    "lat": 34.652657,
    "lng": 135.038559,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-103",
@@ -1968,15 +2161,17 @@
    "phone": "078-994-8429",
    "operator": "社会福祉法人報恩感謝会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://www.akibadai-jidokan.jp/",
+   "newsletter_url": "https://www.akibadai-jidokan.jp/uploads/秋葉台児童館だより_12月号Ａ４-2.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.746471,
    "lng": 135.067093,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.akibadai-jidokan.jp/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-104",
@@ -1987,15 +2182,17 @@
    "phone": "078-974-6318",
    "operator": "社会福祉法人神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/arise/",
+   "newsletter_url": "http://kobe-jido.com/arise/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.663364,
    "lng": 135.020401,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": true
+   "coord_approx": true,
+   "event_url": "http://kobe-jido.com/arise/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-105",
@@ -2006,15 +2203,17 @@
    "phone": "078-974-8433",
    "operator": "社会福祉法人真実福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://ikawadani-jidoukan.jp/",
+   "newsletter_url": "https://ikawadani-jidoukan.jp/cms/wp-content/uploads/2026/11/d87cced7702f43bfa8b01ee79ea0ad44.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.672413,
    "lng": 135.013947,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://ikawadani-jidoukan.jp/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-106",
@@ -2025,15 +2224,17 @@
    "phone": "078-992-8849",
    "operator": "NPO法人ニューいぶき",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://ibukidai-jidokan.com/",
+   "newsletter_url": "http://ibukidai-jidokan.com/letter.html",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.703495,
    "lng": 135.040436,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://ibukidai-jidokan.com/news.html",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-107",
@@ -2044,7 +2245,7 @@
    "phone": "078-991-5882",
    "operator": "社会福祉法人同朋福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
+   "site_url": "https://www.doho.or.jp/",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -2052,7 +2253,8 @@
    "lat": 34.692902,
    "lng": 135.022552,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-108",
@@ -2063,15 +2265,17 @@
    "phone": "078-967-4003",
    "operator": "社会福祉法人神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/iwaoka/",
+   "newsletter_url": "http://kobe-jido.com/iwaoka/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.713783,
    "lng": 134.93811,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://kobe-jido.com/iwaoka/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-109",
@@ -2082,7 +2286,7 @@
    "phone": "078-927-5617",
    "operator": "社会福祉法人おおた",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
+   "site_url": "https://www.oota-hoikuen.or.jp/edayoshi-jidou/",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -2090,7 +2294,9 @@
    "lat": 34.667152,
    "lng": 134.974609,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.oota-hoikuen.or.jp/edayoshi-jidou/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-110",
@@ -2101,15 +2307,17 @@
    "phone": "078-994-3621",
    "operator": "シダックス大新東ヒューマンサービス株式会社",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://oshibedani-jidokan.com/",
+   "newsletter_url": "https://oshibedani-jidokan.com/images/news/202612.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.757412,
    "lng": 135.042694,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://oshibedani-jidokan.com/news.php",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-111",
@@ -2120,15 +2328,17 @@
    "phone": "078-961-6370",
    "operator": "NPO法人きぼう",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://www.eonet.ne.jp/~kasugadaijidou/index.html",
+   "newsletter_url": "http://www.eonet.ne.jp/~kasugadaijidou/202612jidoukandayori.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.707489,
    "lng": 134.995361,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://www.eonet.ne.jp/~kasugadaijidou/index.html",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-112",
@@ -2139,15 +2349,17 @@
    "phone": "078-991-8742",
    "operator": "NPO法人かりばこうじ",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://www.karibadai-jidoukan.com/",
+   "newsletter_url": "https://www.karibadai-jidoukan.com/tayori",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.723255,
    "lng": 135.031998,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://www.google.com/url?q=https%3A%2F%2Fkaribadai-jidoukan.blogspot.com%2F&sa=D&sntz=1&usg=AOvVaw2vCwRhe84oSi5cy0sgeIxd",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-113",
@@ -2158,15 +2370,17 @@
    "phone": "078-965-1424",
    "operator": "NPO法人神出",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://public.renraku-ru.com/100/top",
+   "newsletter_url": "https://public.renraku-ru.com/100/notices/174400",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.738899,
    "lng": 134.986511,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": true
+   "coord_approx": true,
+   "event_url": "https://public.renraku-ru.com/100/top",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-114",
@@ -2177,15 +2391,17 @@
    "phone": "078-794-4790",
    "operator": "社会福祉法人神戸YMCA福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://kobeymca.org/fukushikai/facility/taisanji",
+   "newsletter_url": "https://kobeymca.org/fukushikai/facility/taisanji#point",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.682987,
    "lng": 135.055908,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://kobeymca.org/fukushikai/news",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-115",
@@ -2196,7 +2412,7 @@
    "phone": "078-992-7063",
    "operator": "社会福祉法人報恩感謝会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
+   "site_url": "http://www.eonet.ne.jp/~takenodai/",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -2204,7 +2420,9 @@
    "lat": 34.711498,
    "lng": 135.011902,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://www.eonet.ne.jp/~takenodai/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-116",
@@ -2215,15 +2433,17 @@
    "phone": "078-917-2816",
    "operator": "社会福祉法人出合福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://www.deai-fukushikai.com/tamatsu/",
+   "newsletter_url": "https://www.deai-fukushikai.com/tamatsu/archives/291/",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.659416,
    "lng": 134.988251,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": true
+   "coord_approx": true,
+   "event_url": "https://www.deai-fukushikai.com/tamatsu/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-117",
@@ -2234,15 +2454,17 @@
    "phone": "078-922-0855",
    "operator": "社会福祉法人出合福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://www.deai-fukushikai.com/tamatsukita/",
+   "newsletter_url": "https://www.deai-fukushikai.com/tamatsukita/archives/1964/",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.68911,
    "lng": 134.985046,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": true
+   "coord_approx": true,
+   "event_url": "https://www.deai-fukushikai.com/tamatsukita/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-118",
@@ -2253,15 +2475,17 @@
    "phone": "078-992-7081",
    "operator": "社会福祉法人神戸市社会福祉協議会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "http://kobe-jido.com/hasetani/",
+   "newsletter_url": "http://kobe-jido.com/hasetani/news/news.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.710751,
    "lng": 135.02742,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": true
+   "coord_approx": true,
+   "event_url": "http://kobe-jido.com/hasetani/news/",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-119",
@@ -2272,7 +2496,7 @@
    "phone": "078-961-3566",
    "operator": "社会福祉法人平野福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
+   "site_url": "https://hirano.or.jp/hirano_jidokan/index.html",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -2280,7 +2504,9 @@
    "lat": 34.708199,
    "lng": 134.985855,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": true
+   "coord_approx": true,
+   "event_url": "https://hirano.or.jp/hirano_jidokan/index.html",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-120",
@@ -2291,15 +2517,17 @@
    "phone": "078-961-1808",
    "operator": "社会福祉法人平野福祉会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
-   "newsletter_url": null,
+   "site_url": "https://hirano.or.jp/mikata_jidokan/index.html",
+   "newsletter_url": "https://hirano.or.jp/mikata_jidokan/mikatadai-jidoukandayori202612.pdf",
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
    "checked_at": "2026-12-17",
    "lat": 34.717392,
    "lng": 135.005157,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "https://hirano.or.jp/mikata_jidokan/index.html#wc_anc00003",
+   "links_checked": "2026-12-18"
   },
   {
    "id": "jidokan-121",
@@ -2310,7 +2538,7 @@
    "phone": "078-994-2662",
    "operator": "社会福祉法人報恩感謝会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/nishi.html",
-   "site_url": null,
+   "site_url": "http://houonkansyakai.com/ASJhp/asahijidoukan.html",
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
@@ -2318,7 +2546,9 @@
    "lat": 34.751198,
    "lng": 135.058807,
    "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
-   "coord_approx": false
+   "coord_approx": false,
+   "event_url": "http://houonkansyakai.com/ASJhp/asahijidoukan.html",
+   "links_checked": "2026-12-18"
   }
  ]
 }
