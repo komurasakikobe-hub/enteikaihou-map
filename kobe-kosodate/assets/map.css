@@ -336,3 +336,62 @@ body.largefont .badge{font-size:15px}
  #whenchips{padding-right:158px}
  #purpose .pcount{font-size:12px;letter-spacing:-.02em}
 }
+
+/* v18 開いた直後の画面（2026-12-17 本人報告「ページあけていきなりこんな画面で
+   使いやすいと思いますか？」＋ChatGPT・Claude実相談 consult-v18）
+   上部は題名・入口・日付の3行（約132px）だけにし、地図を主役に戻す。
+   見出し「今日、どこ行こう。」と大きな入口3つは撤去（入口は1行の切り替えに）。
+   検索は収納。数字クラスタは廃止し、初期は表示中の行事ピンだけ。 */
+#top{padding:calc(2px + env(safe-area-inset-top)) 20px 0}
+#top h1{min-height:42px;font-size:16px}
+#top h1 nav{display:flex;align-items:center;gap:16px}
+#top h1 nav a{margin-left:0;padding:10px 0}
+#searchtoggle{font-size:13px;color:var(--sub);padding:10px 0;min-height:44px}
+#searchtoggle:hover{color:var(--blue)}
+#purpose{margin:0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+#purpose button{flex:1 1 0;min-height:44px;padding:8px 8px 8px 0;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+#purpose button+button{padding-left:12px}
+#purpose button:first-child{flex:1 1 0}
+#purpose .plabel{display:inline;font-size:15px}
+#purpose .pcount{display:inline;font-size:12.5px;margin-top:0;color:var(--blue)}
+#searchrow{display:none;margin:6px 0 8px}
+#searchrow.open{display:flex}
+#whenchips{min-height:44px;padding-right:96px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#whenchips::-webkit-scrollbar{display:none}
+#whenchips .chip{min-height:44px;padding:10px 0 8px}
+#filterbox{border-top:none}
+#filterbox>summary{position:absolute;right:20px;bottom:0;min-height:44px;padding:10px 0 8px;
+ font-size:15px;font-weight:400;background:#fff}
+#filterbox>summary::after{content:" ›";font-size:15px}
+#filterbox[open]>summary::after{content:" −"}
+#banner:not(:empty){position:absolute;top:100%;left:16px;right:16px;max-width:560px;
+ background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:8px}
+#maplegend{position:fixed;left:12px;top:calc(144px + env(safe-area-inset-top));z-index:6;
+ background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;
+ font-size:12.5px;color:var(--sub);line-height:1.5}
+#zoomctl{top:calc(50% + 66px)}
+#mapnotice{top:calc(186px + env(safe-area-inset-top))}
+@media(max-width:640px){
+ #top{padding-left:16px;padding-right:16px}
+ #top h1{font-size:15px}
+ #top h1 nav{gap:12px}
+ #top h1 nav a{display:none}
+ #purpose button{padding-right:4px;gap:4px}
+ #purpose button+button{padding-left:8px}
+ #purpose .plabel{font-size:14.5px}
+ #purpose .pcount{font-size:11.5px}
+ #whenchips{padding-right:88px;column-gap:18px}
+ #whenchips #sortbtn{display:none}
+ #filterbox>summary{right:16px}
+ #maplegend{left:12px;top:calc(140px + env(safe-area-inset-top));font-size:12px;padding:5px 8px}
+ #mapnotice{top:auto;bottom:calc(144px + env(safe-area-inset-bottom))}
+ #filterbody{top:0}
+}
+@media(min-width:900px){
+ #maplegend{left:24px}
+ #mapnotice{top:calc(186px + env(safe-area-inset-top))}
+ #whenchips{padding-right:190px}
+}
+
+#purpose button{min-width:0;overflow:hidden}
+@media(max-width:640px){#purpose .pcount{font-size:11px}}

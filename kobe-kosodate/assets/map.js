@@ -1,7 +1,7 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.17-17";
+var SITE_VERSION="2026.12.17-18";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -469,7 +469,7 @@ function refreshMarkers(vis,eventVis,liveVis,rowOrder){
   var cand=FAC.filter(function(f){return f.lat&&!isPrimary(f)&&!textSet[f.id]&&pinEligible(f)&&inB(f)});
   if(zoom>=14){
    cand.sort(cmp).forEach(function(f){if(slots>0){dotSet[f.id]=1;slots--}});
-  }else{
+  }else if(false){
    var scale=Math.pow(2,zoom),cell=zoom>=13?80:72,groups={};
    cand.forEach(function(f){
     var x=(f.lng+180)/360*256*scale;
@@ -513,6 +513,7 @@ function refreshMarkers(vis,eventVis,liveVis,rowOrder){
    if(m.setZIndex)m.setZIndex(state.facility===f.id?30:
     mode==="text"?(currentLiveVis[f.id]?10:8):4)}});
  // この地図の範囲に表示中の行事が無いとき、未収録と誤解されないよう明記する
+ var lf=document.getElementById("legendfac");if(lf)lf.style.display=zoom>=14?"":"none";
  var notice=document.getElementById("mapnotice");
  if(notice&&bounds){var liveIds=Object.keys(currentLiveVis);
   var inLive=FAC.some(function(f){return f.lat&&currentLiveVis[f.id]&&bounds.contains({lat:f.lat,lng:f.lng})});
@@ -592,7 +593,7 @@ function render(){
  refreshMarkers(vis,eventVis,liveVis,rowOrder);
  var fsum=document.querySelector("#filterbox>summary");
  if(fsum){var fc=Object.keys(state.kinds).filter(function(k){return state.kinds[k]}).length+(state.freeOnly?1:0)+(state.indoorOnly?1:0)+(state.favOnly?1:0)+(state.ward?1:0)+(state.city?1:0)+(state.age?1:0)+(state.q?1:0);
-  fsum.textContent="絞り込み"+(fc?"（"+fc+"件適用中）":"")}
+  fsum.textContent="絞り込み"+(fc?"（"+fc+"）":"")}
  document.getElementById("sortbtn").textContent="並び："+(state.sort==="dist"?"近い順":"時間順");
  document.getElementById("homebtn").textContent=home?((home.name||"自宅")+"から近い順"):"近い順にする";
  document.getElementById("freeonly").setAttribute("aria-pressed",state.freeOnly);
@@ -606,7 +607,11 @@ function render(){
   var p=b.dataset.purpose,on=p==="event"?(state.kinds["児童館"]&&state.kinds["親子活動"]):
    p==="entei"?!!state.kinds["園庭開放"]:!!state.kinds["誰でも通園"];
   b.setAttribute("aria-pressed",!!on)});
- renderPlaces();renderWeek();
+ renderPlaces();renderWeek();purposeCounts();
+ var lm=document.getElementById("legendmain"),ld=document.getElementById("legenddot");
+ if(lm){var facMode=state.kinds["誰でも通園"]||state.kinds["園"]||state.kinds["子育て施設"];
+  lm.textContent=facMode?"灰の点＝施設（拡大すると出ます）":"赤いピン＝表示中の行事";
+  if(ld)ld.style.background=facMode?"#9aa0a6":"#d93025"}
 }
 // 週ストリップ（14日）
 function renderWeek(){
@@ -634,7 +639,7 @@ function renderPlaces(){
 // ---- 操作 ----
 function bindChips(id,fn){Array.prototype.forEach.call(document.querySelectorAll("#"+id+" .chip[data-v]"),function(b){
  b.addEventListener("click",function(){fn(b)})})}
-bindChips("whenchips",function(b){state.when=b.dataset.v;ga("when_select",{when:state.when});render()});
+bindChips("whenchips",function(b){state.when=b.dataset.v;ga("when_select",{when:state.when});render();fitVisible()});
 bindChips("kindchips",function(b){var k=b.dataset.v;state.kinds[k]=!state.kinds[k];ga("kind_select",{kind:k});render()});
 var wardSel=document.getElementById("f-ward"),ageSel=document.getElementById("f-age"),qIn=document.getElementById("q"),radSel=document.getElementById("radius"),citySel=document.getElementById("f-city");
 wardSel.value=state.ward;ageSel.value=state.age;qIn.value=state.q;if(radSel)radSel.value=state.radius;if(citySel)citySel.value=state.city;
@@ -801,15 +806,24 @@ function highlightRow(fid){
 function fitVisible(){
  if(!MAP)return;
  var b=new google.maps.LatLngBounds(),n=0;
- FAC.forEach(function(f){if(!f.lat)return;
+ // 初期表示は「表示中の行事」が見える範囲に合わせる（全施設に合わせると
+ // 神戸全域まで引いて、行事ピンが埋もれる。2026-12-17 本人報告）
+ var liveIds=Object.keys(currentLiveVis);
+ if((state.kinds["誰でも通園"]||state.kinds["園"]||state.kinds["子育て施設"])&&Object.keys(currentVis).length){
+  FAC.forEach(function(f){if(f.lat&&currentVis[f.id]){b.extend({lat:f.lat,lng:f.lng});n++}})}
+ else if(liveIds.length&&!state.ward&&!state.city){
+  FAC.forEach(function(f){if(f.lat&&currentLiveVis[f.id]){b.extend({lat:f.lat,lng:f.lng});n++}})}
+ if(!n){FAC.forEach(function(f){if(!f.lat)return;
   if(state.city==="尼崎市"||state.city==="明石市"){if(f.city!==state.city)return}
   else if(state.ward){if(f.city!=="神戸市"||f.ward!==state.ward)return}
   else if(f.city!=="神戸市"||f.daretsu||(f.en&&!f.events.length)||(f.jidokan&&!f.events.length))return;
-  b.extend({lat:f.lat,lng:f.lng});n++});
+  b.extend({lat:f.lat,lng:f.lng});n++})}
  if(!n)return;
  var wide=window.innerWidth>=900;
- MAP.fitBounds(b,wide?{top:170,bottom:40,left:30,right:440}
-  :{top:132,bottom:152,left:24,right:24})}
+ var topH=(document.getElementById("top")||{}).offsetHeight||132;
+ MAP.fitBounds(b,wide?{top:topH+20,bottom:40,left:30,right:440}
+  :{top:topH+16,bottom:152,left:24,right:24});
+ setTimeout(function(){if(MAP&&MAP.getZoom()>14)MAP.setZoom(14)},350)}
 window.gm_authFailure=function(){mapFailed=true;render()};
 // 自前ズームボタン（v16）: Google既定は右パネル・シートに隠れて見えないことがある
 document.getElementById("zoomin").addEventListener("click",function(){if(MAP)MAP.setZoom(Math.min(19,(MAP.getZoom()||13)+1))});
@@ -817,7 +831,7 @@ document.getElementById("zoomout").addEventListener("click",function(){if(MAP)MA
 document.getElementById("mapnoticebtn").addEventListener("click",function(){
  if(!MAP)return;var b=new google.maps.LatLngBounds(),n=0;
  FAC.forEach(function(f){if(f.lat&&currentLiveVis[f.id]){b.extend({lat:f.lat,lng:f.lng});n++}});
- if(n)MAP.fitBounds(b,window.innerWidth>=900?{top:170,bottom:40,left:30,right:440}:{top:150,bottom:152,left:24,right:24})});
+ if(n){var th=(document.getElementById("top")||{}).offsetHeight||132;MAP.fitBounds(b,window.innerWidth>=900?{top:th+20,bottom:40,left:30,right:440}:{top:th+16,bottom:152,left:24,right:24})}});
 // 版照合（v16）: GitHub PagesのHTMLキャッシュで古い画面のままにならないよう、
 // version.jsonをno-storeで読み、新しい版があれば再読み込みを案内する
 try{fetch("version.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){
@@ -857,27 +871,37 @@ window.initMap=function(){mapFailed=false;
  drawHome();render();if(!home)fitVisible()};
 setTimeout(function(){if(!MAP){mapFailed=true;render()}},8000);
 // v17 入口3つ：件数は実データから集計し、1タップで専用一覧へ（相談採用）
+function purposeCounts(){
+ // 件数は表示中の期間に合わせる（入口だけ「今日」で一覧が「明日」になる
+ // 食い違いを防ぐ。2026-12-17 Claude相談指摘）
+ function countPeriod(kinds){var n=0,facs={};FAC.forEach(function(f){periodEvents(f).forEach(function(x){
+  if(kinds.indexOf(x.e.kind)>=0){n++;facs[f.id]=1}})});return{n:n,facs:Object.keys(facs).length}}
+ var pre=state.when==="today"?"今日":state.when==="tomorrow"?"明日":state.when==="weekend"?"週末":
+  /^date:/.test(state.when)?lab(parseISO(state.when.slice(5))):"";
+ var ev=countPeriod(["児童館","親子活動"]),en=countPeriod(["園庭開放"]);
+ var dareN=FAC.filter(function(f){return f.daretsu}).length,el;
+ el=document.getElementById("pc-event");if(el)el.textContent=pre+ev.n+"件";
+ el=document.getElementById("pc-entei");if(el)el.textContent=pre+en.facs+"園";
+ el=document.getElementById("pc-daretsu");if(el)el.textContent=dareN+"施設"}
 (function(){
- function countToday(kinds){var n=0,facs={};FAC.forEach(function(f){f.today.forEach(function(e){
-  if(kinds.indexOf(e.kind)>=0){n++;facs[f.id]=1}})});return{n:n,facs:Object.keys(facs).length}}
- var ev=countToday(["児童館","親子活動"]),en=countToday(["園庭開放"]);
- var dareN=FAC.filter(function(f){return f.daretsu}).length;
- var el;
- el=document.getElementById("pc-event");if(el)el.textContent="今日 "+ev.n+"件";
- el=document.getElementById("pc-entei");if(el)el.textContent="今日 "+en.facs+"園";
- el=document.getElementById("pc-daretsu");if(el)el.textContent=dareN+"施設・申込制";el.style.whiteSpace="nowrap";
  Array.prototype.forEach.call(document.querySelectorAll("#purpose button[data-purpose]"),function(b){
   b.addEventListener("click",function(){var p=b.dataset.purpose;
+   var wasOn=b.getAttribute("aria-pressed")==="true";
    state.kinds={};state.freeOnly=false;state.indoorOnly=false;state.favOnly=false;
-   if(p==="event"){state.when="today";state.kinds["児童館"]=true;state.kinds["親子活動"]=true}
-   else if(p==="entei"){state.when="today";state.kinds["園庭開放"]=true}
+   if(wasOn){if(state.when==="all")state.when="today"}
+   else if(p==="event"){state.kinds["児童館"]=true;state.kinds["親子活動"]=true}
+   else if(p==="entei"){state.kinds["園庭開放"]=true}
    else{state.when="all";state.kinds["誰でも通園"]=true}
-   ga("purpose_top",{purpose:p});render();
+   ga("purpose_top",{purpose:p});render();fitVisible();
    if(window.innerWidth<900)setSheet("mid");
    else document.getElementById("sheet").scrollIntoView({block:"nearest"})})});
- Array.prototype.forEach.call(document.querySelectorAll("#purpose button[data-purpose]"),function(b){
-  b.setAttribute("aria-pressed","false")});
 })();
+// 検索は初期画面から収納し、ヘッダーの「検索」で開く
+(function(){var t=document.getElementById("searchtoggle"),row=document.getElementById("searchrow");
+ if(!t||!row)return;
+ t.addEventListener("click",function(){var open=row.classList.toggle("open");
+  t.setAttribute("aria-expanded",open);
+  if(open){if(window.innerWidth<900)setSheet("peek");document.getElementById("q").focus()}})})();
 
 render();
 if(birthIn.value&&!qs.get("age"))applyBirth();
