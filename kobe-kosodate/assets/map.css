@@ -221,3 +221,50 @@ body.largefont .badge{font-size:15px}
   #filterbody{max-height:56dvh}
   body.largefont .evrow .tm{flex-basis:76px}
 }
+
+/* v15 スマホ優先（2026-12-17 ChatGPT・Claude実相談の統合）
+   多くの人は携帯で見る。地図を全画面の土台にし、上部は約118pxに圧縮、
+   下部シートは初期128px（ピーク）で地図を約7割見せる。
+   シートはドラッグ／タップで ピーク128px ⇄ ハーフ46% ⇄ フル88% の3段階。 */
+@media(max-width:899px){
+  #sheet{height:128px;max-height:none;transition:height .25s ease;border-radius:16px 16px 0 0}
+  #sheet.mid{height:46dvh}
+  #sheet.expanded{height:88dvh;max-height:none}
+  #sheet.dragging{transition:none}
+  #sheethead{touch-action:none;cursor:grab;padding:2px 16px 6px}
+  #sheethead:active{cursor:grabbing}
+  .grabber{margin:4px auto 2px}
+  #sheethead h2{font-size:17px}
+  #sheethead .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:0}
+  #sheetexpand{min-height:40px;padding:4px 0}
+  #detailpanel{max-height:none;flex:0 1 auto}
+}
+@media(max-width:640px){
+  #top{padding:calc(4px + env(safe-area-inset-top)) 16px 0}
+  #top h1{font-size:15px;line-height:1.25}
+  #top h1 nav{font-size:12.5px}
+  #top h1 nav a{margin-left:12px;padding:4px 0}
+  #top h1 nav a:nth-child(3),#top h1 nav a:nth-child(4){display:none}
+  #searchrow{margin:4px 0 0;gap:12px}
+  #q{min-height:42px;padding:6px 12px}
+  #homebtn{min-height:42px;font-size:14px}
+  #whenchips{column-gap:16px;padding-right:72px}
+  #whenchips .chip{font-size:15px;min-height:40px;padding:8px 0 6px}
+  #whenchips #sortbtn{display:none}
+  /* 絞り込みは期間チップ行の右端に置き、独立した行で地図を削らない */
+  #filterbox{border-top:none}
+  #filterbox>summary{
+    position:absolute;right:16px;bottom:0;min-height:40px;padding:8px 0 6px;
+    font-size:15px;font-weight:400;background:#fff;
+  }
+  #filterbox>summary::after{content:" ›";font-size:15px}
+  #filterbox[open]>summary::after{content:" −"}
+  #filterbody{
+    position:fixed;left:0;right:0;top:118px;bottom:0;z-index:8;background:#fff;
+    max-height:none;overflow:auto;padding:4px 16px calc(20px + env(safe-area-inset-bottom));
+  }
+  #homebar{max-height:62dvh;overflow:auto}
+  .evrow{padding:12px 0}
+}
+@media(min-width:900px){#sheetexpand{display:none}}
+@media(max-width:899px){#sheet.mid #sheethead .sub,#sheet.expanded #sheethead .sub{white-space:normal}}

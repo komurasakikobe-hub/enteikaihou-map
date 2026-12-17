@@ -346,8 +346,13 @@ function openFacility(f){
   bindFav(p);bindShareFac(p);document.getElementById("detailclose").addEventListener("click",function(){p.hidden=true});return}
  MAP.panTo({lat:f.dlat,lng:f.dlng});if(MAP.getZoom()<15)MAP.setZoom(15);
  refreshMarkers();
+ if(window.innerWidth<900){var p=document.getElementById("detailpanel");
+  p.hidden=false;p.innerHTML=detailHtml(f)+"<button class='chip' id='detailclose'>閉じる</button>";
+  bindFav(p);bindShareFac(p);setSheet("mid");
+  document.getElementById("detailclose").addEventListener("click",function(){p.hidden=true;setSheet("peek")});
+  return}
  IW.setContent(detailHtml(f));IW.open({map:MAP,anchor:MK[f.id]});
- setTimeout(function(){bindFav(document)},50)}
+ setTimeout(function(){bindFav(document);bindShareFac(document)},50)}
 // ピン表示：一覧の施設に加え、地図の表示範囲内にある施設も出す。
 // 一覧は「今日の行事」等で絞られるため、一覧だけをピンにすると
 // 地図を隣の区へ動かしても施設が何も出てこない（2026-12-17 本人報告）。
@@ -637,7 +642,7 @@ Array.prototype.forEach.call(document.querySelectorAll("#tagchips .tagchip"),fun
 document.getElementById("favonly").addEventListener("click",function(){state.favOnly=!state.favOnly;render()});
 document.getElementById("filterdone").addEventListener("click",function(){
  var fb=document.getElementById("filterbox");if(fb)fb.open=false;
- document.getElementById("sheet").scrollIntoView({block:"nearest"})});
+ if(window.innerWidth<900)setSheet("mid");else document.getElementById("sheet").scrollIntoView({block:"nearest"})});
 document.getElementById("clearbtn").addEventListener("click",function(){
  state.kinds={};state.freeOnly=false;state.indoorOnly=false;state.favOnly=false;
  state.ward="";state.city="";state.age="";state.q="";state.radius="";
@@ -648,9 +653,42 @@ document.getElementById("sharebtn").addEventListener("click",function(){
  if(navigator.share)navigator.share({title:document.title,url:url}).catch(function(){});
  else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){msg("リンクをコピーしました。LINEなどで送れます。")});
  ga("share",{})});
-document.getElementById("sheetexpand").addEventListener("click",function(e){
- var s=document.getElementById("sheet"),on=s.classList.toggle("expanded");
- e.target.setAttribute("aria-pressed",on);e.target.textContent=on?"地図に戻す ›":"一覧を広げる ›"});
+// v15 スマホ優先シート3段階（ピーク128px／ハーフ46%／フル88%）。
+// 初期はピークで地図を約7割見せ、一覧は引き上げたときだけ出す。
+function sheetMode(){var s=document.getElementById("sheet");
+ return s.classList.contains("expanded")?"full":s.classList.contains("mid")?"mid":"peek"}
+function setSheet(mode){var s=document.getElementById("sheet"),b=document.getElementById("sheetexpand");
+ s.style.height="";s.classList.toggle("mid",mode==="mid");s.classList.toggle("expanded",mode==="full");
+ if(b){b.setAttribute("aria-pressed",mode!=="peek");
+  b.textContent=mode==="full"?"地図に戻す ›":mode==="mid"?"もっと見る ›":"一覧を見る ›"}}
+document.getElementById("sheetexpand").addEventListener("click",function(){
+ var m=sheetMode();setSheet(m==="peek"?"mid":m==="mid"?"full":"peek")});
+(function(){var head=document.getElementById("sheethead"),sheet=document.getElementById("sheet");
+ if(!head||!sheet||!window.PointerEvent)return;
+ var startY=0,startH=0,lastY=0,lastT=0,vel=0,dragging=false;
+ head.addEventListener("pointerdown",function(e){
+  if(window.innerWidth>=900||e.target.closest("button"))return;
+  dragging=true;startY=lastY=e.clientY;startH=sheet.getBoundingClientRect().height;
+  lastT=performance.now();vel=0;sheet.classList.add("dragging");
+  try{head.setPointerCapture(e.pointerId)}catch(err){}});
+ head.addEventListener("pointermove",function(e){
+  if(!dragging)return;var now=performance.now();
+  if(now>lastT)vel=(e.clientY-lastY)/(now-lastT);
+  lastY=e.clientY;lastT=now;
+  var h=Math.max(96,Math.min(window.innerHeight*0.88,startH+(startY-e.clientY)));
+  sheet.style.height=h+"px";e.preventDefault()});
+ function end(e){if(!dragging)return;dragging=false;sheet.classList.remove("dragging");
+  if(Math.abs(e.clientY-startY)<6){var m=sheetMode();
+   setSheet(m==="peek"?"mid":m==="mid"?"full":"peek");return}
+  var H=window.innerHeight,pts=[["peek",128],["mid",H*0.46],["full",H*0.88]];
+  var h=sheet.getBoundingClientRect().height;
+  if(vel<-0.5)h+=H*0.18;else if(vel>0.5)h-=H*0.18;
+  pts.sort(function(a,b){return Math.abs(a[1]-h)-Math.abs(b[1]-h)});
+  setSheet(pts[0][0])}
+ head.addEventListener("pointerup",end);head.addEventListener("pointercancel",end)})();
+qIn.addEventListener("focus",function(){if(window.innerWidth<900)setSheet("peek")});
+(function(){var fb=document.getElementById("filterbox");
+ if(fb)fb.addEventListener("toggle",function(){if(fb.open&&window.innerWidth<900)setSheet("peek")})})();
 document.getElementById("sortbtn").addEventListener("click",function(){
  if(!home){openHomebar();msg("住所や現在地を登録すると、近い順に並び替えます。");return}
  state.sort=state.sort==="dist"?"time":"dist";render()});
@@ -759,7 +797,7 @@ function fitVisible(){
  if(!n)return;
  var wide=window.innerWidth>=900;
  MAP.fitBounds(b,wide?{top:170,bottom:40,left:30,right:440}
-  :{top:170,bottom:Math.round(window.innerHeight*0.42),left:24,right:24})}
+  :{top:132,bottom:152,left:24,right:24})}
 window.gm_authFailure=function(){mapFailed=true;render()};
 window.initMap=function(){mapFailed=false;
  MAP=new google.maps.Map(document.getElementById("map"),{
@@ -781,10 +819,7 @@ window.initMap=function(){mapFailed=false;
   var m=new google.maps.Marker({map:MAP,position:{lat:f.dlat,lng:f.dlng},title:f.name,
    zIndex:4,visible:false,
    icon:{path:google.maps.SymbolPath.CIRCLE,scale:5,fillColor:"#636366",fillOpacity:0.8,strokeColor:"#fff",strokeWeight:1.5}});
-  m.addListener("click",function(){state.facility=f.id;syncUrl();
-   MAP.panTo({lat:f.dlat,lng:f.dlng});refreshMarkers();highlightRow(f.id);
-   IW.setContent(detailHtml(f));IW.open({map:MAP,anchor:m});
-   setTimeout(function(){bindFav(document);bindShareFac(document)},50)});
+  m.addListener("click",function(){highlightRow(f.id);openFacility(f)});
   MK[f.id]=m});
  MAP.addListener("click",function(ev){
   if(pickMode){document.getElementById("pick").textContent="地図をタップして登録";
@@ -792,6 +827,8 @@ window.initMap=function(){mapFailed=false;
  // 地図を移動・拡大縮小したら、その範囲の施設ピンを出し直す
  MAP.addListener("idle",function(){refreshMarkers()});
  MAP.addListener("zoom_changed",function(){refreshMarkers()});
+ MAP.addListener("dragstart",function(){
+  if(window.innerWidth<900&&document.getElementById("detailpanel").hidden)setSheet("peek")});
  MAP.addListener("dragend",function(){refreshMarkers()});
  drawHome();render();if(!home)fitVisible()};
 setTimeout(function(){if(!MAP){mapFailed=true;render()}},8000);
