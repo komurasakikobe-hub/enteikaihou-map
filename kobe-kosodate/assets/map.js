@@ -1,4 +1,4 @@
-// 神戸市子育て地域サイト 地図中心トップ（v5 2026-12-17）
+// 神戸市子育て地域サイト 地図中心トップ（v7 デザイン改修 2026-12-17）
 (function(){
 "use strict";
 var WD=["日","月","火","水","木","金","土"];
@@ -176,18 +176,21 @@ function reachBadge(r){ // 今日の行事: 開始−現在−徒歩（直線・
  if(margin>=15)return"<span class='badge reach'>今からでも間に合う目安（徒歩約"+walk+"分）</span>";
  if(margin>=0)return"<span class='badge soon'>急げば間に合うかも（徒歩約"+walk+"分）</span>";
  return"<span class='badge ended'>開始には間に合わない目安（徒歩約"+walk+"分）</span>"}
-function badges(r){var h="";
- if(r.ts==="ended")h+="<span class='badge ended'>本日終了</span>";
- if(r.ts==="ongoing")h+="<span class='badge ongoing'>開催中・途中参加は要確認</span>";
- if(r.ts==="soon"&&r.dist==null)h+="<span class='badge soon'>まもなく開始</span>";
- h+=reachBadge(r);
- if(r.risk)h+="<span class='badge risk'>事前申込・締切に注意</span>";
- if(r.ageUnknown)h+="<span class='badge unknown'>対象年齢の記載なし・要確認</span>";
- if(r.undated)h+="<span class='badge unknown'>日付未確定</span>";
- if(r.regular)h+="<span class='badge unknown'>定例・各日は要確認</span>";
- if(r.e&&/雨天中止/.test(r.e.note||""))h+="<span class='badge rain'>雨天中止</span>";
- if(r.e&&/室内/.test(r.e.note||""))h+="<span class='badge indoor'>室内あり</span>";
- return h}
+// 色のついた状態表示は1行に1つだけ（判断を変える例外のみ）。通常情報はメタ行へ。
+function badges(r){
+ if(r.ts==="ended")return "<span class='badge ended'>本日終了</span>";
+ if(r.risk)return "<span class='badge risk'>事前申込・締切に注意</span>";
+ var reach=reachBadge(r); if(reach)return reach;
+ if(r.ts==="ongoing")return "<span class='badge ongoing'>開催中・途中参加は要確認</span>";
+ if(r.ts==="soon"&&r.dist==null)return "<span class='badge soon'>まもなく開始</span>";
+ if(r.ageUnknown)return "<span class='badge unknown'>対象年齢の記載なし・要確認</span>";
+ if(r.undated)return "<span class='badge unknown'>日付未確定</span>";
+ return ""}
+function metaExtra(r){var x=[];
+ if(r.regular)x.push("定例・各日は要確認");
+ if(r.e&&/雨天中止/.test(r.e.note||""))x.push("雨天中止");
+ if(r.e&&/室内/.test(r.e.note||""))x.push("室内あり");
+ return x.length?"　"+x.join("・"):""}
 function calLink(f,date,e){var pt=parseTime(e.time);if(!date||pt.start==null)return"";
  function fmt(d,min){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(Math.floor(min/60))+pad(min%60)+"00"}
  var s=fmt(date,pt.start),en=fmt(date,pt.end!=null?pt.end:pt.start+60);
@@ -272,6 +275,7 @@ function render(){
   (state.freeOnly?"／予約不要と確認できた行事だけ表示（要否不明は除く）":"")+(state.indoorOnly?"／室内と確認できる行事と児童館だけ表示（雨天中止の行事は除く）":"")+
   (state.age?"／対象年齢の記載がない行事は「要確認」として残しています":"");
  var banner=document.getElementById("banner");
+ banner.style.color=(/[?&]today=/.test(location.search)||(eveningDefault&&state.when==="tomorrow"))?"#6e6e73":"";
  banner.textContent=/[?&]today=/.test(location.search)?"日付指定（"+iso(BASE)+"）で表示しています。":iso(BASE)>REGULAR_UNTIL?"日程データの確認期限（"+REGULAR_UNTIL+"）を過ぎています。公式ページで最新をご確認ください。":
   mapFailed?"地図を読み込めませんでした。一覧から探せます。行をタップすると詳細が開きます。":
   eveningDefault&&state.when==="tomorrow"?"17時を過ぎたため、明日の予定を表示しています（「今日」で本日分に戻れます）。":
@@ -286,13 +290,13 @@ function render(){
   list.innerHTML=rs.slice(0,state.limit||300).map(function(r,i){
    var tm=r.e?(r.undated?"日付未確定":(r.date&&iso(r.date)!==iso(BASE)?lab(r.date)+" ":"")+esc(r.e.time||"")):esc(r.kind);
    var title=r.e?esc(r.f.name)+"「"+esc(r.e.title)+"」":esc(r.f.name);
-   var meta=r.e?esc(r.kind)+"　"+esc(r.e.booking||"")+"　対象："+esc((r.e.ages||[]).join("・")||"記載なし")+"　"+esc(r.f.ward)
+   var meta=r.e?esc(r.kind)+"　"+esc(r.e.booking||"")+"　対象："+esc((r.e.ages||[]).join("・")||"記載なし")+(r.f.ward&&r.f.ward!=="東灘区"?"　"+esc(r.f.ward):"")+metaExtra(r)
     :r.kind==="誰でも通園"?"受入 "+r.f.daretsu.accepted_ages.map(function(a){return a+"歳"}).join("・")+"　申込み・面談が必要　"+esc(r.f.ward)
     :"児童館　行事は館だよりで確認　"+esc(r.f.ward);
    return "<div class='evrow"+(r.ts==="ended"?" ended":"")+"' role='button' tabindex='0' data-i='"+i+"'>"+
-    "<span class='dot' style='background:"+colorOf(r.f)+";margin-top:4px'></span>"+
-    "<span class='tm'>"+tm+"</span><div>"+title+" "+badges(r)+"<small>"+meta+"</small></div>"+
-    "<button class='star' data-fav='"+esc(r.f.id)+"' aria-label='お気に入り'>"+(favs[r.f.id]?"★":"☆")+"</button>"+
+    "<span class='dot' style='background:"+colorOf(r.f)+";margin-top:7px;flex:0 0 auto'></span>"+
+    "<span class='tm'>"+tm+"</span><div class='evmain'><span class='evtitle'>"+title+"</span>"+badges(r)+"<small>"+meta+"</small></div>"+
+    "<button class='star"+(favs[r.f.id]?" on":"")+"' data-fav='"+esc(r.f.id)+"' aria-label='お気に入り'>"+(favs[r.f.id]?"★":"☆")+"</button>"+
     (r.dist!=null?"<span class='dist'>"+distLabel(r.dist)+"</span>":"")+"</div>"}).join("")+
    (rs.length>(state.limit||300)?"<div class='none'><button class='chip' id='morebtn'>もっと見る（残り"+(rs.length-(state.limit||300))+"件）</button></div>":"")+footHtml()}
  Array.prototype.forEach.call(list.querySelectorAll(".evrow"),function(el){
@@ -305,6 +309,9 @@ function render(){
  if(state.when==="today"&&!Object.keys(state.kinds).some(function(k){return state.kinds[k]})){
   FAC.forEach(function(f){if(state.ward?(f.ward===state.ward):!!f.events.length)vis[f.id]=1})}
  refreshMarkers(vis);
+ var fsum=document.querySelector("#filterbox>summary");
+ if(fsum){var fc=Object.keys(state.kinds).filter(function(k){return state.kinds[k]}).length+(state.freeOnly?1:0)+(state.indoorOnly?1:0)+(state.favOnly?1:0)+(state.ward?1:0)+(state.age?1:0)+(state.q?1:0);
+  fsum.textContent="絞り込み・目的・日付・キーワード"+(fc?"（"+fc+"件適用中）":"")}
  document.getElementById("sortbtn").textContent=state.sort==="dist"?"近い順":"時間順";
  document.getElementById("homebtn").textContent=home?("地点："+(home.name||"自宅")):"地点を登録";
  document.getElementById("freeonly").setAttribute("aria-pressed",state.freeOnly);
@@ -352,7 +359,7 @@ qIn.addEventListener("input",function(e){state.q=e.target.value.trim();render()}
 if(radSel)radSel.addEventListener("change",function(e){state.radius=e.target.value;drawHome();render()});
 document.getElementById("freeonly").addEventListener("click",function(){state.freeOnly=!state.freeOnly;render()});
 document.getElementById("indooronly").addEventListener("click",function(){state.indoorOnly=!state.indoorOnly;ga("indoor_select",{});render()});
-Array.prototype.forEach.call(document.querySelectorAll("#purposechips .chip[data-purpose]"),function(b){b.addEventListener("click",function(){var p=b.dataset.purpose;state.kinds={};state.q="";qIn.value="";if(p==="todayfree"){state.when="today";state.freeOnly=true;state.indoorOnly=false}else if(p==="rain"){state.when="week";state.indoorOnly=true;state.freeOnly=false}else if(p==="weekend"){state.when="weekend";state.freeOnly=false;state.indoorOnly=false}else if(p==="azukeru"){state.when="all";state.kinds["誰でも通園"]=true;state.freeOnly=false;state.indoorOnly=false}ga("purpose_select",{purpose:p});render()})});
+Array.prototype.forEach.call(document.querySelectorAll("#purposechips .chip[data-purpose]"),function(b){b.addEventListener("click",function(){var p=b.dataset.purpose;state.kinds={};state.q="";qIn.value="";if(p==="todayfree"){state.when="today";state.freeOnly=true;state.indoorOnly=false}else if(p==="rain"){state.when="week";state.indoorOnly=true;state.freeOnly=false}else if(p==="weekend"){state.when="weekend";state.freeOnly=false;state.indoorOnly=false}else if(p==="azukeru"){state.when="all";state.kinds["誰でも通園"]=true;state.freeOnly=false;state.indoorOnly=false}ga("purpose_select",{purpose:p});var fb=document.getElementById("filterbox");if(fb)fb.open=false;render()})});
 Array.prototype.forEach.call(document.querySelectorAll("#tagchips .tagchip"),function(b){b.addEventListener("click",function(){state.q=b.dataset.q;qIn.value=state.q;if(state.q&&state.when==="today")state.when="all";ga("tag_select",{});render()})});
 (function(){var fb=document.getElementById("fontbtn");function applyFont(on){document.body.classList.toggle("largefont",on);fb.setAttribute("aria-pressed",on);fb.textContent=on?"文字を戻す":"文字を大きく"}var saved=false;try{saved=localStorage.getItem("kosodate-largefont")==="1"}catch(e){}applyFont(saved);fb.addEventListener("click",function(){var on=!document.body.classList.contains("largefont");applyFont(on);try{localStorage.setItem("kosodate-largefont",on?"1":"0")}catch(e){}})})();
 document.getElementById("favonly").addEventListener("click",function(){state.favOnly=!state.favOnly;render()});

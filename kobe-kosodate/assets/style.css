@@ -1,69 +1,149 @@
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#1a1a1a;background:#fff;line-height:1.65;font-size:16px}
-a{color:#0b5cad}
-header.site{background:linear-gradient(100deg,#0a4fd6 0%,#1287e8 55%,#35b6f2 100%);color:#fff;padding:22px 16px 14px}
-header.site .inner,main,footer.site .inner{max-width:1040px;margin:0 auto}
-header.site h1{margin:0;font-size:26px;font-weight:700;letter-spacing:.02em}
-header.site h1 a{color:#fff;text-decoration:none}
-header.site p{margin:4px 0 0;font-size:14px}
-.proto{display:inline-block;border:1px solid #fff;padding:0 8px;font-size:12px;margin-left:10px;vertical-align:3px}
-nav.main{background:#fff;border-bottom:2px solid #0a4fd6}
-nav.main .inner{max-width:1040px;margin:0 auto;padding:0 16px;display:flex;flex-wrap:wrap;gap:0 22px}
-nav.main a{display:inline-block;padding:9px 0;color:#1a1a1a;text-decoration:none;font-size:15px}
-nav.main a[aria-current]{color:#0a4fd6;border-bottom:3px solid #e53935;margin-bottom:-2px}
-main{padding:20px 16px 36px}
-h2{font-size:21px;margin:30px 0 6px;padding-bottom:4px;border-bottom:2px solid #1287e8}
-h2:first-child{margin-top:6px}
-h3{font-size:17px;margin:22px 0 4px}
-.lede{margin:0 0 8px}
-.notice{border-left:4px solid #e53935;padding:6px 0 6px 12px;margin:14px 0}
-.notice p{margin:2px 0}
-.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:14px 0 4px;padding:12px 0;border-top:1px solid #ccc;border-bottom:1px solid #ccc}
-.filters label{display:block;font-size:13px;color:#444}
-.filters select{font-size:16px;padding:5px 6px;border:1px solid #888;background:#fff;border-radius:0;min-width:150px}
-.count{font-size:14px;color:#444;margin:8px 0}
-ul.events{list-style:none;margin:0;padding:0}
-ul.events li{padding:10px 0;border-bottom:1px solid #ddd;display:grid;grid-template-columns:118px 1fr;gap:4px 16px}
-.ev-date{font-size:15px;white-space:nowrap}
-.ev-date .today{color:#e53935;font-weight:700}
-.ev-name{font-size:16px}
-.ev-meta{font-size:14px;color:#333}
-.ev-note{font-size:13.5px;color:#555;margin-top:2px}
-.kind{color:#0a4fd6}
-table{border-collapse:collapse;width:100%;margin:10px 0}
-th,td{border-bottom:1px solid #ddd;padding:8px 10px 8px 0;text-align:left;vertical-align:top;font-size:15px}
-th{border-bottom:2px solid #1287e8;font-weight:700;white-space:nowrap}
-.wards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
-.wards li{border-bottom:1px solid #ddd;padding:10px 0}
-.wards .wname{font-size:17px}
-.wards .wstat{font-size:13.5px;color:#555}
-.facility{padding:14px 0;border-bottom:1px solid #ddd}
-.facility h3{margin:0 0 2px}
-.facility .addr{font-size:14px;color:#333;margin:0}
-.facility ul{margin:6px 0 0;padding-left:20px}
-.facility li{margin:4px 0;font-size:15px}
-.small{font-size:13.5px;color:#555}
-footer.site{border-top:2px solid #0a4fd6;margin-top:10px}
-footer.site .inner{padding:16px;font-size:13.5px;color:#333}
-footer.site p{margin:4px 0}
-.empty{padding:14px 0;color:#555}
-@media (max-width:640px){
-  header.site h1{font-size:21px}
-  ul.events li{grid-template-columns:1fr;gap:0}
-  .wards{grid-template-columns:1fr 1fr}
-  .filters select{min-width:0;width:100%}
-  .filters>div{flex:1 1 42%}
-  th,td{font-size:14px}
+/* v7 デザイン改修 2026-12-17: 白基調・文字と余白と罫線で階層を作る。
+   ピル型の札・角丸カード・色付きの帯・薄色ボックス・影は使わない。
+   青のグラデーションは上端の細線と現在地の下線だけ、赤は注意と現在地だけ。 */
+:root{
+  --ink:#1d1d1f; --sub:#6e6e73; --faint:#86868b; --line:#d2d2d7; --hair:#e8e8ed;
+  --blue:#0066cc; --blue-deep:#0a4fd6; --sky:#1287e8;
+  --red:#d70015; --amber:#b25000;
+  --grad:linear-gradient(90deg,#0a4fd6 0%,#1287e8 55%,#35b6f2 100%);
 }
-.fmeta{font-size:14px;color:#333;margin:3px 0 0;overflow-wrap:anywhere}
-.unconfirmed{color:#777}
-.facility h3{overflow-wrap:anywhere}
+*{box-sizing:border-box}
+body{
+  margin:0;background:#fff;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+  font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{
+  outline:2px solid var(--sky);outline-offset:2px;border-radius:2px;
+}
+strong{font-weight:600}
 
-.filters input[type=search]{font-size:16px;padding:5px 6px;border:1px solid #888;background:#fff;border-radius:0;min-width:180px}
-.dist{color:#0a4fd6;font-weight:700;white-space:nowrap}
-.cmp-wrap{overflow-x:auto;margin:10px 0}
+/* ヘッダー：白地に題字だけ、上端にグラデーションの細線 */
+header.site{position:relative;padding:34px 20px 18px}
+header.site::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+header.site .inner,main,footer.site .inner{max-width:880px;margin:0 auto}
+header.site h1{margin:0;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+header.site h1 a{color:var(--ink);text-decoration:none}
+header.site p{margin:6px 0 0;font-size:14.5px;color:var(--sub)}
+.proto{font-size:12.5px;color:var(--faint);margin-left:10px;vertical-align:3px}
+nav.main{border-top:1px solid var(--hair);border-bottom:1px solid var(--line)}
+nav.main .inner{
+  max-width:880px;margin:0 auto;padding:0 20px;
+  display:flex;flex-wrap:wrap;column-gap:26px;
+}
+nav.main a{
+  display:inline-block;padding:11px 0 9px;color:var(--sub);text-decoration:none;font-size:14.5px;
+  border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;
+}
+nav.main a:hover{color:var(--ink)}
+nav.main a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--blue-deep)}
+
+main{padding:30px 20px 56px}
+h1{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.3;margin:0 0 10px}
+h2{font-size:21px;font-weight:600;letter-spacing:-.01em;margin:44px 0 8px;line-height:1.35}
+h2:first-child{margin-top:0}
+h3{font-size:17px;font-weight:600;margin:28px 0 4px}
+p{margin:8px 0}
+.lede{font-size:17px;color:var(--ink);margin:0 0 6px}
+.small,.note{font-size:13.5px;color:var(--sub)}
+ul{padding-left:20px}
+li{margin:5px 0}
+
+/* 注意：帯や箱にせず、罫線と赤い見出し語だけ */
+.notice{border-top:1px solid var(--line);border-bottom:1px solid var(--hair);padding:14px 0;margin:22px 0}
+.notice p{margin:4px 0;font-size:14.5px}
+.notice strong{color:var(--ink)}
+
+/* 絞り込み */
+.filters{
+  display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end;
+  margin:22px 0 6px;padding:16px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
+}
+.filters label{display:block;font-size:12.5px;color:var(--faint);margin-bottom:4px}
+.filters select,.filters input[type=search]{
+  font-size:16px;min-height:42px;padding:7px 10px;color:var(--ink);
+  border:1px solid var(--line);border-radius:8px;background:#fff;min-width:160px;
+}
+.filters input[type=search]{min-width:200px}
+.count{font-size:13.5px;color:var(--sub);margin:12px 0 4px}
+
+/* 一覧：行と罫線だけ */
+ul.events{list-style:none;margin:0;padding:0}
+ul.events li{
+  padding:14px 0;border-bottom:1px solid var(--hair);
+  display:grid;grid-template-columns:118px 1fr;gap:2px 18px;
+}
+.ev-date{font-size:14px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ev-date .today{color:var(--red);font-weight:600}
+.ev-name{font-size:16px}
+.ev-meta{font-size:13.5px;color:var(--sub)}
+.ev-note{font-size:13px;color:var(--sub);margin-top:2px}
+.kind{color:var(--blue);font-size:13.5px}
+
+table{border-collapse:collapse;width:100%;margin:14px 0}
+th,td{border-bottom:1px solid var(--hair);padding:10px 14px 10px 0;text-align:left;vertical-align:top;font-size:15px}
+th{font-weight:600;white-space:nowrap;color:var(--ink)}
+thead th,table tr:first-child th{border-bottom:1px solid var(--line)}
+
+.wards{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:36px}
+.wards li{border-bottom:1px solid var(--hair);padding:13px 0;margin:0}
+.wards .wname{font-size:17px;color:var(--ink);text-decoration:none;font-weight:600}
+.wards .wname:hover{color:var(--blue)}
+.wards .wstat{font-size:13px;color:var(--sub);margin-top:2px;line-height:1.55}
+
+.facility{padding:18px 0;border-bottom:1px solid var(--hair)}
+.facility h3{margin:0 0 3px;font-size:17px;overflow-wrap:anywhere}
+.facility .addr{font-size:13.5px;color:var(--sub);margin:0}
+.facility ul{margin:8px 0 0;padding-left:18px}
+.facility li{margin:6px 0;font-size:15px}
+.fmeta{font-size:13.5px;color:var(--sub);margin:3px 0 0;overflow-wrap:anywhere}
+.unconfirmed{color:var(--faint)}
+.dist{color:var(--ink);white-space:nowrap}
+.empty{padding:16px 0;color:var(--sub)}
+
+/* 比較表 */
+.cmp-wrap{overflow-x:auto;margin:12px 0}
 table.cmp{min-width:560px}
-table.cmp th,table.cmp td{padding:8px;border:1px solid #ddd}
-table.cmp th{background:#eef5fd;white-space:normal}
-.cmp-check{font-size:14px;display:inline-block;margin-top:6px}
-.cmp-check input{width:20px;height:20px;vertical-align:-4px}
+table.cmp th,table.cmp td{padding:10px 12px 10px 0;border-bottom:1px solid var(--hair)}
+table.cmp th{white-space:normal;font-size:14px}
+.cmp-check{font-size:13.5px;color:var(--sub);display:inline-block;margin-top:8px}
+.cmp-check input{width:18px;height:18px;vertical-align:-3px;accent-color:var(--blue-deep)}
+
+/* guide：目的・年齢の入口は札でなく行の一覧（›付き） */
+.cards{margin:8px 0 4px;border-top:1px solid var(--hair)}
+.cards a{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:14px 2px;border-bottom:1px solid var(--hair);
+  color:var(--ink);text-decoration:none;font-size:16px;min-height:52px;
+}
+.cards a::after{content:"›";color:var(--faint);font-size:20px;line-height:1}
+.cards a:hover{color:var(--blue)}
+.doc main{max-width:760px}
+.backlink{font-size:14.5px;margin:0 0 18px}
+.footlinks{margin-top:40px;padding-top:16px;border-top:1px solid var(--hair);font-size:14px;line-height:2}
+.footlinks a{margin-right:22px;white-space:nowrap}
+
+footer.site{border-top:1px solid var(--line)}
+footer.site .inner{padding:22px 20px 34px;font-size:13px;color:var(--sub);line-height:1.75}
+footer.site p{margin:6px 0}
+footer.site strong{color:var(--ink)}
+
+@media(max-width:640px){
+  header.site{padding:26px 16px 14px}
+  header.site h1{font-size:23px}
+  nav.main .inner{padding:0 16px;column-gap:20px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  nav.main .inner::-webkit-scrollbar{display:none}
+  main{padding:24px 16px 44px}
+  h1{font-size:24px}
+  h2{font-size:19px;margin-top:36px}
+  .lede{font-size:16px}
+  ul.events li{grid-template-columns:1fr;gap:0}
+  .wards{grid-template-columns:1fr 1fr;column-gap:24px}
+  .filters{gap:12px 16px}
+  .filters>div{flex:1 1 44%}
+  .filters select,.filters input[type=search]{min-width:0;width:100%}
+  th,td{font-size:14px}
+  footer.site .inner{padding-left:16px;padding-right:16px}
+}
