@@ -1,7 +1,7 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.18-24";
+var SITE_VERSION="2026.12.18-25";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -853,7 +853,26 @@ function zoomToSearch(){
  var wide=window.innerWidth>=900,topH=(document.getElementById("top")||{}).offsetHeight||132;
  var pad=wide?{top:topH+20,bottom:40,left:30,right:440}:{top:topH+16,bottom:140,left:24,right:24};
  if(hits.length===1){MAP.panTo({lat:hits[0].lat,lng:hits[0].lng});MAP.setZoom(16);return}
- var b=new google.maps.LatLngBounds();hits.forEach(function(f){b.extend({lat:f.lat,lng:f.lng})});
+ // 該当が遠く離れた複数地域にまたがる場合（例：「元町」は神戸市中央区と
+ // 尼崎市に該当）は、全部を収める広域表示にせず、該当件数が最も多い
+ // 地域に寄せる。神戸市内に該当があれば神戸市内を優先する
+ // （「元町」は尼崎市側の該当の方が多いため、件数だけでは尼崎へ寄ってしまう）。
+ // 一覧表示は全該当のまま変えない（寄せ先の選び方だけを直す）。
+ var R=3000,focus=hits;
+ function distM(a,c){var dy=(a.lat-c.lat)*111320,dx=(a.lng-c.lng)*111320*Math.cos(a.lat*Math.PI/180);return Math.sqrt(dx*dx+dy*dy)}
+ var best=null,la0=99,la1=-99,ln0=999,ln1=-999;
+ hits.forEach(function(a){la0=Math.min(la0,a.lat);la1=Math.max(la1,a.lat);ln0=Math.min(ln0,a.lng);ln1=Math.max(ln1,a.lng)});
+ var span=distM({lat:la0,lng:ln0},{lat:la1,lng:ln1});
+ var pool=hits.some(function(f){return f.city==="神戸市"})?hits.filter(function(f){return f.city==="神戸市"}):hits;
+ if(span>8000)pool.forEach(function(seed){
+  var grp=pool.filter(function(f){return distM(seed,f)<=R});
+  var kobe=grp.filter(function(f){return f.city==="神戸市"}).length;
+  if(!best||grp.length>best.grp.length||(grp.length===best.grp.length&&kobe>best.kobe))best={grp:grp,kobe:kobe}});
+ if(best&&best.grp.length<hits.length)focus=best.grp;
+ document.body.dataset.searchFocus=focus.length;
+ document.body.dataset.searchCenter=(focus.reduce(function(s,f){return s+f.lat},0)/focus.length).toFixed(5)+","+(focus.reduce(function(s,f){return s+f.lng},0)/focus.length).toFixed(5);
+ if(focus.length===1){MAP.panTo({lat:focus[0].lat,lng:focus[0].lng});MAP.setZoom(16);return}
+ var b=new google.maps.LatLngBounds();focus.forEach(function(f){b.extend({lat:f.lat,lng:f.lng})});
  MAP.fitBounds(b,pad);
  setTimeout(function(){if(MAP&&MAP.getZoom()>15)MAP.setZoom(15)},350)}
 var qTimer=null;qIn.addEventListener("input",function(e){state.q=e.target.value.trim();clearTimeout(qTimer);qTimer=setTimeout(function(){render();zoomToSearch()},250)});
