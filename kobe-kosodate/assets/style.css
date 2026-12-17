@@ -4,7 +4,7 @@
 :root{
   --ink:#1d1d1f; --sub:#515154; --faint:#86868b; --line:#d2d2d7; --hair:#e3e3e8;
   --blue:#0066cc; --blue-deep:#0a4fd6; --sky:#1287e8;
-  --red:#d70015; --amber:#b25000;
+  --red:#d93025; --amber:#b25000;
   --grad:linear-gradient(90deg,#0a4fd6 0%,#1287e8 55%,#35b6f2 100%);
 }
 *{box-sizing:border-box}

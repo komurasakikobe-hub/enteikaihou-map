@@ -1,4 +1,4 @@
-// 神戸市子育て地域サイト 地図中心トップ（v13 ピンの階層化・見にくさ改修 2026-12-17）
+// 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
 var WD=["日","月","火","水","木","金","土"];
@@ -193,7 +193,7 @@ function rows(){
 // 文字つきピンにし、その他は小さな点に落とし、密集地は件数でまとめる。
 // 赤は「今日これから／開催中の行事」だけ。本日終了は赤にしない。
 function liveToday(f){return f.today.some(function(e){return timeState(BASE,e)!=="ended"})}
-function colorOf(f){return liveToday(f)?"#d70015":"#515154"}
+function colorOf(f){return liveToday(f)?"#d93025":"#515154"}
 function pinLabel(f){
  if(f.jidokan&&!f.en&&!f.events.length)return"館";
  if(f.en||f.events.length)return"園";
@@ -355,7 +355,15 @@ function openFacility(f){
 // タップで詳細を開ける。市・区・種類・検索・お気に入り・半径の
 // 絞り込みは範囲内ピンにも効かせる。予約不要・室内は行事単位の
 // 条件で施設単位では判定できないため、その条件中は一覧の施設だけ出す。
-var currentVis={},currentEventVis={},currentLiveVis={},clusterMarkers=[];
+var currentVis={},currentEventVis={},currentLiveVis={},currentRowOrder={},clusterMarkers=[];
+// v14（2026-12-17 ChatGPT・Claude実相談の統合）:
+// 587施設全部を同じ重さで見せない。画面内のマーカーは最大40件、
+// 文字ピンは狭い画面8件・広い画面12件まで。優先順位は
+// 選択中＞お気に入り＞未終了の行事＞終了した行事＞一覧の施設＞
+// その他で、同順位は一覧の並び（近い順／時間順）→地図中心からの距離。
+// 上限を超えた分は点に落とし、それでも超える分は一覧のみに残す。
+var PIN_TOTAL_MAX=40;
+function textPinMax(){return window.innerWidth<900?8:12}
 function pinEligible(f){
  if(state.freeOnly||state.indoorOnly)return false;
  if(state.city&&f.city!==state.city)return false;
@@ -373,83 +381,130 @@ function pinEligible(f){
    f.events.some(function(e){return ageMatch(e,state.age)!==false});
   if(!ok)return false}
  return true}
-// 主役ピン：一覧の行事施設・お気に入り・選択中だけ。一覧が施設だけの
-// 大量表示（すべて／園など）のときは主役にせず、点と件数まとめに回す。
+// 主役候補：一覧の行事施設・お気に入り・選択中。一覧が施設だけの
+// 大量表示（すべて／園など）のときは主役候補にせず、点と件数まとめに回す。
+// 候補が文字ピン上限を超えたら、優先順位の上位だけ文字にし残りは点。
 function isPrimary(f){
  if(state.facility===f.id||favs[f.id])return true;
  if(currentEventVis[f.id])return true;
  var n=Object.keys(currentVis).length;
  return !!currentVis[f.id]&&n<=60}
-function dotIcon(r,fill,stroke){
+function pinTier(f){
+ if(state.facility===f.id)return 0;
+ if(favs[f.id])return 1;
+ if(currentLiveVis[f.id])return 2;
+ if(currentEventVis[f.id])return 3;
+ if(currentVis[f.id])return 4;
+ return 5}
+function pinCmp(center){
+ return function(a,b){
+  var ta=pinTier(a),tb=pinTier(b);if(ta!==tb)return ta-tb;
+  var oa=currentRowOrder[a.id],ob=currentRowOrder[b.id];
+  oa=(oa==null?1e9:oa);ob=(ob==null?1e9:ob);if(oa!==ob)return oa-ob;
+  var da=center?distM(center,a):0,db=center?distM(center,b):0;
+  if(da!==db)return da-db;
+  return a.name<b.name?-1:a.name>b.name?1:0}}
+function dotIcon(r,fill,opacity,stroke){
  var svg="<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'>"+
-  "<circle cx='22' cy='22' r='"+r+"' fill='"+fill+"' stroke='"+stroke+"' stroke-width='1.5'/></svg>";
+  "<circle cx='22' cy='22' r='"+r+"' fill='"+fill+"' fill-opacity='"+opacity+"'"+
+  (stroke?" stroke='"+stroke+"' stroke-width='1.5'":"")+"/></svg>";
  return{url:"data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg),
   scaledSize:new google.maps.Size(44,44),anchor:new google.maps.Point(22,22)}}
-function pinIcon(f,primary,zoom){
+// mode: "text"=文字ピン / "dot"=点（主役候補の降格・その他の施設）
+function pinIcon(f,mode,zoom){
  var sel=state.facility===f.id;
- if(sel)return{path:google.maps.SymbolPath.CIRCLE,scale:13,fillColor:"#0a4fd6",fillOpacity:1,strokeColor:"#fff",strokeWeight:2.5};
- if(primary){
-  if(currentLiveVis[f.id])return{path:google.maps.SymbolPath.CIRCLE,scale:12,
-   fillColor:"#d70015",fillOpacity:1,strokeColor:"#fff",strokeWeight:2};
-  if(currentEventVis[f.id])return{path:google.maps.SymbolPath.CIRCLE,scale:8.5,
+ if(sel)return{path:google.maps.SymbolPath.CIRCLE,scale:14,fillColor:"#0a4fd6",fillOpacity:1,strokeColor:"#fff",strokeWeight:2.5};
+ if(mode==="text"){
+  if(currentLiveVis[f.id])return{path:google.maps.SymbolPath.CIRCLE,scale:13,
+   fillColor:"#d93025",fillOpacity:1,strokeColor:"#fff",strokeWeight:2};
+  if(currentEventVis[f.id])return{path:google.maps.SymbolPath.CIRCLE,scale:10,
    fillColor:"#d8a7ad",fillOpacity:1,strokeColor:"#fff",strokeWeight:2};
-  return{path:google.maps.SymbolPath.CIRCLE,scale:9,
-   fillColor:"#3a3a3c",fillOpacity:1,strokeColor:"#fff",strokeWeight:2}}
- // その他：字なしの小さな点（当たり判定は44pxの透明余白つき）。
- // 拡大したときだけ白地の輪＋字になる。
- if(zoom>=15)return dotIcon(10,"#ffffff","#86868b");
- return dotIcon(zoom>=14?5:3.5,zoom>=14?"#aeaeb2":"#c7c7cc","#ffffff")}
-function pinText(f,primary,zoom){
- if(primary||state.facility===f.id)return pinLabel(f);
- return zoom>=15?pinLabel(f):""}
+  if(isPrimary(f))return{path:google.maps.SymbolPath.CIRCLE,scale:12,
+   fillColor:"#3a3a3c",fillOpacity:1,strokeColor:"#fff",strokeWeight:2};
+  // zoom15以上で字が出たその他の施設：白地の輪＋字
+  return dotIcon(10,"#ffffff",1,"#86868b")}
+ // 点：行事は色で残し、その他は直径6px・#9aa0a6・不透明度0.6・縁なし
+ // （当たり判定は44pxの透明余白つきSVGで維持する）
+ if(currentLiveVis[f.id])return dotIcon(5,"#d93025",0.9,"#ffffff");
+ if(currentEventVis[f.id])return dotIcon(4,"#d8a7ad",0.9,"#ffffff");
+ if(currentVis[f.id])return dotIcon(4,"#80868b",0.75,null);
+ return dotIcon(zoom>=15?4:3,"#9aa0a6",0.6,null)}
 function clearClusters(){clusterMarkers.forEach(function(m){m.setMap(null)});clusterMarkers=[]}
-function refreshMarkers(vis,eventVis,liveVis){
+function refreshMarkers(vis,eventVis,liveVis,rowOrder){
  if(vis)currentVis=vis;
  if(eventVis)currentEventVis=eventVis;
  if(liveVis)currentLiveVis=liveVis;
+ if(rowOrder)currentRowOrder=rowOrder;
  if(!MAP)return;
  var bounds=MAP.getBounds&&MAP.getBounds();
  var zoom=MAP.getZoom?MAP.getZoom():13;
- var extra={},clustered={};
+ var c=MAP.getCenter&&MAP.getCenter();
+ var center=c?{lat:c.lat(),lng:c.lng()}:null;
+ var cmp=pinCmp(center);
+ function inB(f){return !bounds||bounds.contains({lat:f.lat,lng:f.lng})}
  clearClusters();
- if(bounds){
-  var cand=FAC.filter(function(f){return f.lat&&!isPrimary(f)&&pinEligible(f)&&
-   bounds.contains({lat:f.lat,lng:f.lng})});
-  if(zoom>=13){
-   cand.forEach(function(f){extra[f.id]=1});
+ // 1) 文字ピン：主役候補の上位（狭8・広12件）。zoom15以上は
+ //    枠が余ればその他の施設にも字を出す（近い順）。
+ var textSet={},textN=0,tmax=textPinMax();
+ FAC.filter(function(f){return f.lat&&isPrimary(f)&&(inB(f)||state.facility===f.id)}).sort(cmp)
+  .forEach(function(f){if(textN<tmax){textSet[f.id]=1;textN++}});
+ if(zoom>=15&&bounds&&textN<tmax){
+  FAC.filter(function(f){return f.lat&&!isPrimary(f)&&pinEligible(f)&&inB(f)}).sort(cmp)
+   .forEach(function(f){if(textN<tmax){textSet[f.id]=1;textN++}})}
+ // 2) 点・件数まとめ：残りの枠（合計40件まで）を優先順位で埋める。
+ //    zoom12以下は格子72px、zoom13は半径40px相当（格子80px）で
+ //    その他の施設を件数の丸に集約し、zoom14以上は個別の点にする。
+ //    主役候補の降格分（行事・一覧の施設）は集約せず点で残す。
+ var dotSet={},slots=PIN_TOTAL_MAX-textN;
+ var demoted=FAC.filter(function(f){return f.lat&&isPrimary(f)&&!textSet[f.id]&&inB(f)}).sort(cmp);
+ demoted.forEach(function(f){if(slots>0){dotSet[f.id]=1;slots--}});
+ if(bounds&&slots>0){
+  var cand=FAC.filter(function(f){return f.lat&&!isPrimary(f)&&!textSet[f.id]&&pinEligible(f)&&inB(f)});
+  if(zoom>=14){
+   cand.sort(cmp).forEach(function(f){if(slots>0){dotSet[f.id]=1;slots--}});
   }else{
-   // 画面上の格子（約64px）でまとめ、2件以上は件数ピン1つにする。
-   // タップで拡大すると、やがて1件ずつの点・文字ピンになる。
-   var scale=Math.pow(2,zoom),cell=72,groups={};
+   var scale=Math.pow(2,zoom),cell=zoom>=13?80:72,groups={};
    cand.forEach(function(f){
     var x=(f.lng+180)/360*256*scale;
     var sin=Math.sin(f.lat*Math.PI/180);
     var y=(0.5-Math.log((1+sin)/(1-sin))/(4*Math.PI))*256*scale;
     var k=Math.floor(x/cell)+":"+Math.floor(y/cell);
     (groups[k]=groups[k]||[]).push(f)});
+   var singles=[],clusters=[];
    Object.keys(groups).forEach(function(k){
     var g=groups[k];
-    if(g.length===1){extra[g[0].id]=1;return}
-    g.forEach(function(f){clustered[f.id]=1});
+    if(g.length===1)singles.push(g[0]);else clusters.push(g)});
+   // 件数の丸を先に（件数の多い順→中心に近い順）、単独の点は近い順
+   clusters.sort(function(a,b){
+    if(a.length!==b.length)return b.length-a.length;
+    if(!center)return 0;
+    function cen(g){return{lat:g.reduce(function(s,f){return s+f.lat},0)/g.length,
+     lng:g.reduce(function(s,f){return s+f.lng},0)/g.length}}
+    return distM(center,cen(a))-distM(center,cen(b))});
+   clusters.forEach(function(g){
+    if(slots<=0)return;slots--;
     var la=g.reduce(function(a,f){return a+f.lat},0)/g.length;
     var ln=g.reduce(function(a,f){return a+f.lng},0)/g.length;
     var cm=new google.maps.Marker({map:MAP,position:{lat:la,lng:ln},
      title:g.length+"施設（タップで拡大）",zIndex:3,
      label:{text:String(g.length),color:"#0a4fd6",fontSize:g.length>=100?"11px":"13px",fontWeight:"600"},
-     icon:{path:google.maps.SymbolPath.CIRCLE,scale:g.length>=50?18:g.length>=20?16:14,
+     icon:{path:google.maps.SymbolPath.CIRCLE,scale:g.length>=50?24:g.length>=20?20:16,
       fillColor:"#ffffff",fillOpacity:0.95,strokeColor:"#0a4fd6",strokeWeight:1.5}});
     cm.addListener("click",function(){
      MAP.panTo({lat:la,lng:ln});MAP.setZoom(Math.min(17,(MAP.getZoom()||12)+1))});
-    clusterMarkers.push(cm)})}}
+    clusterMarkers.push(cm)});
+   singles.sort(cmp).forEach(function(f){if(slots>0){dotSet[f.id]=1;slots--}})}}
  FAC.forEach(function(f){var m=MK[f.id];if(!m)return;
-  var primary=isPrimary(f);
-  var show=primary||!!extra[f.id];
-  m.setVisible(show);
-  if(show){
-   m.setIcon(pinIcon(f,primary,zoom));
-   var t=pinText(f,primary,zoom);
-   m.setLabel(t?{text:t,color:primary?"#fff":"#515154",fontSize:primary?"11px":"10px",fontWeight:"700"}:null);
-   if(m.setZIndex)m.setZIndex(state.facility===f.id?30:primary?(currentLiveVis[f.id]?10:8):4)}})}
+  var mode=textSet[f.id]?"text":dotSet[f.id]?"dot":null;
+  // 表示範囲外の主役候補は、範囲内に戻ったときidleで出し直すため隠す
+  m.setVisible(!!mode);
+  if(mode){
+   m.setIcon(pinIcon(f,mode,zoom));
+   m.setLabel(mode==="text"?{text:pinLabel(f),
+    color:isPrimary(f)||state.facility===f.id?"#fff":"#515154",
+    fontSize:isPrimary(f)?"12px":"10px",fontWeight:"700"}:null);
+   if(m.setZIndex)m.setZIndex(state.facility===f.id?30:
+    mode==="text"?(currentLiveVis[f.id]?10:8):4)}})}
 function footHtml(){
  var wards=["東灘区","灘区","中央区","兵庫区","北区","長田区","須磨区","垂水区","西区"];
  return "<div class='foot' id='wards'><b>参加・申込みの前に、電話で確認をしてください。</b>天候・感染症などで当日中止になることがあります。"+
@@ -477,7 +532,7 @@ function render(){
   (ended?("本日終了"+ended+"件　"):"")+(evN?("予約不要"+freeN+"件"):"")+
   (home?("　「"+(home.name||"自宅")+"」から"+(state.sort==="dist"?"近い順":"時間順")+"（徒歩は直線の目安）"):"")+
   ((state.city==="尼崎市"||state.city==="明石市")?"　"+state.city+"は施設一覧（行事日程なし）":"　日程は東灘区のみ")+(hasRegular?"・定例は各日要確認":"")+
-  "　赤は表示中の行事、灰の点はその他の施設（拡大で字が出ます）"+
+  "　赤は表示中の行事、淡い灰の点はその他の施設（拡大で字が出ます）"+
   (state.age?"　対象年齢の記載なしは「要確認」で表示":"");
  var banner=document.getElementById("banner");
  banner.style.color=(eveningDefault&&state.when==="tomorrow")?"#515154":"";
@@ -509,7 +564,7 @@ function render(){
      "<span class='tmstart'>"+startTxt+"</span>"+(endTxt?"<span class='tmend'>"+endTxt+"</span>":"");
    }else tmHtml="<span class='tmdate'>"+esc(r.kind)+"</span>";
    var title=r.e?(r.e.title===r.kind?esc(r.f.name):esc(r.f.name)+"「"+esc(r.e.title)+"」"):esc(r.f.name);
-   return divider+"<div class='evrow"+(r.ts==="ended"?" ended":"")+"' role='button' tabindex='0' data-i='"+i+"'>"+
+   return divider+"<div class='evrow"+(r.ts==="ended"?" ended":"")+(state.facility===r.f.id?" selected":"")+"' role='button' tabindex='0' data-i='"+i+"' data-fid='"+esc(r.f.id)+"'>"+
     "<span class='tm'>"+tmHtml+"</span><div class='evmain'><span class='evtitle'>"+title+"</span>"+
     "<span class='judge'>"+judgeLine(r)+"</span></div></div>"}).join("")+
    (rs.length>(state.limit||300)?"<div class='none'><button class='chip' id='morebtn'>もっと見る（残り"+(rs.length-(state.limit||300))+"件）</button></div>":"")+footHtml()}
@@ -518,9 +573,10 @@ function render(){
   el.addEventListener("click",go);
   el.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go()}})});
  bindFav(list);var mb=document.getElementById("morebtn");if(mb)mb.addEventListener("click",function(){state.limit=(state.limit||300)+300;render()});
- var vis={},eventVis={},liveVis={};rs.forEach(function(r){vis[r.f.id]=1;
+ var vis={},eventVis={},liveVis={},rowOrder={};rs.forEach(function(r,i){vis[r.f.id]=1;
+  if(rowOrder[r.f.id]==null)rowOrder[r.f.id]=i;
   if(r.e){eventVis[r.f.id]=1;if(r.ts!=="ended")liveVis[r.f.id]=1}});
- refreshMarkers(vis,eventVis,liveVis);
+ refreshMarkers(vis,eventVis,liveVis,rowOrder);
  var fsum=document.querySelector("#filterbox>summary");
  if(fsum){var fc=Object.keys(state.kinds).filter(function(k){return state.kinds[k]}).length+(state.freeOnly?1:0)+(state.indoorOnly?1:0)+(state.favOnly?1:0)+(state.ward?1:0)+(state.city?1:0)+(state.age?1:0)+(state.q?1:0);
   fsum.textContent="絞り込み"+(fc?"（"+fc+"件適用中）":"")}
@@ -687,6 +743,11 @@ document.getElementById("homeclear").addEventListener("click",function(){
  try{localStorage.removeItem("kosodate-home")}catch(e){}
  state.sort="time";drawHome();render();msg("登録地点を消しました。")});
 
+function highlightRow(fid){
+ var list=document.getElementById("list");if(!list)return;
+ Array.prototype.forEach.call(list.querySelectorAll(".evrow"),function(el){
+  var on=el.dataset.fid===fid;el.classList.toggle("selected",on);
+  if(on)el.scrollIntoView({block:"nearest"})})}
 function fitVisible(){
  if(!MAP)return;
  var b=new google.maps.LatLngBounds(),n=0;
@@ -698,14 +759,17 @@ function fitVisible(){
  if(!n)return;
  var wide=window.innerWidth>=900;
  MAP.fitBounds(b,wide?{top:170,bottom:40,left:30,right:440}
-  :{top:170,bottom:Math.round(window.innerHeight*0.38),left:24,right:24})}
+  :{top:170,bottom:Math.round(window.innerHeight*0.42),left:24,right:24})}
 window.gm_authFailure=function(){mapFailed=true;render()};
 window.initMap=function(){mapFailed=false;
  MAP=new google.maps.Map(document.getElementById("map"),{
   center:home||{lat:34.7188,lng:135.2694},zoom:home?14:13,
   mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false,gestureHandling:"greedy",
   styles:[
+   {elementType:"geometry",stylers:[{saturation:-25},{lightness:8}]},
    {featureType:"poi",elementType:"labels",stylers:[{visibility:"off"}]},
+   {featureType:"poi",elementType:"geometry",stylers:[{visibility:"off"}]},
+   {featureType:"poi.park",elementType:"geometry",stylers:[{visibility:"on"}]},
    {featureType:"poi.business",stylers:[{visibility:"off"}]},
    {featureType:"poi.attraction",elementType:"labels",stylers:[{visibility:"off"}]},
    {featureType:"transit",elementType:"labels.icon",stylers:[{visibility:"off"}]},
@@ -717,7 +781,9 @@ window.initMap=function(){mapFailed=false;
   var m=new google.maps.Marker({map:MAP,position:{lat:f.dlat,lng:f.dlng},title:f.name,
    zIndex:4,visible:false,
    icon:{path:google.maps.SymbolPath.CIRCLE,scale:5,fillColor:"#636366",fillOpacity:0.8,strokeColor:"#fff",strokeWeight:1.5}});
-  m.addListener("click",function(){state.facility=f.id;syncUrl();IW.setContent(detailHtml(f));IW.open({map:MAP,anchor:m});
+  m.addListener("click",function(){state.facility=f.id;syncUrl();
+   MAP.panTo({lat:f.dlat,lng:f.dlng});refreshMarkers();highlightRow(f.id);
+   IW.setContent(detailHtml(f));IW.open({map:MAP,anchor:m});
    setTimeout(function(){bindFav(document);bindShareFac(document)},50)});
   MK[f.id]=m});
  MAP.addListener("click",function(ev){
