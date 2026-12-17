@@ -43,3 +43,28 @@ select,input[type=search]{font-size:14px;padding:5px 6px;border:1px solid #999;b
  #top{right:430px}
 }
 @media(max-width:640px){#sheet{max-height:46vh}.evrow .tm{min-width:82px;flex-basis:82px;font-size:13px}.rowline{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.chip{white-space:nowrap}select{white-space:nowrap}#q{min-width:130px}}
+/* 徹底精査改修 2026-12-17 */
+.chip{min-height:40px}.btn{min-height:40px}
+select,input[type=search],#homebar input{font-size:16px;min-height:40px}
+button:focus-visible,.evrow:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+#weekstrip{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+#weekstrip .wlab{font-size:13px;color:var(--sub);flex:0 0 auto}
+.daychip{white-space:nowrap;padding:5px 9px;font-size:13px}
+.daychip.sun{color:#c62828}.daychip.sat{color:var(--blue)}
+#banner{font-size:13px;color:#b71c1c;font-weight:700}
+#banner:empty{display:none}
+.legwrap summary{font-size:13px;color:var(--blue);cursor:pointer;padding:2px 0}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border:1px solid #999;border-radius:3px;padding:0 5px;margin-left:4px;vertical-align:1px;background:#fff;color:#333}
+.badge.ended{background:#eceff1;color:#546e7a}.badge.ongoing{background:#e8f5e9;color:#1b5e20;border-color:#2e7d32}
+.badge.soon{background:#fff3e0;color:#e65100;border-color:#ef6c00}.badge.risk{background:#fce4ec;color:#880e4f;border-color:#c2185b}
+.badge.unknown{background:#fff8e1;color:#6d4c00;border-color:#f9a825}.badge.rain{background:#e3f2fd;color:#0d47a1}
+.evrow.ended{opacity:.55}
+.evrow .star{background:none;border:none;font-size:20px;color:#f9a825;cursor:pointer;padding:4px;min-width:36px;min-height:40px}
+#sheet.expanded{max-height:82vh}
+#detailpanel{padding:10px 14px;border-bottom:2px solid var(--blue);max-height:55vh;overflow:auto}
+#sheethead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nophone{font-size:13px;color:#333}
+.favbtn{padding:6px 10px;border-radius:6px;background:#fff;color:#e65100;border:1px solid #ef6c00;cursor:pointer;font-size:13px}
+@media(min-width:900px){#sheet{padding-top:190px}}
+
+#sheethead{flex-wrap:wrap}#sheethead h2{white-space:nowrap}#sheethead .sub{flex:1 1 100%}

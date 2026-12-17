@@ -17,7 +17,8 @@
    "西区": 19
   },
   "city_announced_total": 120,
-  "note": "一覧実数121件。市の案内120館との差1件は垂水区・西脇こどもひろば分と推定（公式理由未確認）。公開用データではない。"
+  "note": "一覧実数121件。市の案内120館との差1件は垂水区・西脇こどもひろば分と推定（公式理由未確認）。公開用データではない。",
+  "coords": "121件全件に座標付与（国土地理院住所検索API、2026-12-17。うち11件は町名レベルで概略位置）"
  },
  "facilities": [
   {
@@ -33,7 +34,11 @@
    "newsletter_url": "https://www.instagram.com/p/DgeCYT-jXez/",
    "newsletter_issue": "2026年12月号（魚崎児童館 １２月館だより）",
    "newsletter_status": "found_image_only",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.714066,
+   "lng": 135.271271,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-002",
@@ -48,7 +53,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "latest_not_found",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.738312,
+   "lng": 135.25235,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-003",
@@ -57,15 +66,17 @@
    "postal_code": "658-0014",
    "address": "神戸市東灘区北青木4丁目6-31",
    "phone": "078-452-9278",
-   "lat": 34.717464,
-   "lng": 135.27898,
+   "lat": 34.71751,
+   "lng": 135.279053,
    "operator": "社会福祉法人フジの会",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/h_nada.html",
    "site_url": null,
    "newsletter_url": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
    "newsletter_issue": "2026年12月号（きたおおぎ じどうかんだより）",
    "newsletter_status": "found_pdf_text",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-004",
@@ -80,7 +91,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "latest_not_found",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.688873,
+   "lng": 135.263641,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-005",
@@ -95,7 +110,11 @@
    "newsletter_url": "https://pc.tamemap.net/2810001/event/164429/2026-12-25?locale=en",
    "newsletter_issue": "じどうかんだより１２月号",
    "newsletter_status": "found_image_only",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.712757,
+   "lng": 135.264557,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-006",
@@ -110,7 +129,11 @@
    "newsletter_url": "https://pc.tamemap.net/2810001/event/164549/2026-12-19",
    "newsletter_issue": "12月じどうかんだより",
    "newsletter_status": "found_image_only",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.722706,
+   "lng": 135.270218,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-007",
@@ -125,7 +148,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "latest_not_found",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.712566,
+   "lng": 135.255249,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-008",
@@ -134,15 +161,17 @@
    "postal_code": "658-0012",
    "address": "神戸市東灘区本庄町2丁目5-1",
    "phone": "078-451-6762",
-   "lat": 34.726117,
-   "lng": 135.291447,
+   "lat": 34.726078,
+   "lng": 135.291611,
    "operator": "NPO法人本庄ゆかいな仲間たち",
    "official_ward_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/h_nada.html",
    "site_url": null,
    "newsletter_url": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
    "newsletter_issue": "2026年12月号（じどうかんだより）",
    "newsletter_status": "found_pdf_text",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-009",
@@ -157,7 +186,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "latest_not_found",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.723236,
+   "lng": 135.250061,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-010",
@@ -172,7 +205,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "latest_not_found",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.728806,
+   "lng": 135.278885,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-011",
@@ -187,7 +224,11 @@
    "newsletter_url": "https://www.instagram.com/p/DgWMXAMH5-x/",
    "newsletter_issue": "本山東児童館12月だより",
    "newsletter_status": "found_image_only",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.729343,
+   "lng": 135.2901,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-012",
@@ -202,7 +243,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.715382,
+   "lng": 135.218216,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-013",
@@ -217,7 +262,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.711071,
+   "lng": 135.230881,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-014",
@@ -232,7 +281,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.722488,
+   "lng": 135.228516,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-015",
@@ -247,7 +300,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.73843,
+   "lng": 135.238754,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-016",
@@ -262,7 +319,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.735523,
+   "lng": 135.23378,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-017",
@@ -277,7 +338,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.70507,
+   "lng": 135.233536,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-018",
@@ -292,7 +357,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.711189,
+   "lng": 135.218445,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-019",
@@ -307,7 +376,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.716404,
+   "lng": 135.233551,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-020",
@@ -322,7 +395,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.718754,
+   "lng": 135.237564,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-021",
@@ -337,7 +414,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.714493,
+   "lng": 135.239487,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-022",
@@ -352,7 +433,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.695103,
+   "lng": 135.204727,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-023",
@@ -367,7 +452,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.711449,
+   "lng": 135.210342,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-024",
@@ -382,7 +471,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.690968,
+   "lng": 135.185715,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-025",
@@ -397,7 +490,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.686089,
+   "lng": 135.174927,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-026",
@@ -412,7 +509,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.681423,
+   "lng": 135.174149,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-027",
@@ -427,7 +528,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.696774,
+   "lng": 135.209045,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-028",
@@ -442,7 +547,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.699829,
+   "lng": 135.19928,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-029",
@@ -457,7 +566,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.704155,
+   "lng": 135.201691,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-030",
@@ -472,7 +585,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.675194,
+   "lng": 135.179489,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-031",
@@ -487,7 +604,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.670017,
+   "lng": 135.215088,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-032",
@@ -502,7 +623,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.700928,
+   "lng": 135.207153,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-033",
@@ -517,7 +642,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.674778,
+   "lng": 135.164108,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-034",
@@ -532,7 +661,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.667198,
+   "lng": 135.158859,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-035",
@@ -547,7 +680,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.687557,
+   "lng": 135.16954,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-036",
@@ -562,7 +699,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.664543,
+   "lng": 135.166183,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-037",
@@ -577,7 +718,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.657486,
+   "lng": 135.167465,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-038",
@@ -592,7 +737,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.681683,
+   "lng": 135.161316,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-039",
@@ -607,7 +756,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.689434,
+   "lng": 135.165771,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-040",
@@ -622,7 +775,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.68301,
+   "lng": 135.158432,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-041",
@@ -637,7 +794,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.82621,
+   "lng": 135.224731,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-042",
@@ -652,7 +813,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.81131,
+   "lng": 135.232849,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-043",
@@ -667,7 +832,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.73859,
+   "lng": 135.139435,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-044",
@@ -682,7 +851,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.811176,
+   "lng": 135.10936,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": true
   },
   {
    "id": "jidokan-045",
@@ -697,7 +870,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.780193,
+   "lng": 135.199707,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-046",
@@ -712,7 +889,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.854877,
+   "lng": 135.165115,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-047",
@@ -727,7 +908,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.727596,
+   "lng": 135.157288,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-048",
@@ -742,7 +927,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.747169,
+   "lng": 135.145035,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-049",
@@ -757,7 +946,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.861115,
+   "lng": 135.21817,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-050",
@@ -772,7 +965,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.789719,
+   "lng": 135.215149,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-051",
@@ -787,7 +984,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.727676,
+   "lng": 135.134552,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-052",
@@ -802,7 +1003,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.804977,
+   "lng": 135.149261,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": true
   },
   {
    "id": "jidokan-053",
@@ -817,7 +1022,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.747627,
+   "lng": 135.167389,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-054",
@@ -832,7 +1041,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.741665,
+   "lng": 135.149536,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-055",
@@ -847,7 +1060,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.727188,
+   "lng": 135.144012,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-056",
@@ -862,7 +1079,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.862198,
+   "lng": 135.227493,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-057",
@@ -877,7 +1098,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.865574,
+   "lng": 135.209244,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": true
   },
   {
    "id": "jidokan-058",
@@ -892,7 +1117,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.839222,
+   "lng": 135.217743,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-059",
@@ -907,7 +1136,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.805458,
+   "lng": 135.189529,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": true
   },
   {
    "id": "jidokan-060",
@@ -922,7 +1155,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.69812,
+   "lng": 135.120743,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-061",
@@ -937,7 +1174,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.813824,
+   "lng": 135.215561,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-062",
@@ -952,7 +1193,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.719799,
+   "lng": 135.133728,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-063",
@@ -967,7 +1212,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.759468,
+   "lng": 135.147263,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-064",
@@ -982,7 +1231,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.721928,
+   "lng": 135.126266,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-065",
@@ -997,7 +1250,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.669956,
+   "lng": 135.145462,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-066",
@@ -1012,7 +1269,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.674957,
+   "lng": 135.149445,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-067",
@@ -1027,7 +1288,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.666492,
+   "lng": 135.136353,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-068",
@@ -1042,7 +1307,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.652668,
+   "lng": 135.151077,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-069",
@@ -1057,7 +1326,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.659569,
+   "lng": 135.152069,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-070",
@@ -1072,7 +1345,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.688946,
+   "lng": 135.135971,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-071",
@@ -1087,7 +1364,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.670177,
+   "lng": 135.154312,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-072",
@@ -1102,7 +1383,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.648674,
+   "lng": 135.142227,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-073",
@@ -1117,7 +1402,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.660076,
+   "lng": 135.144791,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-074",
@@ -1132,7 +1421,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.656628,
+   "lng": 135.15654,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-075",
@@ -1147,7 +1440,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.662441,
+   "lng": 135.130722,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-076",
@@ -1162,7 +1459,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.677925,
+   "lng": 135.097626,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-077",
@@ -1177,7 +1478,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.689274,
+   "lng": 135.084747,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-078",
@@ -1192,7 +1497,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.669125,
+   "lng": 135.097076,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-079",
@@ -1207,7 +1516,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.696968,
+   "lng": 135.100922,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-080",
@@ -1222,7 +1535,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.673508,
+   "lng": 135.084106,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-081",
@@ -1237,7 +1554,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.659786,
+   "lng": 135.134842,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-082",
@@ -1252,7 +1573,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.655296,
+   "lng": 135.109177,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-083",
@@ -1267,7 +1592,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.649601,
+   "lng": 135.133316,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-084",
@@ -1282,7 +1611,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.655983,
+   "lng": 135.124298,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-085",
@@ -1297,7 +1630,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.675289,
+   "lng": 135.115143,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-086",
@@ -1312,7 +1649,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.673843,
+   "lng": 135.110886,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-087",
@@ -1327,7 +1668,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.689968,
+   "lng": 135.112457,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-088",
@@ -1342,7 +1687,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.644863,
+   "lng": 135.124298,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-089",
@@ -1357,7 +1706,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.630329,
+   "lng": 135.056931,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-090",
@@ -1372,7 +1725,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.639587,
+   "lng": 135.070236,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-091",
@@ -1387,7 +1744,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.63142,
+   "lng": 135.04361,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-092",
@@ -1402,7 +1763,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.666908,
+   "lng": 135.063019,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": true
   },
   {
    "id": "jidokan-093",
@@ -1417,7 +1782,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.63443,
+   "lng": 135.081619,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-094",
@@ -1432,7 +1801,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.657494,
+   "lng": 135.032318,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-095",
@@ -1447,7 +1820,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.638706,
+   "lng": 135.046143,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-096",
@@ -1462,7 +1839,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.661884,
+   "lng": 135.039734,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-097",
@@ -1477,7 +1858,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.645645,
+   "lng": 135.057785,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-098",
@@ -1492,7 +1877,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.637009,
+   "lng": 135.068283,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-099",
@@ -1507,7 +1896,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.65556,
+   "lng": 135.049728,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-100",
@@ -1522,7 +1915,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.645977,
+   "lng": 135.027588,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-101",
@@ -1537,7 +1934,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.656277,
+   "lng": 135.081055,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-102",
@@ -1552,7 +1953,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.652657,
+   "lng": 135.038559,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-103",
@@ -1567,7 +1972,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.746471,
+   "lng": 135.067093,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-104",
@@ -1582,7 +1991,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.663364,
+   "lng": 135.020401,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": true
   },
   {
    "id": "jidokan-105",
@@ -1597,7 +2010,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.672413,
+   "lng": 135.013947,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-106",
@@ -1612,7 +2029,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.703495,
+   "lng": 135.040436,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-107",
@@ -1627,7 +2048,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.692902,
+   "lng": 135.022552,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-108",
@@ -1642,7 +2067,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.713783,
+   "lng": 134.93811,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-109",
@@ -1657,7 +2086,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.667152,
+   "lng": 134.974609,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-110",
@@ -1672,7 +2105,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.757412,
+   "lng": 135.042694,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-111",
@@ -1687,7 +2124,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.707489,
+   "lng": 134.995361,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-112",
@@ -1702,7 +2143,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.723255,
+   "lng": 135.031998,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-113",
@@ -1717,7 +2162,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.738899,
+   "lng": 134.986511,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": true
   },
   {
    "id": "jidokan-114",
@@ -1732,7 +2181,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.682987,
+   "lng": 135.055908,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-115",
@@ -1747,7 +2200,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.711498,
+   "lng": 135.011902,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-116",
@@ -1762,7 +2219,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.659416,
+   "lng": 134.988251,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": true
   },
   {
    "id": "jidokan-117",
@@ -1777,7 +2238,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.68911,
+   "lng": 134.985046,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": true
   },
   {
    "id": "jidokan-118",
@@ -1792,7 +2257,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.710751,
+   "lng": 135.02742,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": true
   },
   {
    "id": "jidokan-119",
@@ -1807,7 +2276,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.708199,
+   "lng": 134.985855,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": true
   },
   {
    "id": "jidokan-120",
@@ -1822,7 +2295,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.717392,
+   "lng": 135.005157,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   },
   {
    "id": "jidokan-121",
@@ -1837,7 +2314,11 @@
    "newsletter_url": null,
    "newsletter_issue": null,
    "newsletter_status": "not_checked",
-   "checked_at": "2026-12-17"
+   "checked_at": "2026-12-17",
+   "lat": 34.751198,
+   "lng": 135.058807,
+   "coord_source": "国土地理院住所検索API（2026-12-17、住所照合）",
+   "coord_approx": false
   }
  ]
 }
