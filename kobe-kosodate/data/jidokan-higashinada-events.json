@@ -1,0 +1,367 @@
+{
+ "metadata": {
+  "title": "東灘区児童館11館 乳幼児向けイベント抜粋",
+  "created_at": "2026-12-17",
+  "target_month": "2026-12",
+  "method": "目視転記のみ。検索結果のAI要約・画像だよりの推測転記はしていない。年齢区分は原文記載に基づき、記載がなければ「記載なし」。",
+  "transcribed_halls": [
+   "北青木児童館",
+   "本庄児童館"
+  ],
+  "not_transcribed_halls": [
+   "魚崎児童館",
+   "渦森台児童館",
+   "向洋児童館",
+   "住之江児童館",
+   "田中児童館",
+   "浜御影児童館",
+   "御影北児童館",
+   "本山児童館",
+   "本山東児童館"
+  ]
+ },
+ "halls": [
+  {
+   "hall": "魚崎児童館",
+   "newsletter_url": "https://www.instagram.com/p/DgeCYT-jXez/",
+   "newsletter_issue": "2026年12月号（魚崎児童館 １２月館だより）",
+   "newsletter_target_month": "2026-12",
+   "status": "not_transcribed",
+   "reason": "12月館だよりはInstagram画像投稿のみ確認。画像本文を目視できる取得経路がなく未転記（検索要約は証拠にしない）",
+   "events": []
+  },
+  {
+   "hall": "渦森台児童館",
+   "newsletter_url": null,
+   "newsletter_issue": null,
+   "newsletter_target_month": null,
+   "status": "not_transcribed",
+   "reason": "直近だより（2026年12月号）の所在を確認できず未転記。館サイトの行事ページは確認",
+   "events": []
+  },
+  {
+   "hall": "北青木児童館",
+   "newsletter_url": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+   "newsletter_issue": "2026年12月号（きたおおぎ じどうかんだより）",
+   "newsletter_target_month": "2026-12",
+   "status": "transcribed",
+   "reason": null,
+   "events": [
+    {
+     "hall": "北青木児童館",
+     "event_name": "なかよしひろば",
+     "datetime_text": "毎週火・木・金曜 9:30～12:00（火・金10:30～11:00は親子あそびプログラム）",
+     "age_text_original": "乳幼児（0～就学前）の親子",
+     "age_categories": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "application": "プログラム実施日は先着20組の予約制",
+     "source_issue": "2026年12月号（きたおおぎ じどうかんだより）",
+     "source_url": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": null
+    },
+    {
+     "hall": "北青木児童館",
+     "event_name": "にこにこひろば",
+     "datetime_text": "毎週水曜 9:30～12:00",
+     "age_text_original": "一人歩きのできるようになったお子さま（年齢の明記なし）",
+     "age_categories": [
+      "記載なし"
+     ],
+     "application": "記載なし",
+     "source_issue": "2026年12月号（きたおおぎ じどうかんだより）",
+     "source_url": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": null
+    },
+    {
+     "hall": "北青木児童館",
+     "event_name": "フリータイム",
+     "datetime_text": "毎週月曜 9:30～12:00",
+     "age_text_original": "どなたでも（乳幼児の親子が参加）",
+     "age_categories": [
+      "記載なし"
+     ],
+     "application": "記載なし",
+     "source_issue": "2026年12月号（きたおおぎ じどうかんだより）",
+     "source_url": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": null
+    },
+    {
+     "hall": "北青木児童館",
+     "event_name": "親子館クリスマス ～クリスマス遊び～",
+     "datetime_text": "2026-12-22 10:30～",
+     "age_text_original": "記載なし（親子館行事）",
+     "age_categories": [
+      "記載なし"
+     ],
+     "application": "要予約（電話予約不可、児童館で直接申込。12/8～先着25組）",
+     "source_issue": "2026年12月号（きたおおぎ じどうかんだより）",
+     "source_url": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": null
+    },
+    {
+     "hall": "北青木児童館",
+     "event_name": "赤ちゃんタイム クリスマス工作",
+     "datetime_text": "2026-12-03 10:30～ / 2026-12-10 10:30～（抽出順序により対応は要目視再確認）",
+     "age_text_original": "赤ちゃん（対象年齢の数値記載なし）",
+     "age_categories": [
+      "記載なし"
+     ],
+     "application": "当日参加可と記載（対応行事は要再確認）",
+     "source_issue": "2026年12月号（きたおおぎ じどうかんだより）",
+     "source_url": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": null
+    },
+    {
+     "hall": "北青木児童館",
+     "event_name": "1歳児タイム クリスマス工作・新聞紙あそび",
+     "datetime_text": "2026-12-08 10:30～ / 2026-12-15 10:30～（抽出順序により対応は要目視再確認）",
+     "age_text_original": "1歳児",
+     "age_categories": [
+      "0〜2歳"
+     ],
+     "application": "記載なし",
+     "source_issue": "2026年12月号（きたおおぎ じどうかんだより）",
+     "source_url": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": null
+    },
+    {
+     "hall": "北青木児童館",
+     "event_name": "なかよしひろば どようびタイム",
+     "datetime_text": "2026-12-12 9:30～12:00",
+     "age_text_original": "記載なし",
+     "age_categories": [
+      "記載なし"
+     ],
+     "application": "記載なし",
+     "source_issue": "2026年12月号（きたおおぎ じどうかんだより）",
+     "source_url": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": null
+    },
+    {
+     "hall": "北青木児童館",
+     "event_name": "にこにこひろば サーキットあそび",
+     "datetime_text": "2026-12-09 10:30～",
+     "age_text_original": "記載なし",
+     "age_categories": [
+      "記載なし"
+     ],
+     "application": "記載なし",
+     "source_issue": "2026年12月号（きたおおぎ じどうかんだより）",
+     "source_url": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": null
+    },
+    {
+     "hall": "北青木児童館",
+     "event_name": "にこにこひろば クリスマス工作",
+     "datetime_text": "2026-12-16 10:30～",
+     "age_text_original": "記載なし",
+     "age_categories": [
+      "記載なし"
+     ],
+     "application": "記載なし",
+     "source_issue": "2026年12月号（きたおおぎ じどうかんだより）",
+     "source_url": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": null
+    },
+    {
+     "hall": "北青木児童館",
+     "event_name": "モーツァルトこども園プログラム（リトミック）",
+     "datetime_text": "2026-12-15 10:30～11:00（毎月1回）",
+     "age_text_original": "記載なし",
+     "age_categories": [
+      "記載なし"
+     ],
+     "application": "記載なし",
+     "source_issue": "2026年12月号（きたおおぎ じどうかんだより）",
+     "source_url": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": null
+    }
+   ]
+  },
+  {
+   "hall": "向洋児童館",
+   "newsletter_url": null,
+   "newsletter_issue": null,
+   "newsletter_target_month": null,
+   "status": "not_transcribed",
+   "reason": "直近だよりの所在を確認できず未転記（ためまっぷ投稿の存在のみ）",
+   "events": []
+  },
+  {
+   "hall": "住之江児童館",
+   "newsletter_url": "https://pc.tamemap.net/2810001/event/164429/2026-12-25?locale=en",
+   "newsletter_issue": "じどうかんだより１２月号",
+   "newsletter_target_month": "2026-12",
+   "status": "not_transcribed",
+   "reason": "12月号はためまっぷのチラシ画像2枚。画像本文を目視できる取得経路がなく未転記。館サイトPDFは7月号のまま",
+   "events": []
+  },
+  {
+   "hall": "田中児童館",
+   "newsletter_url": "https://pc.tamemap.net/2810001/event/164549/2026-12-19",
+   "newsletter_issue": "12月じどうかんだより",
+   "newsletter_target_month": "2026-12",
+   "status": "not_transcribed",
+   "reason": "12月号はためまっぷ／Instagramの画像。画像本文を目視できる取得経路がなく未転記。館PDFは10月号まで確認",
+   "events": []
+  },
+  {
+   "hall": "浜御影児童館",
+   "newsletter_url": null,
+   "newsletter_issue": null,
+   "newsletter_target_month": null,
+   "status": "not_transcribed",
+   "reason": "直近だよりの所在を確認できず未転記",
+   "events": []
+  },
+  {
+   "hall": "本庄児童館",
+   "newsletter_url": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
+   "newsletter_issue": "2026年12月号（じどうかんだより）",
+   "newsletter_target_month": "2026-12",
+   "status": "transcribed",
+   "reason": null,
+   "events": [
+    {
+     "hall": "本庄児童館",
+     "event_name": "なかよし広場（赤ちゃんタイム）",
+     "datetime_text": "2026年12月カレンダー内（日付対応はテキスト抽出で確定不可） 10:30～／11:15～",
+     "age_text_original": "ネンネ・ハイハイの赤ちゃん／ヨチヨチ・アンヨの赤ちゃん、2歳児未満の親子",
+     "age_categories": [
+      "0〜2歳"
+     ],
+     "application": "申込不要（定員15組）",
+     "source_issue": "2026年12月号（じどうかんだより）",
+     "source_url": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": null
+    },
+    {
+     "hall": "本庄児童館",
+     "event_name": "みんなげんき",
+     "datetime_text": "2026年12月カレンダー内 10:00～",
+     "age_text_original": "2歳以上",
+     "age_categories": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "application": "申込開始12/1 9:30～（電話申込不可）、参加費100円、定員15組",
+     "source_issue": "2026年12月号（じどうかんだより）",
+     "source_url": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": "2歳以上で上限記載なしのため区分は0〜2と3〜就学前の両方。推測で上限を付けていない"
+    },
+    {
+     "hall": "本庄児童館",
+     "event_name": "リトミック",
+     "datetime_text": "2026年12月カレンダー内 10:00～",
+     "age_text_original": "2歳児以上の親子",
+     "age_categories": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "application": "参加費100円、定員15組（申込開始12/1とみられるが対応要再確認）",
+     "source_issue": "2026年12月号（じどうかんだより）",
+     "source_url": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": null
+    },
+    {
+     "hall": "本庄児童館",
+     "event_name": "児童館アクティ部",
+     "datetime_text": "2026年12月カレンダー内 10:30～11:30",
+     "age_text_original": "記載なし（幼児対象プログラム欄）",
+     "age_categories": [
+      "記載なし"
+     ],
+     "application": "定員15組",
+     "source_issue": "2026年12月号（じどうかんだより）",
+     "source_url": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": null
+    },
+    {
+     "hall": "本庄児童館",
+     "event_name": "親子DEヨガ",
+     "datetime_text": "2026年12月カレンダー内 10:30～",
+     "age_text_original": "乳幼児親子",
+     "age_categories": [
+      "記載なし"
+     ],
+     "application": "定員10組",
+     "source_issue": "2026年12月号（じどうかんだより）",
+     "source_url": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": null
+    },
+    {
+     "hall": "本庄児童館",
+     "event_name": "ベビーフラダンス",
+     "datetime_text": "2026年12月カレンダー内 10:00～",
+     "age_text_original": "4ヶ月（首がすわっていること）～",
+     "age_categories": [
+      "0〜2歳"
+     ],
+     "application": "定員15組、定員になり次第締切",
+     "source_issue": "2026年12月号（じどうかんだより）",
+     "source_url": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": "上限記載なし"
+    },
+    {
+     "hall": "本庄児童館",
+     "event_name": "クリスマス広場（今年最後のなかよし広場）",
+     "datetime_text": "2026年12月下旬（カレンダーでは25日付近。日付対応要目視再確認）",
+     "age_text_original": "記載なし",
+     "age_categories": [
+      "記載なし"
+     ],
+     "application": "記載なし",
+     "source_issue": "2026年12月号（じどうかんだより）",
+     "source_url": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
+     "transcription": "目視転記（PDFテキストを読み取り手入力。自動転記・公開扱いではない）",
+     "notes": null
+    }
+   ]
+  },
+  {
+   "hall": "御影北児童館",
+   "newsletter_url": null,
+   "newsletter_issue": null,
+   "newsletter_target_month": null,
+   "status": "not_transcribed",
+   "reason": "直近だよりの所在を確認できず未転記",
+   "events": []
+  },
+  {
+   "hall": "本山児童館",
+   "newsletter_url": null,
+   "newsletter_issue": null,
+   "newsletter_target_month": null,
+   "status": "not_transcribed",
+   "reason": "直近だよりの所在を確認できず未転記",
+   "events": []
+  },
+  {
+   "hall": "本山東児童館",
+   "newsletter_url": "https://www.instagram.com/p/DgWMXAMH5-x/",
+   "newsletter_issue": "本山東児童館12月だより",
+   "newsletter_target_month": "2026-12",
+   "status": "not_transcribed",
+   "reason": "12月だよりはInstagram画像投稿。画像本文を目視できる取得経路がなく未転記",
+   "events": []
+  }
+ ]
+}
