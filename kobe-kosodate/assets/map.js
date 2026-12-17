@@ -1,7 +1,7 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.18-26";
+var SITE_VERSION="2026.12.18-27";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -1405,7 +1405,7 @@ function purposeCounts(){
 
 render();
 if(birthIn.value&&!qs.get("age"))applyBirth();
-if(state.facility){var _df=FAC.filter(function(f){return f.id===state.facility})[0];if(_df)setTimeout(function(){openFacility(_df)},600)}
+if(state.facility){var _df=FAC.filter(function(f){return f.id===state.facility||(f.en&&f.en.id===state.facility)})[0];if(_df)setTimeout(function(){openFacility(_df);if(qs.get("adm")==="1")setTimeout(function(){var d=document.querySelector(".iwmore");if(d)d.open=true;var s=document.querySelector(".admsec");if(s)s.scrollIntoView({block:"start"})},700)},600)}
 setInterval(function(){var n=new Date();
  if(iso(n)!==iso(BASE)&&!/[?&]today=/.test(location.search)){location.reload();return}
  NOW=n;render()},300000);

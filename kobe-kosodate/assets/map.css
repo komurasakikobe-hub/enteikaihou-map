@@ -600,3 +600,21 @@ html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
 .admcell small{font-size:11px;color:var(--faint)}
 .admcell b{font-size:16px;font-variant-numeric:tabular-nums}
 .reportnote{display:block;font-size:13px;color:var(--sub);margin-top:6px;line-height:1.6}
+
+
+/* v27 地域別申込状況タブ（本人指示2026-12-18「タブを新しくつくって、地域別申込状況的な感じでもっと一括でもみれるように」） */
+#purpose a{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;min-height:44px;
+ padding:0 10px 0 12px;border-left:1px solid var(--hair);text-decoration:none}
+#purpose a .plabel{font-size:14.5px;font-weight:600;color:var(--ink)}
+#purpose a .pcount{font-size:11.5px;color:var(--blue)}
+#purpose a:hover .plabel{color:var(--blue-deep)}
+@media(max-width:640px){
+ #purpose a{padding:0 6px 0 8px;gap:3px}
+ #purpose a .plabel{font-size:13.5px}
+ #purpose .pcount{display:none}
+ #purpose button{padding-right:5px;gap:0}
+ #purpose button+button{padding-left:5px}
+ #purpose .plabel{font-size:13px;letter-spacing:-.02em}
+ #topbar2{padding-right:76px}
+ #whenchips{padding-left:10px;column-gap:14px}
+}

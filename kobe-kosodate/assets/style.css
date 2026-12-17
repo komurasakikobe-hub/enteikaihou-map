@@ -162,3 +162,45 @@ footer.site strong{color:var(--ink)}
 .navi-mark.ok{color:#1b7a43}
 .navi-mark.maybe{color:var(--amber)}
 .navi-mark.no{color:var(--faint)}
+
+
+/* v27 地域別申込状況 一括表。園名列は横スクロールでも固定。札・影は使わない */
+.adm-main{max-width:1080px}
+.adm-years{margin-top:22px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.adm-controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;margin:18px 0 0}
+.adm-controls label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--sub)}
+.adm-controls select,.adm-controls input[type=search]{font-size:16px;min-height:44px;padding:6px 10px;color:var(--ink);
+ border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit}
+.adm-controls .adm-check{flex-direction:row;align-items:center;font-size:14px;font-weight:400;letter-spacing:0;color:var(--ink);min-height:44px}
+.adm-check input{width:20px;height:20px;accent-color:var(--blue-deep)}
+.adm-count{font-size:14px;color:var(--sub);margin:14px 0 0;font-variant-numeric:tabular-nums}
+.adm-ward{margin:34px 0 4px}
+.adm-distlinks{font-size:13.5px;margin:0 0 6px}
+.adm-wrap{overflow-x:auto;margin:8px 0 0;border-top:1px solid var(--line)}
+table.adm-table{border-collapse:collapse;min-width:900px;width:100%;font-variant-numeric:tabular-nums}
+table.adm-table th,table.adm-table td{padding:9px 12px 9px 0;border-bottom:1px solid var(--hair);
+ font-size:14px;text-align:left;vertical-align:top}
+table.adm-table thead th{position:sticky;top:0;background:#fff;font-size:12.5px;color:var(--sub);z-index:2}
+table.adm-table .num{text-align:right;white-space:nowrap}
+table.adm-table td.tot{font-size:16px}
+table.adm-table td.dim{color:var(--faint)}
+table.adm-table td.st{font-size:12.5px;color:var(--sub);min-width:130px}
+table.adm-table th.enname{position:sticky;left:0;background:#fff;z-index:1;width:190px;min-width:190px;max-width:190px;word-break:break-all;
+ padding-right:14px;font-weight:600}
+table.adm-table thead th.enname{z-index:3}
+table.adm-table th.enname a{color:var(--ink);text-decoration:none}
+table.adm-table th.enname a:hover{color:var(--blue-deep);text-decoration:underline}
+table.adm-table th.enname small{display:block;font-weight:400;font-size:12px;color:var(--sub);margin-top:2px}
+@media(max-width:640px){
+ table.adm-table th.enname{width:142px;min-width:142px;max-width:142px}
+ .adm-controls label{flex:1 1 44%}
+ .adm-controls select,.adm-controls input[type=search]{width:100%;min-width:0}
+}
+
+.adm-sum{font-size:13.5px;color:var(--sub);margin:2px 0 0;font-variant-numeric:tabular-nums}
+table.adm-table td.hl{font-weight:700;color:var(--blue-deep)}
+table.adm-table td.dist{white-space:nowrap}
+table.adm-table td.dist{min-width:72px}
+table.adm-table th.enname{overflow:hidden}
+table.adm-table th.enname a{display:block;overflow-wrap:anywhere}
+table.adm-table th.enname small{overflow-wrap:anywhere}
