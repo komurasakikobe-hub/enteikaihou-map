@@ -1,4 +1,4 @@
-// 神戸市子育て地域サイト 地図中心トップ（v8 見にくさ改修 2026-12-17）
+// 神戸市子育て地域サイト 地図中心トップ（v11 地図移動で施設ピン表示 2026-12-17）
 (function(){
 "use strict";
 var WD=["日","月","火","水","木","金","土"];
@@ -305,7 +305,50 @@ function openFacility(f){
  MAP.panTo({lat:f.dlat,lng:f.dlng});if(MAP.getZoom()<15)MAP.setZoom(15);
  IW.setContent(detailHtml(f));IW.open({map:MAP,anchor:MK[f.id]});
  setTimeout(function(){bindFav(document)},50)}
-function refreshMarkers(vis){FAC.forEach(function(f){var m=MK[f.id];if(m)m.setVisible(!vis||!!vis[f.id])})}
+// ピン表示：一覧の施設に加え、地図の表示範囲内にある施設も出す。
+// 一覧は「今日の行事」等で絞られるため、一覧だけをピンにすると
+// 地図を隣の区へ動かしても施設が何も出てこない（2026-12-17 本人報告）。
+// 範囲内の施設は灰色ピン（今日の行事がある施設は赤）で出し、
+// タップで詳細を開ける。市・区・種類・検索・お気に入り・半径の
+// 絞り込みは範囲内ピンにも効かせる。予約不要・室内は行事単位の
+// 条件で施設単位では判定できないため、その条件中は一覧の施設だけ出す。
+var currentVis={};
+function pinEligible(f){
+ if(state.freeOnly||state.indoorOnly)return false;
+ if(state.city&&f.city!==state.city)return false;
+ if(state.ward&&f.ward!==state.ward)return false;
+ if(state.favOnly&&!favs[f.id])return false;
+ if(state.radius&&home&&(!f.lat||distM(home,f)>+state.radius))return false;
+ var ks=Object.keys(state.kinds).filter(function(k){return state.kinds[k]});
+ if(ks.length&&!ks.some(function(k){return f.kinds[k]}))return false;
+ if(state.q){var nq=normQ(state.q);
+  var facMatch=normQ(f.name+f.address+f.ward+f.city+(f.hyogo?f.hyogo.category:"")).indexOf(nq)>=0;
+  if(!facMatch&&!f.events.some(function(e){return normQ(e.title+" "+(e.note||"")+" "+(e.booking||"")+" "+e.kind).indexOf(nq)>=0}))return false}
+ if(state.age){
+  if(f.hyogo)return false; // 公式一覧に年齢情報がないため一覧と同様に出さない
+  var ok=!!f.jidokan||(f.daretsu&&dareAgeMatch(f,state.age))||
+   f.events.some(function(e){return ageMatch(e,state.age)!==false});
+  if(!ok)return false}
+ return true}
+function refreshMarkers(vis){
+ if(vis)currentVis=vis;
+ if(!MAP)return;
+ var bounds=MAP.getBounds&&MAP.getBounds();
+ var extra={};
+ if(bounds){
+  var center=MAP.getCenter&&MAP.getCenter();
+  var cand=FAC.filter(function(f){return f.lat&&!currentVis[f.id]&&pinEligible(f)&&
+   bounds.contains({lat:f.lat,lng:f.lng})});
+  // 広域表示でピンが密集しすぎないよう、中心に近い順に上限を設ける。
+  // 拡大すれば範囲内の全施設が出る。
+  if(cand.length>400&&center){
+   var c={lat:center.lat(),lng:center.lng()};
+   cand.sort(function(a,b){return distM(c,a)-distM(c,b)});
+   cand=cand.slice(0,400)}
+  cand.forEach(function(f){extra[f.id]=1})}
+ FAC.forEach(function(f){var m=MK[f.id];if(!m)return;
+  m.setVisible(!!currentVis[f.id]||!!extra[f.id]);
+  if(m.setZIndex)m.setZIndex(currentVis[f.id]?5:2)})}
 function footHtml(){
  var wards=["東灘区","灘区","中央区","兵庫区","北区","長田区","須磨区","垂水区","西区"];
  return "<div class='foot' id='wards'><b>参加・申込みの前に、電話で確認をしてください。</b>天候・感染症などで当日中止になることがあります。"+
@@ -333,6 +376,7 @@ function render(){
   (evN?("予約不要"+freeN+"件"):"")+
   (home?("　「"+(home.name||"自宅")+"」から"+(state.sort==="dist"?"近い順":"時間順")+"（徒歩は直線の目安）"):"")+
   ((state.city==="尼崎市"||state.city==="明石市")?"　"+state.city+"は施設一覧（行事日程なし）":"　日程は東灘区のみ")+(hasRegular?"・定例は各日要確認":"")+
+  "　地図を動かすと、その範囲の施設もピンで出ます"+
   (state.age?"　対象年齢の記載なしは「要確認」で表示":"");
  var banner=document.getElementById("banner");
  banner.style.color=(eveningDefault&&state.when==="tomorrow")?"#515154":"";
@@ -570,6 +614,9 @@ window.initMap=function(){mapFailed=false;
  MAP.addListener("click",function(ev){
   if(pickMode){document.getElementById("pick").textContent="地図をタップして登録";
    setHome(ev.latLng.lat(),ev.latLng.lng(),document.getElementById("homename").value.trim()||"自宅")}});
+ // 地図を移動・拡大縮小したら、その範囲の施設ピンを出し直す
+ MAP.addListener("idle",function(){refreshMarkers()});
+ MAP.addListener("dragend",function(){refreshMarkers()});
  drawHome();render();if(!home)fitVisible()};
 setTimeout(function(){if(!MAP){mapFailed=true;render()}},8000);
 render();
