@@ -395,3 +395,9 @@ body.largefont .badge{font-size:15px}
 
 #purpose button{min-width:0;overflow:hidden}
 @media(max-width:640px){#purpose .pcount{font-size:11px}}
+
+/* v19: 区別内訳をスマホの最小シートでも見せる */
+@media(max-width:899px){
+ #sheet{height:172px}
+ #sheethead .sub{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+}

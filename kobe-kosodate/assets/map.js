@@ -1,7 +1,7 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.17-18";
+var SITE_VERSION="2026.12.17-19";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -517,14 +517,26 @@ function refreshMarkers(vis,eventVis,liveVis,rowOrder){
  var notice=document.getElementById("mapnotice");
  if(notice&&bounds){var liveIds=Object.keys(currentLiveVis);
   var inLive=FAC.some(function(f){return f.lat&&currentLiveVis[f.id]&&bounds.contains({lat:f.lat,lng:f.lng})});
-  if(liveIds.length&&!inLive){document.getElementById("mapnoticetxt").textContent=
-   "この地図の範囲に、表示中の行事はありません。行事日程は東灘区中心の収録で、他区は確認できた分だけ載せています（行事が無いわけではありません）。";
+  // 中心から一番近い行事が遠いときも案内する（端に1件だけ見える画面で「何もない」と誤解しないため）
+  var ctr=MAP?MAP.getCenter():null,nearM=Infinity;
+  if(ctr)FAC.forEach(function(f){if(f.lat&&currentLiveVis[f.id])
+   nearM=Math.min(nearM,distM({lat:ctr.lat(),lng:ctr.lng()},f))});
+  if(liveIds.length&&zoom>=12&&(!inLive||nearM>2500)){document.getElementById("mapnoticetxt").textContent=
+   "この範囲に、表示中の行事は載っていません。確認できた行事だけを載せているため、載っていない行事もあります。";
    notice.hidden=false}else notice.hidden=true}}
+// 区別内訳（v19）: どの区の行事が何件載っているか、載っていない区は未収録と分かる形で出す
+function wardBreakdown(rs){
+ var wards=["東灘区","灘区","中央区","兵庫区","北区","長田区","須磨区","垂水区","西区"],c={},n=0;
+ rs.forEach(function(r){if(r.e&&r.f.ward){c[r.f.ward]=(c[r.f.ward]||0)+1;n++}});
+ if(!n)return "";
+ var parts=wards.filter(function(w){return c[w]}).map(function(w){return w.replace("区","")+c[w]});
+ var zero=wards.filter(function(w){return !c[w]});
+ return "　"+parts.join("・")+(zero.length?"／"+zero.map(function(w){return w.replace("区","")}).join("・")+"未収録":"")}
 function footHtml(){
  var wards=["東灘区","灘区","中央区","兵庫区","北区","長田区","須磨区","垂水区","西区"];
  return "<div class='foot' id='wards'><b>参加・申込みの前に、電話で確認をしてください。</b>天候・感染症などで当日中止になることがあります。"+
  "「定例」の曜日開催は各日の実施が未確認で、"+REGULAR_UNTIL+"まで表示します。誰でも通園の空き状況は載せていません。<br>"+
- "行事日程は東灘区の園庭開放32園と児童館2館が中心です。2026-12-17に神戸市全9区を確認し、一次情報で確認できた灘・兵庫・須磨・西の一部（原田児童館・兵庫児童館・須磨区公立5保育所・太山寺児童館など）を追加しました。他の区・施設は未収録で、行事が無いわけではありません。神戸市の園587施設・誰でも通園138施設・児童館121館は全9区を地図・一覧で探せます。<br>"+
+ "行事日程は東灘区の園庭開放32園と児童館2館が中心です。2026-12-17に神戸市全9区を確認し、一次情報で確認できた灘・中央・兵庫・北・須磨・西の一部（原田児童館・なぎさ児童館・あづま幼稚園・兵庫児童館・須磨区公立5保育所・太山寺児童館など）を追加しました。長田区・垂水区の行事日程はまだ未収録です。他の区・施設は未収録で、行事が無いわけではありません。神戸市の園587施設・誰でも通園138施設・児童館121館は全9区を地図・一覧で探せます。<br>"+
  "兵庫の市を跨いで探す：<a href='index.html?city="+encodeURIComponent("神戸市")+"'>神戸市</a>　<a href='index.html?city="+encodeURIComponent("尼崎市")+"'>尼崎市199施設</a>　<a href='index.html?city="+encodeURIComponent("明石市")+"'>明石市208施設</a>　<a href='cities.html'>西宮市・姫路市ほかの準備状況</a><br>"+
  "尼崎市・明石市は施設一覧です（行事日程・空き状況は載せていません）。出典：尼崎市「子育て施設一覧」（CC0）／明石市「子育て施設一覧」（明石市オープンデータ利用規約、CC BY 4.0互換。座標は住所から国土地理院住所検索で付与し、町名・丁目レベル概略14件・街区レベル概略38件・住所未掲載でピンなし3件）。<br>"+
  "区から探す："+wards.map(function(w){return"<a href='index.html?ward="+encodeURIComponent(w)+"'>"+w+"</a>"}).join("　")+"<br>"+
@@ -546,7 +558,7 @@ function render(){
  document.getElementById("sheetsub").textContent=
   (ended?("本日終了"+ended+"件　"):"")+(evN?("予約不要"+freeN+"件"):"")+
   (home?("　「"+(home.name||"自宅")+"」から"+(state.sort==="dist"?"近い順":"時間順")+"（徒歩は直線の目安）"):"")+
-  ((state.city==="尼崎市"||state.city==="明石市")?"　"+state.city+"は施設一覧（行事日程なし）":"　掲載：東灘中心＋確認できた他区分（12/17更新）")+(hasRegular?"・定例は各日要確認":"")+
+  ((state.city==="尼崎市"||state.city==="明石市")?"　"+state.city+"は施設一覧（行事日程なし）":"　掲載は確認できた分だけ（12/17更新）"+wardBreakdown(rs))+(hasRegular?"・定例は各日要確認":"")+
   (state.age?"　対象年齢の記載なしは「要確認」で表示":"");
  var banner=document.getElementById("banner");
  banner.style.color=(eveningDefault&&state.when==="tomorrow")?"#515154":"";

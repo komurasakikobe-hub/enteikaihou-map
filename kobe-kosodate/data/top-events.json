@@ -1,1 +1,1946 @@
-{"meta": {"entei": {"ward": "東灘区", "facilities": 32, "data_asof": "2026年12月分〜2027年1月分の確認済み日程（定例情報は神戸市公式2026-05-11版）", "checked": "2026-12-13", "source_file": "園庭開放データ_2027-01準備.json（東灘32園）"}, "jidokan_events": "東灘区 北青木児童館・本庄児童館 2026年12月号だより転記17件", "booking_status": "booking原文から機械判定（free/required/unknown）。定員のみ・要再確認はunknownとし推測しない。deadline_days_beforeは原文に明記がある分のみ。", "coverage": "行事日程は東灘区（園庭開放32園・児童館2館）が中心。2026-12-17に神戸市全9区を確認し、一次情報で確認できた灘・兵庫・須磨・西の一部を追加。他区・他施設は未収録で、行事が無いわけではない。"}, "facilities": [{"id": 1, "ward": "東灘区", "name": "魚崎幼稚園", "address": "神戸市東灘区魚崎中町4-10-39", "phone": "078-411-9647", "lat": 34.714931, "lng": 135.269669, "checked": "2026-12-13", "events": [{"title": "みんなの幼稚園（火・水）", "kind": "親子活動", "time": "9:30–10:30（受付9:15）", "dates": ["2026-12-09", "2026-12-15", "2026-12-16"], "days": [], "booking": "予約不要", "note": "火・水 9:30–10:30（受付9:15）。水曜のみ続けて10:30–11:00に園庭開放。火曜の後半は満3歳児「みかん組」（要予約）。12月は9・15・16日のみ（12月チラシ掲載分）。", "source": "https://pc.tamemap.net/2810101/event/164347?locale=ja", "ages": [], "booking_status": "free"}, {"title": "水曜の園庭開放", "kind": "園庭開放", "time": "10:30–11:00", "dates": ["2026-12-09", "2026-12-16"], "days": [], "booking": "予約不要", "note": "「みんなの幼稚園」（火・水 9:30–10:30）の後、水曜日のみ園庭開放。金曜は「うおちゃんクラブ」の後にも園庭開放あり。", "source": "https://www.kobe-c.ed.jp/_view/uoz-kd/attach/get/582/497/16/0", "ages": [], "booking_status": "free"}, {"title": "うおちゃんクラブ（金曜）", "kind": "親子活動", "time": "9:30–10:30", "dates": ["2026-12-04", "2026-12-18"], "days": [], "booking": "予約不要", "note": "みんなの幼稚園とは別の金曜活動。公式案内では終了後10:30–11:00に園庭開放あり。12月は4日「ツリーを作ろう」・18日「クリスマスリースを作ろう」。", "source": "https://pc.tamemap.net/2810101/event/164348?locale=ja", "ages": [], "booking_status": "free"}, {"title": "幼児のひろば", "kind": "園庭開放", "time": "14:00–16:00", "dates": [], "days": [], "booking": "園に確認", "note": "PTAの協力による園庭開放。概ね3歳〜小学2年生が対象で、保護者が必ず付き添う。天候や暑さで中止することがある。12月の日程は園HPに未掲載（12/1確認）。", "source": "https://www.kobe-c.ed.jp/_view/uoz-kd/home/index/youjino", "ages": ["3歳〜就学前", "小学生"], "booking_status": "unknown"}]}, {"id": 2, "ward": "東灘区", "name": "魚崎COCORO", "address": "神戸市東灘区魚崎西町2-4-1", "phone": "078-858-5561", "lat": 34.710163, "lng": 135.268387, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:30", "dates": ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-14", "2026-12-15", "2026-12-17", "2026-12-18", "2026-12-21", "2026-12-23"], "days": [], "booking": "2日前までに電話予約", "note": "12月カレンダーでは10:00〜11:30。2日前までに電話予約（公式ブログ12月分）。電話受付は平日10–15時。雨天中止。", "source": "https://pc.tamemap.net/2810101/event/161903?locale=ja", "ages": [], "booking_status": "required", "deadline_days_before": 2}]}, {"id": 3, "ward": "東灘区", "name": "甲南同胞幼稚園", "address": "神戸市東灘区田中町3-9-14", "phone": "078-411-8920", "lat": 34.723324, "lng": 135.273712, "checked": "2026-12-13", "events": [{"title": "どうぼっこひろば", "kind": "園庭開放", "time": "10:00–11:00", "dates": ["2026-12-09", "2027-01-20", "2027-02-17", "2027-03-10"], "days": [], "booking": "予約不要・無料", "note": "10〜12月は添付チラシ、1〜3月はためまっぷの開催日欄で確認。", "source": "https://pc.tamemap.net/2810101/event/160742?locale=ja", "ages": [], "booking_status": "free"}, {"title": "こひつじくらぶ", "kind": "親子活動", "time": "10:00–11:00", "dates": ["2026-12-01", "2026-12-15", "2027-01-19"], "days": [], "booking": "申込制・会費あり", "note": "生後3か月〜未就園児。10〜3月の会費1,500円。園庭開放とは別の親子教室。12/1はクリスマス祝会。", "source": "https://pc.tamemap.net/2810101/event/160741?locale=ja", "ages": ["0〜2歳", "3歳〜就学前"], "booking_status": "required"}]}, {"id": 4, "ward": "東灘区", "name": "神戸夢 遊喜分園", "address": "神戸市東灘区住吉宮町1-8-8", "phone": "078-858-9610", "lat": 34.71265, "lng": 135.263336, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:00", "dates": ["2026-12-03", "2026-12-08", "2026-12-10", "2026-12-15", "2026-12-17", "2026-12-24"], "days": [], "booking": "電話申込・5組", "note": "受付9:50。雨天中止。12月は火・木曜（1・22日は開催なし・ためまっぷ掲載分）。", "source": "https://pc.tamemap.net/2810101/event/164212?locale=ja", "ages": [], "booking_status": "required"}, {"title": "親子サロン", "kind": "親子活動", "time": "10:00–11:00", "dates": [], "days": [], "booking": "要予約", "note": "受付9:50。月次チラシを優先。晴天時は最後に園庭遊び10〜15分。12月分は未公表（12/1確認）。", "source": "https://pc.tamemap.net/2810101/event/162023?locale=ja", "ages": [], "booking_status": "required"}]}, {"id": 5, "ward": "東灘区", "name": "神戸住吉保育園", "address": "神戸市東灘区住吉宮町6-1-23", "phone": "078-858-6080", "lat": 34.715382, "lng": 135.261108, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–10:45", "dates": ["2026-12-03", "2026-12-10"], "days": [], "booking": "電話申込・先着10組", "note": "電話で申込。受付終了後は空き状況を電話で確認。12月は3日クリスマスカード作り・10日自由遊び（身体測定・誕生日フォト・ママカフェ）。17・24日は開催なし。", "source": "https://pc.tamemap.net/2810101/event/163807?locale=ja", "ages": [], "booking_status": "required"}]}, {"id": 6, "ward": "東灘区", "name": "住吉学園幼稚園", "address": "神戸市東灘区住吉本町3-3-4", "phone": "078-851-0246", "lat": 34.724495, "lng": 135.261185, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "9:00–11:15", "dates": ["2026-12-04", "2026-12-11", "2026-12-18"], "days": [], "booking": "予約不要", "note": "公式トップページの12月の日程。水筒・帽子・タオル持参。", "source": "https://www.sumiyoshi-gakuen-kg.ed.jp/", "ages": [], "booking_status": "free"}]}, {"id": 7, "ward": "東灘区", "name": "甲南幼稚園", "address": "神戸市東灘区住吉本町1-12-1", "phone": "078-841-1201", "lat": 34.721832, "lng": 135.26445, "checked": "2026-12-13", "events": [{"title": "おひさま", "kind": "園庭開放", "time": "9:30–11:30", "dates": ["2026-12-03", "2026-12-10", "2026-12-17", "2027-01-14", "2027-01-21", "2027-01-28", "2027-02-04", "2027-02-25", "2027-03-11"], "days": [], "booking": "通常予約不要／12/3は申込制", "note": "0〜3歳親子。雨天は10:00〜11:30室内。12/3は和室体験（申込み制）。", "source": "https://www.konan-es.ed.jp/kindergarten/admission/openschool.php", "ages": ["0〜2歳", "3歳〜就学前"], "booking_status": "free"}]}, {"id": 8, "ward": "東灘区", "name": "ABCみかげ保育園", "address": "神戸市東灘区御影本町6-1-15", "phone": "078-856-5158", "lat": 34.711479, "lng": 135.25499, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:00", "dates": ["2026-12-16", "2026-12-24"], "days": [], "booking": "前日までに電話申込", "note": "電話は平日10〜15時。雨天中止。12月は16・24日（12/13確認）。2027年1月分は未公表（12/13確認）。", "source": "https://pc.tamemap.net/2810101/event/162617?locale=ja", "ages": [], "booking_status": "required", "deadline_days_before": 1}]}, {"id": 9, "ward": "東灘区", "name": "星の園幼稚園", "address": "神戸市東灘区住吉宮町2-18-23", "phone": "078-811-5559", "lat": 34.715893, "lng": 135.264008, "checked": "2026-12-13", "events": [{"title": "ほしの子サロン・園庭開放", "kind": "園庭開放", "time": "10:00–11:00", "dates": ["2026-12-03", "2026-12-10", "2026-12-17", "2027-01-07", "2027-01-14", "2027-01-20", "2027-01-21", "2027-01-28"], "days": [], "booking": "前月1日13:00〜申込", "note": "0・1・2歳コースは毎週木曜（第1・第3木曜が園庭開放、第2・第4木曜がサロン）。1家族月1回。初回は電話、2回目以降は園案内のQR。申込は開催月の前月1日13:00から。12/24は開催なし。 2027年1月は7・14・20・21・28日（3学期予定として公表、12/13確認。各日の園庭開放／サロンの種別内訳は未確認）。", "source": "https://pc.tamemap.net/2810101/event/82036?locale=ja", "ages": ["0〜2歳"], "booking_status": "required", "deadline_note": "前月申込"}]}, {"id": 10, "ward": "東灘区", "name": "魚崎保育所", "address": "神戸市東灘区魚崎南町2-11-11", "phone": "078-411-4354", "lat": 34.712105, "lng": 135.276733, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:30", "dates": [], "days": [1, 2, 3, 4, 5], "booking": "予約不要（公立園案内）", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "free"}]}, {"id": 11, "ward": "東灘区", "name": "甲南すこやかこども園", "address": "神戸市東灘区魚崎北町2-10-10", "phone": "078-453-4152", "lat": 34.71822, "lng": 135.274353, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:30–11:30", "dates": [], "days": [1, 5], "booking": "要否の記載なし・園に確認", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "unknown"}]}, {"id": 12, "ward": "東灘区", "name": "瀬戸保育所", "address": "神戸市東灘区魚崎南町6-5-26", "phone": "078-453-2663", "lat": 34.715076, "lng": 135.278595, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:15", "dates": [], "days": [2, 3, 4, 5], "booking": "予約不要（公立園案内）", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "free"}]}, {"id": 13, "ward": "東灘区", "name": "同朋わくわく園", "address": "神戸市東灘区魚崎南町7-2-18", "phone": "078-452-0707", "lat": 34.71349, "lng": 135.275116, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:00", "dates": [], "days": [1], "booking": "要否の記載なし・園に確認", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "unknown"}]}, {"id": 14, "ward": "東灘区", "name": "田中保育所", "address": "神戸市東灘区田中町4-11-22", "phone": "078-452-3181", "lat": 34.722851, "lng": 135.270096, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:30", "dates": [], "days": [1, 2, 3, 4, 5], "booking": "予約不要（公立園案内）", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "free"}]}, {"id": 15, "ward": "東灘区", "name": "あおい宙東灘保育園", "address": "神戸市東灘区田中町3-2-3", "phone": "078-451-1112", "lat": 34.722424, "lng": 135.273254, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:00", "dates": [], "days": [3], "booking": "要否の記載なし・園に確認", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "unknown"}]}, {"id": 16, "ward": "東灘区", "name": "住吉公園保育所", "address": "神戸市東灘区住吉宮町3-4-23", "phone": "078-851-3738", "lat": 34.716366, "lng": 135.261383, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:30", "dates": [], "days": [2, 3, 4], "booking": "予約不要（公立園案内）", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "free"}]}, {"id": 17, "ward": "東灘区", "name": "住吉むつみ保育園", "address": "神戸市東灘区住吉宮町7-2-35", "phone": "078-843-6230", "lat": 34.718441, "lng": 135.259552, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "9:45–11:15", "dates": [], "days": [1], "booking": "予約不要・直接来園（公式案内）", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。公式子育て支援ページでも直接来園を案内。毎回約10組。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "free"}]}, {"id": 18, "ward": "東灘区", "name": "親和保育園", "address": "神戸市東灘区住吉本町3-8-17", "phone": "078-846-4701", "lat": 34.724724, "lng": 135.258621, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:30", "dates": [], "days": [1, 3, 5], "booking": "要否の記載なし・園に確認", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。第2・4水曜はホール開放もあり。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "unknown"}]}, {"id": 19, "ward": "東灘区", "name": "石屋川COCORO保育園", "address": "神戸市東灘区御影石町3-7-24", "phone": "078-855-2150", "lat": 34.713997, "lng": 135.249908, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:30", "dates": [], "days": [1, 2, 3, 4, 5], "booking": "要否の記載なし・園に確認", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "unknown"}]}, {"id": 20, "ward": "東灘区", "name": "中野保育所", "address": "神戸市東灘区本山南町1-3-3", "phone": "078-453-2664", "lat": 34.724018, "lng": 135.288254, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:30–11:30", "dates": [], "days": [2, 3, 4], "booking": "予約不要（公立園案内）", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "free"}]}, {"id": 21, "ward": "東灘区", "name": "モーツァルトこども園", "address": "神戸市東灘区本山南町8-3-3", "phone": "078-431-3111", "lat": 34.723019, "lng": 135.281158, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:00／15:00–16:00", "dates": [], "days": [1, 2, 3, 4, 5], "booking": "電話予約（当日可）", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "required"}]}, {"id": 22, "ward": "東灘区", "name": "あおい宙", "address": "神戸市東灘区本山南町7-5-21", "phone": "078-441-2444", "lat": 34.725388, "lng": 135.285278, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:30", "dates": ["2026-12-02", "2026-12-09", "2026-12-16"], "days": [], "booking": "予約の記載なし", "note": "雨天・熱中症警戒アラート等で中止。12月は水曜2・9・16日（23・30日は冬休みのためなし）。", "source": "https://www.aoisora-ufo.com/file/kosodate/kosodate_202612.pdf", "ages": [], "booking_status": "required"}, {"title": "あおいそらひろば", "kind": "園庭開放", "time": "10:00–11:30", "dates": ["2026-12-07", "2026-12-14"], "days": [], "booking": "予約の記載なし", "note": "1階保育室と園庭を開放。12月は7・14日（21・28日はなし）。", "source": "https://www.aoisora-ufo.com/file/kosodate/kosodate_202612.pdf", "ages": [], "booking_status": "required"}]}, {"id": 23, "ward": "東灘区", "name": "おかもと虹こども園", "address": "神戸市東灘区岡本3-2-6", "phone": "078-412-2262", "lat": 34.725258, "lng": 135.272339, "checked": "2026-12-13", "events": [{"title": "園庭遊び", "kind": "園庭開放", "time": "10:00〜（市一覧は11:00まで）", "dates": [], "days": [], "booking": "電話予約・8組", "note": "12月の平日は親子で遊ぼう・ECC英語あそび・劇鑑賞・身体測定などの室内プログラム（3・8・15・17日）で、園庭遊びの日は12月のおたよりにない。雨天中止。", "source": "https://pc.tamemap.net/2810101/event/164012?locale=ja", "ages": [], "booking_status": "required"}, {"title": "土曜園庭開放・活動", "kind": "親子活動", "time": "14:00〜（市一覧は15:00まで）", "dates": ["2026-12-05", "2026-12-19"], "days": [], "booking": "電話予約・8組", "note": "5日フェルトバック作り・19日おうちフォトフレーム作り。小さなお子様は保護者同伴。12・26日の内容はだよりに記載なし。", "source": "https://pc.tamemap.net/2810101/event/164012?locale=ja", "ages": [], "booking_status": "required"}]}, {"id": 24, "ward": "東灘区", "name": "東灘本庄保育所", "address": "神戸市東灘区青木4-1-32", "phone": "078-431-3539", "lat": 34.720261, "lng": 135.288895, "checked": "2026-12-13", "events": [{"title": "いっしょにあそぼう", "kind": "園庭開放", "time": "10:30–11:30", "dates": [], "days": [], "booking": "来園前に電話（当日朝可）", "note": "雨天中止。こうめちゃんひろばは別途申込。定例の火水木をすべて開催とは扱わない。12月分は未公表（12/1確認）。", "source": "https://pc.tamemap.net/2810101/event/163057?locale=ja", "ages": [], "booking_status": "unknown"}]}, {"id": 25, "ward": "東灘区", "name": "御影保育所", "address": "神戸市東灘区御影中町4-1-8", "phone": "078-811-3780", "lat": 34.717411, "lng": 135.254791, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:30", "dates": [], "days": [1, 2, 3, 4, 5], "booking": "予約不要（公立園案内）", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "free"}]}, {"id": 26, "ward": "東灘区", "name": "浜御影保育所", "address": "神戸市東灘区御影本町6-5-7", "phone": "078-821-9571", "lat": 34.712471, "lng": 135.255295, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:30–11:30", "dates": [], "days": [2, 4], "booking": "予約不要（公立園案内）", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "free"}]}, {"id": 27, "ward": "東灘区", "name": "ベネッセ本山保育園", "address": "神戸市東灘区甲南町1-1-35", "phone": "078-412-7170", "lat": 34.722469, "lng": 135.27803, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:00", "dates": ["2026-12-01", "2026-12-10", "2026-12-17", "2026-12-25", "2027-01-07", "2027-01-14", "2027-01-21", "2027-02-04", "2027-02-12", "2027-02-18", "2027-03-02", "2027-03-09", "2027-03-16", "2027-03-23"], "days": [], "booking": "前日17時までに電話予約・各3組", "note": "雨天中止。電話受付平日9〜17時。2026年度年間予定を優先。", "source": "https://hoiku.benesse-style-care.co.jp/uploads/bcb0132eabe70c6b1fc78c1cca80281b.pdf", "ages": [], "booking_status": "required", "deadline_days_before": 1}]}, {"id": 28, "ward": "東灘区", "name": "御影COCORO保育園", "address": "神戸市東灘区御影石町1-2-18", "phone": "078-822-1234", "lat": 34.709255, "lng": 135.251968, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:00", "dates": [], "days": [4], "booking": "要否の記載なし・園に確認", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "unknown"}]}, {"id": 29, "ward": "東灘区", "name": "ブルーノの森保育園", "address": "神戸市東灘区北青木2-9-24", "phone": "078-411-8048", "lat": 34.720749, "lng": 135.282379, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:00", "dates": [], "days": [4], "booking": "要否の記載なし・園に確認", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "unknown"}]}, {"id": 30, "ward": "東灘区", "name": "岡本ハーベストこども園", "address": "神戸市東灘区岡本1-11-5", "phone": "078-413-0415", "lat": 34.728279, "lng": 135.275528, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:30", "dates": [], "days": [4], "booking": "要予約", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "required"}]}, {"id": 31, "ward": "東灘区", "name": "ザ・ブルーノ", "address": "神戸市東灘区本山南町4-3-4", "phone": "078-452-2220", "lat": 34.720177, "lng": 135.28009, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00–11:00", "dates": [], "days": [3, 4], "booking": "要否の記載なし・園に確認", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "unknown"}]}, {"id": 32, "ward": "東灘区", "name": "きたおおぎこども園", "address": "神戸市東灘区北青木1-1-2", "phone": "078-411-5421", "lat": 34.721512, "lng": 135.286865, "checked": "2026-12-13", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:30–11:30", "dates": [], "days": [3], "booking": "要否の記載なし・園に確認", "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。", "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf", "ages": [], "booking_status": "unknown"}]}, {"id": "jidokan-003", "ward": "東灘区", "name": "北青木児童館", "address": "神戸市東灘区北青木4丁目6-31", "phone": "078-452-9278", "lat": 34.717464, "lng": 135.27898, "checked": "2026-12-17", "events": [{"title": "なかよしひろば", "kind": "児童館", "time": "9:30～12:00", "dates": [], "days": [2, 4, 5], "undated": false, "valid_until": "2026-12-31", "booking": "プログラム実施日は先着20組の予約制", "note": "児童館だより原文：毎週火・木・金曜 9:30～12:00（火・金10:30～11:00は親子あそびプログラム）。対象原文：乳幼児（0～就学前）の親子。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。", "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf", "ages": ["0〜2歳", "3歳〜就学前"], "booking_status": "required"}, {"title": "にこにこひろば", "kind": "児童館", "time": "9:30～12:00", "dates": [], "days": [3], "undated": false, "valid_until": "2026-12-31", "booking": "記載なし", "note": "児童館だより原文：毎週水曜 9:30～12:00。対象原文：一人歩きのできるようになったお子さま（年齢の明記なし）。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。", "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf", "ages": [], "booking_status": "unknown"}, {"title": "フリータイム", "kind": "児童館", "time": "9:30～12:00", "dates": [], "days": [1], "undated": false, "valid_until": "2026-12-31", "booking": "記載なし", "note": "児童館だより原文：毎週月曜 9:30～12:00。対象原文：どなたでも（乳幼児の親子が参加）。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。", "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf", "ages": [], "booking_status": "unknown"}, {"title": "親子館クリスマス ～クリスマス遊び～", "kind": "児童館", "time": "10:30", "dates": ["2026-12-22"], "days": [], "undated": false, "valid_until": "2026-12-31", "booking": "要予約（電話予約不可、児童館で直接申込。12/8～先着25組）", "note": "児童館だより原文：2026-12-22 10:30～。対象原文：記載なし（親子館行事）。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。", "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf", "ages": [], "booking_status": "required"}, {"title": "赤ちゃんタイム クリスマス工作", "kind": "児童館", "time": "10:30", "dates": ["2026-12-03", "2026-12-10"], "days": [], "undated": false, "valid_until": "2026-12-31", "booking": "当日参加可と記載（対応行事は要再確認）", "note": "児童館だより原文：2026-12-03 10:30～ / 2026-12-10 10:30～（抽出順序により対応は要目視再確認）。対象原文：赤ちゃん（対象年齢の数値記載なし）。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。", "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf", "ages": [], "booking_status": "unknown"}, {"title": "1歳児タイム クリスマス工作・新聞紙あそび", "kind": "児童館", "time": "10:30", "dates": ["2026-12-08", "2026-12-15"], "days": [], "undated": false, "valid_until": "2026-12-31", "booking": "記載なし", "note": "児童館だより原文：2026-12-08 10:30～ / 2026-12-15 10:30～（抽出順序により対応は要目視再確認）。対象原文：1歳児。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。", "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf", "ages": ["0〜2歳"], "booking_status": "unknown"}, {"title": "なかよしひろば どようびタイム", "kind": "児童館", "time": "9:30～12:00", "dates": ["2026-12-12"], "days": [], "undated": false, "valid_until": "2026-12-31", "booking": "記載なし", "note": "児童館だより原文：2026-12-12 9:30～12:00。対象原文：記載なし。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。", "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf", "ages": [], "booking_status": "unknown"}, {"title": "にこにこひろば サーキットあそび", "kind": "児童館", "time": "10:30", "dates": ["2026-12-09"], "days": [], "undated": false, "valid_until": "2026-12-31", "booking": "記載なし", "note": "児童館だより原文：2026-12-09 10:30～。対象原文：記載なし。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。", "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf", "ages": [], "booking_status": "unknown"}, {"title": "にこにこひろば クリスマス工作", "kind": "児童館", "time": "10:30", "dates": ["2026-12-16"], "days": [], "undated": false, "valid_until": "2026-12-31", "booking": "記載なし", "note": "児童館だより原文：2026-12-16 10:30～。対象原文：記載なし。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。", "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf", "ages": [], "booking_status": "unknown"}, {"title": "モーツァルトこども園プログラム（リトミック）", "kind": "児童館", "time": "10:30～11:00", "dates": ["2026-12-15"], "days": [], "undated": false, "valid_until": "2026-12-31", "booking": "記載なし", "note": "児童館だより原文：2026-12-15 10:30～11:00（毎月1回）。対象原文：記載なし。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。", "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf", "ages": [], "booking_status": "unknown"}]}, {"id": "jidokan-008", "ward": "東灘区", "name": "本庄児童館", "address": "神戸市東灘区本庄町2丁目5-1", "phone": "078-451-6762", "lat": 34.726117, "lng": 135.291447, "checked": "2026-12-17", "events": [{"title": "なかよし広場（赤ちゃんタイム）", "kind": "児童館", "time": "10:30", "dates": [], "days": [], "undated": true, "valid_until": "2026-12-31", "booking": "申込不要（定員15組）", "note": "児童館だより原文：2026年12月カレンダー内（日付対応はテキスト抽出で確定不可） 10:30～／11:15～。対象原文：ネンネ・ハイハイの赤ちゃん／ヨチヨチ・アンヨの赤ちゃん、2歳児未満の親子。出典は2026年12月号（じどうかんだより）（2026年12月分）。", "source": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline", "ages": ["0〜2歳"], "booking_status": "free"}, {"title": "みんなげんき", "kind": "児童館", "time": "10:00", "dates": [], "days": [], "undated": true, "valid_until": "2026-12-31", "booking": "申込開始12/1 9:30～（電話申込不可）、参加費100円、定員15組", "note": "児童館だより原文：2026年12月カレンダー内 10:00～。対象原文：2歳以上。出典は2026年12月号（じどうかんだより）（2026年12月分）。2歳以上で上限記載なしのため区分は0〜2と3〜就学前の両方。推測で上限を付けていない。", "source": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline", "ages": ["0〜2歳", "3歳〜就学前"], "booking_status": "required"}, {"title": "リトミック", "kind": "児童館", "time": "10:00", "dates": [], "days": [], "undated": true, "valid_until": "2026-12-31", "booking": "参加費100円、定員15組（申込開始12/1とみられるが対応要再確認）", "note": "児童館だより原文：2026年12月カレンダー内 10:00～。対象原文：2歳児以上の親子。出典は2026年12月号（じどうかんだより）（2026年12月分）。", "source": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline", "ages": ["0〜2歳", "3歳〜就学前"], "booking_status": "unknown"}, {"title": "児童館アクティ部", "kind": "児童館", "time": "10:30～11:30", "dates": [], "days": [], "undated": true, "valid_until": "2026-12-31", "booking": "定員15組", "note": "児童館だより原文：2026年12月カレンダー内 10:30～11:30。対象原文：記載なし（幼児対象プログラム欄）。出典は2026年12月号（じどうかんだより）（2026年12月分）。", "source": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline", "ages": [], "booking_status": "unknown"}, {"title": "親子DEヨガ", "kind": "児童館", "time": "10:30", "dates": [], "days": [], "undated": true, "valid_until": "2026-12-31", "booking": "定員10組", "note": "児童館だより原文：2026年12月カレンダー内 10:30～。対象原文：乳幼児親子。出典は2026年12月号（じどうかんだより）（2026年12月分）。", "source": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline", "ages": [], "booking_status": "unknown"}, {"title": "ベビーフラダンス", "kind": "児童館", "time": "10:00", "dates": [], "days": [], "undated": true, "valid_until": "2026-12-31", "booking": "定員15組、定員になり次第締切", "note": "児童館だより原文：2026年12月カレンダー内 10:00～。対象原文：4ヶ月（首がすわっていること）～。出典は2026年12月号（じどうかんだより）（2026年12月分）。上限記載なし。", "source": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline", "ages": ["0〜2歳"], "booking_status": "unknown"}, {"title": "クリスマス広場（今年最後のなかよし広場）", "kind": "児童館", "time": "", "dates": [], "days": [], "undated": true, "valid_until": "2026-12-31", "booking": "記載なし", "note": "児童館だより原文：2026年12月下旬（カレンダーでは25日付近。日付対応要目視再確認）。対象原文：記載なし。出典は2026年12月号（じどうかんだより）（2026年12月分）。", "source": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline", "ages": [], "booking_status": "unknown"}]}, {"id": "jidokan-034", "ward": "兵庫区", "name": "兵庫児童館", "address": "神戸市兵庫区駅前通4丁目3-6", "phone": "078-576-4072", "lat": 34.667198, "lng": 135.158859, "checked": "2026-12-17", "events": [{"title": "なかよしひろば", "kind": "児童館", "time": "", "dates": ["2026-12-18"], "days": [], "booking": "当日参加可", "note": "兵庫児童館自身のためまっぷ投稿で12/18開催・無料・当日参加可を確認。時間・対象年齢は投稿本文に記載なし。", "source": "https://pc.tamemap.net/2810511/event/164356/2026-12-18", "ages": [], "booking_status": "free"}]}, {"id": "jidokan-018", "ward": "灘区", "name": "原田児童館", "address": "神戸市灘区王子町2丁目3-1", "phone": "078-801-5205", "lat": 34.711189, "lng": 135.218445, "checked": "2026-12-17", "events": [{"title": "おひさまひろば", "kind": "児童館", "time": "11:00〜", "dates": [], "days": [5], "booking": "申込不要", "note": "原田児童館だより2026年11月号の定例表（金曜）。12月号は未確認のため、各日の実施は要確認。対象0歳〜就学前。", "source": "https://tanenokai.ed.jp/harada-jidoukan/wp-content/uploads/sites/17/2026/11/2a1e30096713531cd5e5f4ae6fb1d8e4.pdf", "ages": ["0〜2歳", "3歳〜就学前"], "booking_status": "free"}, {"title": "たねのおうち", "kind": "児童館", "time": "10:00〜", "dates": [], "days": [5], "booking": "申込不要", "note": "原田児童館だより2026年11月号の定例表（金曜）。12月号は未確認のため、各日の実施は要確認。", "source": "https://tanenokai.ed.jp/harada-jidoukan/wp-content/uploads/sites/17/2026/11/2a1e30096713531cd5e5f4ae6fb1d8e4.pdf", "ages": [], "booking_status": "free"}]}, {"id": "jidokan-114", "ward": "西区", "name": "太山寺児童館", "address": "神戸市西区学園西町5丁目2-3", "phone": "078-794-4790", "lat": 34.682987, "lng": 135.055908, "checked": "2026-12-17", "events": [{"title": "コアラクラブ（すこやかクラブ）", "kind": "児童館", "time": "10:30〜11:15", "dates": [], "days": [5], "booking": "登録制", "note": "神戸YMCA福祉会公式：毎週金曜10:30〜11:15、登録クラブとして通年実施。新規参加可否は要問合せ。各日の実施は要確認。", "source": "https://kobeymca.org/fukushikai/facility/taisanji", "ages": [], "booking_status": "required"}]}, {"id": "en-471", "ward": "須磨区", "name": "須磨保育所", "address": "神戸市須磨区大黒町4-1-2", "phone": "078-732-4842", "lat": 34.658592, "lng": 135.133499, "checked": "2026-12-17", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00〜12:00", "dates": [], "days": [1, 2, 3, 4, 5], "booking": "予約不要", "note": "須磨区公立保育所「すまっこくらぶ」第74号の園庭開放表：月〜金・予約不要。各日の実施は要確認。対象年齢の明記なし。", "source": "https://www.city.kobe.lg.jp/documents/20395/20260622113633.pdf", "ages": [], "booking_status": "free"}]}, {"id": "en-472", "ward": "須磨区", "name": "たかとり保育所", "address": "神戸市須磨区行平町2-2-17", "phone": "078-733-4000", "lat": 34.649601, "lng": 135.133316, "checked": "2026-12-17", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00〜11:30", "dates": [], "days": [1, 2, 3, 4, 5], "booking": "予約不要", "note": "須磨区公立保育所「すまっこくらぶ」第74号の園庭開放表：月〜金・予約不要。各日の実施は要確認。対象年齢の明記なし。", "source": "https://www.city.kobe.lg.jp/documents/20395/20260622113633.pdf", "ages": [], "booking_status": "free"}]}, {"id": "en-473", "ward": "須磨区", "name": "高倉台保育所", "address": "神戸市須磨区高倉台4-1-3", "phone": "078-734-0092", "lat": 34.656178, "lng": 135.104263, "checked": "2026-12-17", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00〜11:30", "dates": [], "days": [1, 2, 3, 4, 5], "booking": "予約不要", "note": "須磨区公立保育所「すまっこくらぶ」第74号の園庭開放表：月〜金・予約不要。各日の実施は要確認。対象年齢の明記なし。", "source": "https://www.city.kobe.lg.jp/documents/20395/20260622113633.pdf", "ages": [], "booking_status": "free"}]}, {"id": "en-492", "ward": "須磨区", "name": "竜が台保育所", "address": "神戸市須磨区竜が台1-11", "phone": "078-792-8830", "lat": 34.676369, "lng": 135.093674, "checked": "2026-12-17", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:00〜11:30", "dates": [], "days": [1, 2, 3, 4, 5], "booking": "予約不要", "note": "須磨区公立保育所「すまっこくらぶ」第74号の園庭開放表：月〜金・予約不要。各日の実施は要確認。対象年齢の明記なし。", "source": "https://www.city.kobe.lg.jp/documents/20395/20260622113633.pdf", "ages": [], "booking_status": "free"}]}, {"id": "en-491", "ward": "須磨区", "name": "菅の台保育所", "address": "神戸市須磨区菅の台4-6", "phone": "078-791-0678", "lat": 34.672771, "lng": 135.082825, "checked": "2026-12-17", "events": [{"title": "園庭開放", "kind": "園庭開放", "time": "10:30〜12:00", "dates": [], "days": [1, 2, 3, 4, 5], "booking": "予約不要", "note": "須磨区公立保育所「すまっこくらぶ」第74号の園庭開放表：月〜金・予約不要。各日の実施は要確認。対象年齢の明記なし。", "source": "https://www.city.kobe.lg.jp/documents/20395/20260622113633.pdf", "ages": [], "booking_status": "free"}, {"title": "よっといで♪♪", "kind": "親子活動", "time": "10:15〜11:30", "dates": ["2026-12-18"], "days": [], "booking": "シリーズ申込（申込期間終了）", "note": "すまっこくらぶ第74号：12/18（金）10:15〜11:30、おおむね1歳〜未就園児5組程度、申込期間は終了。", "source": "https://www.city.kobe.lg.jp/documents/20395/20260622113633.pdf", "ages": ["0〜2歳", "3歳〜就学前"], "booking_status": "required"}]}]}
+{
+ "meta": {
+  "entei": {
+   "ward": "東灘区",
+   "facilities": 32,
+   "data_asof": "2026年12月分〜2027年1月分の確認済み日程（定例情報は神戸市公式2026-05-11版）",
+   "checked": "2026-12-13",
+   "source_file": "園庭開放データ_2027-01準備.json（東灘32園）"
+  },
+  "jidokan_events": "東灘区 北青木児童館・本庄児童館 2026年12月号だより転記17件",
+  "booking_status": "booking原文から機械判定（free/required/unknown）。定員のみ・要再確認はunknownとし推測しない。deadline_days_beforeは原文に明記がある分のみ。",
+  "coverage": "行事日程は東灘区（園庭開放32園・児童館2館）が中心。2026-12-17に神戸市全9区を確認し、一次情報で確認できた灘・中央・兵庫・北・須磨・西の一部を追加（明日12/18は35件）。長田区・垂水区など他区・他施設は未収録で、行事が無いわけではない。"
+ },
+ "facilities": [
+  {
+   "id": 1,
+   "ward": "東灘区",
+   "name": "魚崎幼稚園",
+   "address": "神戸市東灘区魚崎中町4-10-39",
+   "phone": "078-411-9647",
+   "lat": 34.714931,
+   "lng": 135.269669,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "みんなの幼稚園（火・水）",
+     "kind": "親子活動",
+     "time": "9:30–10:30（受付9:15）",
+     "dates": [
+      "2026-12-09",
+      "2026-12-15",
+      "2026-12-16"
+     ],
+     "days": [],
+     "booking": "予約不要",
+     "note": "火・水 9:30–10:30（受付9:15）。水曜のみ続けて10:30–11:00に園庭開放。火曜の後半は満3歳児「みかん組」（要予約）。12月は9・15・16日のみ（12月チラシ掲載分）。",
+     "source": "https://pc.tamemap.net/2810101/event/164347?locale=ja",
+     "ages": [],
+     "booking_status": "free"
+    },
+    {
+     "title": "水曜の園庭開放",
+     "kind": "園庭開放",
+     "time": "10:30–11:00",
+     "dates": [
+      "2026-12-09",
+      "2026-12-16"
+     ],
+     "days": [],
+     "booking": "予約不要",
+     "note": "「みんなの幼稚園」（火・水 9:30–10:30）の後、水曜日のみ園庭開放。金曜は「うおちゃんクラブ」の後にも園庭開放あり。",
+     "source": "https://www.kobe-c.ed.jp/_view/uoz-kd/attach/get/582/497/16/0",
+     "ages": [],
+     "booking_status": "free"
+    },
+    {
+     "title": "うおちゃんクラブ（金曜）",
+     "kind": "親子活動",
+     "time": "9:30–10:30",
+     "dates": [
+      "2026-12-04",
+      "2026-12-18"
+     ],
+     "days": [],
+     "booking": "予約不要",
+     "note": "みんなの幼稚園とは別の金曜活動。公式案内では終了後10:30–11:00に園庭開放あり。12月は4日「ツリーを作ろう」・18日「クリスマスリースを作ろう」。",
+     "source": "https://pc.tamemap.net/2810101/event/164348?locale=ja",
+     "ages": [],
+     "booking_status": "free"
+    },
+    {
+     "title": "幼児のひろば",
+     "kind": "園庭開放",
+     "time": "14:00–16:00",
+     "dates": [],
+     "days": [],
+     "booking": "園に確認",
+     "note": "PTAの協力による園庭開放。概ね3歳〜小学2年生が対象で、保護者が必ず付き添う。天候や暑さで中止することがある。12月の日程は園HPに未掲載（12/1確認）。",
+     "source": "https://www.kobe-c.ed.jp/_view/uoz-kd/home/index/youjino",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "ward": "東灘区",
+   "name": "魚崎COCORO",
+   "address": "神戸市東灘区魚崎西町2-4-1",
+   "phone": "078-858-5561",
+   "lat": 34.710163,
+   "lng": 135.268387,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:30",
+     "dates": [
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-23"
+     ],
+     "days": [],
+     "booking": "2日前までに電話予約",
+     "note": "12月カレンダーでは10:00〜11:30。2日前までに電話予約（公式ブログ12月分）。電話受付は平日10–15時。雨天中止。",
+     "source": "https://pc.tamemap.net/2810101/event/161903?locale=ja",
+     "ages": [],
+     "booking_status": "required",
+     "deadline_days_before": 2
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "ward": "東灘区",
+   "name": "甲南同胞幼稚園",
+   "address": "神戸市東灘区田中町3-9-14",
+   "phone": "078-411-8920",
+   "lat": 34.723324,
+   "lng": 135.273712,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "どうぼっこひろば",
+     "kind": "園庭開放",
+     "time": "10:00–11:00",
+     "dates": [
+      "2026-12-09",
+      "2027-01-20",
+      "2027-02-17",
+      "2027-03-10"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "note": "10〜12月は添付チラシ、1〜3月はためまっぷの開催日欄で確認。",
+     "source": "https://pc.tamemap.net/2810101/event/160742?locale=ja",
+     "ages": [],
+     "booking_status": "free"
+    },
+    {
+     "title": "こひつじくらぶ",
+     "kind": "親子活動",
+     "time": "10:00–11:00",
+     "dates": [
+      "2026-12-01",
+      "2026-12-15",
+      "2027-01-19"
+     ],
+     "days": [],
+     "booking": "申込制・会費あり",
+     "note": "生後3か月〜未就園児。10〜3月の会費1,500円。園庭開放とは別の親子教室。12/1はクリスマス祝会。",
+     "source": "https://pc.tamemap.net/2810101/event/160741?locale=ja",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "ward": "東灘区",
+   "name": "神戸夢 遊喜分園",
+   "address": "神戸市東灘区住吉宮町1-8-8",
+   "phone": "078-858-9610",
+   "lat": 34.71265,
+   "lng": 135.263336,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:00",
+     "dates": [
+      "2026-12-03",
+      "2026-12-08",
+      "2026-12-10",
+      "2026-12-15",
+      "2026-12-17",
+      "2026-12-24"
+     ],
+     "days": [],
+     "booking": "電話申込・5組",
+     "note": "受付9:50。雨天中止。12月は火・木曜（1・22日は開催なし・ためまっぷ掲載分）。",
+     "source": "https://pc.tamemap.net/2810101/event/164212?locale=ja",
+     "ages": [],
+     "booking_status": "required"
+    },
+    {
+     "title": "親子サロン",
+     "kind": "親子活動",
+     "time": "10:00–11:00",
+     "dates": [],
+     "days": [],
+     "booking": "要予約",
+     "note": "受付9:50。月次チラシを優先。晴天時は最後に園庭遊び10〜15分。12月分は未公表（12/1確認）。",
+     "source": "https://pc.tamemap.net/2810101/event/162023?locale=ja",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "ward": "東灘区",
+   "name": "神戸住吉保育園",
+   "address": "神戸市東灘区住吉宮町6-1-23",
+   "phone": "078-858-6080",
+   "lat": 34.715382,
+   "lng": 135.261108,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–10:45",
+     "dates": [
+      "2026-12-03",
+      "2026-12-10"
+     ],
+     "days": [],
+     "booking": "電話申込・先着10組",
+     "note": "電話で申込。受付終了後は空き状況を電話で確認。12月は3日クリスマスカード作り・10日自由遊び（身体測定・誕生日フォト・ママカフェ）。17・24日は開催なし。",
+     "source": "https://pc.tamemap.net/2810101/event/163807?locale=ja",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "ward": "東灘区",
+   "name": "住吉学園幼稚園",
+   "address": "神戸市東灘区住吉本町3-3-4",
+   "phone": "078-851-0246",
+   "lat": 34.724495,
+   "lng": 135.261185,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "9:00–11:15",
+     "dates": [
+      "2026-12-04",
+      "2026-12-11",
+      "2026-12-18"
+     ],
+     "days": [],
+     "booking": "予約不要",
+     "note": "公式トップページの12月の日程。水筒・帽子・タオル持参。",
+     "source": "https://www.sumiyoshi-gakuen-kg.ed.jp/",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "ward": "東灘区",
+   "name": "甲南幼稚園",
+   "address": "神戸市東灘区住吉本町1-12-1",
+   "phone": "078-841-1201",
+   "lat": 34.721832,
+   "lng": 135.26445,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "おひさま",
+     "kind": "園庭開放",
+     "time": "9:30–11:30",
+     "dates": [
+      "2026-12-03",
+      "2026-12-10",
+      "2026-12-17",
+      "2027-01-14",
+      "2027-01-21",
+      "2027-01-28",
+      "2027-02-04",
+      "2027-02-25",
+      "2027-03-11"
+     ],
+     "days": [],
+     "booking": "通常予約不要／12/3は申込制",
+     "note": "0〜3歳親子。雨天は10:00〜11:30室内。12/3は和室体験（申込み制）。",
+     "source": "https://www.konan-es.ed.jp/kindergarten/admission/openschool.php",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "ward": "東灘区",
+   "name": "ABCみかげ保育園",
+   "address": "神戸市東灘区御影本町6-1-15",
+   "phone": "078-856-5158",
+   "lat": 34.711479,
+   "lng": 135.25499,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:00",
+     "dates": [
+      "2026-12-16",
+      "2026-12-24"
+     ],
+     "days": [],
+     "booking": "前日までに電話申込",
+     "note": "電話は平日10〜15時。雨天中止。12月は16・24日（12/13確認）。2027年1月分は未公表（12/13確認）。",
+     "source": "https://pc.tamemap.net/2810101/event/162617?locale=ja",
+     "ages": [],
+     "booking_status": "required",
+     "deadline_days_before": 1
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "ward": "東灘区",
+   "name": "星の園幼稚園",
+   "address": "神戸市東灘区住吉宮町2-18-23",
+   "phone": "078-811-5559",
+   "lat": 34.715893,
+   "lng": 135.264008,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "ほしの子サロン・園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:00",
+     "dates": [
+      "2026-12-03",
+      "2026-12-10",
+      "2026-12-17",
+      "2027-01-07",
+      "2027-01-14",
+      "2027-01-20",
+      "2027-01-21",
+      "2027-01-28"
+     ],
+     "days": [],
+     "booking": "前月1日13:00〜申込",
+     "note": "0・1・2歳コースは毎週木曜（第1・第3木曜が園庭開放、第2・第4木曜がサロン）。1家族月1回。初回は電話、2回目以降は園案内のQR。申込は開催月の前月1日13:00から。12/24は開催なし。 2027年1月は7・14・20・21・28日（3学期予定として公表、12/13確認。各日の園庭開放／サロンの種別内訳は未確認）。",
+     "source": "https://pc.tamemap.net/2810101/event/82036?locale=ja",
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "required",
+     "deadline_note": "前月申込"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "ward": "東灘区",
+   "name": "魚崎保育所",
+   "address": "神戸市東灘区魚崎南町2-11-11",
+   "phone": "078-411-4354",
+   "lat": 34.712105,
+   "lng": 135.276733,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "booking": "予約不要（公立園案内）",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "ward": "東灘区",
+   "name": "甲南すこやかこども園",
+   "address": "神戸市東灘区魚崎北町2-10-10",
+   "phone": "078-453-4152",
+   "lat": 34.71822,
+   "lng": 135.274353,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:30–11:30",
+     "dates": [],
+     "days": [
+      1,
+      5
+     ],
+     "booking": "要否の記載なし・園に確認",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "ward": "東灘区",
+   "name": "瀬戸保育所",
+   "address": "神戸市東灘区魚崎南町6-5-26",
+   "phone": "078-453-2663",
+   "lat": 34.715076,
+   "lng": 135.278595,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:15",
+     "dates": [],
+     "days": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "booking": "予約不要（公立園案内）",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "ward": "東灘区",
+   "name": "同朋わくわく園",
+   "address": "神戸市東灘区魚崎南町7-2-18",
+   "phone": "078-452-0707",
+   "lat": 34.71349,
+   "lng": 135.275116,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:00",
+     "dates": [],
+     "days": [
+      1
+     ],
+     "booking": "要否の記載なし・園に確認",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "ward": "東灘区",
+   "name": "田中保育所",
+   "address": "神戸市東灘区田中町4-11-22",
+   "phone": "078-452-3181",
+   "lat": 34.722851,
+   "lng": 135.270096,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "booking": "予約不要（公立園案内）",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "ward": "東灘区",
+   "name": "あおい宙東灘保育園",
+   "address": "神戸市東灘区田中町3-2-3",
+   "phone": "078-451-1112",
+   "lat": 34.722424,
+   "lng": 135.273254,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:00",
+     "dates": [],
+     "days": [
+      3
+     ],
+     "booking": "要否の記載なし・園に確認",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "ward": "東灘区",
+   "name": "住吉公園保育所",
+   "address": "神戸市東灘区住吉宮町3-4-23",
+   "phone": "078-851-3738",
+   "lat": 34.716366,
+   "lng": 135.261383,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:30",
+     "dates": [],
+     "days": [
+      2,
+      3,
+      4
+     ],
+     "booking": "予約不要（公立園案内）",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "ward": "東灘区",
+   "name": "住吉むつみ保育園",
+   "address": "神戸市東灘区住吉宮町7-2-35",
+   "phone": "078-843-6230",
+   "lat": 34.718441,
+   "lng": 135.259552,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "9:45–11:15",
+     "dates": [],
+     "days": [
+      1
+     ],
+     "booking": "予約不要・直接来園（公式案内）",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。公式子育て支援ページでも直接来園を案内。毎回約10組。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "ward": "東灘区",
+   "name": "親和保育園",
+   "address": "神戸市東灘区住吉本町3-8-17",
+   "phone": "078-846-4701",
+   "lat": 34.724724,
+   "lng": 135.258621,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:30",
+     "dates": [],
+     "days": [
+      1,
+      3,
+      5
+     ],
+     "booking": "要否の記載なし・園に確認",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。第2・4水曜はホール開放もあり。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "ward": "東灘区",
+   "name": "石屋川COCORO保育園",
+   "address": "神戸市東灘区御影石町3-7-24",
+   "phone": "078-855-2150",
+   "lat": 34.713997,
+   "lng": 135.249908,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "booking": "要否の記載なし・園に確認",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "ward": "東灘区",
+   "name": "中野保育所",
+   "address": "神戸市東灘区本山南町1-3-3",
+   "phone": "078-453-2664",
+   "lat": 34.724018,
+   "lng": 135.288254,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:30–11:30",
+     "dates": [],
+     "days": [
+      2,
+      3,
+      4
+     ],
+     "booking": "予約不要（公立園案内）",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "ward": "東灘区",
+   "name": "モーツァルトこども園",
+   "address": "神戸市東灘区本山南町8-3-3",
+   "phone": "078-431-3111",
+   "lat": 34.723019,
+   "lng": 135.281158,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:00／15:00–16:00",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "booking": "電話予約（当日可）",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "ward": "東灘区",
+   "name": "あおい宙",
+   "address": "神戸市東灘区本山南町7-5-21",
+   "phone": "078-441-2444",
+   "lat": 34.725388,
+   "lng": 135.285278,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:30",
+     "dates": [
+      "2026-12-02",
+      "2026-12-09",
+      "2026-12-16"
+     ],
+     "days": [],
+     "booking": "予約の記載なし",
+     "note": "雨天・熱中症警戒アラート等で中止。12月は水曜2・9・16日（23・30日は冬休みのためなし）。",
+     "source": "https://www.aoisora-ufo.com/file/kosodate/kosodate_202612.pdf",
+     "ages": [],
+     "booking_status": "required"
+    },
+    {
+     "title": "あおいそらひろば",
+     "kind": "園庭開放",
+     "time": "10:00–11:30",
+     "dates": [
+      "2026-12-07",
+      "2026-12-14"
+     ],
+     "days": [],
+     "booking": "予約の記載なし",
+     "note": "1階保育室と園庭を開放。12月は7・14日（21・28日はなし）。",
+     "source": "https://www.aoisora-ufo.com/file/kosodate/kosodate_202612.pdf",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "ward": "東灘区",
+   "name": "おかもと虹こども園",
+   "address": "神戸市東灘区岡本3-2-6",
+   "phone": "078-412-2262",
+   "lat": 34.725258,
+   "lng": 135.272339,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭遊び",
+     "kind": "園庭開放",
+     "time": "10:00〜（市一覧は11:00まで）",
+     "dates": [],
+     "days": [],
+     "booking": "電話予約・8組",
+     "note": "12月の平日は親子で遊ぼう・ECC英語あそび・劇鑑賞・身体測定などの室内プログラム（3・8・15・17日）で、園庭遊びの日は12月のおたよりにない。雨天中止。",
+     "source": "https://pc.tamemap.net/2810101/event/164012?locale=ja",
+     "ages": [],
+     "booking_status": "required"
+    },
+    {
+     "title": "土曜園庭開放・活動",
+     "kind": "親子活動",
+     "time": "14:00〜（市一覧は15:00まで）",
+     "dates": [
+      "2026-12-05",
+      "2026-12-19"
+     ],
+     "days": [],
+     "booking": "電話予約・8組",
+     "note": "5日フェルトバック作り・19日おうちフォトフレーム作り。小さなお子様は保護者同伴。12・26日の内容はだよりに記載なし。",
+     "source": "https://pc.tamemap.net/2810101/event/164012?locale=ja",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "ward": "東灘区",
+   "name": "東灘本庄保育所",
+   "address": "神戸市東灘区青木4-1-32",
+   "phone": "078-431-3539",
+   "lat": 34.720261,
+   "lng": 135.288895,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "いっしょにあそぼう",
+     "kind": "園庭開放",
+     "time": "10:30–11:30",
+     "dates": [],
+     "days": [],
+     "booking": "来園前に電話（当日朝可）",
+     "note": "雨天中止。こうめちゃんひろばは別途申込。定例の火水木をすべて開催とは扱わない。12月分は未公表（12/1確認）。",
+     "source": "https://pc.tamemap.net/2810101/event/163057?locale=ja",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "ward": "東灘区",
+   "name": "御影保育所",
+   "address": "神戸市東灘区御影中町4-1-8",
+   "phone": "078-811-3780",
+   "lat": 34.717411,
+   "lng": 135.254791,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "booking": "予約不要（公立園案内）",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "ward": "東灘区",
+   "name": "浜御影保育所",
+   "address": "神戸市東灘区御影本町6-5-7",
+   "phone": "078-821-9571",
+   "lat": 34.712471,
+   "lng": 135.255295,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:30–11:30",
+     "dates": [],
+     "days": [
+      2,
+      4
+     ],
+     "booking": "予約不要（公立園案内）",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "ward": "東灘区",
+   "name": "ベネッセ本山保育園",
+   "address": "神戸市東灘区甲南町1-1-35",
+   "phone": "078-412-7170",
+   "lat": 34.722469,
+   "lng": 135.27803,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:00",
+     "dates": [
+      "2026-12-01",
+      "2026-12-10",
+      "2026-12-17",
+      "2026-12-25",
+      "2027-01-07",
+      "2027-01-14",
+      "2027-01-21",
+      "2027-02-04",
+      "2027-02-12",
+      "2027-02-18",
+      "2027-03-02",
+      "2027-03-09",
+      "2027-03-16",
+      "2027-03-23"
+     ],
+     "days": [],
+     "booking": "前日17時までに電話予約・各3組",
+     "note": "雨天中止。電話受付平日9〜17時。2026年度年間予定を優先。",
+     "source": "https://hoiku.benesse-style-care.co.jp/uploads/bcb0132eabe70c6b1fc78c1cca80281b.pdf",
+     "ages": [],
+     "booking_status": "required",
+     "deadline_days_before": 1
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "ward": "東灘区",
+   "name": "御影COCORO保育園",
+   "address": "神戸市東灘区御影石町1-2-18",
+   "phone": "078-822-1234",
+   "lat": 34.709255,
+   "lng": 135.251968,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:00",
+     "dates": [],
+     "days": [
+      4
+     ],
+     "booking": "要否の記載なし・園に確認",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "ward": "東灘区",
+   "name": "ブルーノの森保育園",
+   "address": "神戸市東灘区北青木2-9-24",
+   "phone": "078-411-8048",
+   "lat": 34.720749,
+   "lng": 135.282379,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:00",
+     "dates": [],
+     "days": [
+      4
+     ],
+     "booking": "要否の記載なし・園に確認",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "ward": "東灘区",
+   "name": "岡本ハーベストこども園",
+   "address": "神戸市東灘区岡本1-11-5",
+   "phone": "078-413-0415",
+   "lat": 34.728279,
+   "lng": 135.275528,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:30",
+     "dates": [],
+     "days": [
+      4
+     ],
+     "booking": "要予約",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "ward": "東灘区",
+   "name": "ザ・ブルーノ",
+   "address": "神戸市東灘区本山南町4-3-4",
+   "phone": "078-452-2220",
+   "lat": 34.720177,
+   "lng": 135.28009,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:00",
+     "dates": [],
+     "days": [
+      3,
+      4
+     ],
+     "booking": "要否の記載なし・園に確認",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "ward": "東灘区",
+   "name": "きたおおぎこども園",
+   "address": "神戸市東灘区北青木1-1-2",
+   "phone": "078-411-5421",
+   "lat": 34.721512,
+   "lng": 135.286865,
+   "checked": "2026-12-13",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:30–11:30",
+     "dates": [],
+     "days": [
+      3
+     ],
+     "booking": "要否の記載なし・園に確認",
+     "note": "市の定例情報。各日の実施は未確認。祝日・行事等を除く。雨天中止。",
+     "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-003",
+   "ward": "東灘区",
+   "name": "北青木児童館",
+   "address": "神戸市東灘区北青木4丁目6-31",
+   "phone": "078-452-9278",
+   "lat": 34.717464,
+   "lng": 135.27898,
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "9:30～12:00",
+     "dates": [],
+     "days": [
+      2,
+      4,
+      5
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "プログラム実施日は先着20組の予約制",
+     "note": "児童館だより原文：毎週火・木・金曜 9:30～12:00（火・金10:30～11:00は親子あそびプログラム）。対象原文：乳幼児（0～就学前）の親子。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。",
+     "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "required"
+    },
+    {
+     "title": "にこにこひろば",
+     "kind": "児童館",
+     "time": "9:30～12:00",
+     "dates": [],
+     "days": [
+      3
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "児童館だより原文：毎週水曜 9:30～12:00。対象原文：一人歩きのできるようになったお子さま（年齢の明記なし）。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。",
+     "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "フリータイム",
+     "kind": "児童館",
+     "time": "9:30～12:00",
+     "dates": [],
+     "days": [
+      1
+     ],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "児童館だより原文：毎週月曜 9:30～12:00。対象原文：どなたでも（乳幼児の親子が参加）。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。",
+     "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "親子館クリスマス ～クリスマス遊び～",
+     "kind": "児童館",
+     "time": "10:30",
+     "dates": [
+      "2026-12-22"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "要予約（電話予約不可、児童館で直接申込。12/8～先着25組）",
+     "note": "児童館だより原文：2026-12-22 10:30～。対象原文：記載なし（親子館行事）。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。",
+     "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "ages": [],
+     "booking_status": "required"
+    },
+    {
+     "title": "赤ちゃんタイム クリスマス工作",
+     "kind": "児童館",
+     "time": "10:30",
+     "dates": [
+      "2026-12-03",
+      "2026-12-10"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "当日参加可と記載（対応行事は要再確認）",
+     "note": "児童館だより原文：2026-12-03 10:30～ / 2026-12-10 10:30～（抽出順序により対応は要目視再確認）。対象原文：赤ちゃん（対象年齢の数値記載なし）。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。",
+     "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "1歳児タイム クリスマス工作・新聞紙あそび",
+     "kind": "児童館",
+     "time": "10:30",
+     "dates": [
+      "2026-12-08",
+      "2026-12-15"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "児童館だより原文：2026-12-08 10:30～ / 2026-12-15 10:30～（抽出順序により対応は要目視再確認）。対象原文：1歳児。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。",
+     "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "なかよしひろば どようびタイム",
+     "kind": "児童館",
+     "time": "9:30～12:00",
+     "dates": [
+      "2026-12-12"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "児童館だより原文：2026-12-12 9:30～12:00。対象原文：記載なし。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。",
+     "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "にこにこひろば サーキットあそび",
+     "kind": "児童館",
+     "time": "10:30",
+     "dates": [
+      "2026-12-09"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "児童館だより原文：2026-12-09 10:30～。対象原文：記載なし。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。",
+     "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "にこにこひろば クリスマス工作",
+     "kind": "児童館",
+     "time": "10:30",
+     "dates": [
+      "2026-12-16"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "児童館だより原文：2026-12-16 10:30～。対象原文：記載なし。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。",
+     "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "モーツァルトこども園プログラム（リトミック）",
+     "kind": "児童館",
+     "time": "10:30～11:00",
+     "dates": [
+      "2026-12-15"
+     ],
+     "days": [],
+     "undated": false,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "児童館だより原文：2026-12-15 10:30～11:00（毎月1回）。対象原文：記載なし。出典は2026年12月号（きたおおぎ じどうかんだより）（2026年12月分）。",
+     "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-008",
+   "ward": "東灘区",
+   "name": "本庄児童館",
+   "address": "神戸市東灘区本庄町2丁目5-1",
+   "phone": "078-451-6762",
+   "lat": 34.726117,
+   "lng": 135.291447,
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "title": "なかよし広場（赤ちゃんタイム）",
+     "kind": "児童館",
+     "time": "10:30",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2026-12-31",
+     "booking": "申込不要（定員15組）",
+     "note": "児童館だより原文：2026年12月カレンダー内（日付対応はテキスト抽出で確定不可） 10:30～／11:15～。対象原文：ネンネ・ハイハイの赤ちゃん／ヨチヨチ・アンヨの赤ちゃん、2歳児未満の親子。出典は2026年12月号（じどうかんだより）（2026年12月分）。",
+     "source": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "free"
+    },
+    {
+     "title": "みんなげんき",
+     "kind": "児童館",
+     "time": "10:00",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2026-12-31",
+     "booking": "申込開始12/1 9:30～（電話申込不可）、参加費100円、定員15組",
+     "note": "児童館だより原文：2026年12月カレンダー内 10:00～。対象原文：2歳以上。出典は2026年12月号（じどうかんだより）（2026年12月分）。2歳以上で上限記載なしのため区分は0〜2と3〜就学前の両方。推測で上限を付けていない。",
+     "source": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "required"
+    },
+    {
+     "title": "リトミック",
+     "kind": "児童館",
+     "time": "10:00",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2026-12-31",
+     "booking": "参加費100円、定員15組（申込開始12/1とみられるが対応要再確認）",
+     "note": "児童館だより原文：2026年12月カレンダー内 10:00～。対象原文：2歳児以上の親子。出典は2026年12月号（じどうかんだより）（2026年12月分）。",
+     "source": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "児童館アクティ部",
+     "kind": "児童館",
+     "time": "10:30～11:30",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2026-12-31",
+     "booking": "定員15組",
+     "note": "児童館だより原文：2026年12月カレンダー内 10:30～11:30。対象原文：記載なし（幼児対象プログラム欄）。出典は2026年12月号（じどうかんだより）（2026年12月分）。",
+     "source": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
+     "ages": [],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "親子DEヨガ",
+     "kind": "児童館",
+     "time": "10:30",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2026-12-31",
+     "booking": "定員10組",
+     "note": "児童館だより原文：2026年12月カレンダー内 10:30～。対象原文：乳幼児親子。出典は2026年12月号（じどうかんだより）（2026年12月分）。",
+     "source": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
+     "ages": [],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "ベビーフラダンス",
+     "kind": "児童館",
+     "time": "10:00",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2026-12-31",
+     "booking": "定員15組、定員になり次第締切",
+     "note": "児童館だより原文：2026年12月カレンダー内 10:00～。対象原文：4ヶ月（首がすわっていること）～。出典は2026年12月号（じどうかんだより）（2026年12月分）。上限記載なし。",
+     "source": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "unknown"
+    },
+    {
+     "title": "クリスマス広場（今年最後のなかよし広場）",
+     "kind": "児童館",
+     "time": "",
+     "dates": [],
+     "days": [],
+     "undated": true,
+     "valid_until": "2026-12-31",
+     "booking": "記載なし",
+     "note": "児童館だより原文：2026年12月下旬（カレンダーでは25日付近。日付対応要目視再確認）。対象原文：記載なし。出典は2026年12月号（じどうかんだより）（2026年12月分）。",
+     "source": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
+     "ages": [],
+     "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-034",
+   "ward": "兵庫区",
+   "name": "兵庫児童館",
+   "address": "神戸市兵庫区駅前通4丁目3-6",
+   "phone": "078-576-4072",
+   "lat": 34.667198,
+   "lng": 135.158859,
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "title": "なかよしひろば",
+     "kind": "児童館",
+     "time": "",
+     "dates": [
+      "2026-12-18"
+     ],
+     "days": [],
+     "booking": "当日参加可",
+     "note": "兵庫児童館自身のためまっぷ投稿で12/18開催・無料・当日参加可を確認。時間・対象年齢は投稿本文に記載なし。",
+     "source": "https://pc.tamemap.net/2810511/event/164356/2026-12-18",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-018",
+   "ward": "灘区",
+   "name": "原田児童館",
+   "address": "神戸市灘区王子町2丁目3-1",
+   "phone": "078-801-5205",
+   "lat": 34.711189,
+   "lng": 135.218445,
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "title": "おひさまひろば",
+     "kind": "児童館",
+     "time": "11:00〜",
+     "dates": [],
+     "days": [
+      5
+     ],
+     "booking": "申込不要",
+     "note": "原田児童館だより2026年11月号の定例表（金曜）。12月号は未確認のため、各日の実施は要確認。対象0歳〜就学前。",
+     "source": "https://tanenokai.ed.jp/harada-jidoukan/wp-content/uploads/sites/17/2026/11/2a1e30096713531cd5e5f4ae6fb1d8e4.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free"
+    },
+    {
+     "title": "たねのおうち",
+     "kind": "児童館",
+     "time": "10:00〜",
+     "dates": [],
+     "days": [
+      5
+     ],
+     "booking": "申込不要",
+     "note": "原田児童館だより2026年11月号の定例表（金曜）。12月号は未確認のため、各日の実施は要確認。",
+     "source": "https://tanenokai.ed.jp/harada-jidoukan/wp-content/uploads/sites/17/2026/11/2a1e30096713531cd5e5f4ae6fb1d8e4.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": "jidokan-114",
+   "ward": "西区",
+   "name": "太山寺児童館",
+   "address": "神戸市西区学園西町5丁目2-3",
+   "phone": "078-794-4790",
+   "lat": 34.682987,
+   "lng": 135.055908,
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "title": "コアラクラブ（すこやかクラブ）",
+     "kind": "児童館",
+     "time": "10:30〜11:15",
+     "dates": [],
+     "days": [
+      5
+     ],
+     "booking": "登録制",
+     "note": "神戸YMCA福祉会公式：毎週金曜10:30〜11:15、登録クラブとして通年実施。新規参加可否は要問合せ。各日の実施は要確認。",
+     "source": "https://kobeymca.org/fukushikai/facility/taisanji",
+     "ages": [],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "id": "en-471",
+   "ward": "須磨区",
+   "name": "須磨保育所",
+   "address": "神戸市須磨区大黒町4-1-2",
+   "phone": "078-732-4842",
+   "lat": 34.658592,
+   "lng": 135.133499,
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00〜12:00",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "booking": "予約不要",
+     "note": "須磨区公立保育所「すまっこくらぶ」第74号の園庭開放表：月〜金・予約不要。各日の実施は要確認。対象年齢の明記なし。",
+     "source": "https://www.city.kobe.lg.jp/documents/20395/20260622113633.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": "en-472",
+   "ward": "須磨区",
+   "name": "たかとり保育所",
+   "address": "神戸市須磨区行平町2-2-17",
+   "phone": "078-733-4000",
+   "lat": 34.649601,
+   "lng": 135.133316,
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00〜11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "booking": "予約不要",
+     "note": "須磨区公立保育所「すまっこくらぶ」第74号の園庭開放表：月〜金・予約不要。各日の実施は要確認。対象年齢の明記なし。",
+     "source": "https://www.city.kobe.lg.jp/documents/20395/20260622113633.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": "en-473",
+   "ward": "須磨区",
+   "name": "高倉台保育所",
+   "address": "神戸市須磨区高倉台4-1-3",
+   "phone": "078-734-0092",
+   "lat": 34.656178,
+   "lng": 135.104263,
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00〜11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "booking": "予約不要",
+     "note": "須磨区公立保育所「すまっこくらぶ」第74号の園庭開放表：月〜金・予約不要。各日の実施は要確認。対象年齢の明記なし。",
+     "source": "https://www.city.kobe.lg.jp/documents/20395/20260622113633.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": "en-492",
+   "ward": "須磨区",
+   "name": "竜が台保育所",
+   "address": "神戸市須磨区竜が台1-11",
+   "phone": "078-792-8830",
+   "lat": 34.676369,
+   "lng": 135.093674,
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00〜11:30",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "booking": "予約不要",
+     "note": "須磨区公立保育所「すまっこくらぶ」第74号の園庭開放表：月〜金・予約不要。各日の実施は要確認。対象年齢の明記なし。",
+     "source": "https://www.city.kobe.lg.jp/documents/20395/20260622113633.pdf",
+     "ages": [],
+     "booking_status": "free"
+    }
+   ]
+  },
+  {
+   "id": "en-491",
+   "ward": "須磨区",
+   "name": "菅の台保育所",
+   "address": "神戸市須磨区菅の台4-6",
+   "phone": "078-791-0678",
+   "lat": 34.672771,
+   "lng": 135.082825,
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:30〜12:00",
+     "dates": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "booking": "予約不要",
+     "note": "須磨区公立保育所「すまっこくらぶ」第74号の園庭開放表：月〜金・予約不要。各日の実施は要確認。対象年齢の明記なし。",
+     "source": "https://www.city.kobe.lg.jp/documents/20395/20260622113633.pdf",
+     "ages": [],
+     "booking_status": "free"
+    },
+    {
+     "title": "よっといで♪♪",
+     "kind": "親子活動",
+     "time": "10:15〜11:30",
+     "dates": [
+      "2026-12-18"
+     ],
+     "days": [],
+     "booking": "シリーズ申込（申込期間終了）",
+     "note": "すまっこくらぶ第74号：12/18（金）10:15〜11:30、おおむね1歳〜未就園児5組程度、申込期間は終了。",
+     "source": "https://www.city.kobe.lg.jp/documents/20395/20260622113633.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "required"
+    }
+   ]
+  },
+  {
+   "address": "神戸市中央区吾妻通4-1-6",
+   "checked": "2026-12-17",
+   "coord_source": "kosodate-v18/data/kobe-en.json en-061",
+   "events": [
+    {
+     "ages": [],
+     "booking": "当日参加可能・無料",
+     "booking_status": "free",
+     "dates": [
+      "2026-12-18"
+     ],
+     "days": [],
+     "kind": "親子活動",
+     "note": "幼稚園で一緒に遊びましょう♪。対象年齢の明記なし（投稿ジャンルは乳児・幼児）。詳細はチラシ画像内。",
+     "source": "https://pc.tamemap.net/2911001/event/164388/2026-12-18",
+     "time": "午前（時刻の明記なし）",
+     "title": "みんなの幼稚園（ひよこ組）"
+    }
+   ],
+   "id": "tmp-chuo-azuma-yochien",
+   "lat": 34.697968,
+   "lng": 135.205063,
+   "name": "あづま幼稚園",
+   "phone": "078-231-0015",
+   "ward": "中央区"
+  },
+  {
+   "address": "神戸市中央区東川崎町1-1-3 神戸クリスタルタワー7階",
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "ages": [],
+     "booking": "要申込・無料（投稿時点で申込期間終了表示）",
+     "booking_status": "required",
+     "dates": [
+      "2026-12-18"
+     ],
+     "days": [],
+     "kind": "親子活動",
+     "note": "手形でクリスマスのオーナメント作り＋保護者交流会（希望者のみ）。対象年齢の明記なし。",
+     "source": "https://pc.tamemap.net/2911001/event/160067/2026-12-18",
+     "time": "午前（時刻の明記なし）",
+     "title": "手形でクリスマスのオーナメントをつくろう！"
+    }
+   ],
+   "id": "tmp-chuo-hyogo-even",
+   "lat": 34.6807197,
+   "lng": 135.1799797,
+   "name": "兵庫県立男女共同参画センター・イーブン",
+   "phone": "078-360-8550",
+   "ward": "中央区",
+   "coord_source": "住所ジオコーディング（2026-12-17）"
+  },
+  {
+   "address": "神戸市中央区脇浜海岸通3-1-5",
+   "checked": "2026-12-17",
+   "coord_source": "kosodate-v18/data/jidokan.json jidokan-027",
+   "events": [
+    {
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking": "申込不要・無料",
+     "booking_status": "free",
+     "dates": [],
+     "days": [
+      2,
+      5
+     ],
+     "kind": "児童館",
+     "note": "毎週火・金。プログラムなし、自由遊び中心。対象は0歳〜小学校就学前の乳幼児と保護者。出典は児童館だより11月号の定例表で、12月号画像は未読。各日の実施は未確認。",
+     "source": "https://tanenokai.ed.jp/nagisa-jidoukan/wp-content/uploads/sites/14/2026/10/9695bc68b1f782ae6fc9a2fa8e01b2cd.pdf",
+     "time": "9:30〜12:00",
+     "title": "なかよしひろば"
+    },
+    {
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking": "申込不要・無料",
+     "booking_status": "free",
+     "dates": [],
+     "days": [
+      5
+     ],
+     "kind": "児童館",
+     "note": "毎週金曜。産前産後事業（2026-10-01開始）。対象は産前の保護者〜未就園児とその保護者。出典は児童館だより11月号の定例表で、12月号画像は未読。各日の実施は未確認。",
+     "source": "https://tanenokai.ed.jp/nagisa-jidoukan/wp-content/uploads/sites/14/2026/10/9695bc68b1f782ae6fc9a2fa8e01b2cd.pdf",
+     "time": "10:00〜11:30",
+     "title": "たねのおうち"
+    }
+   ],
+   "id": "tmp-chuo-nagisa-jidokan",
+   "lat": 34.696774,
+   "lng": 135.209045,
+   "name": "なぎさ児童館",
+   "phone": "078-261-1811",
+   "ward": "中央区"
+  },
+  {
+   "address": "神戸市兵庫区御崎町1丁目3-2",
+   "checked": "2026-12-17",
+   "coord_source": "kosodate-v18/data/jidokan.json jidokan-037",
+   "events": [
+    {
+     "ages": [],
+     "booking": "当日参加可能・無料",
+     "booking_status": "free",
+     "dates": [
+      "2026-12-18"
+     ],
+     "days": [],
+     "kind": "児童館",
+     "note": "対象年齢の明記なし（投稿ジャンルは乳児・幼児・こどもっとひろば）。投稿者は兵庫区社会福祉協議会。",
+     "source": "https://pc.tamemap.net/2810511/event/152054/2026-12-18",
+     "time": "午前（時刻の明記なし）",
+     "title": "おしゃべりほっとタイム"
+    }
+   ],
+   "id": "tmp-hyogo-misaki-jidokan",
+   "lat": 34.657486,
+   "lng": 135.167465,
+   "name": "御崎児童館",
+   "phone": "078-651-5903",
+   "ward": "兵庫区"
+  },
+  {
+   "address": "神戸市兵庫区松原通4丁目2-27",
+   "checked": "2026-12-17",
+   "coord_source": "kosodate-v18/data/jidokan.json jidokan-036",
+   "events": [
+    {
+     "ages": [],
+     "booking": "当日参加可能・無料",
+     "booking_status": "free",
+     "dates": [
+      "2026-12-18"
+     ],
+     "days": [],
+     "kind": "児童館",
+     "note": "対象年齢の明記なし（投稿ジャンルは乳児・幼児・こどもっとひろば）。",
+     "source": "https://pc.tamemap.net/2810511/event/164675/2026-12-18",
+     "time": "午前（時刻の明記なし）",
+     "title": "絵本とあそぼう！おはなしの部屋"
+    }
+   ],
+   "id": "tmp-hyogo-matsubara-jidokan",
+   "lat": 34.664543,
+   "lng": 135.166183,
+   "name": "松原児童館",
+   "phone": "078-651-5522",
+   "ward": "兵庫区"
+  },
+  {
+   "address": "神戸市兵庫区駅南通5丁目1-2-401（キャナルタウン中央4階）",
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "ages": [],
+     "booking": "当日参加可能・無料",
+     "booking_status": "free",
+     "dates": [
+      "2026-12-18"
+     ],
+     "days": [],
+     "kind": "親子活動",
+     "note": "発達がゆっくりなお子さんとその保護者の居場所。対象年齢の明記なし。",
+     "source": "https://pc.tamemap.net/2810511/event/164602",
+     "time": "13:45〜15:15",
+     "title": "駅前J-cafe"
+    }
+   ],
+   "id": "tmp-hyogo-canal-oyako",
+   "lat": 34.6670964,
+   "lng": 135.1638728,
+   "name": "キャナルタウンおやこひろば",
+   "phone": "",
+   "ward": "兵庫区",
+   "coord_source": "住所ジオコーディング（2026-12-17）"
+  },
+  {
+   "address": "神戸市兵庫区菊水町10丁目12番地の1",
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "ages": [],
+     "booking": "無料。参加形式は投稿に「当日参加可能・先着順・要申込」と併記（申込期間は終了表示）",
+     "booking_status": "unknown",
+     "dates": [
+      "2026-12-18"
+     ],
+     "days": [],
+     "kind": "親子活動",
+     "note": "対象年齢の明記なし（投稿ジャンルは乳児・幼児・サロン）。予約要否は投稿内で併記のため要確認。",
+     "source": "https://pc.tamemap.net/2810511/event/152445/2026-12-18",
+     "time": "午前（時刻の明記なし）",
+     "title": "クリスマス会"
+    }
+   ],
+   "id": "tmp-hyogo-hiyodori-salon",
+   "lat": 34.6810306,
+   "lng": 135.1534011,
+   "name": "ひよどり地域福祉センター（ひよどり子育てサロン）",
+   "phone": "",
+   "ward": "兵庫区",
+   "coord_source": "住所ジオコーディング（2026-12-17）"
+  },
+  {
+   "address": "神戸市兵庫区荒田町1-21-1",
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "ages": [],
+     "booking": "申込制・無料（申込締切12/3、募集期間は12/16までと併記）",
+     "booking_status": "required",
+     "dates": [
+      "2026-12-18"
+     ],
+     "days": [],
+     "kind": "親子活動",
+     "note": "対象は兵庫区在住の保護者。主催は兵庫区自立支援協議会。子の対象年齢の明記なし。",
+     "source": "https://event.city.kobe.lg.jp/event/aW0zTmP5V1xNRX02JQH2",
+     "time": "10:00〜12:00",
+     "title": "ほっと一息 子育ておしゃべり会"
+    }
+   ],
+   "id": "tmp-hyogo-minatogawa-hall",
+   "lat": 34.6804056,
+   "lng": 135.1654472,
+   "name": "みなとがわホール（兵庫区役所2階）",
+   "phone": "078-686-1731",
+   "ward": "兵庫区",
+   "coord_source": "住所ジオコーディング（2026-12-17）"
+  },
+  {
+   "address": "神戸市東灘区住吉東町5-2-1（東灘区役所5階）",
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking": "記載なし",
+     "booking_status": "unknown",
+     "dates": [
+      "2026-12-18"
+     ],
+     "days": [],
+     "kind": "親子活動",
+     "note": "毎月1回開催、12月は18日。対象は主に0〜2歳と保護者。",
+     "source": "https://www.city.kobe.lg.jp/b66042/kuyakusho/higashinadaku/oshirase/oyakohurattohiroba.html",
+     "time": "時刻の明記なし",
+     "title": "ちょっと防災"
+    },
+    {
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking": "事前予約制",
+     "booking_status": "required",
+     "dates": [
+      "2026-12-18"
+     ],
+     "days": [],
+     "kind": "親子活動",
+     "note": "12月は4日（午前のみ）・18日（午後のみ）。対象は主に0〜2歳と保護者。",
+     "source": "https://www.city.kobe.lg.jp/b66042/kuyakusho/higashinadaku/oshirase/oyakohurattohiroba.html",
+     "time": "午後のみ（時刻の明記なし）",
+     "title": "助産師相談"
+    }
+   ],
+   "id": "tmp-higashinada-oyako-furatto",
+   "lat": 34.7203636,
+   "lng": 135.2658467,
+   "name": "おやこふらっとひろば東灘",
+   "phone": "078-841-4377",
+   "ward": "東灘区",
+   "coord_source": "住所ジオコーディング（2026-12-17）"
+  },
+  {
+   "address": "神戸市灘区桜口町4-2-1（灘区役所6階）",
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking": "抽選制（申込受付は12/7で終了。定員未達分のみ12/8から先着再募集）",
+     "booking_status": "required",
+     "dates": [
+      "2026-12-18"
+     ],
+     "days": [],
+     "kind": "親子活動",
+     "note": "対象は妊婦〜2歳親子、当該回は2026年6月生まれ。イベント日は通常利用不可。",
+     "source": "https://www.city.kobe.lg.jp/c32659/kuyakusho/nadaku/kosodate/furattohirobakaisetu.html",
+     "time": "10:00〜11:30／12:30〜14:00／15:00〜16:30",
+     "title": "ハーフバースデー（2026年6月生まれ）"
+    }
+   ],
+   "id": "tmp-nada-oyako-furatto",
+   "lat": 34.7125475,
+   "lng": 135.2396128,
+   "name": "おやこふらっとひろば灘",
+   "phone": "078-843-7044",
+   "ward": "灘区",
+   "coord_source": "住所ジオコーディング（2026-12-17）"
+  },
+  {
+   "address": "神戸市北区上津台3丁目19-26（投稿の検索結果による。投稿本文では開催地欄が空のため要再確認）",
+   "checked": "2026-12-17",
+   "events": [
+    {
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking": "当日参加可能・無料（車で来る場合は駐車3台のため事前に電話確認）",
+     "booking_status": "free",
+     "dates": [
+      "2026-12-18"
+     ],
+     "days": [],
+     "kind": "親子活動",
+     "note": "地域子育て支援拠点事業。対象は0歳〜就学前と保護者。",
+     "source": "https://pc.tamemap.net/2810001/event/143661/2026-12-18?locale=en",
+     "time": "午前・午後（時刻の明記なし）",
+     "title": "子育て広場そよ風"
+    }
+   ],
+   "id": "tmp-kita-soyokaze",
+   "lat": null,
+   "lng": null,
+   "name": "子育て広場そよ風",
+   "phone": "078-220-4685",
+   "ward": "北区"
+  }
+ ]
+}
