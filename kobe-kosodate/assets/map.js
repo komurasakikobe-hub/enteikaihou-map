@@ -1,7 +1,7 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.17-19";
+var SITE_VERSION="2026.12.17-20";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -275,60 +275,140 @@ function calLink(f,date,e){var pt=parseTime(e.time);if(!date||pt.start==null)ret
  var s=fmt(date,pt.start),en=fmt(date,pt.end!=null?pt.end:pt.start+60);
  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(f.name+"「"+e.title+"」")+
   "&dates="+s+"/"+en+"&location="+encodeURIComponent(f.address)+"&details="+encodeURIComponent((e.booking||"")+" 参加・申込みの前に電話で確認してください。")}
-function detailHtml(f){
- var h="<div class='iw'><h3>"+esc(f.name)+"</h3>";
+// v20（2026-12-17 本人報告＋ChatGPT・Claude実相談 consult-v20）:
+// 吹き出しは施設の詳細ページではなく「明日行くか」の要約。
+// 最初の高さは 施設名／直近の行事（明日を目立たせる）／予約・対象／
+// 住所1行／道順・電話 の5つでスクロールなしに完結させ、
+// 施設説明・出典・今後の日程は「詳しく見る」の折りたたみへ回す。
+// 過去・本日終了の日程は出さない。データが無い項目は出さない。
+function upcomingEvents(f,limit){
+ var out=[];
+ for(var i=0;i<=60&&out.length<limit;i++){var dt=addDays(BASE,i);
+  eventsOn(f,dt).forEach(function(e){
+   if(out.length>=limit)return;
+   if(timeState(dt,e)==="ended")return;
+   out.push({date:dt,e:e})})}
+ return out}
+function dayWord(d){
+ var diff=Math.round((d-BASE)/86400000);
+ if(diff===0)return"今日";if(diff===1)return"明日";return""}
+function eventJudge(f,x){
+ var e=x.e,parts=[];
+ parts.push(esc(e.title));
+ var bc=bookingClass(e);
+ if(bc==="free")parts.push("<span class='j free'>予約不要</span>");
+ else if(bc==="required")parts.push(deadlineRisk(x.date,e)?"<span class='j risk'>要申込・締切に注意</span>":"<span class='j req'>要申込</span>");
+ else parts.push("<span class='j unknown'>予約要否は要確認</span>");
+ var al=ageLabel(e);
+ parts.push(al?esc(al):"<span class='j unknown'>対象年齢の記載なし・要確認</span>");
+ if(/雨天中止/.test(e.note||""))parts.push("雨天中止");
+ else if(/室内/.test(e.note||""))parts.push("室内あり");
+ if(timeState(x.date,e)==="ongoing")parts.push("<span class='j ongoing'>開催中</span>");
+ if(timeState(x.date,e)==="ended")parts.push("<span class='j ended'>本日終了</span>");
+ return parts.join("<span class='jsep'>・</span>")}
+function detailHtml(f,ctx){
+ var ups=upcomingEvents(f,5);
+ var sum=null;
+ if(ctx&&ctx.e&&ctx.date)sum={date:ctx.date,e:ctx.e};
+ if(!sum){var pe=periodEvents(f).filter(function(x){return timeState(x.date,x.e)!=="ended"});
+  if(pe.length)sum={date:pe[0].date,e:pe[0].e}}
+ if(!sum&&ups.length)sum=ups[0];
+ var h="<div class='iw'>";
+ h+="<div class='iwhead'><h3>"+esc(f.name)+"</h3>"+
+  "<button class='favbtn iwfav' data-fav='"+esc(f.id)+"' aria-label='お気に入り' title='お気に入り'>"+(favs[f.id]?"★":"☆")+"</button></div>";
+ if(sum){
+  var dw=dayWord(sum.date);
+  if(state.when==="tomorrow"&&Math.round((sum.date-BASE)/86400000)>1&&!(ctx&&ctx.e))
+   h+="<div class='iwnote'>明日の行事は載っていません。次回は</div>";
+  h+="<div class='iwstatus'>"+(dw?esc(dw)+" ":"")+lab(sum.date)+
+   (sum.e.time?"　"+esc(sum.e.time):"")+"</div>";
+  h+="<div class='iwjudge'>"+eventJudge(f,sum)+"</div>";
+ }else if(f.daretsu){
+  h+="<div class='iwstatus'>こども誰でも通園</div>";
+  h+="<div class='iwjudge'>申込み・面談が必要<span class='jsep'>・</span>受入 "+
+   f.daretsu.accepted_ages.map(function(a){return a+"歳"}).join("・")+"</div>";
+ }else if(f.en){
+  h+="<div class='iwstatus iwgrey'>行事日程は載せていません</div>";
+  h+="<div class='iwjudge'>"+esc(f.en.category)+
+   (f.en.accept_from?"<span class='jsep'>・</span>受入 "+esc(f.en.accept_from)+"〜":"")+
+   "<span class='jsep'>・</span>園へお問い合わせください</div>";
+ }else if(f.jidokan){
+  h+="<div class='iwstatus iwgrey'>行事は館だよりで確認</div>";
+  h+="<div class='iwjudge'>児童館<span class='jsep'>・</span>"+esc(f.ward)+"</div>";
+ }else if(f.hyogo){
+  h+="<div class='iwstatus iwgrey'>行事日程は載せていません</div>";
+  h+="<div class='iwjudge'>"+esc(f.hyogo.category||"子育て施設")+
+   (f.hyogo.hours?"<span class='jsep'>・</span>"+esc(f.hyogo.hours):"")+"</div>";
+ }else{
+  h+="<div class='iwstatus iwgrey'>確認済みの今後の日程はありません</div>";
+ }
  h+="<div class='iwaddr'>"+esc(f.address||"住所は公式一覧に未掲載")+"（"+esc(f.ward||f.city)+"）"+
   (home&&f.lat?"　登録地点から "+distLabel(distM(home,f)).replace("<small>","（").replace("</small>","）"):"")+"</div>";
- if(f.jidokan&&f.jidokan.coord_approx)h+="<div><small>ピンの位置は町名レベルの概略です。</small></div>";
- if(f.hyogo&&f.hyogo.coord_level==="town")h+="<div><small>ピンの位置は町名・丁目レベルの概略です（国土地理院住所検索）。</small></div>";
- if(f.hyogo&&f.hyogo.coord_level==="block")h+="<div><small>ピンの位置は街区（番）レベルの概略です（国土地理院住所検索）。</small></div>";
- if(f.hyogo&&!f.lat)h+="<div><small>住所が公式一覧に未掲載のため、地図ピンはありません。一覧のみの表示です。</small></div>";
- h+="<div class='acts'>"+phoneHtml(f);
- if(f.lat)h+="<a target='_blank' rel='noopener' href='https://www.google.com/maps/dir/?api=1&destination="+f.lat+","+f.lng+"'>道順</a>";
+ var telOk=f.phone&&/^0/.test(f.phone);
+ h+="<div class='iwactions'>";
+ if(f.lat)h+="<a class='iwbtn primary' target='_blank' rel='noopener' href='https://www.google.com/maps/dir/?api=1&destination="+f.lat+","+f.lng+"'>道順</a>";
+ if(telOk)h+="<a class='iwbtn' href='tel:"+esc(f.phone)+"'>電話する</a>";
  h+="</div>";
+ var sub=[];
+ if(sum&&calLink(f,sum.date,sum.e))sub.push("<a target='_blank' rel='noopener' href='"+calLink(f,sum.date,sum.e)+"'>カレンダーに追加</a>");
+ sub.push("<button class='favbtn sharefac' data-sharefac='"+esc(f.id)+"'>この施設を共有</button>");
+ h+="<div class='iwsub'>"+sub.join("")+"</div>";
+ // ---- 詳しく見る（折りたたみ） ----
+ var more="";
+ if(sum&&(sum.e.booking||sum.e.note||sum.e.source)){
+  more+="<div class='iwsec'><b>"+lab(sum.date)+" "+esc(sum.e.title)+"</b>"+
+   (sum.e.booking?"<br>"+esc(sum.e.booking):"")+
+   (sum.e.note?"<br><small>"+esc(sum.e.note)+"</small>":"")+
+   (sum.e.source?"<br><a href='"+esc(safeUrl(sum.e.source))+"' target='_blank' rel='noopener'>出典・公式ページ</a>":"")+"</div>"}
+ var rest=ups.filter(function(x){return!(sum&&iso(x.date)===iso(sum.date)&&x.e.title===sum.e.title&&x.e.time===sum.e.time)}).slice(0,3);
+ if(rest.length){
+  more+="<div class='iwsec'><b>今後の日程</b>";
+  rest.forEach(function(x){
+   more+="<div class='iwev'>"+lab(x.date)+" "+esc(x.e.title)+"<br>"+esc(x.e.time||"")+"　"+esc(x.e.booking||"")+
+    "<br>対象："+esc((x.e.ages||[]).join("・")||"記載なし・要確認")+
+    (x.e.note?"<br><small>"+esc(x.e.note)+"</small>":"")+
+    (x.e.source?"<br><a href='"+esc(safeUrl(x.e.source))+"' target='_blank' rel='noopener'>出典・公式ページ</a>":"")+
+    (calLink(f,x.date,x.e)?" <a href='"+calLink(f,x.date,x.e)+"' target='_blank' rel='noopener'>カレンダーに追加</a>":"")+"</div>"});
+  more+="</div>"}
+ f.events.filter(function(e){return e.undated&&!(e.valid_until&&parseISO(e.valid_until)<BASE)}).forEach(function(e){
+  more+="<div class='iwsec'><b>日付未確定 "+esc(e.title)+"</b><br>"+esc(e.time||"")+"　"+esc(e.booking||"")+
+   (e.note?"<br><small>"+esc(e.note)+"</small>":"")+"</div>"});
+ if(f.phone)more+="<div class='iwsec'>"+phoneHtml(f)+"</div>";
+ if(f.jidokan&&f.jidokan.coord_approx)more+="<div class='iwsec'><small>ピンの位置は町名レベルの概略です。</small></div>";
+ if(f.hyogo&&f.hyogo.coord_level==="town")more+="<div class='iwsec'><small>ピンの位置は町名・丁目レベルの概略です（国土地理院住所検索）。</small></div>";
+ if(f.hyogo&&f.hyogo.coord_level==="block")more+="<div class='iwsec'><small>ピンの位置は街区（番）レベルの概略です（国土地理院住所検索）。</small></div>";
+ if(f.hyogo&&!f.lat)more+="<div class='iwsec'><small>住所が公式一覧に未掲載のため、地図ピンはありません。一覧のみの表示です。</small></div>";
  if(f.daretsu){var d=f.daretsu;
-  h+="<div><b>こども誰でも通園</b>（預ける制度。申込み・面談が必要）<br>受入年齢："+d.accepted_ages.map(function(a){return a+"歳児"}).join("・")+
+  more+="<div class='iwsec'><b>こども誰でも通園</b>（預ける制度。申込み・面談が必要）<br>受入年齢："+d.accepted_ages.map(function(a){return a+"歳児"}).join("・")+
   "<br>利用方式："+esc((d.usage_types||[]).join("・"))+"<br>給食"+(d.meal_provided?"あり":"なし")+"・おやつ"+(d.snack_provided?"あり":"なし")+
   (d.inquiry_hours?"<br>問い合わせ："+esc(d.inquiry_hours):"")+
   (d.implementation_methods?"<br>実施方法："+esc(d.implementation_methods.join("・")):"")+
   "<br>一時保育"+(d.temporary_care?"あり":"なし")+(d.start_period?"　開始："+esc(d.start_period):"")+
   "<br>受入年齢は歳児クラス（年度基準）です。空き状況は載せていません。園へお問い合わせください。</div>"}
  if(f.en){var en2=f.en;
-  h+="<div><b>"+esc(en2.category)+"</b>"
+  more+="<div class='iwsec'><b>"+esc(en2.category)+"</b>"
   +(en2.accept_from?"<br>受入開始年齢："+esc(en2.accept_from):"")
-  +"<br>行事日程・空き状況は載せていません。園へお問い合わせください。"
+  +"<br>空き状況は載せていません。園へお問い合わせください。"
   +(en2.coord_level==="town"?"<br><small>公式一覧の住所が町名までのため、ピンの位置は町名レベルの概略です。</small>":"")
   +"<br><small>出典：神戸市「教育・保育施設一覧」2026年度（12月4日版）。座標は住所から国土地理院住所検索で付与</small></div>"}
  if(f.hyogo){var hg=f.hyogo;
-  h+="<div><b>"+esc(hg.category||"子育て施設")+"</b>（"+esc(f.city)+"）"
+  more+="<div class='iwsec'><b>"+esc(hg.category||"子育て施設")+"</b>（"+esc(f.city)+"）"
   +(hg.ages?"<br>受入年齢："+esc(hg.ages):"")+(hg.hours?"<br>利用可能："+esc(hg.hours):"")
   +(hg.temporary?"<br>一時預かり："+esc(hg.temporary):"")
-  +"<br>行事日程は載せていません。空き状況も載せていません。園・施設へお問い合わせください。"
+  +"<br>空き状況は載せていません。園・施設へお問い合わせください。"
   +(f.city==="明石市"?"<br><small>出典：明石市「子育て施設一覧」（明石市オープンデータ利用規約、CC BY 4.0互換。座標は住所から国土地理院住所検索で付与）</small>"
                      :"<br><small>出典：尼崎市「子育て施設一覧」（CC0）</small>")+"</div>"}
- if(f.jidokan)h+="<div><b>児童館</b>"+(f.jidokan.newsletter_url?"":"<br>だより未確認（確認できた分だけリンクを載せています）")+
+ if(f.jidokan)more+="<div class='iwsec'><b>児童館</b>"+(f.jidokan.newsletter_url?"":"<br>だより未確認（確認できた分だけリンクを載せています）")+
   (f.jidokan.official_ward_url?"<br><a href='"+esc(safeUrl(f.jidokan.official_ward_url))+"' target='_blank' rel='noopener'>神戸市公式の区別一覧</a>":"")+"</div>";
- var shown=0;
- for(var i=0;i<=60&&shown<4;i++){var dt=addDays(BASE,i);
-  eventsOn(f,dt).forEach(function(e){if(shown>=4)return;shown++;
-   var r={date:dt,e:e,ts:timeState(dt,e),risk:deadlineRisk(dt,e),ageUnknown:!(e.ages||[]).length,dist:(home&&f.lat?distM(home,f):null)};
-   h+="<div style='margin-top:6px'><b>"+lab(dt)+" "+esc(e.title)+"</b> "+badges(r)+"<br>"+
-   esc(e.time||"")+"　"+esc(e.booking||"")+"<br>対象："+esc((e.ages||[]).join("・")||"記載なし・要確認")+
-   (e.note?"<br><small>"+esc(e.note)+"</small>":"")+
-   (e.source?"<br><a href='"+esc(safeUrl(e.source))+"' target='_blank' rel='noopener'>出典・公式ページ</a>":"")+
-   (calLink(f,dt,e)?" <a href='"+calLink(f,dt,e)+"' target='_blank' rel='noopener'>カレンダーに追加</a>":"")+"</div>"})}
- f.events.filter(function(e){return e.undated&&!(e.valid_until&&parseISO(e.valid_until)<BASE)}).forEach(function(e){
-  h+="<div style='margin-top:6px'><b>日付未確定 "+esc(e.title)+"</b><br>"+esc(e.time||"")+"　"+esc(e.booking||"")+
-  (e.note?"<br><small>"+esc(e.note)+"</small>":"")+"</div>"});
- if(!f.daretsu&&!f.jidokan&&!f.hyogo&&!f.en&&!shown)h+="<div>確認済みの今後の日程はありません。公式ページでご確認ください。</div>";
- h+="<div class='acts'>";
- if(f.daretsu&&f.daretsu.website)h+="<a class='ghost' target='_blank' rel='noopener' href='"+esc(safeUrl(f.daretsu.website))+"'>園HP</a>";
- if(f.jidokan&&f.jidokan.newsletter_url)h+="<a class='ghost' target='_blank' rel='noopener' href='"+esc(safeUrl(f.jidokan.newsletter_url))+"'>館だより</a>";
- if(f.jidokan&&f.jidokan.site_url)h+="<a class='ghost' target='_blank' rel='noopener' href='"+esc(safeUrl(f.jidokan.site_url))+"'>館サイト</a>";
- if(f.hyogo&&f.hyogo.url)h+="<a class='ghost' target='_blank' rel='noopener' href='"+esc(safeUrl(f.hyogo.url))+"'>公式ページ</a>";
- h+="<button class='favbtn' data-fav='"+esc(f.id)+"'>"+(favs[f.id]?"★お気に入り済み":"☆お気に入り")+"</button>";
- h+="<button class='favbtn sharefac' data-sharefac='"+esc(f.id)+"'>この施設を共有</button>";
- h+="</div></div>";return h}
+ var links=[];
+ if(f.daretsu&&f.daretsu.website)links.push("<a target='_blank' rel='noopener' href='"+esc(safeUrl(f.daretsu.website))+"'>園HP</a>");
+ if(f.jidokan&&f.jidokan.newsletter_url)links.push("<a target='_blank' rel='noopener' href='"+esc(safeUrl(f.jidokan.newsletter_url))+"'>館だより</a>");
+ if(f.jidokan&&f.jidokan.site_url)links.push("<a target='_blank' rel='noopener' href='"+esc(safeUrl(f.jidokan.site_url))+"'>館サイト</a>");
+ if(f.hyogo&&f.hyogo.url)links.push("<a target='_blank' rel='noopener' href='"+esc(safeUrl(f.hyogo.url))+"'>公式ページ</a>");
+ if(links.length)more+="<div class='iwsec iwlinks'>"+links.join("")+"</div>";
+ if(more)h+="<details class='iwmore'><summary>詳しく見る</summary>"+more+"</details>";
+ h+="</div>";return h}
+
 function bindFav(root){Array.prototype.forEach.call(root.querySelectorAll("[data-fav]"),function(b){
  if(b.dataset.favBound)return;b.dataset.favBound="1";
  b.addEventListener("click",function(ev){ev.stopPropagation();var id=b.dataset.fav;
@@ -341,19 +421,19 @@ function bindShareFac(root){Array.prototype.forEach.call(root.querySelectorAll("
   if(navigator.share)navigator.share({title:document.title,url:url}).catch(function(){});
   else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){msg("この施設のリンクをコピーしました。")});
   ga("share_facility",{})})})}
-function openFacility(f){
+function openFacility(f,ctx){
  state.facility=f.id;syncUrl();
  ga("facility_open",{kind:Object.keys(f.kinds).join(",")});
- if(!MAP||!f.lat){var p=document.getElementById("detailpanel");p.hidden=false;p.innerHTML=detailHtml(f)+"<button class='chip' id='detailclose'>閉じる</button>";
-  bindFav(p);bindShareFac(p);document.getElementById("detailclose").addEventListener("click",function(){p.hidden=true});return}
+ if(!MAP||!f.lat){var p=document.getElementById("detailpanel");p.hidden=false;p.innerHTML="<button id='detailclose'>× 閉じる</button>"+detailHtml(f,ctx);
+  bindFav(p);bindShareFac(p);document.getElementById("sheet").classList.add("hasdetail");document.getElementById("detailclose").addEventListener("click",function(){p.hidden=true;document.getElementById("sheet").classList.remove("hasdetail")});return}
  MAP.panTo({lat:f.dlat,lng:f.dlng});if(MAP.getZoom()<15)MAP.setZoom(15);
  refreshMarkers();
  if(window.innerWidth<900){var p=document.getElementById("detailpanel");
-  p.hidden=false;p.innerHTML=detailHtml(f)+"<button class='chip' id='detailclose'>閉じる</button>";
-  bindFav(p);bindShareFac(p);setSheet("mid");
-  document.getElementById("detailclose").addEventListener("click",function(){p.hidden=true;setSheet("peek")});
+  p.hidden=false;p.innerHTML="<button id='detailclose'>× 閉じる</button>"+detailHtml(f,ctx);
+  bindFav(p);bindShareFac(p);document.getElementById("sheet").classList.add("hasdetail");setSheet("mid");
+  document.getElementById("detailclose").addEventListener("click",function(){p.hidden=true;document.getElementById("sheet").classList.remove("hasdetail");setSheet("peek")});
   return}
- IW.setContent(detailHtml(f));IW.open({map:MAP,anchor:MK[f.id]});
+ IW.setContent(detailHtml(f,ctx));IW.open({map:MAP,anchor:MK[f.id]});
  setTimeout(function(){bindFav(document);bindShareFac(document)},50)}
 // ピン表示：一覧の施設に加え、地図の表示範囲内にある施設も出す。
 // 一覧は「今日の行事」等で絞られるため、一覧だけをピンにすると
@@ -595,7 +675,7 @@ function render(){
     "<span class='judge'>"+judgeLine(r)+"</span></div></div>"}).join("")+
    (rs.length>(state.limit||300)?"<div class='none'><button class='chip' id='morebtn'>もっと見る（残り"+(rs.length-(state.limit||300))+"件）</button></div>":"")+footHtml()}
  Array.prototype.forEach.call(list.querySelectorAll(".evrow"),function(el){
-  function go(){openFacility(rs[+el.dataset.i].f)}
+  function go(){var r=rs[+el.dataset.i];openFacility(r.f,r.e?r:null)}
   el.addEventListener("click",go);
   el.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go()}})});
  bindFav(list);var mb=document.getElementById("morebtn");if(mb)mb.addEventListener("click",function(){state.limit=(state.limit||300)+300;render()});
@@ -864,7 +944,7 @@ window.initMap=function(){mapFailed=false;
    {featureType:"road",elementType:"labels.icon",stylers:[{visibility:"off"}]},
    {featureType:"administrative.land_parcel",elementType:"labels",stylers:[{visibility:"off"}]}
   ]});
- IW=new google.maps.InfoWindow();
+ IW=new google.maps.InfoWindow({maxWidth:360});
  FAC.forEach(function(f){if(!f.lat)return;
   var m=new google.maps.Marker({map:MAP,position:{lat:f.dlat,lng:f.dlng},title:f.name,
    zIndex:4,visible:false,
