@@ -1,8 +1,8 @@
-/* v7 デザイン改修 2026-12-17: 白基調・文字と余白と罫線で階層を作る。
+/* v8 見にくさ改修 2026-12-17: ヘッダー圧縮・文字階層・コントラスト是正。
    ピル型の札・角丸カード・色付きの帯・薄色ボックス・影は使わない。
    青のグラデーションは上端の細線と現在地の下線だけ、赤は注意と現在地だけ。 */
 :root{
-  --ink:#1d1d1f; --sub:#6e6e73; --faint:#86868b; --line:#d2d2d7; --hair:#e8e8ed;
+  --ink:#1d1d1f; --sub:#515154; --faint:#86868b; --line:#d2d2d7; --hair:#e3e3e8;
   --blue:#0066cc; --blue-deep:#0a4fd6; --sky:#1287e8;
   --red:#d70015; --amber:#b25000;
   --grad:linear-gradient(90deg,#0a4fd6 0%,#1287e8 55%,#35b6f2 100%);
@@ -21,16 +21,16 @@ a:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{
 strong{font-weight:600}
 
 /* ヘッダー：白地に題字だけ、上端にグラデーションの細線 */
-header.site{position:relative;padding:34px 20px 18px}
+header.site{position:relative;padding:20px 20px 10px}
 header.site::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
 header.site .inner,main,footer.site .inner{max-width:880px;margin:0 auto}
-header.site h1{margin:0;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+header.site h1{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
 header.site h1 a{color:var(--ink);text-decoration:none}
-header.site p{margin:6px 0 0;font-size:14.5px;color:var(--sub)}
+header.site p{margin:4px 0 0;font-size:13px;color:var(--sub)}
 .proto{font-size:12.5px;color:var(--faint);margin-left:10px;vertical-align:3px}
-nav.main{border-top:1px solid var(--hair);border-bottom:1px solid var(--line)}
+nav.main{border-bottom:1px solid var(--line)}
 nav.main .inner{
-  max-width:880px;margin:0 auto;padding:0 20px;
+  max-width:880px;margin:0 auto;padding:0;
   display:flex;flex-wrap:wrap;column-gap:26px;
 }
 nav.main a{
@@ -40,19 +40,19 @@ nav.main a{
 nav.main a:hover{color:var(--ink)}
 nav.main a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--blue-deep)}
 
-main{padding:30px 20px 56px}
-h1{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.3;margin:0 0 10px}
-h2{font-size:21px;font-weight:600;letter-spacing:-.01em;margin:44px 0 8px;line-height:1.35}
+main{padding:24px 20px 56px}
+h1{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.3;margin:0 0 10px}
+h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:40px 0 10px;line-height:1.35}
 h2:first-child{margin-top:0}
 h3{font-size:17px;font-weight:600;margin:28px 0 4px}
 p{margin:8px 0}
 .lede{font-size:17px;color:var(--ink);margin:0 0 6px}
 .small,.note{font-size:13.5px;color:var(--sub)}
 ul{padding-left:20px}
-li{margin:5px 0}
+li{margin:10px 0}
 
 /* 注意：帯や箱にせず、罫線と赤い見出し語だけ */
-.notice{border-top:1px solid var(--line);border-bottom:1px solid var(--hair);padding:14px 0;margin:22px 0}
+.notice{border-top:1px solid var(--line);padding:14px 0 2px;margin:22px 0}
 .notice p{margin:4px 0;font-size:14.5px}
 .notice strong{color:var(--ink)}
 
@@ -61,10 +61,10 @@ li{margin:5px 0}
   display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end;
   margin:22px 0 6px;padding:16px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
 }
-.filters label{display:block;font-size:12.5px;color:var(--faint);margin-bottom:4px}
+.filters label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--sub);margin-bottom:4px}
 .filters select,.filters input[type=search]{
   font-size:16px;min-height:42px;padding:7px 10px;color:var(--ink);
-  border:1px solid var(--line);border-radius:8px;background:#fff;min-width:160px;
+  border:1px solid var(--line);border-radius:10px;background:#fff;min-width:160px;
 }
 .filters input[type=search]{min-width:200px}
 .count{font-size:13.5px;color:var(--sub);margin:12px 0 4px}
@@ -77,8 +77,8 @@ ul.events li{
 }
 .ev-date{font-size:14px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
 .ev-date .today{color:var(--red);font-weight:600}
-.ev-name{font-size:16px}
-.ev-meta{font-size:13.5px;color:var(--sub)}
+.ev-name{font-size:16px;font-weight:600;line-height:1.4}
+.ev-meta{font-size:13.5px;color:var(--sub);line-height:1.6}
 .ev-note{font-size:13px;color:var(--sub);margin-top:2px}
 .kind{color:var(--blue);font-size:13.5px}
 
@@ -93,12 +93,12 @@ thead th,table tr:first-child th{border-bottom:1px solid var(--line)}
 .wards .wname:hover{color:var(--blue)}
 .wards .wstat{font-size:13px;color:var(--sub);margin-top:2px;line-height:1.55}
 
-.facility{padding:18px 0;border-bottom:1px solid var(--hair)}
+.facility{padding:16px 0;border-bottom:1px solid var(--hair)}
 .facility h3{margin:0 0 3px;font-size:17px;overflow-wrap:anywhere}
-.facility .addr{font-size:13.5px;color:var(--sub);margin:0}
+.facility .addr{font-size:13.5px;line-height:1.6;color:var(--sub);margin:0}
 .facility ul{margin:8px 0 0;padding-left:18px}
 .facility li{margin:6px 0;font-size:15px}
-.fmeta{font-size:13.5px;color:var(--sub);margin:3px 0 0;overflow-wrap:anywhere}
+.fmeta{font-size:13.5px;color:var(--sub);margin:4px 0 0;overflow-wrap:anywhere;line-height:1.65}
 .unconfirmed{color:var(--faint)}
 .dist{color:var(--ink);white-space:nowrap}
 .empty{padding:16px 0;color:var(--sub)}
@@ -115,27 +115,28 @@ table.cmp th{white-space:normal;font-size:14px}
 .cards{margin:8px 0 4px;border-top:1px solid var(--hair)}
 .cards a{
   display:flex;justify-content:space-between;align-items:center;gap:12px;
-  padding:14px 2px;border-bottom:1px solid var(--hair);
+  padding:16px 2px;border-bottom:1px solid var(--hair);
   color:var(--ink);text-decoration:none;font-size:16px;min-height:52px;
 }
-.cards a::after{content:"›";color:var(--faint);font-size:20px;line-height:1}
+.cards a::after{content:"›";color:var(--sub);font-size:20px;line-height:1}
 .cards a:hover{color:var(--blue)}
-.doc main{max-width:760px}
+.doc main{max-width:680px}
 .backlink{font-size:14.5px;margin:0 0 18px}
 .footlinks{margin-top:40px;padding-top:16px;border-top:1px solid var(--hair);font-size:14px;line-height:2}
 .footlinks a{margin-right:22px;white-space:nowrap}
 
 footer.site{border-top:1px solid var(--line)}
-footer.site .inner{padding:22px 20px 34px;font-size:13px;color:var(--sub);line-height:1.75}
+footer.site .inner{padding:22px 0 34px;font-size:13px;color:var(--sub);line-height:1.75}
 footer.site p{margin:6px 0}
 footer.site strong{color:var(--ink)}
 
 @media(max-width:640px){
-  header.site{padding:26px 16px 14px}
-  header.site h1{font-size:23px}
+  header.site{padding:16px 16px 8px}
+  header.site h1{font-size:17px}
+  header.site p{display:none}
   nav.main .inner{padding:0 16px;column-gap:20px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   nav.main .inner::-webkit-scrollbar{display:none}
-  main{padding:24px 16px 44px}
+  main{padding:20px 16px 44px}
   h1{font-size:24px}
   h2{font-size:19px;margin-top:36px}
   .lede{font-size:16px}
