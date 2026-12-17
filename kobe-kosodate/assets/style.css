@@ -148,3 +148,17 @@ footer.site strong{color:var(--ink)}
   th,td{font-size:14px}
   footer.site .inner{padding-left:16px;padding-right:16px}
 }
+
+/* v26 手続きナビ: 選択は下線式テキストボタン（札・箱を使わない） */
+.navi-q{margin:26px 0 0}
+.navi-q .qlab{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--sub)}
+.navi-opts{display:flex;flex-wrap:wrap;column-gap:22px}
+.navi-opts button{font-size:16px;color:var(--ink);padding:10px 0 8px;min-height:44px;border-bottom:3px solid transparent;background:none;border-top:none;border-left:none;border-right:none;cursor:pointer;font-family:inherit}
+.navi-opts button[aria-pressed="true"]{font-weight:600;border-bottom:3px solid;border-image:var(--grad) 1}
+.navi-result{margin:30px 0 0;border-top:1px solid var(--line)}
+.navi-item{padding:16px 0;border-bottom:1px solid var(--hair)}
+.navi-item h3{margin:0 0 4px}
+.navi-mark{font-weight:600}
+.navi-mark.ok{color:#1b7a43}
+.navi-mark.maybe{color:var(--amber)}
+.navi-mark.no{color:var(--faint)}

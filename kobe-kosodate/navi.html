@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-YK623M7497"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-YK623M7497',{page_location:location.origin+location.pathname});</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>預け先の手続きナビ｜神戸市 子育て地域サイト</title>
+<meta name="description" content="神戸市で子どもを預けたいとき、一時保育・こども誰でも通園・病児保育・ファミリー・サポート・子育てリフレッシュステイなど7つの制度を、年齢・いつ預けたいか・病気かどうかで比べ、手続きの道筋と公式申込先を示します。">
+<link rel="stylesheet" href="assets/style.css?v=20261218-26"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://komurasakikobe-hub.github.io/enteikaihou-map/kobe-kosodate/navi.html">
+<meta property="og:type" content="website"><meta property="og:title" content="預け先の手続きナビ｜神戸市 子育て地域サイト">
+<meta property="og:description" content="年齢・いつ預けたいか・病気かどうかで、神戸市の預け先7制度と手続きの道筋を比べられます。">
+<meta property="og:url" content="https://komurasakikobe-hub.github.io/enteikaihou-map/kobe-kosodate/navi.html"><meta property="og:image" content="https://komurasakikobe-hub.github.io/enteikaihou-map/kobe-kosodate/og.png"><meta name="twitter:card" content="summary_large_image">
+</head><body><header class="site"><div class="inner">
+<h1><a href="index.html">神戸市 子育て地域サイト</a></h1>
+<p>園庭開放・児童館・子育てひろば・こども誰でも通園を、地図と一覧で探せるページです。</p>
+</div></header>
+<nav class="main"><div class="inner"><a href="index.html">トップ</a><a href="navi.html" aria-current="page">預け先の手続きナビ</a><a href="guide.html">目的・相談</a><a href="cities.html">兵庫の市</a><a href="daretsu.html">こども誰でも通園</a><a href="jidokan.html">児童館</a></div></nav>
+<main>
+<h1>預け先の手続きナビ</h1>
+<p class="backlink"><a href="index.html">← 地図に戻る</a></p>
+<p class="lede">「いつ預けたいか」とお子さんの年齢で、使える制度と最初の手続きが変わります。下で選ぶと、神戸市の7つの制度を○△×で比べます。</p>
+<p class="note">初回手続きが済んでいない前提です。空き状況はどの制度も保証されません。料金・条件は神戸市公式ページで2026-12-18に確認した内容で、公式に記載がなかった条件は「未確認」と書いています。</p>
+
+<div class="navi-q"><span class="qlab">お子さんの年齢</span><div class="navi-opts" id="q-age">
+<button type="button" data-v="a0" aria-pressed="false">0歳（生後6か月未満）</button>
+<button type="button" data-v="a1" aria-pressed="false">0歳（生後6か月〜）</button>
+<button type="button" data-v="a2" aria-pressed="true">1歳</button>
+<button type="button" data-v="a3" aria-pressed="false">2歳</button>
+<button type="button" data-v="a4" aria-pressed="false">3歳〜就学前</button>
+<button type="button" data-v="a5" aria-pressed="false">小学生</button>
+</div></div>
+<div class="navi-q"><span class="qlab">いつ預けたいですか</span><div class="navi-opts" id="q-when">
+<button type="button" data-v="t0" aria-pressed="false">今日・明日</button>
+<button type="button" data-v="t1" aria-pressed="false">今週（2〜7日後）</button>
+<button type="button" data-v="t2" aria-pressed="true">1週間〜1か月後</button>
+<button type="button" data-v="t3" aria-pressed="false">1か月より先</button>
+</div></div>
+<div class="navi-q"><span class="qlab">お子さんの様子・在園</span><div class="navi-opts" id="q-sick">
+<button type="button" data-v="genki" aria-pressed="true">元気</button>
+<button type="button" data-v="sick" aria-pressed="false">病気・病後</button>
+</div><div class="navi-opts" id="q-enroll">
+<button type="button" data-v="none" aria-pressed="true">未就園</button>
+<button type="button" data-v="kindergarten" aria-pressed="false">幼稚園・こども園（幼稚園部分）に在園</button>
+<button type="button" data-v="nursery" aria-pressed="false">保育所等に入所中</button>
+</div><div class="navi-opts" id="q-night">
+<button type="button" data-v="day" aria-pressed="true">日帰り</button>
+<button type="button" data-v="night" aria-pressed="false">宿泊が必要</button>
+</div></div>
+
+<div class="navi-result" id="navi-result" aria-live="polite"></div>
+<p class="note">○＝制度上使えます（空きは保証されません）。△＝条件・空き・施設確認次第です。初回手続きが希望日に間に合わない場合も△に含みます。×＝対象外です。登録・面談が済んでいる場合は、△の制度も使えることがあります。</p>
+
+<h2>制度ごとの条件と手続き</h2>
+
+<h3>1. 一時保育</h3>
+<p>満1歳〜就学前で、認可保育施設に在籍していない子が対象です。理由は3類型（非定型：パート就労・通学など週平均3日まで／緊急：病気・出産・冠婚葬祭など事情ごとに14日まで／リフレッシュ：負担軽減で月7日まで）。8時〜18時、日曜・祝日・年末年始は除きます。料金は非定型・緊急が日額2,400円（4時間以下1,200円）、リフレッシュが日額3,600円（4時間以下1,800円）、給食費込みです。</p>
+<p>手続き：希望施設へ直接連絡し、利用日までに事前面接を受けます。原則、利用希望日の1週間前までに連絡してください。予約受付の開始日と、緊急で1週間を切る場合の可否は公式ページに記載がなく未確認です。非定型・緊急は証明書類が必要な場合があります。</p>
+<p><a href="https://www.city.kobe.lg.jp/a36812/kosodate/yochien/hoikujo/nursery/ichijihoiku.html" target="_blank" rel="noopener">神戸市公式「一時保育」</a>　<a href="https://www.city.kobe.lg.jp/documents/2898/itijihoikuitirann.pdf" target="_blank" rel="noopener">実施施設一覧（公式PDF）</a></p>
+
+<h3>2. こども誰でも通園制度</h3>
+<p>生後6か月〜2歳（3歳の誕生日の前々日まで）で、保育所・幼稚園等に在籍していない子が対象です（企業主導型保育に在籍する子は対象外です）。理由は不要で、月10時間まで（誰通延長型と合わせて月20時間まで使える施設もあります）。料金は1時間300円、給食・おやつは実費です。実施施設は公式ページで市内137施設とされ、このサイトの一覧は公式一覧の実数138施設です（差異の理由は未確認）。</p>
+<p>手続き：e-KOBEで認定申請（アカウント発行まで約2週間）→つうえんポータルで初回面談を予約・実施→利用予約。予約は市内在住で利用日の30日前10時から（余裕活用型の施設は10日前10時から）。空きがあれば前日12時まで予約できる旨は市の記者資料提供（2026年5月29日）にあります。</p>
+<p><a href="https://www.city.kobe.lg.jp/z/kodomokatekyoku/kosodateshien/daredemotuen.html" target="_blank" rel="noopener">神戸市公式「こども誰でも通園制度」</a>　<a href="daretsu.html">このサイトの実施施設一覧（138施設）</a>　<a href="index.html?when=facility&amp;kind=%E8%AA%B0%E3%81%A7%E3%82%82%E9%80%9A%E5%9C%92">地図で探す</a></p>
+
+<h3>3. 病児・病後児保育（神戸市ページ名「病児保育」）</h3>
+<p>病気の子専用です。対象は生後6か月〜小学6年生（下限は市の記者資料提供2026年3月2日による）。保護者の勤務・傷病・出産・看護・冠婚葬祭などで家庭保育ができない場合に、連続7日以内が原則です。料金は1日2,000円（昼食・おやつ代500円程度が別途）。2026年4月から市内全区26施設です。</p>
+<p>手続き：予約システム「テオテ」のアカウント作成→施設への登録（施設ごと）→かかりつけ医等で医師連絡票を作成→前日8時から予約。急な発症では当日朝の空き次第で当日受入できる場合があります。定員を超えた場合や症状によっては預かれない場合があります。施設によっては併設医療機関の受診や、紙の登録書類の持参が必要です。施設ごとの開所日時・受入月齢は施設一覧でご確認ください（共通の利用時間は公式ページに記載がなく未確認）。</p>
+<p><a href="https://www.city.kobe.lg.jp/a65174/kosodate/shien/support/byouji.html" target="_blank" rel="noopener">神戸市公式「病児保育」</a>　<a href="https://www.city.kobe.lg.jp/documents/5703/20260401_byoujishisetuitiran.pdf" target="_blank" rel="noopener">施設一覧（神戸市委託事業・公式PDF）</a>　<a href="https://www.city.kobe.lg.jp/documents/5703/ninkagaihoikusisetuitiran.pdf" target="_blank" rel="noopener">施設一覧（企業主導型・認可外・公式PDF）</a></p>
+
+<h3>4. ファミリー・サポート・センター</h3>
+<p>概ね生後3か月〜小学6年生が対象の会員制です。協力会員の自宅等で預かります。病中の預かりは原則行わず（病気回復期は条件付き）、宿泊も行いません。料金は平日7時〜19時が1時間700円、それ以外の時間・土日祝日・年末年始は1時間800円です。</p>
+<p>手続き：入会説明会を受講して会員登録→利用申込み→センターが協力会員を紹介→事前打ち合わせ→利用。登録から初回利用までの期間と申込期限は公式記載がなく未確認です。申込先は本部（東灘区、078-414-3081）と西部サテライトセンター（西区、078-929-1701）です。</p>
+<p><a href="https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/familysupport.html" target="_blank" rel="noopener">神戸市公式「ファミリー・サポート・センター」</a></p>
+
+<h3>5. 子育てリフレッシュステイ（ショートステイ／デイサービス）</h3>
+<p>神戸市に住民票がある18歳未満が対象で、宿泊もできます（月10日以内）。0歳から使える数少ない制度ですが、月齢の下限は公式記載がなく未確認です。原則8時〜21時。料金は理由により異なり、病気・出産・育児疲れなどの場合はショートステイが2歳未満5,300円／2歳以上4,000円（1日あたり）、それ以外は2歳未満6,600円／2歳以上5,200円です。デイサービスは理由により2,400円／3,600円（年齢共通）です。料金は1人1日あたりで、ショートステイ1泊2日は2日分になります。2歳未満は原則として乳児院（市内3か所）でのみ預かります。</p>
+<p>手続き：事前登録が必要で、希望施設へ直接問い合わせます。登録の内容・期間と申込期限は公式記載がなく未確認です。実施施設は児童養護施設13・乳児院3・母子生活支援施設7（デイサービスのみ）・児童心理治療施設1（しらゆりホーム、宿泊可）です。</p>
+<p><a href="https://www.city.kobe.lg.jp/a86732/kosodate/shien/support/b041.html" target="_blank" rel="noopener">神戸市公式「子育てリフレッシュステイ」</a></p>
+
+<h3>6. 預かり保育（一時預かり事業・幼稚園型）※在園児のみ</h3>
+<p>認定こども園・幼稚園に在籍する満3歳以上（1号認定）が、教育時間の前後や長期休業日に使えます。未就園児は対象外です。料金は園ごとに異なります（神戸市立幼稚園は要綱で日額が定められています）。申込方法・予約期限は在籍園にご確認ください（公式要綱では未確認）。在籍園で預かり保育を実施していない日は、一時保育の例外利用に接続する場合があります。</p>
+<p><a href="https://faq.city.kobe.lg.jp/faq/show/7252?site_domain=default" target="_blank" rel="noopener">神戸市FAQ「幼稚園の預かり保育」</a>　<a href="https://www.city.kobe.lg.jp/documents/9602/azukari_1.pdf" target="_blank" rel="noopener">神戸市立幼稚園一時預かり事業実施要綱（公式PDF）</a></p>
+
+<h3>7. 休日保育 ※入所中のみ</h3>
+<p>満1歳〜就学前で、保育認定を受けて市内の保育所等に入所中、かつ休日に仕事により保育できない保護者の子が対象です（小規模保育事業所は2歳児まで）。日曜・祝日（12月29日〜1月3日を除く）8時〜18時に使えます。利用する場合は、月曜〜土曜の間で平日の利用施設を利用しない日（代替休日）を設け、平日の利用施設に報告します。実施施設は公式ページで8施設です。手続きは実施施設への利用登録（年度ごと）と利用申請で、提出期間は施設により異なります。利用料は現行の制度ページに記載がなく未確認です。</p>
+<p><a href="https://www.city.kobe.lg.jp/a36812/kosodate/yochien/hoikujo/nursery/kyujitsuhoiku.html" target="_blank" rel="noopener">神戸市公式「休日保育」</a></p>
+
+<h2>出典</h2>
+<p class="note">神戸市公式ページ・公式PDF・記者資料提供・FAQを2026-12-18に確認しました。各制度のリンク先が出典です（誰でも通園の前日12時予約と病児保育の生後6か月は市の記者資料提供による旨を各制度に書いています）。条件が変わる場合があるため、申込みの前に公式ページで最新をご確認ください。空き状況は載せていません。</p>
+<p class="footlinks"><a href="index.html">地図に戻る</a><a href="guide.html">目的・年齢・相談の入口</a><a href="daretsu.html">こども誰でも通園の一覧</a><a href="about.html">出典・更新・誤りについて</a></p>
+</main>
+<script>
+(function(){
+"use strict";
+var state={age:"a2",when:"t2",sick:"genki",enroll:"none",night:"day"};
+function bind(id,key){
+ var el=document.getElementById(id);if(!el)return;
+ Array.prototype.forEach.call(el.querySelectorAll("button"),function(b){
+  b.addEventListener("click",function(){
+   state[key]=b.dataset.v;
+   Array.prototype.forEach.call(el.querySelectorAll("button"),function(x){
+    x.setAttribute("aria-pressed",x===b)});
+   render();
+   try{if(window.gtag)gtag("event","navi_select",{q:key})}catch(e){}
+  })})}
+bind("q-age","age");bind("q-when","when");bind("q-sick","sick");
+bind("q-enroll","enroll");bind("q-night","night");
+function judge(){
+ var a=state.age,t=state.when,sick=state.sick==="sick",
+     en=state.enroll,night=state.night==="night";
+ var R=[];
+ // 1 一時保育
+ (function(){var m="ok",why="満1歳〜就学前・未就園が対象。理由は非定型／緊急／リフレッシュの3類型です。",step="希望施設へ直接連絡し、利用日までに事前面接を受けます。";
+  if(night){m="no";why="8時〜18時の日帰りです。宿泊はできません。"}
+  else if(a==="a0"||a==="a1"){m="no";why="満1歳からが対象です。"}
+  else if(a==="a5"){m="no";why="就学前までが対象です。"}
+  else if(en==="nursery"){m="no";why="認可保育施設に在籍中の子は対象外です（認可外保育施設に在籍する子は、休園日などに使える場合があります。施設へ確認してください）。"}
+  else if(en==="kindergarten"){m="maybe";why="在籍園で預かり保育を実施していない日に必要な場合など、例外として使える場合があります。"}
+  else if(sick){m="maybe";why="当日の健康状態によって利用できない場合があります。"}
+  else if(t==="t0"){m="maybe";why="原則、利用希望日の1週間前までに施設へ連絡します。1週間を切る場合の可否は公式記載がなく未確認です。"}
+  else if(t==="t1"){m="maybe";why="1週間前までの連絡が間に合う日程なら使えます。"}
+  R.push({name:"一時保育",m:m,why:why,step:step})})();
+ // 2 誰でも通園
+ (function(){var m="ok",why="理由不要で月10時間まで。誰通延長型と合わせて月20時間の施設もあります。",step="e-KOBEで認定申請（約2週間）→つうえんポータルで初回面談→予約。";
+  if(night){m="no";why="宿泊はできません。"}
+  else if(en!=="none"){m="no";why="保育所・幼稚園等に在籍していないことが条件です（企業主導型保育に在籍する子も対象外です）。"}
+  else if(a==="a0"){m="no";why="生後6か月からが対象です。"}
+  else if(a==="a4"||a==="a5"){m="no";why="3歳の誕生日の前々日までが対象です。"}
+  else if(sick){m="maybe";why="当日の健康状態によって利用できない場合があります。"}
+  else if(t==="t0"||t==="t1"){m="maybe";why="初回は認定申請に約2週間と初回面談が必要で、今日・明日〜今週には間に合いません。登録・面談済みの施設なら空き次第で使える場合があります。"}
+  else if(t==="t2"){m="maybe";why="認定申請（約2週間）と初回面談が済めば使えます。予約は利用日の30日前10時からです。"}
+  R.push({name:"こども誰でも通園制度",m:m,why:why,step:step})})();
+ // 3 病児・病後児保育
+ (function(){var m="ok",why="病気の子専用で、生後6か月〜小学6年生が対象です。医師連絡票が必須です。",step="テオテでアカウント作成・施設登録→医師連絡票→前日8時から予約。";
+  if(night){m="no";why="宿泊はできません。開所日時は施設ごとに異なります。"}
+  else if(!sick){m="no";why="病気・病後の子専用の制度です。"}
+  else if(a==="a0"){m="no";why="生後6か月からが対象です（市の記者資料提供による）。"}
+  else{m="maybe";why="対象です。ただし予約は前日8時からで、定員を超えた場合や症状によっては預かれない場合があります。家庭で保育できない事情も条件です。急な発症では当日朝の空き次第で当日受入できる場合があります。施設によっては併設医療機関の受診や紙の登録書類が必要です。"}
+  R.push({name:"病児・病後児保育",m:m,why:why,step:step})})();
+ // 4 ファミリー・サポート
+ (function(){var m="ok",why="概ね生後3か月〜小学6年生。協力会員の自宅等で預かります。",step="入会説明会を受講して会員登録→依頼→協力会員の紹介→事前打ち合わせ。";
+  if(night){m="no";why="宿泊を伴う預かりは行いません。"}
+  else if(sick){m="maybe";why="病中の預かりは原則行いません。病気回復期は条件付きで相談できます。"}
+  else if(a==="a0"){m="maybe";why="概ね生後3か月からが対象です。入会説明会と登録が先です。"}
+  else if(t==="t0"){m="maybe";why="登録・紹介・事前打ち合わせが必要で、初回は今日・明日には原則間に合いません。所要期間は公式記載がなく未確認です。"}
+  else if(t==="t1"){m="maybe";why="登録・紹介・事前打ち合わせが必要で、初回は今週中（2〜7日後）には原則間に合いません。所要期間は公式記載がなく未確認です。"}
+  else{m="maybe";why="協力会員が見つかるかどうかで可否が決まります。希望日時の利用は保証されません。"}
+  R.push({name:"ファミリー・サポート・センター",m:m,why:why,step:step})})();
+ // 5 リフレッシュステイ
+ (function(){var m="maybe",why="18歳未満が対象で宿泊もできます（月10日以内）。事前登録が必要です。",step="希望施設へ直接問い合わせて事前登録します。";
+  if(a==="a0"){why="0歳から使える数少ない制度ですが、月齢の下限は公式記載がなく未確認です。施設へ直接確認してください。"}
+  else if(sick){why="子が病気の場合に預かれるかは公式記載がなく未確認です。施設へ直接確認してください。"}
+  else if(t==="t0"){why="事前登録が必要で、登録の所要期間は公式記載がなく未確認です。今日・明日の可否は施設へ直接確認してください。"}
+  else if(t==="t1"){why="事前登録が必要で、登録の所要期間は公式記載がなく未確認です。今週中（2〜7日後）の可否は施設へ直接確認してください。"}
+  else if(night){m="ok";why="宿泊できるのはこの制度だけです（月10日以内）。事前登録と施設の予約状況によります。"}
+  R.push({name:"子育てリフレッシュステイ",m:m,why:why,step:step})})();
+ // 6 預かり保育
+ (function(){var m="no",why="認定こども園・幼稚園の在園児（満3歳以上）のみです。",step="在籍園に申込方法・予約期限を確認します。";
+  if(night){why="日帰りの預かりです。宿泊はできません。"}
+  else if(en==="kindergarten"&&(a==="a4")){m="maybe";why="教育時間の前後・長期休業日に使えます。料金・申込方法は園ごとに異なります。"}
+  else if(en==="kindergarten"){why="満3歳以上が対象です。"}
+  R.push({name:"預かり保育（幼稚園型）",m:m,why:why,step:step})})();
+ // 7 休日保育
+ (function(){var m="no",why="保育認定を受けて入所中の満1歳〜就学前のみ、日曜・祝日の就労用です。",step="実施施設へ利用登録（年度ごと）して利用申請します。";
+  if(night){why="日曜・祝日の日帰り保育です。宿泊はできません。"}
+  else if(en==="nursery"&&(a==="a2"||a==="a3"||a==="a4")){
+   m="maybe";why="休日に仕事により保育できない保護者の子が対象で、日曜・祝日8時〜18時に使えます。年度ごとの利用登録が前提で、受入人数を超えると断られる場合があります。月曜〜土曜の間で代替休日を設けて平日の利用施設へ報告します。小規模保育事業所は2歳児までです。"}
+  R.push({name:"休日保育",m:m,why:why,step:step})})();
+ var order={ok:0,maybe:1,no:2};
+ R.sort(function(x,y){return order[x.m]-order[y.m]});
+ return R}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){
+ return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+ var marks={ok:"○ 使えます",maybe:"△ 条件次第",no:"× 対象外"};
+ document.getElementById("navi-result").innerHTML=judge().map(function(r){
+  return "<div class='navi-item'><h3><span class='navi-mark "+r.m+"'>"+marks[r.m]+"</span>　"+esc(r.name)+"</h3>"+
+   "<p>"+esc(r.why)+"</p><p class='note'>最初の手続き："+esc(r.step)+"</p></div>"}).join("")}
+render();
+})();
+</script>
+</body></html>
