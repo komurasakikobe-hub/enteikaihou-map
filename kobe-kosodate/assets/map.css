@@ -75,3 +75,16 @@ button:focus-visible,.evrow:focus-visible,a:focus-visible,select:focus-visible,i
 .placewrap{display:inline-flex;align-items:center;gap:2px}
 .placedel{background:none;border:none;color:#999;font-size:16px;cursor:pointer;min-width:32px;min-height:40px;padding:0 2px}
 .sharefac{color:var(--blue)!important;border-color:var(--blue)!important}
+
+/* v6 先進自治体調査反映 */
+#purposechips .wlab,#tagchips .wlab{font-size:13px;color:var(--sub);flex:0 0 auto}
+.chip.purpose{border-color:var(--blue);color:var(--blue);font-weight:700}
+.linkchip{display:inline-flex;align-items:center;text-decoration:none;min-height:40px}
+#tagchips .tagchip{font-size:13px}
+body.largefont{font-size:18px}
+body.largefont .chip{font-size:17px}
+body.largefont .evrow{font-size:17px}
+body.largefont #sheethead h2{font-size:18px}
+body.largefont #sheethead .sub,body.largefont .foot{font-size:15px}
+body.largefont #tagline{font-size:15px}
+@media(min-width:900px){#sheet{padding-top:16px}}

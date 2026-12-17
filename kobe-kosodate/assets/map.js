@@ -90,7 +90,7 @@ function dareAgeMatch(f,age){if(!age)return true;if(age==="elem"||age==="3")retu
 // ---- 状態（URL・端末内保存） ----
 var qs=new URLSearchParams(location.search);
 var state={when:qs.get("when")||"today",kinds:{},age:qs.get("age")||"",ward:qs.get("ward")||"",q:qs.get("q")||"",
- freeOnly:qs.get("free")==="1",favOnly:qs.get("fav")==="1",sort:"time",radius:qs.get("radius")||"",facility:qs.get("facility")||""};
+ freeOnly:qs.get("free")==="1",indoorOnly:qs.get("indoor")==="1",favOnly:qs.get("fav")==="1",sort:"time",radius:qs.get("radius")||"",facility:qs.get("facility")||""};
 (qs.get("kind")||"").split(",").forEach(function(k){if(k)state.kinds[k]=true});
 if(!qs.get("when")&&((state.ward&&state.ward!=="東灘区")||state.q))state.when="all";
 var eveningDefault=false;
@@ -105,7 +105,7 @@ function syncUrl(){var p=new URLSearchParams();
  if(state.when!=="today")p.set("when",state.when);if(state.ward)p.set("ward",state.ward);
  if(state.age)p.set("age",state.age);if(state.q)p.set("q",state.q);
  var ks=Object.keys(state.kinds).filter(function(k){return state.kinds[k]});if(ks.length)p.set("kind",ks.join(","));
- if(state.freeOnly)p.set("free","1");if(state.favOnly)p.set("fav","1");if(state.radius)p.set("radius",state.radius);if(state.facility)p.set("facility",state.facility);
+ if(state.freeOnly)p.set("free","1");if(state.indoorOnly)p.set("indoor","1");if(state.favOnly)p.set("fav","1");if(state.radius)p.set("radius",state.radius);if(state.facility)p.set("facility",state.facility);
  var t=/[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);if(t)p.set("today",t[1]);
  history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:"")+location.hash)}
 
@@ -117,33 +117,39 @@ function isRegular(e,d){return !!(e.days&&e.days.length&&(e.dates||[]).indexOf(i
 function periodEvents(f){
  if(state.when==="today")return f.today.map(function(e){return{date:BASE,e:e,regular:isRegular(e,BASE)}});
  if(state.when==="tomorrow"){var t=addDays(BASE,1);return f.tomorrow.map(function(e){return{date:t,e:e,regular:isRegular(e,t)}})}
+ if(state.when==="weekend"){var dow=BASE.getDay(),satOff=dow===6?0:dow===0?-1:(6-dow),out2=[];[satOff,satOff+1].forEach(function(off){if(off<0)return;var d2=addDays(BASE,off);eventsOn(f,d2).forEach(function(e){out2.push({date:d2,e:e,regular:isRegular(e,d2)})})});return out2}
  if(/^date:/.test(state.when)){var d=parseISO(state.when.slice(5));return eventsOn(f,d).map(function(e){return{date:d,e:e,regular:isRegular(e,d)}})}
  var out=[],end=state.when==="week"?6:60;
  for(var i=0;i<=end;i++){var dd=addDays(BASE,i);eventsOn(f,dd).forEach(function(e){out.push({date:dd,e:e,regular:isRegular(e,dd)})})}
  return out}
 function kindOn(k){var any=Object.keys(state.kinds).some(function(x){return state.kinds[x]});return!any||state.kinds[k]}
+function indoorEvent(e){if(!e)return false;if(e.kind==="児童館")return true;var n=(e.note||"")+" "+(e.title||"");return /室内|ホール開放|保育室/.test(n)&&!/雨天中止/.test(n)}
 function rows(){
  var out=[];
  FAC.forEach(function(f){
   if(state.ward&&f.ward!==state.ward)return;
-  if(state.q){var nq=normQ(state.q);if(normQ(f.name+f.address+f.ward).indexOf(nq)<0&&!f.events.some(function(e){return normQ(e.title).indexOf(nq)>=0}))return}
+  var nq=state.q?normQ(state.q):"",facMatch=!nq||normQ(f.name+f.address+f.ward).indexOf(nq)>=0;
+  function evMatch(e){return !nq||facMatch||normQ(e.title+" "+(e.note||"")+" "+(e.booking||"")+" "+e.kind).indexOf(nq)>=0}
+  if(nq&&!facMatch&&!f.events.some(evMatch))return
   if(state.favOnly&&!favs[f.id])return;
   var d=home&&f.lat?distM(home,f):null;
   if(state.radius&&home&&(d==null||d>+state.radius))return;
-  var showDare=f.daretsu&&kindOn("誰でも通園")&&(state.when==="all"||state.kinds["誰でも通園"]||state.favOnly)&&!state.freeOnly;
-  if(showDare&&dareAgeMatch(f,state.age))out.push({f:f,date:null,e:null,kind:"誰でも通園",dist:d});
+  var showDare=f.daretsu&&kindOn("誰でも通園")&&(state.when==="all"||state.kinds["誰でも通園"]||state.favOnly)&&!state.freeOnly&&!state.indoorOnly;
+  if(showDare&&facMatch&&dareAgeMatch(f,state.age))out.push({f:f,date:null,e:null,kind:"誰でも通園",dist:d});
   var showJido=f.jidokan&&kindOn("児童館")&&(state.kinds["児童館"]||(state.when==="all"&&state.ward)||state.favOnly)&&!state.freeOnly;
-  if(showJido)out.push({f:f,date:null,e:null,kind:"児童館",dist:d});
+  if(showJido&&facMatch)out.push({f:f,date:null,e:null,kind:"児童館",dist:d});
   periodEvents(f).forEach(function(x){
-   if(!kindOn(x.e.kind))return;
+   if(!kindOn(x.e.kind)||!evMatch(x.e))return;
    var am=ageMatch(x.e,state.age);if(am===false)return;
    if(state.freeOnly&&bookingClass(x.e)!=="free")return;
+   if(state.indoorOnly&&!indoorEvent(x.e))return;
    out.push({f:f,date:x.date,e:x.e,kind:x.e.kind,dist:d,ageUnknown:am===null,regular:x.regular,ts:timeState(x.date,x.e),risk:deadlineRisk(x.date,x.e)})});
   // 日付未確定の行事（児童館だより等）は「すべて」か児童館選択時に出す
   if(state.when==="all"||state.kinds["児童館"]){
    f.events.filter(function(e){return e.undated&&!(e.valid_until&&parseISO(e.valid_until)<BASE)}).forEach(function(e){
-    if(!kindOn(e.kind))return;var am=ageMatch(e,state.age);if(am===false)return;
+    if(!kindOn(e.kind)||!evMatch(e))return;var am=ageMatch(e,state.age);if(am===false)return;
     if(state.freeOnly&&bookingClass(e)!=="free")return;
+    if(state.indoorOnly&&!indoorEvent(e))return;
     out.push({f:f,date:null,e:e,kind:e.kind,dist:d,ageUnknown:am===null,undated:true})})}
  });
  out.sort(function(a,b){
@@ -250,12 +256,12 @@ function footHtml(){
  "区から探す："+wards.map(function(w){return"<a href='index.html?ward="+encodeURIComponent(w)+"'>"+w+"</a>"}).join("　")+"<br>"+
  "出典：神戸市公式ページおよび各園・児童館の公式情報（各行事の出典リンク）／児童館の座標は国土地理院住所検索（2026-12-17、11館は概略位置）／最終確認：2026-12-13（東灘32園）・2026-12-17（児童館・誰でも通園）<br>"+
  "登録した地点・生年月・お気に入りはこの端末の中だけに保存されます。住所検索の入力は、検索のためにGoogle／国土地理院へ送信されます。閲覧状況の把握にGoogle Analyticsを利用し、Cookie等で端末を識別します。登録地点・住所入力・生年月は解析に送信しません。距離は直線距離、徒歩時間は分速80mの目安です。<br>"+
- "<a href='daretsu.html'>こども誰でも通園の一覧</a>　<a href='jidokan.html'>児童館の一覧</a>　<a href='about.html'>出典・更新・誤りについて</a>　<a href='../index.html'>園庭開放マップ（東灘・中央）</a></div>"}
+ "<a href='guide.html'>目的・年齢・相談の入口（公式ガイド）</a>　<a href='daretsu.html'>こども誰でも通園の一覧</a>　<a href='jidokan.html'>児童館の一覧</a>　<a href='about.html'>出典・更新・誤りについて</a>　<a href='../index.html'>園庭開放マップ（東灘・中央）</a></div>"}
 function render(){
  syncUrl();
  var rs=rows();
  var whenLabel=state.when==="today"?"今日 "+lab(BASE):state.when==="tomorrow"?"明日 "+lab(addDays(BASE,1)):
-  state.when==="week"?"7日以内（今日〜"+lab(addDays(BASE,6))+"）":state.when==="all"?"今後60日・全施設":
+  state.when==="week"?"7日以内（今日〜"+lab(addDays(BASE,6))+"）":state.when==="weekend"?"今週末":state.when==="all"?"今後60日・全施設":
   lab(parseISO(state.when.slice(5)));
  var ended=rs.filter(function(r){return r.ts==="ended"}).length;
  var evN=rs.filter(function(r){return !!r.e}).length,facN=Object.keys(rs.reduce(function(a,r){a[r.f.id]=1;return a},{})).length;
@@ -263,7 +269,7 @@ function render(){
  document.getElementById("sheetsub").textContent=
   (home?("登録地点「"+(home.name||"自宅")+"」から"+(state.sort==="dist"?"近い順":"時間順")):"地点を登録すると近い順に並びます")+
   "／日程は東灘区のみ。他の区は誰でも通園・児童館を探せます。"+
-  (state.freeOnly?"／予約不要と確認できた行事だけ表示（要否不明は除く）":"")+
+  (state.freeOnly?"／予約不要と確認できた行事だけ表示（要否不明は除く）":"")+(state.indoorOnly?"／室内と確認できる行事と児童館だけ表示（雨天中止の行事は除く）":"")+
   (state.age?"／対象年齢の記載がない行事は「要確認」として残しています":"");
  var banner=document.getElementById("banner");
  banner.textContent=/[?&]today=/.test(location.search)?"日付指定（"+iso(BASE)+"）で表示しています。":iso(BASE)>REGULAR_UNTIL?"日程データの確認期限（"+REGULAR_UNTIL+"）を過ぎています。公式ページで最新をご確認ください。":
@@ -302,6 +308,7 @@ function render(){
  document.getElementById("sortbtn").textContent=state.sort==="dist"?"近い順":"時間順";
  document.getElementById("homebtn").textContent=home?("地点："+(home.name||"自宅")):"地点を登録";
  document.getElementById("freeonly").setAttribute("aria-pressed",state.freeOnly);
+ document.getElementById("indooronly").setAttribute("aria-pressed",state.indoorOnly);
  document.getElementById("favonly").setAttribute("aria-pressed",state.favOnly);
  Array.prototype.forEach.call(document.querySelectorAll("#whenchips .chip[data-v]"),function(x){
   x.setAttribute("aria-pressed",x.dataset.v===state.when)});
@@ -344,6 +351,10 @@ ageSel.addEventListener("change",function(e){state.age=e.target.value;render()})
 qIn.addEventListener("input",function(e){state.q=e.target.value.trim();render()});
 if(radSel)radSel.addEventListener("change",function(e){state.radius=e.target.value;drawHome();render()});
 document.getElementById("freeonly").addEventListener("click",function(){state.freeOnly=!state.freeOnly;render()});
+document.getElementById("indooronly").addEventListener("click",function(){state.indoorOnly=!state.indoorOnly;ga("indoor_select",{});render()});
+Array.prototype.forEach.call(document.querySelectorAll("#purposechips .chip[data-purpose]"),function(b){b.addEventListener("click",function(){var p=b.dataset.purpose;state.kinds={};state.q="";qIn.value="";if(p==="todayfree"){state.when="today";state.freeOnly=true;state.indoorOnly=false}else if(p==="rain"){state.when="week";state.indoorOnly=true;state.freeOnly=false}else if(p==="weekend"){state.when="weekend";state.freeOnly=false;state.indoorOnly=false}else if(p==="azukeru"){state.when="all";state.kinds["誰でも通園"]=true;state.freeOnly=false;state.indoorOnly=false}ga("purpose_select",{purpose:p});render()})});
+Array.prototype.forEach.call(document.querySelectorAll("#tagchips .tagchip"),function(b){b.addEventListener("click",function(){state.q=b.dataset.q;qIn.value=state.q;if(state.q&&state.when==="today")state.when="all";ga("tag_select",{});render()})});
+(function(){var fb=document.getElementById("fontbtn");function applyFont(on){document.body.classList.toggle("largefont",on);fb.setAttribute("aria-pressed",on);fb.textContent=on?"文字を戻す":"文字を大きく"}var saved=false;try{saved=localStorage.getItem("kosodate-largefont")==="1"}catch(e){}applyFont(saved);fb.addEventListener("click",function(){var on=!document.body.classList.contains("largefont");applyFont(on);try{localStorage.setItem("kosodate-largefont",on?"1":"0")}catch(e){}})})();
 document.getElementById("favonly").addEventListener("click",function(){state.favOnly=!state.favOnly;render()});
 document.getElementById("sharebtn").addEventListener("click",function(){
  var url=location.href;
