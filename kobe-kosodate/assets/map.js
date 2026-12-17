@@ -1,4 +1,4 @@
-// 神戸市子育て地域サイト 地図中心トップ（v11 地図移動で施設ピン表示 2026-12-17）
+// 神戸市子育て地域サイト 地図中心トップ（v12 神戸市全9区の園ピン表示 2026-12-17）
 (function(){
 "use strict";
 var WD=["日","月","火","水","木","金","土"];
@@ -25,6 +25,7 @@ var TOP=JSON.parse(document.getElementById("top-data").textContent);
 var DARE=JSON.parse(document.getElementById("daretsu-data").textContent);
 var JIDO={facilities:[]}; try{JIDO=JSON.parse(document.getElementById("jidokan-data").textContent)}catch(e){}
 var HYOGO={facilities:[]}; try{HYOGO=JSON.parse(document.getElementById("hyogo-data").textContent)}catch(e){}
+var EN={facilities:[]}; try{EN=JSON.parse(document.getElementById("en-data").textContent)}catch(e){}
 
 // ---- 施設統合：同一施設（同名）の園庭開放・児童館・誰でも通園を1つに ----
 var FAC=[],byName={};
@@ -36,6 +37,18 @@ function fac(o){o.city=o.city||"神戸市";var key=o.city+"|"+o.name+"|"+(o.ward
 (JIDO.facilities||[]).forEach(function(f){fac({id:f.id,name:f.name,ward:f.ward,address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:[],daretsu:null,jidokan:f})});
 (DARE.facilities||[]).forEach(function(f){fac({id:f.id,name:f.name,ward:f.ward,address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:[],daretsu:f,jidokan:null})});
 (HYOGO.facilities||[]).forEach(function(f){fac({id:f.id,city:f.city,name:f.name,ward:"",address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:[],daretsu:null,jidokan:null,hyogo:f})});
+// 神戸市の園（保育所・幼稚園・認定こども園・地域型保育）全9区。
+// 以前は園データが東灘区の園庭開放32園だけで、他区の園は誰でも通園に
+// 入っている分だけ「誰」ピンで出ていた（2026-12-17 本人報告）。
+function normName(s){return String(s||"").replace(/[\s　]/g,"").replace(/^(幼保連携型認定こども園|幼稚園型認定こども園|認定こども園)/,"")}
+function streetOf(a){return String(a||"").replace(/^神戸市[^区]+区/,"").replace(/[\s　]/g,"")}
+function phoneDigits(p){return String(p||"").replace(/\D/g,"").replace(/^078/,"")}
+(EN.facilities||[]).forEach(function(f){
+ var hit=null;
+ FAC.forEach(function(x){if(hit||x.city!=="神戸市"||x.ward!==f.ward)return;
+  if(normName(x.name)===normName(f.name)||(streetOf(x.address)===streetOf(f.address)&&phoneDigits(f.phone)&&phoneDigits(x.phone)===phoneDigits(f.phone)))hit=x});
+ if(hit){hit.en=f;if(!hit.phone&&f.phone)hit.phone=f.phone;return}
+ fac({id:f.id,name:f.name,ward:f.ward,address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:[],daretsu:null,jidokan:null,en:f})});
 // 同一座標のピン重なりを微小オフセットで回避（表示位置のみ）
 var seenCoord={};
 FAC.forEach(function(f){if(!f.lat)return;var k=f.lat.toFixed(5)+","+f.lng.toFixed(5);var n=seenCoord[k]||0;seenCoord[k]=n+1;
@@ -51,7 +64,7 @@ function eventsOn(f,d){
   return false})}
 function nextEvent(f){for(var i=0;i<=60;i++){var d=addDays(BASE,i);var evs=eventsOn(f,d);if(evs.length)return{date:d,events:evs}}return null}
 FAC.forEach(function(f){f.today=eventsOn(f,BASE);f.tomorrow=eventsOn(f,addDays(BASE,1));f.next=nextEvent(f);
- f.kinds={};f.events.forEach(function(e){f.kinds[e.kind]=1});if(f.daretsu)f.kinds["誰でも通園"]=1;if(f.jidokan)f.kinds["児童館"]=1;if(f.hyogo)f.kinds["子育て施設"]=1});
+ f.kinds={};f.events.forEach(function(e){f.kinds[e.kind]=1});if(f.daretsu)f.kinds["誰でも通園"]=1;if(f.jidokan)f.kinds["児童館"]=1;if(f.hyogo)f.kinds["子育て施設"]=1;if(f.en)f.kinds["園"]=1});
 
 // ---- 時刻・予約・年齢の構造化（原文保持） ----
 function parseTime(t){if(!t)return{start:null,end:null};
@@ -88,6 +101,10 @@ function ageMatch(e,age){ // age: "0","1","2","3","elem" / 戻り: true=対象, 
  return ages.indexOf("0〜2歳")>=0}
 function dareAgeMatch(f,age){if(!age)return true;if(age==="elem"||age==="3")return false;
  return f.daretsu.accepted_ages.indexOf(+age)>=0}
+function enAgeMatch(f,age){if(!age)return true;if(!f.en||!f.en.age_classes||!f.en.age_classes.length)return false;
+ if(age==="elem")return false;
+ if(age==="3")return f.en.age_classes.some(function(a){return a>=3});
+ return f.en.age_classes.indexOf(+age)>=0}
 
 // ---- 状態（URL・端末内保存） ----
 var qs=new URLSearchParams(location.search);
@@ -131,7 +148,7 @@ function rows(){
  FAC.forEach(function(f){
   if(state.city&&f.city!==state.city)return;
   if(state.ward&&f.ward!==state.ward)return;
-  var nq=state.q?normQ(state.q):"",facMatch=!nq||normQ(f.name+f.address+f.ward+f.city+(f.hyogo?f.hyogo.category:"")).indexOf(nq)>=0;
+  var nq=state.q?normQ(state.q):"",facMatch=!nq||normQ(f.name+f.address+f.ward+f.city+(f.hyogo?f.hyogo.category:"")+(f.en?f.en.category+f.en.name:"")).indexOf(nq)>=0;
   function evMatch(e){return !nq||facMatch||normQ(e.title+" "+(e.note||"")+" "+(e.booking||"")+" "+e.kind).indexOf(nq)>=0}
   if(nq&&!facMatch&&!f.events.some(evMatch))return
   if(state.favOnly&&!favs[f.id])return;
@@ -143,6 +160,8 @@ function rows(){
   if(showJido&&facMatch)out.push({f:f,date:null,e:null,kind:"児童館",dist:d});
   var showHyogo=f.hyogo&&kindOn("子育て施設")&&(state.when==="all"||state.kinds["子育て施設"]||state.favOnly)&&!state.freeOnly&&!state.indoorOnly&&!state.age;
   if(showHyogo&&facMatch)out.push({f:f,date:null,e:null,kind:"子育て施設",dist:d});
+  var showEn=f.en&&kindOn("園")&&(state.when==="all"||state.kinds["園"]||state.favOnly)&&!state.freeOnly&&!state.indoorOnly&&!showDare&&enAgeMatch(f,state.age);
+  if(showEn&&facMatch)out.push({f:f,date:null,e:null,kind:"園",dist:d});
   periodEvents(f).forEach(function(x){
    if(!kindOn(x.e.kind)||!evMatch(x.e))return;
    var am=ageMatch(x.e,state.age);if(am===false)return;
@@ -170,6 +189,12 @@ function rows(){
   return a.f.city===b.f.city?(a.f.name<b.f.name?-1:a.f.name>b.f.name?1:0):(a.f.city<b.f.city?-1:1)});
  return out}
 function colorOf(f){return f.today.length?"#d70015":"#515154"}
+function pinLabel(f){
+ if(f.jidokan&&!f.en&&!f.events.length)return"館";
+ if(f.en||f.events.length)return"園";
+ if(f.hyogo)return /保育|幼稚園|こども園/.test((f.hyogo.category||"")+f.name)?"園":"施";
+ if(f.daretsu)return"誰";
+ return"館"}
 
 var MAP=null,MK={},IW=null,homeMarker=null,homeCircle=null,pickMode=false,mapFailed=false;
 function phoneHtml(f){if(!f.phone)return"";
@@ -211,6 +236,12 @@ function judgeLine(r){
   parts.push("<span class='j req'>申込み・面談が必要</span>");
   parts.push("<span class='j'>受入 "+r.f.daretsu.accepted_ages.map(function(a){return a+"歳"}).join("・")+"</span>");
   parts.push("<span class='j'>"+esc(r.f.ward)+"</span>");
+ }else if(r.kind==="園"){
+  parts.push("<span class='j'>"+esc(r.f.en.category)+"</span>");
+  if(r.f.en.accept_from)parts.push("<span class='j'>受入 "+esc(r.f.en.accept_from)+"〜</span>");
+  if(r.f.daretsu)parts.push("<span class='j req'>誰でも通園あり</span>");
+  parts.push("<span class='j'>"+esc(r.f.ward)+"</span>");
+  if(r.f.en.coord_level==="town")parts.push("<span class='j'>ピンは町名レベルの概略</span>");
  }else if(r.kind==="子育て施設"){
    parts.push("<span class='j'>"+esc(r.f.city)+"</span>");
    parts.push("<span class='j'>"+esc(r.f.hyogo.category||"子育て施設")+"</span>");
@@ -255,6 +286,12 @@ function detailHtml(f){
   (d.implementation_methods?"<br>実施方法："+esc(d.implementation_methods.join("・")):"")+
   "<br>一時保育"+(d.temporary_care?"あり":"なし")+(d.start_period?"　開始："+esc(d.start_period):"")+
   "<br>受入年齢は歳児クラス（年度基準）です。空き状況は載せていません。園へお問い合わせください。</div>"}
+ if(f.en){var en2=f.en;
+  h+="<div><b>"+esc(en2.category)+"</b>"
+  +(en2.accept_from?"<br>受入開始年齢："+esc(en2.accept_from):"")
+  +"<br>行事日程・空き状況は載せていません。園へお問い合わせください。"
+  +(en2.coord_level==="town"?"<br><small>公式一覧の住所が町名までのため、ピンの位置は町名レベルの概略です。</small>":"")
+  +"<br><small>出典：神戸市「教育・保育施設一覧」2026年度（12月4日版）。座標は住所から国土地理院住所検索で付与</small></div>"}
  if(f.hyogo){var hg=f.hyogo;
   h+="<div><b>"+esc(hg.category||"子育て施設")+"</b>（"+esc(f.city)+"）"
   +(hg.ages?"<br>受入年齢："+esc(hg.ages):"")+(hg.hours?"<br>利用可能："+esc(hg.hours):"")
@@ -276,7 +313,7 @@ function detailHtml(f){
  f.events.filter(function(e){return e.undated&&!(e.valid_until&&parseISO(e.valid_until)<BASE)}).forEach(function(e){
   h+="<div style='margin-top:6px'><b>日付未確定 "+esc(e.title)+"</b><br>"+esc(e.time||"")+"　"+esc(e.booking||"")+
   (e.note?"<br><small>"+esc(e.note)+"</small>":"")+"</div>"});
- if(!f.daretsu&&!f.jidokan&&!f.hyogo&&!shown)h+="<div>確認済みの今後の日程はありません。公式ページでご確認ください。</div>";
+ if(!f.daretsu&&!f.jidokan&&!f.hyogo&&!f.en&&!shown)h+="<div>確認済みの今後の日程はありません。公式ページでご確認ください。</div>";
  h+="<div class='acts'>";
  if(f.daretsu&&f.daretsu.website)h+="<a class='ghost' target='_blank' rel='noopener' href='"+esc(safeUrl(f.daretsu.website))+"'>園HP</a>";
  if(f.jidokan&&f.jidokan.newsletter_url)h+="<a class='ghost' target='_blank' rel='noopener' href='"+esc(safeUrl(f.jidokan.newsletter_url))+"'>館だより</a>";
@@ -322,11 +359,11 @@ function pinEligible(f){
  var ks=Object.keys(state.kinds).filter(function(k){return state.kinds[k]});
  if(ks.length&&!ks.some(function(k){return f.kinds[k]}))return false;
  if(state.q){var nq=normQ(state.q);
-  var facMatch=normQ(f.name+f.address+f.ward+f.city+(f.hyogo?f.hyogo.category:"")).indexOf(nq)>=0;
+  var facMatch=normQ(f.name+f.address+f.ward+f.city+(f.hyogo?f.hyogo.category:"")+(f.en?f.en.category+f.en.name:"")).indexOf(nq)>=0;
   if(!facMatch&&!f.events.some(function(e){return normQ(e.title+" "+(e.note||"")+" "+(e.booking||"")+" "+e.kind).indexOf(nq)>=0}))return false}
  if(state.age){
   if(f.hyogo)return false; // 公式一覧に年齢情報がないため一覧と同様に出さない
-  var ok=!!f.jidokan||(f.daretsu&&dareAgeMatch(f,state.age))||
+  var ok=!!f.jidokan||(f.daretsu&&dareAgeMatch(f,state.age))||enAgeMatch(f,state.age)||
    f.events.some(function(e){return ageMatch(e,state.age)!==false});
   if(!ok)return false}
  return true}
@@ -353,11 +390,11 @@ function footHtml(){
  var wards=["東灘区","灘区","中央区","兵庫区","北区","長田区","須磨区","垂水区","西区"];
  return "<div class='foot' id='wards'><b>参加・申込みの前に、電話で確認をしてください。</b>天候・感染症などで当日中止になることがあります。"+
  "「定例」の曜日開催は各日の実施が未確認で、"+REGULAR_UNTIL+"まで表示します。誰でも通園の空き状況は載せていません。<br>"+
- "日程があるのは東灘区の園庭開放32園と児童館2館です。他の区は、誰でも通園138施設と児童館121館を地図・一覧で探せます（行事日程は準備中）。<br>"+
+ "日程があるのは東灘区の園庭開放32園と児童館2館です。神戸市の園587施設（保育所・幼稚園・認定こども園・地域型保育）・誰でも通園138施設・児童館121館は全9区を地図・一覧で探せます（他区の行事日程は準備中）。<br>"+
  "兵庫の市を跨いで探す：<a href='index.html?city="+encodeURIComponent("神戸市")+"'>神戸市</a>　<a href='index.html?city="+encodeURIComponent("尼崎市")+"'>尼崎市199施設</a>　<a href='index.html?city="+encodeURIComponent("明石市")+"'>明石市208施設</a>　<a href='cities.html'>西宮市・姫路市ほかの準備状況</a><br>"+
  "尼崎市・明石市は施設一覧です（行事日程・空き状況は載せていません）。出典：尼崎市「子育て施設一覧」（CC0）／明石市「子育て施設一覧」（明石市オープンデータ利用規約、CC BY 4.0互換。座標は住所から国土地理院住所検索で付与し、町名・丁目レベル概略14件・街区レベル概略38件・住所未掲載でピンなし3件）。<br>"+
  "区から探す："+wards.map(function(w){return"<a href='index.html?ward="+encodeURIComponent(w)+"'>"+w+"</a>"}).join("　")+"<br>"+
- "出典：神戸市公式ページおよび各園・児童館の公式情報（各行事の出典リンク）／児童館の座標は国土地理院住所検索（2026-12-17、11館は概略位置）／最終確認：2026-12-13（東灘32園）・2026-12-17（児童館・誰でも通園）<br>"+
+ "出典：神戸市公式ページおよび各園・児童館の公式情報（各行事の出典リンク）／園の一覧は神戸市「教育・保育施設一覧」2026年度12月4日版（休園・休止の2施設を除く）／座標は国土地理院住所検索（2026-12-17、児童館11館と住所が町名までの園は概略位置）／最終確認：2026-12-13（東灘32園）・2026-12-17（園・児童館・誰でも通園）<br>"+
  "登録した地点・生年月・お気に入りはこの端末の中だけに保存されます。住所検索の入力は、検索のためにGoogle／国土地理院へ送信されます。閲覧状況の把握にGoogle Analyticsを利用し、Cookie等で端末を識別します。登録地点・住所入力・生年月は解析に送信しません。距離は直線距離、徒歩時間は分速80mの目安です。<br>"+
  "<a href='guide.html'>目的・年齢・相談の入口（公式ガイド）</a>　<a href='daretsu.html'>こども誰でも通園の一覧</a>　<a href='jidokan.html'>児童館の一覧</a>　<a href='about.html'>出典・更新・誤りについて</a>　<a href='../index.html'>園庭開放マップ（東灘・中央）</a></div>"}
 function render(){
@@ -388,7 +425,7 @@ function render(){
  var list=document.getElementById("list");
  if(!rs.length){
   var extra="";
-  if(state.ward&&state.ward!=="東灘区")extra="<br>"+esc(state.ward)+"の行事日程は準備中です。絞り込みで「誰でも通園」か「児童館」を選ぶと、"+esc(state.ward)+"の施設を探せます。";
+  if(state.ward&&state.ward!=="東灘区")extra="<br>"+esc(state.ward)+"の行事日程は準備中です。園・誰でも通園・児童館の施設は地図・一覧で探せます。";
    if(state.q&&state.when==="today")extra+="<br>「"+esc(state.q)+"」は今日の行事にはありません。期間を「すべて」に広げると見つかる場合があります。";
   if((state.city==="尼崎市"||state.city==="明石市")&&(state.freeOnly||state.indoorOnly||state.age))extra+="<br>"+esc(state.city)+"の施設は、予約不要・室内・年齢の条件では絞れません（公式一覧にその情報がないため）。条件を消すと表示されます。";
   list.innerHTML="<div class='none'>条件に合うものがありません。期間を「今週」や「すべて」に広げるか、絞り込みの「条件をすべて消す」を押してみてください。"+extra+"</div>"+footHtml();
@@ -591,7 +628,7 @@ function fitVisible(){
  FAC.forEach(function(f){if(!f.lat)return;
   if(state.city==="尼崎市"||state.city==="明石市"){if(f.city!==state.city)return}
   else if(state.ward){if(f.city!=="神戸市"||f.ward!==state.ward)return}
-  else if(f.city!=="神戸市"||f.daretsu||(f.jidokan&&!f.events.length))return;
+  else if(f.city!=="神戸市"||f.daretsu||(f.en&&!f.events.length)||(f.jidokan&&!f.events.length))return;
   b.extend({lat:f.lat,lng:f.lng});n++});
  if(!n)return;
  var wide=window.innerWidth>=900;
@@ -606,7 +643,7 @@ window.initMap=function(){mapFailed=false;
  FAC.forEach(function(f){if(!f.lat)return;
   var m=new google.maps.Marker({map:MAP,position:{lat:f.dlat,lng:f.dlng},title:f.name,
    zIndex:f.today.length?5:2,
-   label:{text:f.hyogo?"施":(f.daretsu&&!f.events.length?"誰":(f.kinds["児童館"]?"館":"園")),color:"#fff",fontSize:"11px",fontWeight:"700"},
+   label:{text:pinLabel(f),color:"#fff",fontSize:"11px",fontWeight:"700"},
    icon:{path:google.maps.SymbolPath.CIRCLE,scale:f.today.length?14:12,fillColor:colorOf(f),fillOpacity:1,strokeColor:"#fff",strokeWeight:2}});
   m.addListener("click",function(){state.facility=f.id;syncUrl();IW.setContent(detailHtml(f));IW.open({map:MAP,anchor:m});
    setTimeout(function(){bindFav(document);bindShareFac(document)},50)});
