@@ -152,7 +152,7 @@ function footHtml(){
 return "<div class='foot'><b>参加・申込みの前に、電話で確認をしてください。</b>天候・感染症などで当日中止になることがあります。"+
 "「定例」の曜日開催は各日の実施が未確認です。誰でも通園の空き状況は載せていません。<br>"+
 "出典：神戸市公式ページおよび各園・児童館の公式情報（各行事の出典リンク）／最終確認：2026-12-13（東灘32園）・2026-12-17（児童館・誰でも通園・児童館一覧）<br>"+
-"登録した地点はこの端末の中だけに保存され、送信されません。距離は直線距離、徒歩時間は分速80mの目安です。<br>"+
+"登録した地点はこの端末の中だけに保存されます。住所検索の入力だけ、検索のためにGoogle／国土地理院へ送信されます。距離は直線距離、徒歩時間は分速80mの目安です。<br>"+
 "<a href='daretsu.html'>こども誰でも通園の一覧</a>　<a href='jidokan.html'>児童館の一覧</a>　<a href='index.html#wards' id='wardlink'>区から探す</a></div>";
 }
 
@@ -192,10 +192,13 @@ if(MAP)MAP.panTo({lat:lat,lng:lng});
 function drawHome(){
 if(!MAP)return;
 if(homeMarker)homeMarker.setMap(null);
+if(homeCircle)homeCircle.setMap(null);
 if(!home)return;
 homeMarker=new google.maps.Marker({map:MAP,position:home,title:home.name||"自宅",zIndex:20,
 label:{text:"家",color:"#fff",fontSize:"12px",fontWeight:"700"},
 icon:{path:google.maps.SymbolPath.CIRCLE,scale:15,fillColor:"#8e24aa",fillOpacity:1,strokeColor:"#fff",strokeWeight:3}});
+homeCircle=new google.maps.Circle({map:MAP,center:home,radius:1000,
+strokeColor:"#8e24aa",strokeOpacity:.6,strokeWeight:1.5,fillColor:"#8e24aa",fillOpacity:.07,clickable:false});
 }
 document.getElementById("geo").addEventListener("click",function(){
 if(!navigator.geolocation){msg("この端末では現在地が使えません。住所入力か地図タップで登録してください。");return}
@@ -207,15 +210,71 @@ setHome(p.coords.latitude,p.coords.longitude,document.getElementById("homename")
 document.getElementById("pick").addEventListener("click",function(){
 pickMode=true;msg("地図の登録したい場所をタップしてください。");
 });
+// 住所検索：Google Geocoder（APIキー側でGeocoding APIが有効な場合のみ成功する）→
+// 国土地理院 住所検索API → 掲載施設の住所・名前との照合、の順に試す。
+function inKobe(lat,lng){return lat>34.55&&lat<34.95&&lng>134.85&&lng<135.35}
+function addrQueries(a){
+var qs=[a];
+if(a.indexOf("神戸")<0)qs.push("神戸市"+a);
+if(a.indexOf("兵庫")<0)qs.push("兵庫県"+(a.indexOf("神戸")<0?"神戸市":"")+a);
+return qs;
+}
+function gsiSearch(a,done){
+var qs=addrQueries(a),i=0;
+function next(){
+if(i>=qs.length){done(null);return}
+var q=qs[i++];
+fetch("https://msearch.gsi.go.jp/address-search/AddressSearch?q="+encodeURIComponent(q))
+.then(function(r){return r.json()})
+.then(function(list){
+var core=a.replace(/^(兵庫県)?神戸市/,"").replace(/[0-9０-９]+(丁目|番地?|号).*$/,"");
+var best=null,bestScore=-1;
+(list||[]).forEach(function(it){
+var c=it.geometry&&it.geometry.coordinates;if(!c)return;
+var lng=c[0],lat=c[1];if(!inKobe(lat,lng))return;
+var t=(it.properties&&it.properties.title)||"";
+var s=0;
+if(t.indexOf("神戸市")>=0)s+=3;
+if(core&&t.indexOf(core)>=0)s+=4;
+if(t.indexOf(a)>=0)s+=2;
+if(s>bestScore){bestScore=s;best={lat:lat,lng:lng}}
+});
+if(best&&bestScore>=3)done(best);else next();
+}).catch(function(){next()});
+}
+next();
+}
+function localSearch(a){
+var core=a.replace(/^(兵庫県)?神戸市(東灘区|灘区|中央区|兵庫区|北区|長田区|須磨区|垂水区|西区)?/,"");
+var hit=null;
+FAC.forEach(function(f){
+if(hit||!f.lat)return;
+if(f.name===a||f.address.indexOf(a)>=0||(core.length>=2&&f.address.indexOf(core)>=0))hit=f;
+});
+return hit?{lat:hit.lat,lng:hit.lng}:null;
+}
 document.getElementById("addrbtn").addEventListener("click",function(){
 var a=document.getElementById("addr").value.trim();
 if(!a){msg("住所や駅名を入れてください。");return}
-if(!window.google||!google.maps.Geocoder){msg("地図の読み込み中です。少し待ってからもう一度押してください。");return}
-new google.maps.Geocoder().geocode({address:a,region:"JP"},function(res,st){
-if(st==="OK"&&res[0]){var l=res[0].geometry.location;
-setHome(l.lat(),l.lng(),document.getElementById("homename").value.trim()||a);}
-else msg("住所が見つかりませんでした。町名まで入れてみてください。");
+var name=document.getElementById("homename").value.trim()||a;
+msg("住所を探しています…");
+function fallback(){
+gsiSearch(a,function(p){
+if(p){setHome(p.lat,p.lng,name);return}
+var l=localSearch(a);
+if(l){setHome(l.lat,l.lng,name);return}
+msg("住所が見つかりませんでした。区・町名まで入れるか、地図をタップして登録してください。");
 });
+}
+if(window.google&&google.maps.Geocoder){
+new google.maps.Geocoder().geocode(
+{address:addrQueries(a)[addrQueries(a).length-1],region:"JP",componentRestrictions:{country:"JP"}},
+function(res,st){
+if(st==="OK"&&res[0]){var l=res[0].geometry.location;
+if(inKobe(l.lat(),l.lng())){setHome(l.lat(),l.lng(),name);return}}
+fallback();
+});
+}else fallback();
 });
 document.getElementById("homeclear").addEventListener("click",function(){
 home=null;try{localStorage.removeItem("kosodate-home")}catch(e){}
@@ -225,13 +284,23 @@ state.sort="time";drawHome();render();msg("登録地点を消しました。");
 function fitVisible(){
 if(!MAP)return;
 var b=new google.maps.LatLngBounds(),n=0;
-FAC.forEach(function(f){if(f.lat&&(!state.ward||f.ward===state.ward)){b.extend({lat:f.lat,lng:f.lng});n++}});
-if(home)b.extend(home);
-if(n)MAP.fitBounds(b,{top:170,bottom:60,left:30,right:30});
+// 区未選択の初期表示は、日程がある東灘区の園・児童館が収まる範囲にする。
+// 誰でも通園138施設（全市）まで含めると明石・三木方面までの広域表示になり、
+// 東灘区のピンが画面外に出るため、初期表示では含めない。
+FAC.forEach(function(f){
+if(!f.lat)return;
+if(state.ward){if(f.ward!==state.ward)return}
+else if(f.daretsu)return;
+b.extend({lat:f.lat,lng:f.lng});n++;
+});
+if(!n)return;
+var wide=window.innerWidth>=900;
+MAP.fitBounds(b,wide?{top:170,bottom:40,left:30,right:460}
+:{top:170,bottom:Math.round(window.innerHeight*0.46),left:24,right:24});
 }
 window.initMap=function(){
 MAP=new google.maps.Map(document.getElementById("map"),{
-center:home||{lat:34.7175,lng:135.268},zoom:home?14:13,
+center:home||{lat:34.7188,lng:135.2694},zoom:home?14:13,
 mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false,gestureHandling:"greedy"});
 IW=new google.maps.InfoWindow();
 FAC.forEach(function(f){
@@ -246,7 +315,7 @@ MK[f.id]=m;
 MAP.addListener("click",function(ev){
 if(pickMode)setHome(ev.latLng.lat(),ev.latLng.lng(),document.getElementById("homename").value.trim()||"自宅");
 });
-drawHome(); render(); fitVisible();
+drawHome(); render(); if(!home)fitVisible();
 };
 render();
 })();
