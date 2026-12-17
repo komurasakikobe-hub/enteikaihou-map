@@ -1,6 +1,7 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
+var SITE_VERSION="2026.12.17-16";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -509,18 +510,25 @@ function refreshMarkers(vis,eventVis,liveVis,rowOrder){
     color:isPrimary(f)||state.facility===f.id?"#fff":"#515154",
     fontSize:isPrimary(f)?"12px":"10px",fontWeight:"700"}:null);
    if(m.setZIndex)m.setZIndex(state.facility===f.id?30:
-    mode==="text"?(currentLiveVis[f.id]?10:8):4)}})}
+    mode==="text"?(currentLiveVis[f.id]?10:8):4)}});
+ // この地図の範囲に表示中の行事が無いとき、未収録と誤解されないよう明記する
+ var notice=document.getElementById("mapnotice");
+ if(notice&&bounds){var liveIds=Object.keys(currentLiveVis);
+  var inLive=FAC.some(function(f){return f.lat&&currentLiveVis[f.id]&&bounds.contains({lat:f.lat,lng:f.lng})});
+  if(liveIds.length&&!inLive){document.getElementById("mapnoticetxt").textContent=
+   "この地図の範囲に、表示中の行事はありません。行事日程は東灘区中心の収録で、他区は確認できた分だけ載せています（行事が無いわけではありません）。";
+   notice.hidden=false}else notice.hidden=true}}
 function footHtml(){
  var wards=["東灘区","灘区","中央区","兵庫区","北区","長田区","須磨区","垂水区","西区"];
  return "<div class='foot' id='wards'><b>参加・申込みの前に、電話で確認をしてください。</b>天候・感染症などで当日中止になることがあります。"+
  "「定例」の曜日開催は各日の実施が未確認で、"+REGULAR_UNTIL+"まで表示します。誰でも通園の空き状況は載せていません。<br>"+
- "日程があるのは東灘区の園庭開放32園と児童館2館です。神戸市の園587施設（保育所・幼稚園・認定こども園・地域型保育）・誰でも通園138施設・児童館121館は全9区を地図・一覧で探せます（他区の行事日程は準備中）。<br>"+
+ "行事日程は東灘区の園庭開放32園と児童館2館が中心です。2026-12-17に神戸市全9区を確認し、一次情報で確認できた灘・兵庫・須磨・西の一部（原田児童館・兵庫児童館・須磨区公立5保育所・太山寺児童館など）を追加しました。他の区・施設は未収録で、行事が無いわけではありません。神戸市の園587施設・誰でも通園138施設・児童館121館は全9区を地図・一覧で探せます。<br>"+
  "兵庫の市を跨いで探す：<a href='index.html?city="+encodeURIComponent("神戸市")+"'>神戸市</a>　<a href='index.html?city="+encodeURIComponent("尼崎市")+"'>尼崎市199施設</a>　<a href='index.html?city="+encodeURIComponent("明石市")+"'>明石市208施設</a>　<a href='cities.html'>西宮市・姫路市ほかの準備状況</a><br>"+
  "尼崎市・明石市は施設一覧です（行事日程・空き状況は載せていません）。出典：尼崎市「子育て施設一覧」（CC0）／明石市「子育て施設一覧」（明石市オープンデータ利用規約、CC BY 4.0互換。座標は住所から国土地理院住所検索で付与し、町名・丁目レベル概略14件・街区レベル概略38件・住所未掲載でピンなし3件）。<br>"+
  "区から探す："+wards.map(function(w){return"<a href='index.html?ward="+encodeURIComponent(w)+"'>"+w+"</a>"}).join("　")+"<br>"+
  "出典：神戸市公式ページおよび各園・児童館の公式情報（各行事の出典リンク）／園の一覧は神戸市「教育・保育施設一覧」2026年度12月4日版（休園・休止の2施設を除く）／座標は国土地理院住所検索（2026-12-17、児童館11館と住所が町名までの園は概略位置）／最終確認：2026-12-13（東灘32園）・2026-12-17（園・児童館・誰でも通園）<br>"+
  "登録した地点・生年月・お気に入りはこの端末の中だけに保存されます。住所検索の入力は、検索のためにGoogle／国土地理院へ送信されます。閲覧状況の把握にGoogle Analyticsを利用し、Cookie等で端末を識別します。登録地点・住所入力・生年月は解析に送信しません。距離は直線距離、徒歩時間は分速80mの目安です。<br>"+
- "<a href='guide.html'>目的・年齢・相談の入口（公式ガイド）</a>　<a href='daretsu.html'>こども誰でも通園の一覧</a>　<a href='jidokan.html'>児童館の一覧</a>　<a href='about.html'>出典・更新・誤りについて</a>　<a href='../index.html'>園庭開放マップ（東灘・中央）</a></div>"}
+ "版 "+SITE_VERSION+"（2026-12-17更新）<br><a href='guide.html'>目的・年齢・相談の入口（公式ガイド）</a>　<a href='daretsu.html'>こども誰でも通園の一覧</a>　<a href='jidokan.html'>児童館の一覧</a>　<a href='about.html'>出典・更新・誤りについて</a>　<a href='../index.html'>園庭開放マップ（東灘・中央）</a></div>"}
 function render(){
  syncUrl();
  var rs=rows();
@@ -536,7 +544,7 @@ function render(){
  document.getElementById("sheetsub").textContent=
   (ended?("本日終了"+ended+"件　"):"")+(evN?("予約不要"+freeN+"件"):"")+
   (home?("　「"+(home.name||"自宅")+"」から"+(state.sort==="dist"?"近い順":"時間順")+"（徒歩は直線の目安）"):"")+
-  ((state.city==="尼崎市"||state.city==="明石市")?"　"+state.city+"は施設一覧（行事日程なし）":"　日程は東灘区のみ")+(hasRegular?"・定例は各日要確認":"")+
+  ((state.city==="尼崎市"||state.city==="明石市")?"　"+state.city+"は施設一覧（行事日程なし）":"　行事日程は東灘区中心・他区は確認できた分だけ（赤ピンが無い区も行事が無いわけではありません）")+(hasRegular?"・定例は各日要確認":"")+
   "　赤は表示中の行事、淡い灰の点はその他の施設（拡大で字が出ます）"+
   (state.age?"　対象年齢の記載なしは「要確認」で表示":"");
  var banner=document.getElementById("banner");
@@ -549,7 +557,7 @@ function render(){
  var list=document.getElementById("list");
  if(!rs.length){
   var extra="";
-  if(state.ward&&state.ward!=="東灘区")extra="<br>"+esc(state.ward)+"の行事日程は準備中です。園・誰でも通園・児童館の施設は地図・一覧で探せます。";
+  if(state.ward)extra="<br>"+esc(state.ward)+"の行事日程は、確認できた分だけ収録しています。載っていない行事もあります。園・誰でも通園・児童館の施設は地図・一覧で探せます。";
    if(state.q&&state.when==="today")extra+="<br>「"+esc(state.q)+"」は今日の行事にはありません。期間を「すべて」に広げると見つかる場合があります。";
   if((state.city==="尼崎市"||state.city==="明石市")&&(state.freeOnly||state.indoorOnly||state.age))extra+="<br>"+esc(state.city)+"の施設は、予約不要・室内・年齢の条件では絞れません（公式一覧にその情報がないため）。条件を消すと表示されます。";
   list.innerHTML="<div class='none'>条件に合うものがありません。期間を「今週」や「すべて」に広げるか、絞り込みの「条件をすべて消す」を押してみてください。"+extra+"</div>"+footHtml();
@@ -799,10 +807,22 @@ function fitVisible(){
  MAP.fitBounds(b,wide?{top:170,bottom:40,left:30,right:440}
   :{top:132,bottom:152,left:24,right:24})}
 window.gm_authFailure=function(){mapFailed=true;render()};
+// 自前ズームボタン（v16）: Google既定は右パネル・シートに隠れて見えないことがある
+document.getElementById("zoomin").addEventListener("click",function(){if(MAP)MAP.setZoom(Math.min(19,(MAP.getZoom()||13)+1))});
+document.getElementById("zoomout").addEventListener("click",function(){if(MAP)MAP.setZoom(Math.max(10,(MAP.getZoom()||13)-1))});
+document.getElementById("mapnoticebtn").addEventListener("click",function(){
+ if(!MAP)return;var b=new google.maps.LatLngBounds(),n=0;
+ FAC.forEach(function(f){if(f.lat&&currentLiveVis[f.id]){b.extend({lat:f.lat,lng:f.lng});n++}});
+ if(n)MAP.fitBounds(b,window.innerWidth>=900?{top:170,bottom:40,left:30,right:440}:{top:150,bottom:152,left:24,right:24})});
+// 版照合（v16）: GitHub PagesのHTMLキャッシュで古い画面のままにならないよう、
+// version.jsonをno-storeで読み、新しい版があれば再読み込みを案内する
+try{fetch("version.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){
+ if(v&&v.version&&v.version!==SITE_VERSION)document.getElementById("updatebar").hidden=false}).catch(function(){})}catch(e){}
+document.getElementById("updatebtn").addEventListener("click",function(){location.reload()});
 window.initMap=function(){mapFailed=false;
  MAP=new google.maps.Map(document.getElementById("map"),{
   center:home||{lat:34.7188,lng:135.2694},zoom:home?14:13,
-  mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false,gestureHandling:"greedy",
+  mapTypeControl:false,streetViewControl:false,fullscreenControl:false,zoomControl:false,clickableIcons:false,gestureHandling:"greedy",
   styles:[
    {elementType:"geometry",stylers:[{saturation:-25},{lightness:8}]},
    {featureType:"poi",elementType:"labels",stylers:[{visibility:"off"}]},
