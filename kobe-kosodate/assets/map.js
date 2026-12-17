@@ -1,4 +1,4 @@
-// 神戸市子育て地域サイト 地図中心トップ（v12 神戸市全9区の園ピン表示 2026-12-17）
+// 神戸市子育て地域サイト 地図中心トップ（v13 ピンの階層化・見にくさ改修 2026-12-17）
 (function(){
 "use strict";
 var WD=["日","月","火","水","木","金","土"];
@@ -188,7 +188,12 @@ function rows(){
   if(sa!==sb)return (sa==null?9999:sa)-(sb==null?9999:sb);
   return a.f.city===b.f.city?(a.f.name<b.f.name?-1:a.f.name>b.f.name?1:0):(a.f.city<b.f.city?-1:1)});
  return out}
-function colorOf(f){return f.today.length?"#d70015":"#515154"}
+// ピンの階層（v13）: 全部同じ大きさの円で出すと、園587施設が
+// 地図を埋めて見にくい（2026-12-17 本人スマホ報告）。主役だけを
+// 文字つきピンにし、その他は小さな点に落とし、密集地は件数でまとめる。
+// 赤は「今日これから／開催中の行事」だけ。本日終了は赤にしない。
+function liveToday(f){return f.today.some(function(e){return timeState(BASE,e)!=="ended"})}
+function colorOf(f){return liveToday(f)?"#d70015":"#515154"}
 function pinLabel(f){
  if(f.jidokan&&!f.en&&!f.events.length)return"館";
  if(f.en||f.events.length)return"園";
@@ -340,6 +345,7 @@ function openFacility(f){
  if(!MAP||!f.lat){var p=document.getElementById("detailpanel");p.hidden=false;p.innerHTML=detailHtml(f)+"<button class='chip' id='detailclose'>閉じる</button>";
   bindFav(p);bindShareFac(p);document.getElementById("detailclose").addEventListener("click",function(){p.hidden=true});return}
  MAP.panTo({lat:f.dlat,lng:f.dlng});if(MAP.getZoom()<15)MAP.setZoom(15);
+ refreshMarkers();
  IW.setContent(detailHtml(f));IW.open({map:MAP,anchor:MK[f.id]});
  setTimeout(function(){bindFav(document)},50)}
 // ピン表示：一覧の施設に加え、地図の表示範囲内にある施設も出す。
@@ -349,7 +355,7 @@ function openFacility(f){
 // タップで詳細を開ける。市・区・種類・検索・お気に入り・半径の
 // 絞り込みは範囲内ピンにも効かせる。予約不要・室内は行事単位の
 // 条件で施設単位では判定できないため、その条件中は一覧の施設だけ出す。
-var currentVis={};
+var currentVis={},currentEventVis={},currentLiveVis={},clusterMarkers=[];
 function pinEligible(f){
  if(state.freeOnly||state.indoorOnly)return false;
  if(state.city&&f.city!==state.city)return false;
@@ -367,25 +373,83 @@ function pinEligible(f){
    f.events.some(function(e){return ageMatch(e,state.age)!==false});
   if(!ok)return false}
  return true}
-function refreshMarkers(vis){
+// 主役ピン：一覧の行事施設・お気に入り・選択中だけ。一覧が施設だけの
+// 大量表示（すべて／園など）のときは主役にせず、点と件数まとめに回す。
+function isPrimary(f){
+ if(state.facility===f.id||favs[f.id])return true;
+ if(currentEventVis[f.id])return true;
+ var n=Object.keys(currentVis).length;
+ return !!currentVis[f.id]&&n<=60}
+function dotIcon(r,fill,stroke){
+ var svg="<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'>"+
+  "<circle cx='22' cy='22' r='"+r+"' fill='"+fill+"' stroke='"+stroke+"' stroke-width='1.5'/></svg>";
+ return{url:"data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg),
+  scaledSize:new google.maps.Size(44,44),anchor:new google.maps.Point(22,22)}}
+function pinIcon(f,primary,zoom){
+ var sel=state.facility===f.id;
+ if(sel)return{path:google.maps.SymbolPath.CIRCLE,scale:13,fillColor:"#0a4fd6",fillOpacity:1,strokeColor:"#fff",strokeWeight:2.5};
+ if(primary){
+  if(currentLiveVis[f.id])return{path:google.maps.SymbolPath.CIRCLE,scale:12,
+   fillColor:"#d70015",fillOpacity:1,strokeColor:"#fff",strokeWeight:2};
+  if(currentEventVis[f.id])return{path:google.maps.SymbolPath.CIRCLE,scale:8.5,
+   fillColor:"#d8a7ad",fillOpacity:1,strokeColor:"#fff",strokeWeight:2};
+  return{path:google.maps.SymbolPath.CIRCLE,scale:9,
+   fillColor:"#3a3a3c",fillOpacity:1,strokeColor:"#fff",strokeWeight:2}}
+ // その他：字なしの小さな点（当たり判定は44pxの透明余白つき）。
+ // 拡大したときだけ白地の輪＋字になる。
+ if(zoom>=15)return dotIcon(10,"#ffffff","#86868b");
+ return dotIcon(zoom>=14?5:3.5,zoom>=14?"#aeaeb2":"#c7c7cc","#ffffff")}
+function pinText(f,primary,zoom){
+ if(primary||state.facility===f.id)return pinLabel(f);
+ return zoom>=15?pinLabel(f):""}
+function clearClusters(){clusterMarkers.forEach(function(m){m.setMap(null)});clusterMarkers=[]}
+function refreshMarkers(vis,eventVis,liveVis){
  if(vis)currentVis=vis;
+ if(eventVis)currentEventVis=eventVis;
+ if(liveVis)currentLiveVis=liveVis;
  if(!MAP)return;
  var bounds=MAP.getBounds&&MAP.getBounds();
- var extra={};
+ var zoom=MAP.getZoom?MAP.getZoom():13;
+ var extra={},clustered={};
+ clearClusters();
  if(bounds){
-  var center=MAP.getCenter&&MAP.getCenter();
-  var cand=FAC.filter(function(f){return f.lat&&!currentVis[f.id]&&pinEligible(f)&&
+  var cand=FAC.filter(function(f){return f.lat&&!isPrimary(f)&&pinEligible(f)&&
    bounds.contains({lat:f.lat,lng:f.lng})});
-  // 広域表示でピンが密集しすぎないよう、中心に近い順に上限を設ける。
-  // 拡大すれば範囲内の全施設が出る。
-  if(cand.length>400&&center){
-   var c={lat:center.lat(),lng:center.lng()};
-   cand.sort(function(a,b){return distM(c,a)-distM(c,b)});
-   cand=cand.slice(0,400)}
-  cand.forEach(function(f){extra[f.id]=1})}
+  if(zoom>=13){
+   cand.forEach(function(f){extra[f.id]=1});
+  }else{
+   // 画面上の格子（約64px）でまとめ、2件以上は件数ピン1つにする。
+   // タップで拡大すると、やがて1件ずつの点・文字ピンになる。
+   var scale=Math.pow(2,zoom),cell=72,groups={};
+   cand.forEach(function(f){
+    var x=(f.lng+180)/360*256*scale;
+    var sin=Math.sin(f.lat*Math.PI/180);
+    var y=(0.5-Math.log((1+sin)/(1-sin))/(4*Math.PI))*256*scale;
+    var k=Math.floor(x/cell)+":"+Math.floor(y/cell);
+    (groups[k]=groups[k]||[]).push(f)});
+   Object.keys(groups).forEach(function(k){
+    var g=groups[k];
+    if(g.length===1){extra[g[0].id]=1;return}
+    g.forEach(function(f){clustered[f.id]=1});
+    var la=g.reduce(function(a,f){return a+f.lat},0)/g.length;
+    var ln=g.reduce(function(a,f){return a+f.lng},0)/g.length;
+    var cm=new google.maps.Marker({map:MAP,position:{lat:la,lng:ln},
+     title:g.length+"施設（タップで拡大）",zIndex:3,
+     label:{text:String(g.length),color:"#0a4fd6",fontSize:g.length>=100?"11px":"13px",fontWeight:"600"},
+     icon:{path:google.maps.SymbolPath.CIRCLE,scale:g.length>=50?18:g.length>=20?16:14,
+      fillColor:"#ffffff",fillOpacity:0.95,strokeColor:"#0a4fd6",strokeWeight:1.5}});
+    cm.addListener("click",function(){
+     MAP.panTo({lat:la,lng:ln});MAP.setZoom(Math.min(17,(MAP.getZoom()||12)+1))});
+    clusterMarkers.push(cm)})}}
  FAC.forEach(function(f){var m=MK[f.id];if(!m)return;
-  m.setVisible(!!currentVis[f.id]||!!extra[f.id]);
-  if(m.setZIndex)m.setZIndex(currentVis[f.id]?5:2)})}
+  var primary=isPrimary(f);
+  var show=primary||!!extra[f.id];
+  m.setVisible(show);
+  if(show){
+   m.setIcon(pinIcon(f,primary,zoom));
+   var t=pinText(f,primary,zoom);
+   m.setLabel(t?{text:t,color:primary?"#fff":"#515154",fontSize:primary?"11px":"10px",fontWeight:"700"}:null);
+   if(m.setZIndex)m.setZIndex(state.facility===f.id?30:primary?(currentLiveVis[f.id]?10:8):4)}})}
 function footHtml(){
  var wards=["東灘区","灘区","中央区","兵庫区","北区","長田区","須磨区","垂水区","西区"];
  return "<div class='foot' id='wards'><b>参加・申込みの前に、電話で確認をしてください。</b>天候・感染症などで当日中止になることがあります。"+
@@ -406,14 +470,14 @@ function render(){
  if(state.city==="尼崎市"||state.city==="明石市")whenLabel=state.city+"の子育て施設";
  var ended=rs.filter(function(r){return r.ts==="ended"}).length;
  var evN=rs.filter(function(r){return !!r.e}).length,facN=Object.keys(rs.reduce(function(a,r){a[r.f.id]=1;return a},{})).length;
- document.getElementById("sheettitle").textContent=whenLabel+"　"+(evN?("行事"+evN+"件"):("施設"+facN+"件"))+(evN&&facN!==evN?("（"+facN+"施設）"):"")+(ended?"（本日終了"+ended+"件含む）":"");
+ document.getElementById("sheettitle").textContent=whenLabel+"　"+(evN?("行事"+evN+"件"):("施設"+facN+"件"));
  var freeN=rs.filter(function(r){return r.e&&bookingClass(r.e)==="free"&&r.ts!=="ended"}).length;
  var hasRegular=rs.some(function(r){return r.regular});
  document.getElementById("sheetsub").textContent=
-  (evN?("予約不要"+freeN+"件"):"")+
+  (ended?("本日終了"+ended+"件　"):"")+(evN?("予約不要"+freeN+"件"):"")+
   (home?("　「"+(home.name||"自宅")+"」から"+(state.sort==="dist"?"近い順":"時間順")+"（徒歩は直線の目安）"):"")+
   ((state.city==="尼崎市"||state.city==="明石市")?"　"+state.city+"は施設一覧（行事日程なし）":"　日程は東灘区のみ")+(hasRegular?"・定例は各日要確認":"")+
-  "　地図を動かすと、その範囲の施設もピンで出ます"+
+  "　赤は表示中の行事、灰の点はその他の施設（拡大で字が出ます）"+
   (state.age?"　対象年齢の記載なしは「要確認」で表示":"");
  var banner=document.getElementById("banner");
  banner.style.color=(eveningDefault&&state.when==="tomorrow")?"#515154":"";
@@ -454,8 +518,9 @@ function render(){
   el.addEventListener("click",go);
   el.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go()}})});
  bindFav(list);var mb=document.getElementById("morebtn");if(mb)mb.addEventListener("click",function(){state.limit=(state.limit||300)+300;render()});
- var vis={};rs.forEach(function(r){vis[r.f.id]=1});
- refreshMarkers(vis);
+ var vis={},eventVis={},liveVis={};rs.forEach(function(r){vis[r.f.id]=1;
+  if(r.e){eventVis[r.f.id]=1;if(r.ts!=="ended")liveVis[r.f.id]=1}});
+ refreshMarkers(vis,eventVis,liveVis);
  var fsum=document.querySelector("#filterbox>summary");
  if(fsum){var fc=Object.keys(state.kinds).filter(function(k){return state.kinds[k]}).length+(state.freeOnly?1:0)+(state.indoorOnly?1:0)+(state.favOnly?1:0)+(state.ward?1:0)+(state.city?1:0)+(state.age?1:0)+(state.q?1:0);
   fsum.textContent="絞り込み"+(fc?"（"+fc+"件適用中）":"")}
@@ -638,13 +703,20 @@ window.gm_authFailure=function(){mapFailed=true;render()};
 window.initMap=function(){mapFailed=false;
  MAP=new google.maps.Map(document.getElementById("map"),{
   center:home||{lat:34.7188,lng:135.2694},zoom:home?14:13,
-  mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false,gestureHandling:"greedy"});
+  mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false,gestureHandling:"greedy",
+  styles:[
+   {featureType:"poi",elementType:"labels",stylers:[{visibility:"off"}]},
+   {featureType:"poi.business",stylers:[{visibility:"off"}]},
+   {featureType:"poi.attraction",elementType:"labels",stylers:[{visibility:"off"}]},
+   {featureType:"transit",elementType:"labels.icon",stylers:[{visibility:"off"}]},
+   {featureType:"road",elementType:"labels.icon",stylers:[{visibility:"off"}]},
+   {featureType:"administrative.land_parcel",elementType:"labels",stylers:[{visibility:"off"}]}
+  ]});
  IW=new google.maps.InfoWindow();
  FAC.forEach(function(f){if(!f.lat)return;
   var m=new google.maps.Marker({map:MAP,position:{lat:f.dlat,lng:f.dlng},title:f.name,
-   zIndex:f.today.length?5:2,
-   label:{text:pinLabel(f),color:"#fff",fontSize:"11px",fontWeight:"700"},
-   icon:{path:google.maps.SymbolPath.CIRCLE,scale:f.today.length?14:12,fillColor:colorOf(f),fillOpacity:1,strokeColor:"#fff",strokeWeight:2}});
+   zIndex:4,visible:false,
+   icon:{path:google.maps.SymbolPath.CIRCLE,scale:5,fillColor:"#636366",fillOpacity:0.8,strokeColor:"#fff",strokeWeight:1.5}});
   m.addListener("click",function(){state.facility=f.id;syncUrl();IW.setContent(detailHtml(f));IW.open({map:MAP,anchor:m});
    setTimeout(function(){bindFav(document);bindShareFac(document)},50)});
   MK[f.id]=m});
@@ -653,6 +725,7 @@ window.initMap=function(){mapFailed=false;
    setHome(ev.latLng.lat(),ev.latLng.lng(),document.getElementById("homename").value.trim()||"自宅")}});
  // 地図を移動・拡大縮小したら、その範囲の施設ピンを出し直す
  MAP.addListener("idle",function(){refreshMarkers()});
+ MAP.addListener("zoom_changed",function(){refreshMarkers()});
  MAP.addListener("dragend",function(){refreshMarkers()});
  drawHome();render();if(!home)fitVisible()};
 setTimeout(function(){if(!MAP){mapFailed=true;render()}},8000);
