@@ -285,3 +285,54 @@ body.largefont .badge{font-size:15px}
  #mapnotice{top:186px;left:calc((100vw - 400px)/2)}
  #updatebar{bottom:24px;left:calc((100vw - 400px)/2)}
 }
+
+/* v17 利用者目線の作り直し（2026-12-17 ChatGPT・Claude実相談の採用分）
+   入口3つを最上部に。角丸カード・ピル・影は使わず、線と余白と文字階層で見せる。
+   グラデーションは見出しの文字1か所、ピンクは要申込・締切だけ。 */
+#top h1{font-size:15px}
+#top h1 nav{font-size:13px}
+#hero{margin:14px 0 4px}
+.herotitle{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin:0;
+ background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.herosub{font-size:13.5px;color:var(--sub);line-height:1.6;margin:6px 0 0;max-width:560px}
+#purpose{display:flex;margin:14px 0 2px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);max-width:720px}
+#purpose button{flex:1 1 0;text-align:left;padding:12px 14px 12px 0;min-height:64px;position:relative}
+#purpose button+button{border-left:1px solid var(--hair);padding-left:14px}
+#purpose .plabel{display:block;font-size:16px;font-weight:600;line-height:1.35;color:var(--ink)}
+#purpose .pcount{display:block;font-size:13px;color:var(--blue);margin-top:3px;font-variant-numeric:tabular-nums}
+#purpose button:hover .plabel{color:var(--blue-deep)}
+#purpose button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--blue-deep)}
+#purpose button[aria-pressed="true"] .plabel{color:var(--blue-deep)}
+#searchrow{margin-top:10px}
+#q{border-color:var(--hair);border-radius:8px;background:#f5f5f7}
+#q:focus{background:#fff}
+.evrow .evtitle{font-size:17px}
+.evrow .judge .j.fac{color:var(--ink)}
+#sheethead h2{font-size:19px}
+@media(max-width:640px){
+ #hero{margin:10px 0 2px}
+ .herotitle{font-size:26px}
+ .herosub{font-size:13px}
+ #purpose{margin-top:10px}
+ #purpose button{padding:10px 10px 10px 0;min-height:60px}
+ #purpose button+button{padding-left:10px}
+ #purpose .plabel{font-size:15px}
+ #purpose .pcount{font-size:12.5px}
+ #filterbody{top:0;padding-top:16px}
+ #mapnotice{top:auto;bottom:calc(144px + env(safe-area-inset-bottom))}
+}
+@media(min-width:900px){
+ #mapnotice{top:330px}
+}
+/* v17 目視後の微調整 */
+#top::before{background:none}
+#purpose{max-width:none}
+#purpose button:first-child{flex:1.3 1 0}
+@media(max-width:640px){
+ #purpose button{min-height:56px;padding-top:9px;padding-bottom:9px}
+ .herosub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:640px){
+ #whenchips{padding-right:158px}
+ #purpose .pcount{font-size:12px;letter-spacing:-.02em}
+}

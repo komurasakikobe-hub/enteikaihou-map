@@ -1,7 +1,7 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.17-16";
+var SITE_VERSION="2026.12.17-17";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -237,6 +237,7 @@ function judgeLine(r){
   if(/雨天中止/.test(r.e.note||""))parts.push("<span class='j'>雨天中止</span>");
   else if(/室内/.test(r.e.note||""))parts.push("<span class='j'>室内あり</span>");
   if(r.e.title===r.kind)parts.unshift("<span class='j'>"+esc(r.kind)+"</span>");
+  else parts.unshift("<span class='j fac'>"+esc(r.f.name)+"</span>");
   if(r.f.ward&&r.f.ward!=="東灘区")parts.push("<span class='j'>"+esc(r.f.ward)+"</span>");
  }else if(r.kind==="誰でも通園"){
   parts.push("<span class='j req'>申込み・面談が必要</span>");
@@ -544,8 +545,7 @@ function render(){
  document.getElementById("sheetsub").textContent=
   (ended?("本日終了"+ended+"件　"):"")+(evN?("予約不要"+freeN+"件"):"")+
   (home?("　「"+(home.name||"自宅")+"」から"+(state.sort==="dist"?"近い順":"時間順")+"（徒歩は直線の目安）"):"")+
-  ((state.city==="尼崎市"||state.city==="明石市")?"　"+state.city+"は施設一覧（行事日程なし）":"　行事日程は東灘区中心・他区は確認できた分だけ（赤ピンが無い区も行事が無いわけではありません）")+(hasRegular?"・定例は各日要確認":"")+
-  "　赤は表示中の行事、淡い灰の点はその他の施設（拡大で字が出ます）"+
+  ((state.city==="尼崎市"||state.city==="明石市")?"　"+state.city+"は施設一覧（行事日程なし）":"　掲載：東灘中心＋確認できた他区分（12/17更新）")+(hasRegular?"・定例は各日要確認":"")+
   (state.age?"　対象年齢の記載なしは「要確認」で表示":"");
  var banner=document.getElementById("banner");
  banner.style.color=(eveningDefault&&state.when==="tomorrow")?"#515154":"";
@@ -576,7 +576,7 @@ function render(){
     tmHtml=(dateTxt?"<span class='tmdate'>"+dateTxt+"</span>":"")+
      "<span class='tmstart'>"+startTxt+"</span>"+(endTxt?"<span class='tmend'>"+endTxt+"</span>":"");
    }else tmHtml="<span class='tmdate'>"+esc(r.kind)+"</span>";
-   var title=r.e?(r.e.title===r.kind?esc(r.f.name):esc(r.f.name)+"「"+esc(r.e.title)+"」"):esc(r.f.name);
+   var title=r.e?(r.e.title===r.kind?esc(r.f.name):esc(r.e.title)):esc(r.f.name);
    return divider+"<div class='evrow"+(r.ts==="ended"?" ended":"")+(state.facility===r.f.id?" selected":"")+"' role='button' tabindex='0' data-i='"+i+"' data-fid='"+esc(r.f.id)+"'>"+
     "<span class='tm'>"+tmHtml+"</span><div class='evmain'><span class='evtitle'>"+title+"</span>"+
     "<span class='judge'>"+judgeLine(r)+"</span></div></div>"}).join("")+
@@ -602,6 +602,10 @@ function render(){
   x.setAttribute("aria-pressed",x.dataset.v===state.when)});
  Array.prototype.forEach.call(document.querySelectorAll("#kindchips .chip[data-v]"),function(x){
   x.setAttribute("aria-pressed",!!state.kinds[x.dataset.v])});
+ Array.prototype.forEach.call(document.querySelectorAll("#purpose button[data-purpose]"),function(b){
+  var p=b.dataset.purpose,on=p==="event"?(state.kinds["児童館"]&&state.kinds["親子活動"]):
+   p==="entei"?!!state.kinds["園庭開放"]:!!state.kinds["誰でも通園"];
+  b.setAttribute("aria-pressed",!!on)});
  renderPlaces();renderWeek();
 }
 // 週ストリップ（14日）
@@ -852,6 +856,29 @@ window.initMap=function(){mapFailed=false;
  MAP.addListener("dragend",function(){refreshMarkers()});
  drawHome();render();if(!home)fitVisible()};
 setTimeout(function(){if(!MAP){mapFailed=true;render()}},8000);
+// v17 入口3つ：件数は実データから集計し、1タップで専用一覧へ（相談採用）
+(function(){
+ function countToday(kinds){var n=0,facs={};FAC.forEach(function(f){f.today.forEach(function(e){
+  if(kinds.indexOf(e.kind)>=0){n++;facs[f.id]=1}})});return{n:n,facs:Object.keys(facs).length}}
+ var ev=countToday(["児童館","親子活動"]),en=countToday(["園庭開放"]);
+ var dareN=FAC.filter(function(f){return f.daretsu}).length;
+ var el;
+ el=document.getElementById("pc-event");if(el)el.textContent="今日 "+ev.n+"件";
+ el=document.getElementById("pc-entei");if(el)el.textContent="今日 "+en.facs+"園";
+ el=document.getElementById("pc-daretsu");if(el)el.textContent=dareN+"施設・申込制";el.style.whiteSpace="nowrap";
+ Array.prototype.forEach.call(document.querySelectorAll("#purpose button[data-purpose]"),function(b){
+  b.addEventListener("click",function(){var p=b.dataset.purpose;
+   state.kinds={};state.freeOnly=false;state.indoorOnly=false;state.favOnly=false;
+   if(p==="event"){state.when="today";state.kinds["児童館"]=true;state.kinds["親子活動"]=true}
+   else if(p==="entei"){state.when="today";state.kinds["園庭開放"]=true}
+   else{state.when="all";state.kinds["誰でも通園"]=true}
+   ga("purpose_top",{purpose:p});render();
+   if(window.innerWidth<900)setSheet("mid");
+   else document.getElementById("sheet").scrollIntoView({block:"nearest"})})});
+ Array.prototype.forEach.call(document.querySelectorAll("#purpose button[data-purpose]"),function(b){
+  b.setAttribute("aria-pressed","false")});
+})();
+
 render();
 if(birthIn.value&&!qs.get("age"))applyBirth();
 if(state.facility){var _df=FAC.filter(function(f){return f.id===state.facility})[0];if(_df)setTimeout(function(){openFacility(_df)},600)}
