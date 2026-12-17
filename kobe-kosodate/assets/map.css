@@ -68,3 +68,10 @@ button:focus-visible,.evrow:focus-visible,a:focus-visible,select:focus-visible,i
 @media(min-width:900px){#sheet{padding-top:190px}}
 
 #sheethead{flex-wrap:wrap}#sheethead h2{white-space:nowrap}#sheethead .sub{flex:1 1 100%}
+
+/* v5 */
+#tagline{font-size:12.5px;color:var(--sub);margin:0 0 4px}
+.badge.reach{background:#e8f5e9;color:#1b5e20;border-color:#2e7d32}
+.placewrap{display:inline-flex;align-items:center;gap:2px}
+.placedel{background:none;border:none;color:#999;font-size:16px;cursor:pointer;min-width:32px;min-height:40px;padding:0 2px}
+.sharefac{color:var(--blue)!important;border-color:var(--blue)!important}

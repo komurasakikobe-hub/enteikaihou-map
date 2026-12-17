@@ -59,7 +59,7 @@
     var d = m < 1000 ? Math.round(m / 10) * 10 + "m" : (m / 1000).toFixed(1) + "km";
     return d + "（直線・徒歩約" + Math.max(1, Math.round(m / 80)) + "分）";
   }
-  function normQ(s) { return String(s || "").toLowerCase().replace(/[\s　]/g, ""); }
+  function normQ(s) { return String(s || "").toLowerCase().replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }).replace(/[Ａ-Ｚａ-ｚ０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[\s　・･\-ー]/g, ""); }
 
   // ---- トップ「今日・今週行ける」（園庭開放＋児童館イベント） ----
   function expandEvents(data, base) {
