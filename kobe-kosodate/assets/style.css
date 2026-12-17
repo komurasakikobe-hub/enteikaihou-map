@@ -58,3 +58,12 @@ footer.site p{margin:4px 0}
 .fmeta{font-size:14px;color:#333;margin:3px 0 0;overflow-wrap:anywhere}
 .unconfirmed{color:#777}
 .facility h3{overflow-wrap:anywhere}
+
+.filters input[type=search]{font-size:16px;padding:5px 6px;border:1px solid #888;background:#fff;border-radius:0;min-width:180px}
+.dist{color:#0a4fd6;font-weight:700;white-space:nowrap}
+.cmp-wrap{overflow-x:auto;margin:10px 0}
+table.cmp{min-width:560px}
+table.cmp th,table.cmp td{padding:8px;border:1px solid #ddd}
+table.cmp th{background:#eef5fd;white-space:normal}
+.cmp-check{font-size:14px;display:inline-block;margin-top:6px}
+.cmp-check input{width:20px;height:20px;vertical-align:-4px}

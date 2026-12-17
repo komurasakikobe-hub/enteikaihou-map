@@ -14,6 +14,11 @@ function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n
 function lab(d){return (d.getMonth()+1)+"/"+d.getDate()+"（"+WD[d.getDay()]+")"}
 function safeUrl(u){return /^https?:\/\//.test(u||"")?u:""}
 function ga(ev,params){try{if(window.gtag)gtag("event",ev,params||{})}catch(e){}}
+document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest("a"):null;if(!a)return;
+ var h=a.getAttribute("href")||"";
+ if(h.indexOf("tel:")===0)ga("outbound_call",{});
+ else if(h.indexOf("google.com/maps/dir")>=0)ga("outbound_directions",{});
+ else if(/^https?:/.test(h))ga("outbound_link",{host:(h.split("/")[2]||"")});});
 
 var TOP=JSON.parse(document.getElementById("top-data").textContent);
 var DARE=JSON.parse(document.getElementById("daretsu-data").textContent);
@@ -21,7 +26,7 @@ var JIDO={facilities:[]}; try{JIDO=JSON.parse(document.getElementById("jidokan-d
 
 // ---- 施設統合：同一施設（同名）の園庭開放・児童館・誰でも通園を1つに ----
 var FAC=[],byName={};
-function fac(o){var key=o.name;if(byName[key]){var f=byName[key];
+function fac(o){var key=o.name+"|"+(o.ward||"");if(byName[key]){var f=byName[key];
   if(o.events)f.events=f.events.concat(o.events); if(o.daretsu)f.daretsu=o.daretsu; if(o.jidokan)f.jidokan=o.jidokan;
   if(!f.phone&&o.phone)f.phone=o.phone; return f}
   o.events=o.events||[];FAC.push(o);byName[key]=o;return o}
@@ -47,26 +52,32 @@ FAC.forEach(function(f){f.today=eventsOn(f,BASE);f.tomorrow=eventsOn(f,addDays(B
 
 // ---- 時刻・予約・年齢の構造化（原文保持） ----
 function parseTime(t){if(!t)return{start:null,end:null};
- var ms=String(t).match(/(\d{1,2}):(\d{2})/g);if(!ms)return{start:null,end:null};
+ var str=String(t).replace(/[（(][^）)]*受付[^）)]*[）)]/g,"").split("／")[0];
+ var ms=str.match(/(\d{1,2}):(\d{2})/g);if(!ms)return{start:null,end:null};
  var v=ms.map(function(s){var p=s.split(":");return +p[0]*60+ +p[1]});
- return{start:v[0],end:v.length>1?v[v.length-1]:null}}
+ var end=v.length>1?v[1]:null;if(end!=null&&end<=v[0])end=null;
+ return{start:v[0],end:end}}
 function timeState(date,e){ // 今日のみ判定
  if(!date||iso(date)!==iso(BASE))return"";
  var pt=parseTime(e&&e.time),now=NOW.getHours()*60+NOW.getMinutes();
  if(pt.end!=null&&now>=pt.end)return"ended";
- if(pt.start!=null&&pt.end==null&&now>=pt.start+120)return"ended";
  if(pt.start!=null&&now>=pt.start)return"ongoing";
  if(pt.start!=null&&pt.start-now<=60)return"soon";
  return""}
-function bookingClass(e){var b=(e&&e.booking)||"";
+function bookingClass(e){if(e&&e.booking_status)return e.booking_status;var b=(e&&e.booking)||"";
  if(/予約不要|申込不要|直接来園|当日参加可/.test(b)&&!/申込制|要予約/.test(b.replace(/通常予約不要[^／]*/,"")))return"free";
  if(/通常予約不要/.test(b))return"free";
  if(/要予約|申込|予約|先着|定員/.test(b))return"required";
  return"unknown"}
-function deadlineRisk(date,e){ // 今日開催で事前申込が要るもの
- if(!date||iso(date)!==iso(BASE))return false;
+function deadlineRisk(date,e){ // 申込締切が今日以前に来ている行事（今日・明日開催）
+ if(!date)return false;
+ var diff=Math.round((date-BASE)/86400000);
+ if(e&&e.deadline_days_before!=null)return diff<=e.deadline_days_before;
+ if(diff>1)return false;
  if(/通常予約不要/.test((e&&e.booking)||""))return false;
- return /前日|2日前|前月|申込開始|要予約|電話申込|電話予約|申込制/.test((e&&e.booking)||"")&&!/当日可|当日朝可|当日参加可/.test(e.booking)}
+ if(/当日可|当日朝可|当日参加可/.test((e&&e.booking)||""))return false;
+ if(diff===1)return bookingClass(e)==="required"&&/前日|申込|予約/.test((e&&e.booking)||"");
+ return /前日|2日前|前月|申込開始|要予約|電話申込|電話予約|申込制/.test((e&&e.booking)||"")}
 function ageMatch(e,age){ // age: "0","1","2","3","elem" / 戻り: true=対象, false=対象外, null=記載なし
  if(!age)return true;var ages=e.ages||[];if(!ages.length)return null;
  if(age==="elem")return ages.indexOf("小学生")>=0;
@@ -80,6 +91,7 @@ var qs=new URLSearchParams(location.search);
 var state={when:qs.get("when")||"today",kinds:{},age:qs.get("age")||"",ward:qs.get("ward")||"",q:qs.get("q")||"",
  freeOnly:qs.get("free")==="1",favOnly:qs.get("fav")==="1",sort:"time",radius:qs.get("radius")||""};
 (qs.get("kind")||"").split(",").forEach(function(k){if(k)state.kinds[k]=true});
+if(!qs.get("when")&&((state.ward&&state.ward!=="東灘区")||state.q))state.when="all";
 var places=[];try{places=(JSON.parse(localStorage.getItem("kosodate-places")||"[]")||[]).filter(function(x){return x&&isFinite(x.lat)&&isFinite(x.lng)&&x.lat>34.4&&x.lat<35&&x.lng>134.7&&x.lng<135.5})}catch(e){}
 if(!places.length){try{var old=JSON.parse(localStorage.getItem("kosodate-home")||"null");if(old)places=[old]}catch(e){}}
 var home=places[0]||null; if(home)state.sort="dist";
@@ -98,12 +110,13 @@ function distM(a,b){var R=6371000,p=Math.PI/180;var x=(b.lng-a.lng)*p*Math.cos((
 function distLabel(m){if(m==null)return"";var d=m<1000?Math.round(m/10)*10+"m":(m/1000).toFixed(1)+"km";
  var min=Math.max(1,Math.round(m/80));return d+"<small>直線・徒歩約"+min+"分</small>"}
 
+function isRegular(e,d){return !!(e.days&&e.days.length&&(e.dates||[]).indexOf(iso(d))<0)}
 function periodEvents(f){
- if(state.when==="today")return f.today.map(function(e){return{date:BASE,e:e}});
- if(state.when==="tomorrow")return f.tomorrow.map(function(e){return{date:addDays(BASE,1),e:e}});
- if(/^date:/.test(state.when)){var d=parseISO(state.when.slice(5));return eventsOn(f,d).map(function(e){return{date:d,e:e}})}
+ if(state.when==="today")return f.today.map(function(e){return{date:BASE,e:e,regular:isRegular(e,BASE)}});
+ if(state.when==="tomorrow"){var t=addDays(BASE,1);return f.tomorrow.map(function(e){return{date:t,e:e,regular:isRegular(e,t)}})}
+ if(/^date:/.test(state.when)){var d=parseISO(state.when.slice(5));return eventsOn(f,d).map(function(e){return{date:d,e:e,regular:isRegular(e,d)}})}
  var out=[],end=state.when==="week"?6:60;
- for(var i=0;i<=end;i++){var dd=addDays(BASE,i);eventsOn(f,dd).forEach(function(e){out.push({date:dd,e:e})})}
+ for(var i=0;i<=end;i++){var dd=addDays(BASE,i);eventsOn(f,dd).forEach(function(e){out.push({date:dd,e:e,regular:isRegular(e,dd)})})}
  return out}
 function kindOn(k){var any=Object.keys(state.kinds).some(function(x){return state.kinds[x]});return!any||state.kinds[k]}
 function rows(){
@@ -116,16 +129,16 @@ function rows(){
   if(state.radius&&home&&(d==null||d>+state.radius))return;
   var showDare=f.daretsu&&kindOn("誰でも通園")&&(state.when==="all"||state.kinds["誰でも通園"]||state.favOnly)&&!state.freeOnly;
   if(showDare&&dareAgeMatch(f,state.age))out.push({f:f,date:null,e:null,kind:"誰でも通園",dist:d});
-  var showJido=f.jidokan&&kindOn("児童館")&&(state.kinds["児童館"]||(state.when==="all"&&state.ward)||state.favOnly)&&!state.freeOnly&&!f.events.length;
+  var showJido=f.jidokan&&kindOn("児童館")&&(state.kinds["児童館"]||(state.when==="all"&&state.ward)||state.favOnly)&&!state.freeOnly;
   if(showJido)out.push({f:f,date:null,e:null,kind:"児童館",dist:d});
   periodEvents(f).forEach(function(x){
    if(!kindOn(x.e.kind))return;
    var am=ageMatch(x.e,state.age);if(am===false)return;
    if(state.freeOnly&&bookingClass(x.e)!=="free")return;
-   out.push({f:f,date:x.date,e:x.e,kind:x.e.kind,dist:d,ageUnknown:am===null,ts:timeState(x.date,x.e),risk:deadlineRisk(x.date,x.e)})});
+   out.push({f:f,date:x.date,e:x.e,kind:x.e.kind,dist:d,ageUnknown:am===null,regular:x.regular,ts:timeState(x.date,x.e),risk:deadlineRisk(x.date,x.e)})});
   // 日付未確定の行事（児童館だより等）は「すべて」か児童館選択時に出す
   if(state.when==="all"||state.kinds["児童館"]){
-   f.events.filter(function(e){return e.undated}).forEach(function(e){
+   f.events.filter(function(e){return e.undated&&!(e.valid_until&&parseISO(e.valid_until)<BASE)}).forEach(function(e){
     if(!kindOn(e.kind))return;var am=ageMatch(e,state.age);if(am===false)return;
     if(state.freeOnly&&bookingClass(e)!=="free")return;
     out.push({f:f,date:null,e:e,kind:e.kind,dist:d,ageUnknown:am===null,undated:true})})}
@@ -151,6 +164,7 @@ function badges(r){var h="";
  if(r.risk)h+="<span class='badge risk'>事前申込・締切に注意</span>";
  if(r.ageUnknown)h+="<span class='badge unknown'>対象年齢の記載なし・要確認</span>";
  if(r.undated)h+="<span class='badge unknown'>日付未確定</span>";
+ if(r.regular)h+="<span class='badge unknown'>定例・各日は要確認</span>";
  if(r.e&&/雨天中止/.test(r.e.note||""))h+="<span class='badge rain'>雨天中止</span>";
  if(r.e&&/室内/.test(r.e.note||""))h+="<span class='badge indoor'>室内あり</span>";
  return h}
@@ -167,8 +181,11 @@ function detailHtml(f){
   h+="<div><b>こども誰でも通園</b>（預ける制度。申込み・面談が必要）<br>受入年齢："+d.accepted_ages.map(function(a){return a+"歳児"}).join("・")+
   "<br>利用方式："+esc((d.usage_types||[]).join("・"))+"<br>給食"+(d.meal_provided?"あり":"なし")+"・おやつ"+(d.snack_provided?"あり":"なし")+
   (d.inquiry_hours?"<br>問い合わせ："+esc(d.inquiry_hours):"")+
-  "<br>空き状況は載せていません。園へお問い合わせください。</div>"}
- if(f.jidokan&&!f.events.length)h+="<div><b>児童館</b><br>行事の日程は館だよりでご確認ください。</div>";
+  (d.implementation_methods?"<br>実施方法："+esc(d.implementation_methods.join("・")):"")+
+  "<br>一時保育"+(d.temporary_care?"あり":"なし")+(d.start_period?"　開始："+esc(d.start_period):"")+
+  "<br>受入年齢は歳児クラス（年度基準）です。空き状況は載せていません。園へお問い合わせください。</div>"}
+ if(f.jidokan)h+="<div><b>児童館</b>"+(f.jidokan.newsletter_url?"":"<br>だより未確認（確認できた分だけリンクを載せています）")+
+  (f.jidokan.official_ward_url?"<br><a href='"+esc(safeUrl(f.jidokan.official_ward_url))+"' target='_blank' rel='noopener'>神戸市公式の区別一覧</a>":"")+"</div>";
  var shown=0;
  for(var i=0;i<=60&&shown<4;i++){var dt=addDays(BASE,i);
   eventsOn(f,dt).forEach(function(e){if(shown>=4)return;shown++;
@@ -178,7 +195,7 @@ function detailHtml(f){
    (e.note?"<br><small>"+esc(e.note)+"</small>":"")+
    (e.source?"<br><a href='"+esc(safeUrl(e.source))+"' target='_blank' rel='noopener'>出典・公式ページ</a>":"")+
    (calLink(f,dt,e)?" <a href='"+calLink(f,dt,e)+"' target='_blank' rel='noopener'>カレンダーに追加</a>":"")+"</div>"})}
- f.events.filter(function(e){return e.undated}).forEach(function(e){
+ f.events.filter(function(e){return e.undated&&!(e.valid_until&&parseISO(e.valid_until)<BASE)}).forEach(function(e){
   h+="<div style='margin-top:6px'><b>日付未確定 "+esc(e.title)+"</b><br>"+esc(e.time||"")+"　"+esc(e.booking||"")+
   (e.note?"<br><small>"+esc(e.note)+"</small>":"")+"</div>"});
  if(!f.daretsu&&!f.jidokan&&!shown)h+="<div>確認済みの今後の日程はありません。公式ページでご確認ください。</div>";
@@ -190,6 +207,7 @@ function detailHtml(f){
  h+="<button class='favbtn' data-fav='"+esc(f.id)+"'>"+(favs[f.id]?"★お気に入り済み":"☆お気に入り")+"</button>";
  h+="</div></div>";return h}
 function bindFav(root){Array.prototype.forEach.call(root.querySelectorAll("[data-fav]"),function(b){
+ if(b.dataset.favBound)return;b.dataset.favBound="1";
  b.addEventListener("click",function(ev){ev.stopPropagation();var id=b.dataset.fav;
   if(favs[id])delete favs[id];else favs[id]=1;saveFavs();ga("fav_toggle",{});render()})})}
 function openFacility(f){
@@ -291,7 +309,7 @@ wardSel.value=state.ward;ageSel.value=state.age;qIn.value=state.q;if(radSel)radS
 wardSel.addEventListener("change",function(e){state.ward=e.target.value;ga("ward_select",{});render();fitVisible()});
 ageSel.addEventListener("change",function(e){state.age=e.target.value;render()});
 qIn.addEventListener("input",function(e){state.q=e.target.value.trim();render()});
-if(radSel)radSel.addEventListener("change",function(e){state.radius=e.target.value;render()});
+if(radSel)radSel.addEventListener("change",function(e){state.radius=e.target.value;drawHome();render()});
 document.getElementById("freeonly").addEventListener("click",function(){state.freeOnly=!state.freeOnly;render()});
 document.getElementById("favonly").addEventListener("click",function(){state.favOnly=!state.favOnly;render()});
 document.getElementById("sharebtn").addEventListener("click",function(){
@@ -339,7 +357,7 @@ function drawHome(){
  homeMarker=new google.maps.Marker({map:MAP,position:home,title:home.name||"自宅",zIndex:20,
   label:{text:"家",color:"#fff",fontSize:"12px",fontWeight:"700"},
   icon:{path:google.maps.SymbolPath.CIRCLE,scale:15,fillColor:"#8e24aa",fillOpacity:1,strokeColor:"#fff",strokeWeight:3}});
- homeCircle=new google.maps.Circle({map:MAP,center:home,radius:+(state.radius||1000),
+ if(state.radius)homeCircle=new google.maps.Circle({map:MAP,center:home,radius:+state.radius,
   strokeColor:"#8e24aa",strokeOpacity:.6,strokeWeight:1.5,fillColor:"#8e24aa",fillOpacity:.07,clickable:false})}
 document.getElementById("geo").addEventListener("click",function(){
  if(!navigator.geolocation){msg("この端末では現在地が使えません。住所入力か地図タップで登録してください。");return}
@@ -405,7 +423,8 @@ function fitVisible(){
  var wide=window.innerWidth>=900;
  MAP.fitBounds(b,wide?{top:190,bottom:40,left:30,right:460}
   :{top:190,bottom:Math.round(window.innerHeight*0.46),left:24,right:24})}
-window.initMap=function(){
+window.gm_authFailure=function(){mapFailed=true;render()};
+window.initMap=function(){mapFailed=false;
  MAP=new google.maps.Map(document.getElementById("map"),{
   center:home||{lat:34.7188,lng:135.2694},zoom:home?14:13,
   mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false,gestureHandling:"greedy"});
@@ -424,5 +443,5 @@ window.initMap=function(){
  drawHome();render();if(!home)fitVisible()};
 setTimeout(function(){if(!MAP){mapFailed=true;render()}},8000);
 render();
-if(birthIn.value)applyBirth();
+if(birthIn.value&&!qs.get("age"))applyBirth();
 })();

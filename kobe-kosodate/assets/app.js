@@ -38,6 +38,29 @@
     }).catch(function () { return fallback; });
   }
 
+
+  // 登録地点（トップで保存した地点の先頭）から直線距離を出す。一覧ページ用。
+  function registeredPlace() {
+    try {
+      var ps = JSON.parse(localStorage.getItem("kosodate-places") || "[]") || [];
+      var x = ps[0];
+      if (x && isFinite(x.lat) && isFinite(x.lng) && x.lat > 34.4 && x.lat < 35 && x.lng > 134.7 && x.lng < 135.5) return x;
+    } catch (e) {}
+    return null;
+  }
+  function distM(a, b) {
+    if (!a || !b || !isFinite(b.lat) || !isFinite(b.lng)) return null;
+    var R = 6371000, p = Math.PI / 180;
+    var x = (b.lng - a.lng) * p * Math.cos((a.lat + b.lat) / 2 * p), y = (b.lat - a.lat) * p;
+    return Math.sqrt(x * x + y * y) * R;
+  }
+  function distText(m) {
+    if (m == null) return "";
+    var d = m < 1000 ? Math.round(m / 10) * 10 + "m" : (m / 1000).toFixed(1) + "km";
+    return d + "（直線・徒歩約" + Math.max(1, Math.round(m / 80)) + "分）";
+  }
+  function normQ(s) { return String(s || "").toLowerCase().replace(/[\s　]/g, ""); }
+
   // ---- トップ「今日・今週行ける」（園庭開放＋児童館イベント） ----
   function expandEvents(data, base) {
     // 日付指定分は全件、曜日定例分は今日＋今週1行にまとめる。
@@ -148,6 +171,11 @@
     var ageSel = document.getElementById("d-age");
     var mealSel = document.getElementById("d-meal");
     var usageSel = document.getElementById("d-usage");
+    var qIn = document.getElementById("d-q");
+    var sortSel = document.getElementById("d-sort");
+    var cmpMount = document.getElementById("d-compare");
+    var place = registeredPlace();
+    var cmpIds = {};
     var wardParam = queryParam("ward");
     if (wardParam) wardSel.value = wardParam;
     function itemHtml(f) {
@@ -158,14 +186,18 @@
       var site = f.website
         ? "<a href=\"" + esc(f.website) + "\" target=\"_blank\" rel=\"noopener\">園HP</a>"
         : "<span class=\"unconfirmed\">園HP未確認（公式一覧に記載なし）</span>";
+      var dm = distM(place, f);
       return "<div class=\"facility\"><h3>" + esc(f.name) + "</h3>" +
-        "<p class=\"addr\">" + esc(f.ward) + "　" + esc(f.category) + "　" + esc(f.address) + "</p>" +
+        "<p class=\"addr\">" + esc(f.ward) + "　" + esc(f.category) + "　" + esc(f.address) +
+        (dm != null ? "　<span class=\"dist\">" + distText(dm) + "</span>" : "") + "</p>" +
         "<p class=\"fmeta\">受入年齢：" + esc(ages) + "　利用方式：" + esc(f.usage_types.join("・")) +
         "　実施方法：" + esc(f.implementation_methods.join("・")) + "<br>" + esc(meal) +
         "　開始：" + esc(f.start_period) + "</p>" +
         "<p class=\"fmeta\">電話 " + esc(f.phone) +
         (f.inquiry_hours ? "（問い合わせ対応 " + esc(f.inquiry_hours) + "）" : "") +
-        "　" + site + "</p></div>";
+        "　" + site + "</p>" +
+        "<label class=\"cmp-check\"><input type=\"checkbox\" data-cmp=\"" + esc(f.id) + "\"" +
+        (cmpIds[f.id] ? " checked" : "") + "> 比較に入れる（最大4施設）</label></div>";
     }
     function apply() {
       var rows = (data.facilities || []).filter(function (f) {
@@ -174,8 +206,12 @@
         if (mealSel.value === "yes" && !f.meal_provided) return false;
         if (mealSel.value === "no" && f.meal_provided) return false;
         if (usageSel.value && f.usage_types.indexOf(usageSel.value) < 0) return false;
+        if (qIn && qIn.value && normQ(f.name + f.address + f.ward).indexOf(normQ(qIn.value)) < 0) return false;
         return true;
       });
+      if (sortSel && sortSel.value === "near" && place) {
+        rows.sort(function (x, y) { return (distM(place, x) || 1e12) - (distM(place, y) || 1e12); });
+      }
       mount.innerHTML = rows.length ? rows.map(itemHtml).join("")
         : "<p class=\"empty\">条件に合う施設はありません。絞り込みを変えてみてください。</p>";
       document.getElementById("d-count").textContent =
@@ -185,6 +221,39 @@
     [wardSel, ageSel, mealSel, usageSel].forEach(function (s) {
       s.addEventListener("change", apply);
     });
+    if (qIn) qIn.addEventListener("input", apply);
+    if (sortSel) sortSel.addEventListener("change", apply);
+    function renderCompare() {
+      if (!cmpMount) return;
+      var sel = (data.facilities || []).filter(function (f) { return cmpIds[f.id]; });
+      if (!sel.length) { cmpMount.innerHTML = ""; return; }
+      function row(label, fn) {
+        return "<tr><th>" + label + "</th>" + sel.map(function (f) { return "<td>" + fn(f) + "</td>"; }).join("") + "</tr>";
+      }
+      cmpMount.innerHTML = "<h3>比較（" + sel.length + "施設）</h3><div class=\"cmp-wrap\"><table class=\"cmp\">" +
+        row("施設", function (f) { return "<strong>" + esc(f.name) + "</strong><br>" + esc(f.ward); }) +
+        row("住所", function (f) { return esc(f.address); }) +
+        (place ? row("登録地点から", function (f) { return distText(distM(place, f)); }) : "") +
+        row("受入年齢", function (f) { return f.accepted_ages.map(function (x) { return x + "歳児"; }).join("・"); }) +
+        row("利用方式", function (f) { return esc(f.usage_types.join("・")); }) +
+        row("実施方法", function (f) { return esc(f.implementation_methods.join("・")); }) +
+        row("給食・おやつ・一時保育", function (f) {
+          return "給食" + (f.meal_provided ? "あり" : "なし") + "／おやつ" + (f.snack_provided ? "あり" : "なし") +
+            "／一時保育" + (f.temporary_care ? "あり" : "なし");
+        }) +
+        row("電話・問い合わせ", function (f) { return esc(f.phone) + (f.inquiry_hours ? "<br>" + esc(f.inquiry_hours) : ""); }) +
+        row("開始", function (f) { return esc(f.start_period); }) +
+        "</table></div><p class=\"small\">空き状況は公式の公開データがないため比較に入れていません。申込み前に電話で確認してください。</p>";
+    }
+    mount.addEventListener("change", function (ev) {
+      var id = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-cmp");
+      if (!id) return;
+      if (ev.target.checked) {
+        if (Object.keys(cmpIds).length >= 4) { ev.target.checked = false; return; }
+        cmpIds[id] = true;
+      } else { delete cmpIds[id]; }
+      renderCompare();
+    });
     apply();
   }
 
@@ -193,6 +262,9 @@
     var mount = document.getElementById("jidokan-mount");
     var wardSel = document.getElementById("j-ward");
     var newsSel = document.getElementById("j-news");
+    var qIn = document.getElementById("j-q");
+    var sortSel = document.getElementById("j-sort");
+    var place = registeredPlace();
     var wardParam = queryParam("ward");
     if (wardParam) wardSel.value = wardParam;
     function itemHtml(f) {
@@ -206,7 +278,8 @@
       return "<div class=\"facility\"><h3>" + esc(f.name) + "</h3>" +
         "<p class=\"addr\">" + esc(f.ward) + "　" +
         (f.postal_code ? "〒" + esc(f.postal_code) + "　" : "") + esc(f.address) +
-        "　電話 <a href=\"tel:" + esc(f.phone) + "\">" + esc(f.phone) + "</a></p>" +
+        "　電話 <a href=\"tel:" + esc(f.phone) + "\">" + esc(f.phone) + "</a>" +
+        (distM(place, f) != null ? "　<span class=\"dist\">" + distText(distM(place, f)) + (f.coord_approx ? "・概略位置" : "") + "</span>" : "") + "</p>" +
         "<p class=\"fmeta\">運営：" +
         (f.operator ? esc(f.operator) : "<span class=\"unconfirmed\">運営法人未確認</span>") +
         "</p>" +
@@ -219,8 +292,12 @@
         if (wardSel.value && f.ward !== wardSel.value) return false;
         if (newsSel.value === "yes" && !f.newsletter_url) return false;
         if (newsSel.value === "no" && f.newsletter_url) return false;
+        if (qIn && qIn.value && normQ(f.name + f.address + f.ward).indexOf(normQ(qIn.value)) < 0) return false;
         return true;
       });
+      if (sortSel && sortSel.value === "near" && place) {
+        rows.sort(function (x, y) { return (distM(place, x) || 1e12) - (distM(place, y) || 1e12); });
+      }
       mount.innerHTML = rows.length ? rows.map(itemHtml).join("")
         : "<p class=\"empty\">条件に合う児童館はありません。絞り込みを変えてみてください。</p>";
       document.getElementById("j-count").textContent =
@@ -228,6 +305,8 @@
         "件（公式区別一覧、取得2026-12-17。だよりリンクは確認できた分のみ）";
     }
     [wardSel, newsSel].forEach(function (s) { s.addEventListener("change", apply); });
+    if (qIn) qIn.addEventListener("input", apply);
+    if (sortSel) sortSel.addEventListener("change", apply);
     apply();
   }
 
