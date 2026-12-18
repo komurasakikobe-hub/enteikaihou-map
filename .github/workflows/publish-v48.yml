@@ -1,0 +1,32 @@
+name: publish-v48
+on:
+  push:
+    paths:
+      - 'kosodate-v48-publish.zip'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace kobe-kosodate with zip contents
+        run: |
+          set -e
+          rm -rf kobe-kosodate /tmp/kosodate-extract
+          mkdir -p /tmp/kosodate-extract kobe-kosodate
+          unzip -q kosodate-v48-publish.zip -d /tmp/kosodate-extract
+          if [ -d /tmp/kosodate-extract/kobe-kosodate ]; then
+            cp -R /tmp/kosodate-extract/kobe-kosodate/. kobe-kosodate/
+          else
+            cp -R /tmp/kosodate-extract/. kobe-kosodate/
+          fi
+          rm -f kosodate-v48-publish.zip .github/workflows/publish-v48.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          test -f kobe-kosodate/index.html
+          grep -q '2026.12.18-48' kobe-kosodate/index.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m '神戸市子育て地域サイト v48を公開（版2026.12.18-48）'
+          git push
