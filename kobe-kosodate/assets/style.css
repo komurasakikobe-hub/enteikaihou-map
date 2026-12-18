@@ -211,7 +211,7 @@ table.adm-table th.enname small{overflow-wrap:anywhere}
 body.adm-page header.site{padding:14px 12px 6px}
 body.adm-page header.site .inner,body.adm-page nav.main .inner,body.adm-page footer.site .inner{max-width:1500px}
 body.adm-page nav.main .inner{padding:0 12px}
-.adm2-main .lede{max-width:1080px}
+.adm2-main .lede{max-width:none}
 .adm2-main h1,.adm2-main p{text-wrap:pretty}
 .nb{display:inline-block;white-space:nowrap}
 .adm2-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:18px 0 0}
@@ -267,3 +267,25 @@ body.adm-page nav.main .inner{padding:0 12px}
 @media(max-width:640px){.adm2-hist{padding-left:2px}.adm2-y{flex-basis:100%}.adm2-main{padding:12px 8px 40px}body.adm-page header.site{padding:12px 8px 4px}body.adm-page nav.main .inner{padding:0 8px}}
 
 .adm2-more{display:block;width:100%;min-height:52px;margin:8px 0 0;background:none;border:1px solid var(--line);border-radius:6px;font-size:15px;font-weight:600;color:var(--blue-deep);cursor:pointer;font-family:inherit}
+
+/* v42 地域別申込状況 上位5件 */
+.adm2-subcontrols input[type=number]{font-size:16px;min-height:40px;width:92px;padding:4px 8px;color:var(--ink);border:1px solid var(--line);border-radius:6px;background:#fff;font-family:inherit}
+.adm2-mynote{font-size:12.5px;color:var(--sub)}
+.adm2-bordernote{font-size:13px;color:var(--sub);margin:10px 0 0;line-height:1.6;max-width:1080px}
+.adm2-wardcap{font-size:13.5px;font-weight:600;color:var(--ink);margin:16px 0 6px}
+.adm2-wardwrap{overflow-x:auto;margin:0}
+.adm2-wardtable{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}
+.adm2-wardtable caption{text-align:left;font-size:13.5px;font-weight:600;color:var(--ink);padding:0 0 6px}
+.adm2-wardtable th,.adm2-wardtable td{border:1px solid var(--line);padding:6px 8px;font-size:14px;text-align:right;white-space:nowrap}
+.adm2-wardtable th[scope=row]{text-align:left;font-weight:600;background:#f4f8fc}
+.adm2-wardtable th[scope=col]{background:#f4f8fc}
+.adm2-wardtable .sel{background:#e3edfd;font-weight:700}
+.adm2-wardnote{font-size:12.5px;color:var(--sub);margin:6px 0 0;line-height:1.6}
+.adm2-name small.adm2-border{white-space:normal;overflow:visible;text-overflow:clip;color:var(--ink);font-size:13px}
+.adm2-cmp{font-weight:700}
+.adm2-cmp.up{color:#137333}
+.adm2-cmp.edge{color:#b06000}
+.adm2-cmp.down{color:var(--red)}
+.adm2-cmp.na{color:var(--sub);font-weight:400}
+.adm2-details summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--blue-deep);padding:10px 0}
+@media(max-width:640px){.adm2-wardtable th,.adm2-wardtable td{padding:5px 4px;font-size:12.5px}.adm2-wardtable th[scope=row]{white-space:normal}.adm2-wardtable td small{display:block}}
