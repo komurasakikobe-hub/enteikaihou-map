@@ -1,7 +1,7 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.19-53";
+var SITE_VERSION="2026.12.19-54";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -58,7 +58,7 @@ function phoneDigits(p){return String(p||"").replace(/\D/g,"").replace(/^078/,""
  if(hit&&hit.en&&normName(hit.en.name)!==normName(f.name))hit=null; // 同住所・同電話でも別の園は上書きしない
  if(hit){hit.en=f;mergeLinks(hit,f);if(!hit.phone&&f.phone)hit.phone=f.phone;if(!hit.lat&&f.lat){hit.lat=f.lat;hit.lng=f.lng}return}
  fac(Object.assign({id:f.id,name:f.name,ward:f.ward,address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:[],daretsu:null,jidokan:null,en:f},linkFields(f)))});
-(HIROBA.facilities||[]).forEach(function(f){fac(Object.assign({id:f.id,name:f.name,ward:f.ward,address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:[],daretsu:null,jidokan:null,hiroba:f,category:f.category},linkFields(f)))});
+(HIROBA.facilities||[]).forEach(function(f){fac(Object.assign({id:f.id,name:f.name,ward:f.ward,address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:f.events||[],daretsu:null,jidokan:null,hiroba:f,category:f.category},linkFields(f)))});
 // 同一座標のピン重なりを微小オフセットで回避（表示位置のみ）
 var seenCoord={};
 FAC.forEach(function(f){if(!f.lat)return;var k=f.lat.toFixed(5)+","+f.lng.toFixed(5);var n=seenCoord[k]||0;seenCoord[k]=n+1;
@@ -97,7 +97,7 @@ function eventsOn(f,d){
   return false})}
 function nextEvent(f){for(var i=0;i<=60;i++){var d=addDays(BASE,i);var evs=eventsOn(f,d);if(evs.length)return{date:d,events:evs}}return null}
 FAC.forEach(function(f){f.today=eventsOn(f,BASE);f.tomorrow=eventsOn(f,addDays(BASE,1));f.next=nextEvent(f);
- f.kinds={};f.events.forEach(function(e){f.kinds[e.kind]=1});if(f.daretsu)f.kinds["誰でも通園"]=1;if(f.jidokan)f.kinds["児童館"]=1;if(f.hyogo)f.kinds["子育て施設"]=1;if(f.en)f.kinds["園"]=1;if(f.hiroba)f.kinds["子育てひろば"]=1});
+ f.kinds={};f.events.forEach(function(e){f.kinds[e.kind]=1});if(f.daretsu)f.kinds["誰でも通園"]=1;if(f.jidokan)f.kinds["児童館"]=1;if(f.hyogo)f.kinds["子育て施設"]=1;if(f.en)f.kinds["園"]=1;if(f.hiroba)f.kinds[f.hiroba.other?"その他":"子育てひろば"]=1});
 
 // ---- 時刻・予約・年齢の構造化 ----
 function parseTime(t){if(!t)return{start:null,end:null};
@@ -189,7 +189,9 @@ function periodEvents(f){
  else{out=[];var end=key==="week"?6:60;
   for(var i=0;i<=end;i++){var dd=addDays(BASE,i);eventsOn(f,dd).forEach(function(e){out.push({date:dd,e:e,regular:isRegular(e,dd)})})}}
  f._pe[key]=out;return out}
-function kindOn(k){var any=Object.keys(state.kinds).some(function(x){return state.kinds[x]});return!any||state.kinds[k]}
+// イベントの主対象は児童館（2026-12-19本人指示）。遊べる場所は「その他」。
+// 種類未選択のとき行事は児童館・その他だけ出し、園庭開放・親子活動は種類を選んだときに出す。検索・お気に入り時は全種類出す。
+function kindOn(k){var any=Object.keys(state.kinds).some(function(x){return state.kinds[x]});if(any)return!!state.kinds[k];return k==="児童館"||k==="その他"||!!state.q||state.favOnly}
 function indoorEvent(e){if(!e)return false;if(e.kind==="児童館")return true;var n=(e.note||"")+" "+(e.title||"");return /室内|ホール開放|保育室/.test(n)&&!/雨天中止/.test(n)}
 function rows(){
  var out=[];
@@ -226,8 +228,9 @@ function rows(){
   if(showHyogo&&facMatch)out.push({f:f,date:null,e:null,kind:"子育て施設",dist:d});
   var showEn=f.en&&kindOn("園")&&(state.kinds["園"]||state.favOnly||state.q)&&!state.freeOnly&&!state.indoorOnly&&!showDare&&enAgeMatch(f,state.age);
   if(showEn&&facMatch)out.push({f:f,date:null,e:null,kind:"園",dist:d});
-  var showHiroba=f.hiroba&&kindOn("子育てひろば")&&(state.kinds["子育てひろば"]||state.favOnly||state.q)&&!state.freeOnly&&hirobaAgeMatch(f,state.age);
-  if(showHiroba&&facMatch)out.push({f:f,date:null,e:null,kind:"子育てひろば",dist:d});
+  var hk=f.hiroba&&f.hiroba.other?"その他":"子育てひろば";
+  var showHiroba=f.hiroba&&kindOn(hk)&&(state.kinds[hk]||state.favOnly||state.q)&&!state.freeOnly&&hirobaAgeMatch(f,state.age);
+  if(showHiroba&&facMatch)out.push({f:f,date:null,e:null,kind:hk,dist:d});
   // リンクだけの施設（新規カテゴリ等 events:[]）: 行事件数には含めず、
   // 「すべて」・検索・お気に入りで一覧に出す。詳細のリンクボタンへつなぐ。
   if(!Object.keys(f.kinds).length&&facMatch&&
@@ -274,7 +277,8 @@ function rows(){
 function liveToday(f){return f.today.some(function(e){return timeState(BASE,e)!=="ended"})}
 function colorOf(f){return liveToday(f)?"#d93025":"#515154"}
 function pinLabel(f){
- if(f.jidokan&&!f.en&&!f.events.length)return"館";
+ if(f.jidokan)return"館";
+ if(f.hiroba&&f.hiroba.other)return"遊";
  if(f.en||f.events.length)return"園";
  if(f.hyogo)return /保育|幼稚園|こども園/.test((f.hyogo.category||"")+f.name)?"園":"施";
  if(f.daretsu)return"園";
@@ -809,7 +813,7 @@ function pinIcon(f,mode,zoom){
  var sel=state.facility===f.id;
  if(mode==="text"){
   var fill=sel?"#0a4fd6":currentLiveVis[f.id]?"#d93025":
-   currentEventVis[f.id]?"#d8a7ad":currentOpenVis[f.id]?"#1b7a43":"#3a3a3c";
+   currentEventVis[f.id]?"#d93025":currentOpenVis[f.id]?"#1b7a43":"#3a3a3c";
   return{path:google.maps.SymbolPath.CIRCLE,scale:sel?16:13,
    fillColor:fill,fillOpacity:1,strokeColor:"#fff",strokeWeight:sel?3:2}}
  return dotIcon(3.5,"#9aa0a6",0.65,null)}
@@ -906,11 +910,11 @@ function refreshMarkers(vis,eventVis,liveVis,rowOrder,openVis){
  var lm2=document.getElementById("legendmain");
  if(lm2){var evFac=0,evShown=0;
   FAC.forEach(function(f){if(f.lat&&currentEventVis[f.id]&&inB(f)){evFac++;if(textSet[f.id])evShown++}});
-  var facMode2=state.when==="facility"||state.kinds["誰でも通園"]||state.kinds["園"]||state.kinds["子育て施設"]||state.kinds["子育てひろば"];
+  var facMode2=state.when==="facility"||state.kinds["誰でも通園"]||state.kinds["園"]||state.kinds["子育て施設"];
   lm2.textContent=facMode2?"灰＝施設（拡大で表示）":
-   "赤＝今日の行事・緑＝開館中"+(evFac>evShown?"・地図は一部、全件は一覧に":"");
+   "赤＝イベント有り"+(evFac>evShown?"・地図は一部、全件は一覧に":"");
   var lf2=document.getElementById("legendfac");
-  if(lf2)lf2.style.display=(!facMode2&&evFac>evShown)?"none":"";
+  if(lf2)lf2.style.display=facMode2?"none":"";
   var ld2=document.getElementById("legenddot");if(ld2)ld2.style.background=facMode2?"#9aa0a6":"#d93025"}
  var notice=document.getElementById("mapnotice");
  if(notice&&bounds){var liveIds=Object.keys(currentLiveVis);
@@ -951,7 +955,7 @@ function openPlaceRows(){
  var d=selectedDate();if(!d)return{rows:[],unknown:[]};
  if(state.city&&state.city!=="神戸市")return{rows:[],unknown:[]};
  var ks=Object.keys(state.kinds).filter(function(k){return state.kinds[k]});
- if(ks.length&&!ks.some(function(k){return k==="児童館"||k==="子育てひろば"}))
+ if(ks.length&&!ks.some(function(k){return k==="児童館"||k==="子育てひろば"||k==="その他"}))
   return{rows:[],unknown:[]};
  var out=[],unknown=[];
  FAC.forEach(function(f){
@@ -1001,7 +1005,7 @@ function render(){
  if(home)subParts.push("「"+(home.name||"自宅")+"」から"+(state.sort==="dist"?"近い順":"時間順")+"（徒歩は直線の目安）");
  if(state.city==="尼崎市"||state.city==="明石市")subParts.push(state.city+"は施設一覧です");
  if(hasRegular)subParts.push("曜日で繰り返す行事は下段です");
- if(openRows.length&&state.when!=="facility")subParts.push("今開いている児童館・ひろば"+openRows.length+"か所");
+ if(openRows.length&&state.when!=="facility")subParts.push("開館中"+openRows.length+"か所");
  if(iso(BASE)>="2026-12-18"&&iso(BASE)<="2026-12-31")subParts.push("参加前に各施設へご確認ください");
  if(/^date:/.test(state.when)&&state.kinds["誰でも通園"])subParts.push("誰でも通園は実施施設を表示しています（その日の空きは施設へお問い合わせください）");
  if(/^date:/.test(state.when)&&state.kinds["園庭開放"])subParts.push("園庭開放は、その日に実施する園だけを表示しています");
@@ -1085,7 +1089,7 @@ function render(){
  var vis={},eventVis={},liveVis={},openVis={},rowOrder={};rs.forEach(function(r,i){vis[r.f.id]=1;
   if(rowOrder[r.f.id]==null)rowOrder[r.f.id]=i;
   if(r.e&&!r.regular&&!r.undated){eventVis[r.f.id]=1;if(r.ts!=="ended")liveVis[r.f.id]=1}});
- if(openExpanded)openRows.forEach(function(r){openVis[r.f.id]=1;vis[r.f.id]=1});
+ openRows.forEach(function(r){openVis[r.f.id]=1;vis[r.f.id]=1});
  refreshMarkers(vis,eventVis,liveVis,rowOrder,openVis);
  var fsum=document.querySelector("#filterbox>summary");
  if(fsum){var fc=Object.keys(state.kinds).filter(function(k){return state.kinds[k]}).length+(state.freeOnly?1:0)+(state.indoorOnly?1:0)+(state.favOnly?1:0)+(state.ward?1:0)+(state.city?1:0)+(state.age?1:0)+(state.q?1:0);
@@ -1100,13 +1104,13 @@ function render(){
  Array.prototype.forEach.call(document.querySelectorAll("#kindchips .chip[data-v]"),function(x){
   x.setAttribute("aria-pressed",!!state.kinds[x.dataset.v])});
  Array.prototype.forEach.call(document.querySelectorAll("#purpose button[data-purpose]"),function(b){
-  var p=b.dataset.purpose,on=p==="event"?(state.kinds["児童館"]&&state.kinds["親子活動"]):
+  var p=b.dataset.purpose,on=p==="event"?(state.kinds["児童館"]&&state.kinds["その他"]):
    p==="entei"?!!state.kinds["園庭開放"]:!!state.kinds["誰でも通園"];
   b.setAttribute("aria-pressed",!!on)});
  renderLocline();renderPlaces();renderWeek();purposeCounts();syncDateLabel();
  var lm=document.getElementById("legendmain"),ld=document.getElementById("legenddot");
- if(lm){var facMode=state.when==="facility"||state.kinds["誰でも通園"]||state.kinds["園"]||state.kinds["子育て施設"]||state.kinds["子育てひろば"];
-  lm.textContent=facMode?"灰＝施設（拡大で表示）":"赤＝今日の行事・緑＝開館中";
+ if(lm){var facMode=state.when==="facility"||state.kinds["誰でも通園"]||state.kinds["園"]||state.kinds["子育て施設"];
+  lm.textContent=facMode?"灰＝施設（拡大で表示）":"赤＝イベント有り";
   var lf=document.getElementById("legendfac");if(lf)lf.style.display=facMode?"none":"";
   if(ld)ld.style.background=facMode?"#9aa0a6":"#d93025"}
 }
@@ -1467,7 +1471,7 @@ function purposeCounts(){
    var wasOn=b.getAttribute("aria-pressed")==="true";
    state.kinds={};state.freeOnly=false;state.indoorOnly=false;state.favOnly=false;
    if(wasOn){if(state.when==="facility")state.when="today"}
-   else if(p==="event"){state.kinds["児童館"]=true;state.kinds["親子活動"]=true}
+   else if(p==="event"){state.kinds["児童館"]=true;state.kinds["その他"]=true}
    else if(p==="entei"){state.kinds["園庭開放"]=true}
    else{state.when="facility";state.kinds["誰でも通園"]=true}
    ga("purpose_top",{purpose:p});render();fitVisible();
