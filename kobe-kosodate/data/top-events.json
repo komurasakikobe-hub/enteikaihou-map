@@ -22,6 +22,12 @@
    "facilities_total": 381,
    "events_total": 697,
    "note": "全施設チェック: 児童館121館・園587・ひろば25の公式HP/館だより/神戸市公式園庭開放一覧と照合し、未反映の行事を追加。住之江児童館12月なかよしひろば等を含む。園庭開放は灘・北・垂水・西・須磨の公式区別PDF（画像PDF）を目視転記。"
+  },
+  "v58": {
+   "updated": "2026-12-19",
+   "note": "東灘区の園の行事 試行調査。分母は神戸市公式施設一覧2026年度12月4日版の東灘区90園。公式HP確認81園、対象期間（2026-12-19〜2027-01-31）の行事公表24園、外部参加可の行事を確認した園9園（日付まで確認15件）。甲南幼稚園のクリスマスコンサートは在園児だけではなく0歳から参加できる外部行事（本人訂正2026-12-19。あんこが調べずに在園児向けと決めつけた点は誤り）。新規収録: 甲南幼稚園12/19、ベネッセ本山べねっこひろば等6件、甲南山手ひだまり分園2件、みかげなかまち ちぬっこ園1/14。未確認25園は取得制限（429）等で公式本文を確認できず、理由は台帳に記録。",
+   "facilities_total": 382,
+   "events_total": 707
   }
  },
  "facilities": [
@@ -289,7 +295,7 @@
    "phone": "078-841-1201",
    "lat": 34.721832,
    "lng": 135.26445,
-   "checked": "2026-12-13",
+   "checked": "2026-12-19",
    "events": [
     {
      "title": "おひさま",
@@ -315,6 +321,23 @@
       "3歳〜就学前"
      ],
      "booking_status": "free"
+    },
+    {
+     "title": "園庭開放 なかよし幼稚園／0歳からのクリスマスコンサート",
+     "kind": "親子活動",
+     "dates": [
+      "2026-12-19"
+     ],
+     "days": [],
+     "time": "9:30–11:30（受付9:20）",
+     "booking": "無料・申込制（申込期間2026-11-16〜2026-12-17、チラシのQRコードから）",
+     "note": "0歳から参加できる園庭開放。クリスマスコンサートと園庭・室内遊び。赤ちゃん・初めての方も可と公式案内。",
+     "source": "https://www.instagram.com/reel/DfyVwt6Ppdw/",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "required"
     }
    ]
   },
@@ -893,7 +916,7 @@
    "phone": "078-412-7170",
    "lat": 34.722469,
    "lng": 135.27803,
-   "checked": "2026-12-13",
+   "checked": "2026-12-19",
    "events": [
     {
      "title": "園庭開放",
@@ -922,6 +945,108 @@
      "ages": [],
      "booking_status": "required",
      "deadline_days_before": 1
+    },
+    {
+     "title": "べねっこひろば 小麦粉粘土",
+     "kind": "親子活動",
+     "dates": [
+      "2026-12-22"
+     ],
+     "days": [],
+     "time": "10:00–10:30",
+     "booking": "前日17時までに電話予約（受付 月〜金9:00〜17:00、078-412-7170）",
+     "note": "地域の親子向け子育て支援。",
+     "source": "https://hoiku.benesse-style-care.co.jp/uploads/bcb0132eabe70c6b1fc78c1cca80281b.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "required"
+    },
+    {
+     "title": "べねっこひろば お正月遊び",
+     "kind": "親子活動",
+     "dates": [
+      "2027-01-05"
+     ],
+     "days": [],
+     "time": "10:00–10:30",
+     "booking": "前日17時までに電話予約（受付 月〜金9:00〜17:00、078-412-7170）",
+     "note": "地域の親子向け子育て支援。",
+     "source": "https://hoiku.benesse-style-care.co.jp/uploads/bcb0132eabe70c6b1fc78c1cca80281b.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "required"
+    },
+    {
+     "title": "べねっこひろば 節分製作",
+     "kind": "親子活動",
+     "dates": [
+      "2027-01-12"
+     ],
+     "days": [],
+     "time": "10:00–10:30",
+     "booking": "前日17時までに電話予約（受付 月〜金9:00〜17:00、078-412-7170）",
+     "note": "地域の親子向け子育て支援。",
+     "source": "https://hoiku.benesse-style-care.co.jp/uploads/bcb0132eabe70c6b1fc78c1cca80281b.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "required"
+    },
+    {
+     "title": "べねっこひろば 運動遊び",
+     "kind": "親子活動",
+     "dates": [
+      "2027-01-19"
+     ],
+     "days": [],
+     "time": "10:00–10:30",
+     "booking": "前日17時までに電話予約（受付 月〜金9:00〜17:00、078-412-7170）",
+     "note": "地域の親子向け子育て支援。",
+     "source": "https://hoiku.benesse-style-care.co.jp/uploads/bcb0132eabe70c6b1fc78c1cca80281b.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "required"
+    },
+    {
+     "title": "べねっこひろば 絵本読み聞かせ",
+     "kind": "親子活動",
+     "dates": [
+      "2027-01-26"
+     ],
+     "days": [],
+     "time": "10:00–10:30",
+     "booking": "前日17時までに電話予約（受付 月〜金9:00〜17:00、078-412-7170）",
+     "note": "地域の親子向け子育て支援。",
+     "source": "https://hoiku.benesse-style-care.co.jp/uploads/bcb0132eabe70c6b1fc78c1cca80281b.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "required"
+    },
+    {
+     "title": "子育て相談（田中公会堂）",
+     "kind": "親子活動",
+     "dates": [
+      "2027-01-28"
+     ],
+     "days": [],
+     "time": "10:00–10:30",
+     "booking": "前日17時までに電話予約（受付 月〜金9:00〜17:00、078-412-7170）",
+     "note": "地域の親子向け子育て支援。",
+     "source": "https://hoiku.benesse-style-care.co.jp/uploads/bcb0132eabe70c6b1fc78c1cca80281b.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "required"
     }
    ]
   },
@@ -15784,7 +15909,7 @@
   },
   {
    "id": 265,
-   "checked": "2026-12-18",
+   "checked": "2026-12-19",
    "name": "甲南山手保育園",
    "ward": "東灘区",
    "address": "神戸市東灘区本庄町1-10-2",
@@ -15806,6 +15931,38 @@
      "ages": [],
      "booking_status": "unknown",
      "valid_until": "2027-01-31"
+    },
+    {
+     "title": "ベビーとママのフィットネス（ひだまり分園）",
+     "kind": "親子活動",
+     "dates": [
+      "2026-12-22"
+     ],
+     "days": [],
+     "time": "10:00–11:00",
+     "booking": "電話予約（11/25から13:00〜16:00、土日祝以外、078-411-5000）",
+     "note": "1歳〜1歳半の親子。ひだまり分園で実施。12月子育て支援イベント。",
+     "source": "https://konan-yamate.jp/uploads/news_download/20261116121751.pdf",
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "required"
+    },
+    {
+     "title": "助産師といっしょにベビーマッサージ（ひだまり分園）",
+     "kind": "親子活動",
+     "dates": [
+      "2026-12-23"
+     ],
+     "days": [],
+     "time": "10:00–11:00",
+     "booking": "電話予約・定員6組先着（11/25から13:00〜16:00、土日祝以外、078-411-5000）",
+     "note": "2か月から6か月ころまでの赤ちゃんとお母さん。ひだまり分園で実施。",
+     "source": "https://konan-yamate.jp/uploads/news_download/20261116121842.pdf",
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "required"
     }
    ]
   },
@@ -15884,6 +16041,34 @@
      "source": "https://www.kobe-ccn.ac.jp/30447/",
      "ages": [],
      "booking_status": "unknown"
+    }
+   ]
+  },
+  {
+   "id": 269,
+   "ward": "東灘区",
+   "name": "みかげなかまち ちぬっこ園",
+   "address": "神戸市東灘区御影中町1-1-10",
+   "phone": "078-846-8555",
+   "lat": 34.71439,
+   "lng": 135.25856,
+   "checked": "2026-12-19",
+   "events": [
+    {
+     "title": "ポーロちゃん広場",
+     "kind": "親子活動",
+     "dates": [
+      "2027-01-14"
+     ],
+     "days": [],
+     "time": "10:00–10:45頃（9:45受付開始）",
+     "booking": "申込みは1か月前から先着順（6組まで）、電話078-846-8555で予約",
+     "note": "0歳〜2歳のおともだちとその保護者。",
+     "source": "https://www.chinunoura.jp/",
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "required"
     }
    ]
   }
