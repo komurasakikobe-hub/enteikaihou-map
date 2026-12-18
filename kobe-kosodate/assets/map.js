@@ -1,7 +1,7 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.18-49";
+var SITE_VERSION="2026.12.18-50";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -10,7 +10,7 @@ function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate
 function parseISO(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||""));if(!m)return new Date(NaN);var d=new Date(+m[1],+m[2]-1,+m[3]);return(d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3])?d:new Date(NaN)}
 function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function cleanNote(n){if(!n)return"";var a=String(n).split("。").filter(function(x){return x&&!/抽出|取得|転記|未確認|テキスト|だより|確認でき|市の定例情報|各日の実施/.test(x)});return a.length?a.join("。")+"。":""}
-function today(){var m=/[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);var d=m?parseISO(m[1]):new Date();d.setHours(0,0,0,0);return d}
+function today(){var m=/[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);var d=m?parseISO(m[1]):new Date();if(isNaN(d.getTime()))d=new Date();d.setHours(0,0,0,0);return d}
 var BASE=today(), NOW=new Date();
 function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
 function lab(d){return (d.getMonth()+1)+"/"+d.getDate()+"（"+WD[d.getDay()]+")"}
@@ -1146,7 +1146,7 @@ function renderPlaces(){
 // ---- 操作 ----
 function bindChips(id,fn){Array.prototype.forEach.call(document.querySelectorAll("#"+id+" .chip[data-v]"),function(b){
  b.addEventListener("click",function(){fn(b)})})}
-function syncDateLabel(){var wd=document.getElementById("whendate"),lb=document.getElementById("whendatelabel");if(!wd||!lb)return;var sel=/^date:/.test(state.when)?state.when.slice(5):"";var d=sel?parseISO(sel):null;if(d&&isNaN(d.getTime())){sel="";d=null}if(wd.value!==sel)wd.value=sel;if(!d)d=state.when==="tomorrow"?addDays(BASE,1):BASE;lb.textContent=(d.getMonth()+1)+"/"+d.getDate()+"\uFF08"+WD[d.getDay()]+"\uFF09";var chip=wd.closest(".datechip");if(chip)chip.classList.toggle("on",!!sel)}
+function syncDateLabel(){var wd=document.getElementById("whendate"),lb=document.getElementById("whendatelabel");if(!wd||!lb)return;var sel=/^date:/.test(state.when)?state.when.slice(5):"";var d=sel?parseISO(sel):null;if(d&&isNaN(d.getTime())){sel="";d=null}if(wd.value!==sel)wd.value=sel;lb.textContent=d?(d.getMonth()+1)+"/"+d.getDate()+"（"+WD[d.getDay()]+"）":"日付";var chip=wd.closest(".datechip");if(chip)chip.classList.toggle("on",!!sel)}
 function syncTopBottom(){var top=document.getElementById("top");if(!top)return;document.documentElement.style.setProperty("--topbottom",Math.ceil(top.getBoundingClientRect().bottom)+"px")}
 (function(){syncTopBottom();window.addEventListener("resize",syncTopBottom);window.addEventListener("orientationchange",syncTopBottom);if(window.ResizeObserver){var top=document.getElementById("top");if(top)new ResizeObserver(syncTopBottom).observe(top)}})();
 bindChips("whenchips",function(b){state.when=b.dataset.v;var wd=document.getElementById("whendate");if(wd)wd.value="";syncDateLabel();ga("when_select",{when:state.when});render();fitVisible()});
