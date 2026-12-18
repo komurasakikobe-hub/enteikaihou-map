@@ -1,0 +1,41 @@
+name: publish-v47
+on:
+  push:
+    paths: ['kosodate-v47-publish.zip']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace kobe-kosodate with v47 zip contents
+        run: |
+          set -eux
+          rm -rf /tmp/extract && mkdir /tmp/extract
+          unzip -q kosodate-v47-publish.zip -d /tmp/extract
+          find /tmp/extract -maxdepth 3 -print
+          python3 - <<'PY'
+          import shutil
+          from pathlib import Path
+          root = Path('/tmp/extract')
+          cands = [root / 'kobe-kosodate', root]
+          entries = [p for p in root.iterdir() if p.name != '__MACOSX']
+          if len(entries) == 1 and entries[0].is_dir():
+              cands += [entries[0] / 'kobe-kosodate', entries[0]]
+          src = next((p for p in cands if (p / 'index.html').is_file()), None)
+          assert src, 'index.html not found in zip'
+          found = any(p.is_file() and '2026.12.18-47' in p.read_text(errors='ignore') for p in src.rglob('*'))
+          assert found, 'version 2026.12.18-47 not found in zip'
+          print('SRC', src)
+          shutil.rmtree('kobe-kosodate')
+          shutil.copytree(src, 'kobe-kosodate', ignore=shutil.ignore_patterns('__MACOSX', '.DS_Store'))
+          PY
+          rm kosodate-v47-publish.zip .github/workflows/publish-v47.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          test -z "$(git diff --cached --name-only -- index.html)"
+          git commit -m 'kobe-kosodate v47公開（版2026.12.18-47）'
+          git push
