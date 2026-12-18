@@ -289,3 +289,10 @@ body.adm-page nav.main .inner{padding:0 12px}
 .adm2-cmp.na{color:var(--sub);font-weight:400}
 .adm2-details summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--blue-deep);padding:10px 0}
 @media(max-width:640px){.adm2-wardtable th,.adm2-wardtable td{padding:5px 4px;font-size:12.5px}.adm2-wardtable th[scope=row]{white-space:normal}.adm2-wardtable td small{display:block}}
+
+.agerow{display:grid;grid-template-columns:5.5em repeat(6,minmax(3.2em,1fr));gap:2px 6px;align-items:baseline;max-width:640px;margin:2px 0}
+.agelab{color:var(--sub)}
+.agecell{white-space:nowrap;font-variant-numeric:tabular-nums}
+.agecell i{font-style:normal;color:var(--sub);margin-right:.35em}
+.agecell b{font-weight:600}
+@media(max-width:640px){.agerow{grid-template-columns:4.6em repeat(6,minmax(2.6em,1fr));gap:2px 3px;font-size:12.5px}.agecell i{margin-right:.2em}}

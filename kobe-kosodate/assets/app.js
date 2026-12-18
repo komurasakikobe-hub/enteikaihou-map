@@ -126,8 +126,8 @@
         : (d.getMonth() + 1) + "/" + d.getDate() + "（" + WD[d.getDay()] + "）";
       var regularLabel = x.grouped
         ? "定例：" + e.days.map(function (wd) { return WD[wd]; }).join("・") +
-          "曜（各日の実施は未確認）"
-        : (x.regular ? "定例（各日の実施は未確認）" : "");
+          "曜（その日に行われるか分かりません）"
+        : (x.regular ? "定例（その日に行われるか分かりません）" : "");
       var ages = (e.ages && e.ages.length) ? e.ages.join("・") : "年齢の記載なし";
       return "<li><div class=\"ev-date\">" + dateLabel +
         (isToday ? " <span class=\"today\">今日</span>" : "") + "</div>" +
@@ -185,7 +185,7 @@
                  "・一時保育" + (f.temporary_care ? "あり" : "なし");
       var site = f.website
         ? "<a href=\"" + esc(f.website) + "\" target=\"_blank\" rel=\"noopener\">園HP</a>"
-        : "<span class=\"unconfirmed\">園HP未確認（公式一覧に記載なし）</span>";
+        : "<span class=\"unconfirmed\">園のホームページは分かりません</span>";
       var dm = distM(place, f);
       return "<div class=\"facility\"><h3>" + esc(f.name) + "</h3>" +
         "<p class=\"addr\">" + esc(f.ward) + "　" + esc(f.category) + "　" + esc(f.address) +
@@ -271,17 +271,17 @@
       var news = f.newsletter_url
         ? "<a href=\"" + esc(f.newsletter_url) + "\" target=\"_blank\" rel=\"noopener\">だより" +
           (f.newsletter_issue ? "（" + esc(f.newsletter_issue) + "）" : "") + "</a>"
-        : "<span class=\"unconfirmed\">だより未確認</span>";
+        : "<span class=\"unconfirmed\">おたよりは分かりません</span>";
       var site = f.site_url
         ? "<a href=\"" + esc(f.site_url) + "\" target=\"_blank\" rel=\"noopener\">館サイト</a>"
-        : "<span class=\"unconfirmed\">館サイトURL未確認</span>";
+        : "<span class=\"unconfirmed\">館のホームページは分かりません</span>";
       return "<div class=\"facility\"><h3>" + esc(f.name) + "</h3>" +
         "<p class=\"addr\">" + esc(f.ward) + "　" +
         (f.postal_code ? "〒" + esc(f.postal_code) + "　" : "") + esc(f.address) +
         "　電話 <a href=\"tel:" + esc(f.phone) + "\">" + esc(f.phone) + "</a>" +
         (distM(place, f) != null ? "　<span class=\"dist\">" + distText(distM(place, f)) + (f.coord_approx ? "・概略位置" : "") + "</span>" : "") + "</p>" +
         "<p class=\"fmeta\">運営：" +
-        (f.operator ? esc(f.operator) : "<span class=\"unconfirmed\">運営法人未確認</span>") +
+        (f.operator ? esc(f.operator) : "<span class=\"unconfirmed\">運営法人は分かりません</span>") +
         "</p>" +
         "<p class=\"fmeta\">" + news + "　" + site +
         "　<a href=\"" + esc(f.official_ward_url) +
