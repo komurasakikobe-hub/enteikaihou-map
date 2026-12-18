@@ -1,7 +1,7 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.18-43";
+var SITE_VERSION="2026.12.18-44";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -1321,8 +1321,45 @@ function highlightRow(fid){
  Array.prototype.forEach.call(list.querySelectorAll(".evrow"),function(el){
   var on=el.dataset.fid===fid;el.classList.toggle("selected",on);
   if(on)el.scrollIntoView({block:"nearest"})})}
+// 初期表示（市・区の指定なし）は、神戸市内のピン全部に合わせない。
+// 神戸市は北区・西区まで広く、ピン全部にfitBoundsすると横長画面では
+// 大阪・明石・三田まで入って神戸が小さくなる（v43公開確認で判明。
+// 神戸市内だけに絞っても同じだった）。中心とズームを固定の神戸市街
+// 範囲に寄せ、右パネル・上部バー・下シートで隠れる分を差し引く。
+// 市を選んだ場合・区を選んだ場合・検索の寄せは従来どおりfitVisible側。
+function fitKobeInitial(){
+ if(!MAP)return;
+ var wide=window.innerWidth>=900;
+ var mapEl=document.getElementById("map");
+ var mw=(mapEl&&mapEl.clientWidth)||window.innerWidth;
+ var mh=(mapEl&&mapEl.clientHeight)||window.innerHeight;
+ var topH=(document.getElementById("top")||{}).offsetHeight||84;
+ var visW=wide?mw-400:mw; // 広い画面は右400pxが一覧パネル
+ if(visW<240)visW=mw;
+ var span=wide?0.22:0.18; // 見える範囲の経度幅（神戸市街が画面いっぱい）
+ // 地図はラスター地図で分数ズームが整数に丸められるため、最初から
+ // 整数ズームにして範囲を計算する（Claude精査2026-12-18指摘）。
+ var zoom=Math.round(Math.log(360*visW/(256*span))/Math.LN2);
+ zoom=Math.max(11,Math.min(14,zoom));
+ var fullSpan=360*mw/(256*Math.pow(2,zoom));
+ // 右パネルが隠す分、見える部分の中心は地図中心より西になるため、
+ // 地図中心は見せたい中心より東へずらす（符号注意。Claude精査指摘）。
+ var centerLng=(wide?135.215:135.20)+(wide?(200/mw)*fullSpan:0);
+ var latSpan=360*mh/(256*Math.pow(2,zoom))*0.823; // cos(34.7度)
+ var centerLat=(wide?34.705:34.70)+((wide?topH/2:(topH-132)/2)/mh)*latSpan;
+ MAP.setCenter({lat:centerLat,lng:centerLng});
+ MAP.setZoom(zoom);
+ document.body.dataset.mapFit="kobe-initial";
+ document.body.dataset.mapZoom=zoom.toFixed(2);
+ document.body.dataset.mapCenter=centerLat.toFixed(5)+","+centerLng.toFixed(5);
+ document.body.dataset.mapBounds=(centerLat-latSpan/2).toFixed(5)+","+(centerLng-fullSpan/2).toFixed(5)+","+(centerLat+latSpan/2).toFixed(5)+","+(centerLng+fullSpan/2).toFixed(5);
+ setTimeout(function(){try{var b=MAP.getBounds();document.body.dataset.mapActualZoom=String(MAP.getZoom());
+  if(b)document.body.dataset.mapActualBounds=b.getSouthWest().lat().toFixed(5)+","+b.getSouthWest().lng().toFixed(5)+","+b.getNorthEast().lat().toFixed(5)+","+b.getNorthEast().lng().toFixed(5)}catch(e){}},500)}
 function fitVisible(){
  if(!MAP)return;
+ // 市・区の指定がない初期表示と、神戸市を選んだ場合は神戸市街に寄せる。
+ // 市の選択欄を操作して「すべての市」に戻した場合は従来どおり全市に合わせる。
+ if(!state.ward&&!state.q&&(state.city==="神戸市"||(!state.city&&!state.cityTouched))){fitKobeInitial();return}
  var b=new google.maps.LatLngBounds(),n=0;
  // 初期表示は「表示中の行事」が見える範囲に合わせる（全施設に合わせると
  // 神戸全域まで引いて、行事ピンが埋もれる。2026-12-17 本人報告）
