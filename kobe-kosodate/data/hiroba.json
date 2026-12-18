@@ -1,14 +1,16 @@
 {
  "meta": {
   "title": "神戸市 子育てひろば・遊べる場所（児童館を除く）",
-  "total": 42,
+  "total": 56,
   "checked": "2026-12-19",
   "source": "神戸市公式「子育てひろば」「こべっこランド」「こべっこあそびひろば」「おやこふらっとひろば」「大学等による子育てひろば」",
-  "scope": "こべっこランド1・こべっこあそびひろば3・おやこふらっとひろば10・大学・民間連携11。411件の内訳からは24件（大学民間連携11・おやこふらっと10・こべっこあそび3）を採り、411の外のこべっこランド1件を加えて25件。児童館121館は既掲載のため除く。こどもの居場所238・食支援17・中高生拠点11は別カテゴリのため未掲載。",
+  "scope": "児童館121館は別掲載。子育てひろば系25（こべっこランド1・あそびひろば3・おやこふらっと10・大学民間連携11）、遊べる場所、図書館12館、区役所10＋支所2。こどもの居場所（こども食堂・学習支援）347か所（2025年8月時点、主に小中学生）、登録制食支援団体17か所、中高生拠点は性質が異なるため未掲載。出張所15は窓口業務中心のため未掲載。",
   "coord": "住所から地図検索で付与。岡場は国土地理院住所検索の番地地点",
   "open_days": "開館曜日は各施設のhours（神戸市公式、2026-12-18確認）から構造化。祝日・年末年始の扱いは施設により異なるため、祝日は未確認として表示する。",
   "v54": "2026-12-19 本人指示で、こべっこランド・こべっこあそびひろば3・ときわん3を「その他（遊べる場所）」にし、新開地アートひろばてててパーク・兵庫図書館・こども本の森神戸・バンドー神戸青少年科学館・王子動物園・灘浜サイエンススクエアを追加。公式確認できた行事だけ収録。",
-  "v55": "2026-12-19 こべっこ4・ときわん4（タルミ含む）網羅確認。区役所9区＋北神区役所・北須磨支所を追加し、2026-12-19〜2027-01-31の子育て行事を公式確認分だけ収録。"
+  "v55": "2026-12-19 こべっこ4・ときわん4（タルミ含む）網羅確認。区役所9区＋北神区役所・北須磨支所を追加し、2026-12-19〜2027-01-31の子育て行事を公式確認分だけ収録。",
+  "v56": "2026-12-19 漏れ再調査。図書館11館・玉津支所・須磨シーワールド（有料表示）・フルーツフラワーパーク・六甲山牧場・海洋博物館を追加。王子動物園・青少年科学館・兵庫図書館の行事を追加。411件と居場所238の旧分母を訂正。",
+  "v57": "2026-12-19 有料施設の線引きを統一。有料施設は公式で確認できた親子・子ども向け行事がある場合に限り「有料」と明記して載せる。フルーツフラワーパーク（夜間イルミネーション中心で親子向け行事を確認できず）と海洋博物館・カワサキワールド（企画展・講演会は一般向け）を外し、六甲山牧場は公式行事（乳しぼり体験・シープレース等）を収録して残した。王子動物園・バンドー神戸青少年科学館・須磨シーワールドは行事があるため「有料」明記で掲載。灘浜サイエンススクエア・てててパーク・こども本の森 神戸は無料。"
  },
  "facilities": [
   {
@@ -798,7 +800,7 @@
    "other": true,
    "ages": "0歳から18歳未満",
    "hours": "10時00分～22時00分、休館日：火曜日（祝日の時は翌日）、12月28日から1月4日",
-   "booking": "イベントは公式ページで確認",
+   "booking": "無料・イベントは公式ページで確認",
    "hp_url": "https://s-ah.jp/information/facilities/tetete-park/",
    "hp_label": "公式HP",
    "source_url": "https://www.city.kobe.lg.jp/a36708/kenko/handicap/syakaikatdudou/barrierfree/shurui/bunka/03-59.html",
@@ -835,7 +837,7 @@
    "lat": 34.667851,
    "lng": 135.165689,
    "coord_level": "exact",
-   "category": "遊べる場所",
+   "category": "図書館",
    "other": true,
    "ages": "0歳から18歳未満",
    "hours": "火曜日～土曜日10時00分～20時00分、日曜日・祝日10時00分～18時00分、休館日：月曜日（祝日の場合は開館し直後の平日休館）、年末年始、蔵書点検期間",
@@ -911,6 +913,22 @@
       "3歳〜就学前",
       "小学生"
      ]
+    },
+    {
+     "title": "絵本と紙芝居の会",
+     "kind": "その他",
+     "dates": [
+      "2027-01-09"
+     ],
+     "days": [],
+     "time": "14:00〜14:30",
+     "booking": "無料・公式ページで確認",
+     "note": "3歳〜小学生。",
+     "source": "https://event.city.kobe.lg.jp/event/3Atdw4z4eZueukNGSz19",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ]
     }
    ]
   },
@@ -940,7 +958,7 @@
   },
   {
    "id": "other-004",
-   "name": "バンドー神戸青少年科学館",
+   "name": "バンドー神戸青少年科学館（有料）",
    "ward": "中央区",
    "address": "神戸市中央区港島中町7-7-6",
    "phone": "078-302-5177",
@@ -951,7 +969,7 @@
    "other": true,
    "ages": "0歳から18歳未満",
    "hours": "月曜日～木曜日9時30分～16時30分、金曜日～日曜日・祝日9時30分～19時00分、休館日：水曜日（祝日の時は翌日）、12月29日から1月2日、館内整理日",
-   "booking": "入館料は公式ページで確認",
+   "booking": "有料・展示室入館料 大人600円、小・中・高生300円、幼児以下無料。行事は公式ページで確認",
    "hp_url": "https://www.kobe-kagakukan.jp/",
    "hp_label": "公式HP",
    "source_url": "https://www.city.kobe.lg.jp/a36708/kenko/handicap/syakaikatdudou/barrierfree/shurui/bunka/03-07.html",
@@ -960,11 +978,68 @@
      3
     ]
    },
-   "events": []
+   "events": [
+    {
+     "title": "冬の企画展「昭和×平成 あの頃の未来展」",
+     "kind": "その他",
+     "dates": [
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27"
+     ],
+     "days": [],
+     "time": "公式ページで確認",
+     "booking": "企画展無料・別途展示室入館料",
+     "note": "会期は2027-01-24まで。休館日は公式ページで確認。",
+     "source": "https://event.city.kobe.lg.jp/event/FChvsFWl1NVYuvy8GfPY",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ]
+    },
+    {
+     "title": "羽子板づくり",
+     "kind": "その他",
+     "dates": [
+      "2026-12-26",
+      "2026-12-27"
+     ],
+     "days": [],
+     "time": "公式ページで確認",
+     "booking": "700円・事前申込",
+     "note": "",
+     "source": "https://event.city.kobe.lg.jp/event/FChvsFWl1NVYuvy8GfPY",
+     "ages": [
+      "小学生"
+     ]
+    },
+    {
+     "title": "キャンドルづくり",
+     "kind": "その他",
+     "dates": [
+      "2027-01-16",
+      "2027-01-17"
+     ],
+     "days": [],
+     "time": "公式ページで確認",
+     "booking": "1,000円・事前申込",
+     "note": "",
+     "source": "https://event.city.kobe.lg.jp/event/FChvsFWl1NVYuvy8GfPY",
+     "ages": [
+      "小学生"
+     ]
+    }
+   ]
   },
   {
    "id": "other-005",
-   "name": "神戸市立王子動物園",
+   "name": "神戸市立王子動物園（有料）",
    "ward": "灘区",
    "address": "神戸市灘区王子町3-1",
    "phone": "",
@@ -975,7 +1050,7 @@
    "other": true,
    "ages": "0歳から18歳未満",
    "hours": "3月～10月9時00分～17時00分、11月～2月9時00分～16時30分（入園は閉園30分前まで）、休園日：水曜日（祝日は開園）、12月29日から1月1日",
-   "booking": "入園料は公式ページで確認",
+   "booking": "有料・入園料 大人（高校生以上）600円、中学生以下無料。行事は公式ページで確認",
    "hp_url": "https://www.kobe-ojizoo.jp/",
    "hp_label": "公式HP",
    "source_url": "https://www.city.kobe.lg.jp/a61721/kenko/handicap/syakaikatdudou/barrierfree/shurui/bunka/03-13.html",
@@ -984,7 +1059,74 @@
      3
     ]
    },
-   "events": []
+   "events": [
+    {
+     "title": "クリスマスZOOコンサート・冬至イベント",
+     "kind": "その他",
+     "dates": [
+      "2026-12-19"
+     ],
+     "days": [],
+     "time": "公式ページで確認",
+     "booking": "有料・入園料・公式ページで確認",
+     "note": "",
+     "source": "https://www.city.kobe.lg.jp/a61721/465114914736.html",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前",
+      "小学生"
+     ]
+    },
+    {
+     "title": "園長サンタ",
+     "kind": "その他",
+     "dates": [
+      "2026-12-25"
+     ],
+     "days": [],
+     "time": "公式ページで確認",
+     "booking": "有料・入園料・公式ページで確認",
+     "note": "",
+     "source": "https://www.city.kobe.lg.jp/a61721/465114914736.html",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前",
+      "小学生"
+     ]
+    },
+    {
+     "title": "干支引継ぎ",
+     "kind": "その他",
+     "dates": [
+      "2026-12-26"
+     ],
+     "days": [],
+     "time": "公式ページで確認",
+     "booking": "有料・入園料・公式ページで確認",
+     "note": "",
+     "source": "https://www.city.kobe.lg.jp/a61721/465114914736.html",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前",
+      "小学生"
+     ]
+    },
+    {
+     "title": "ヒツジ検定",
+     "kind": "その他",
+     "dates": [
+      "2027-01-03"
+     ],
+     "days": [],
+     "time": "13:30〜16:00",
+     "booking": "有料・入園料・公式ページで確認",
+     "note": "",
+     "source": "https://www.city.kobe.lg.jp/a61721/465114914736.html",
+     "ages": [
+      "小学生"
+     ]
+    }
+   ]
   },
   {
    "id": "other-006",
@@ -1568,6 +1710,697 @@
      "source": "https://event.city.kobe.lg.jp/event/8CvFEk3sQRIRdXZAvXn9",
      "ages": [
       "0〜2歳"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lib-chuo",
+   "name": "神戸市立中央図書館",
+   "ward": "中央区",
+   "address": "神戸市中央区楠町7丁目2番1号",
+   "phone": "078-371-3351",
+   "lat": 34.6856058,
+   "lng": 135.1741742,
+   "coord_level": "exact",
+   "category": "図書館",
+   "other": true,
+   "ages": "親子・子ども",
+   "hours": "平日（土曜を含む）9時15分～20時00分、日祝休日9時15分～18時00分、休館日：毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始",
+   "booking": "行事は公式ページで確認（原則無料）",
+   "hp_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/facilities/index.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/kaikan/index.html",
+   "events": [
+    {
+     "title": "おはなし会",
+     "kind": "その他",
+     "dates": [
+      "2027-01-23"
+     ],
+     "days": [],
+     "time": "15:00〜15:30",
+     "booking": "無料・公式ページで確認",
+     "note": "3歳〜小学生。",
+     "source": "https://event.city.kobe.lg.jp/event/TH4VNPRfD1xoSaqtoE9x",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ]
+    }
+   ],
+   "open": {
+    "closed_days": [
+     1
+    ],
+    "note": "休館日は毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始"
+   }
+  },
+  {
+   "id": "lib-higashinada",
+   "name": "神戸市立東灘図書館",
+   "ward": "東灘区",
+   "address": "神戸市東灘区住吉東町2丁目3番40号",
+   "phone": "078-858-8773",
+   "lat": 34.7194422,
+   "lng": 135.2662689,
+   "coord_level": "exact",
+   "category": "図書館",
+   "other": true,
+   "ages": "親子・子ども",
+   "hours": "平日（土曜を含む）10時00分～20時00分、日祝休日10時00分～18時00分、休館日：毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始",
+   "booking": "行事は公式ページで確認（原則無料）",
+   "hp_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/facilities/index.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/kaikan/index.html",
+   "events": [],
+   "open": {
+    "closed_days": [
+     1
+    ],
+    "note": "休館日は毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始"
+   }
+  },
+  {
+   "id": "lib-nada",
+   "name": "神戸市立灘図書館",
+   "ward": "灘区",
+   "address": "神戸市灘区永手町4丁目2番1号",
+   "phone": "078-854-5560",
+   "lat": 34.7156614,
+   "lng": 135.2381433,
+   "coord_level": "exact",
+   "category": "図書館",
+   "other": true,
+   "ages": "親子・子ども",
+   "hours": "平日（土曜を含む）10時00分～20時00分、日祝休日10時00分～18時00分、休館日：毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始",
+   "booking": "行事は公式ページで確認（原則無料）",
+   "hp_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/facilities/index.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/kaikan/index.html",
+   "events": [
+    {
+     "title": "おはなし会",
+     "kind": "その他",
+     "dates": [
+      "2026-12-20"
+     ],
+     "days": [],
+     "time": "11:00〜12:00",
+     "booking": "無料・公式ページで確認",
+     "note": "3歳〜小学生。",
+     "source": "https://event.city.kobe.lg.jp/event/1N9LfO4N07g9Y2fHm8fv",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ]
+    },
+    {
+     "title": "おひざのうえのおはなし会",
+     "kind": "その他",
+     "dates": [
+      "2026-12-24"
+     ],
+     "days": [],
+     "time": "10:30〜11:00",
+     "booking": "無料・先着6組・整理券",
+     "note": "0〜2歳と保護者。",
+     "source": "https://event.city.kobe.lg.jp/event/Ac4z6Z4lajSlAuD88lHi",
+     "ages": [
+      "0〜2歳"
+     ]
+    }
+   ],
+   "open": {
+    "closed_days": [
+     1
+    ],
+    "note": "休館日は毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始"
+   }
+  },
+  {
+   "id": "lib-sannomiya",
+   "name": "神戸市立三宮図書館",
+   "ward": "中央区",
+   "address": "神戸市中央区小野浜町1番4号",
+   "phone": "078-321-5015",
+   "lat": 34.6849978,
+   "lng": 135.1991,
+   "coord_level": "exact",
+   "category": "図書館",
+   "other": true,
+   "ages": "親子・子ども",
+   "hours": "平日（土曜を含む）10時00分～21時00分、日祝休日10時00分～18時00分、休館日：毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始",
+   "booking": "行事は公式ページで確認（原則無料）",
+   "hp_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/facilities/index.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/kaikan/index.html",
+   "events": [
+    {
+     "title": "おひざのうえのおはなし会",
+     "kind": "その他",
+     "dates": [
+      "2027-01-09"
+     ],
+     "days": [],
+     "time": "15:00〜15:30",
+     "booking": "無料・公式ページで確認",
+     "note": "0〜2歳と保護者。",
+     "source": "https://event.city.kobe.lg.jp/event/oUBfjAHENqQKP1MsqsDf",
+     "ages": [
+      "0〜2歳"
+     ]
+    },
+    {
+     "title": "おはなし会",
+     "kind": "その他",
+     "dates": [
+      "2027-01-16",
+      "2027-01-30"
+     ],
+     "days": [],
+     "time": "15:00〜15:30",
+     "booking": "無料・公式ページで確認",
+     "note": "3歳〜小学生。",
+     "source": "https://event.city.kobe.lg.jp/event/OYPyb5e3BEJzlBYa8G1L",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ]
+    }
+   ],
+   "open": {
+    "closed_days": [
+     1
+    ],
+    "note": "休館日は毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始"
+   }
+  },
+  {
+   "id": "lib-kita",
+   "name": "神戸市立北図書館",
+   "ward": "北区",
+   "address": "神戸市北区鈴蘭台西町1丁目22番1号",
+   "phone": "078-592-7573",
+   "lat": 34.7274922,
+   "lng": 135.1441403,
+   "coord_level": "exact",
+   "category": "図書館",
+   "other": true,
+   "ages": "親子・子ども",
+   "hours": "平日（土曜を含む）10時00分～20時00分、日祝休日9時00分～17時00分、休館日：毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始",
+   "booking": "行事は公式ページで確認（原則無料）",
+   "hp_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/facilities/index.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/kaikan/index.html",
+   "events": [
+    {
+     "title": "おはなし会",
+     "kind": "その他",
+     "dates": [
+      "2026-12-26"
+     ],
+     "days": [],
+     "time": "11:00〜11:30",
+     "booking": "無料・定員5組",
+     "note": "幼児〜大人。",
+     "source": "https://event.city.kobe.lg.jp/event/YyUzMPQp4EnBLaDTBsEb",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ]
+    }
+   ],
+   "open": {
+    "closed_days": [
+     1
+    ],
+    "note": "休館日は毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始"
+   }
+  },
+  {
+   "id": "lib-hokushin",
+   "name": "神戸市立北神図書館",
+   "ward": "北区",
+   "address": "神戸市北区藤原台中町1丁目2番2号",
+   "phone": "078-981-8210",
+   "lat": 34.8219011,
+   "lng": 135.2204294,
+   "coord_level": "exact",
+   "category": "図書館",
+   "other": true,
+   "ages": "親子・子ども",
+   "hours": "平日（土曜を含む）10時00分～20時00分、日祝休日10時00分～18時00分、休館日：毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始",
+   "booking": "行事は公式ページで確認（原則無料）",
+   "hp_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/facilities/index.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/kaikan/index.html",
+   "events": [
+    {
+     "title": "ほくほくおはなし会",
+     "kind": "その他",
+     "dates": [
+      "2026-12-26",
+      "2027-01-23"
+     ],
+     "days": [],
+     "time": "15:00〜15:30",
+     "booking": "無料・公式ページで確認",
+     "note": "4歳〜。時刻は公式ページで確認。",
+     "source": "https://event.city.kobe.lg.jp/event/ICXtTdGGaJxryhTvQ3T7",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ]
+    }
+   ],
+   "open": {
+    "closed_days": [
+     1
+    ],
+    "note": "休館日は毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始"
+   }
+  },
+  {
+   "id": "lib-shinnagata",
+   "name": "神戸市立新長田図書館",
+   "ward": "長田区",
+   "address": "神戸市長田区細田町7丁目1番27号",
+   "phone": "078-691-1600",
+   "lat": 34.6597831,
+   "lng": 135.1446528,
+   "coord_level": "exact",
+   "category": "図書館",
+   "other": true,
+   "ages": "親子・子ども",
+   "hours": "平日（土曜を含む）10時00分～20時00分、日祝休日10時00分～18時00分、休館日：毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始",
+   "booking": "行事は公式ページで確認（原則無料）",
+   "hp_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/facilities/index.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/kaikan/index.html",
+   "events": [
+    {
+     "title": "おはなし会",
+     "kind": "その他",
+     "dates": [
+      "2026-12-19"
+     ],
+     "days": [],
+     "time": "10:30〜11:30",
+     "booking": "無料・公式ページで確認",
+     "note": "4歳〜10:30〜11:00、小学生〜11:00〜11:30。",
+     "source": "https://event.city.kobe.lg.jp/event/nIpA6jci8DZnxk2ECpxS",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ]
+    }
+   ],
+   "open": {
+    "closed_days": [
+     1
+    ],
+    "note": "休館日は毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始"
+   }
+  },
+  {
+   "id": "lib-suma",
+   "name": "神戸市立須磨図書館",
+   "ward": "須磨区",
+   "address": "神戸市須磨区中島町1丁目2番3号",
+   "phone": "078-735-7444",
+   "lat": 34.650945,
+   "lng": 135.129315,
+   "coord_level": "exact",
+   "category": "図書館",
+   "other": true,
+   "ages": "親子・子ども",
+   "hours": "平日（土曜を含む）10時00分～20時00分、日祝休日9時00分～17時00分、休館日：毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始",
+   "booking": "行事は公式ページで確認（原則無料）",
+   "hp_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/facilities/index.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/kaikan/index.html",
+   "events": [
+    {
+     "title": "おはなし会",
+     "kind": "その他",
+     "dates": [
+      "2027-01-09"
+     ],
+     "days": [],
+     "time": "14:00〜15:00",
+     "booking": "無料・公式ページで確認",
+     "note": "3歳〜14:00〜14:30、小学生〜14:30〜15:00。",
+     "source": "https://event.city.kobe.lg.jp/event/3f1K4M7xJBdQjTROLj9L",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ]
+    },
+    {
+     "title": "えほんおはなし会",
+     "kind": "その他",
+     "dates": [
+      "2027-01-23"
+     ],
+     "days": [],
+     "time": "11:00〜11:30",
+     "booking": "無料・公式ページで確認",
+     "note": "",
+     "source": "https://event.city.kobe.lg.jp/event/gwNJrhSPErqZXaz4qHHy",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ]
+    }
+   ],
+   "open": {
+    "closed_days": [
+     1
+    ],
+    "note": "休館日は毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始"
+   }
+  },
+  {
+   "id": "lib-myodani",
+   "name": "神戸市立名谷図書館",
+   "ward": "須磨区",
+   "address": "神戸市須磨区中落合2丁目2番4号（大丸須磨店4階）",
+   "phone": "078-742-6560",
+   "lat": 34.6778861,
+   "lng": 135.0944122,
+   "coord_level": "exact",
+   "category": "図書館",
+   "other": true,
+   "ages": "親子・子ども",
+   "hours": "平日（土曜を含む）10時00分～20時00分、日祝休日10時00分～18時00分、休館日：第1月曜日とその週以外の火曜日、年末年始",
+   "booking": "行事は公式ページで確認（原則無料）",
+   "hp_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/facilities/index.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/kaikan/index.html",
+   "events": [
+    {
+     "title": "みつばおはなし会",
+     "kind": "その他",
+     "dates": [
+      "2026-12-19",
+      "2027-01-16"
+     ],
+     "days": [],
+     "time": "11:00〜11:30",
+     "booking": "無料・公式ページで確認",
+     "note": "2〜4歳と保護者。",
+     "source": "https://event.city.kobe.lg.jp/event/NTlVgQeYoEqvQgVNGSLL",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ]
+    },
+    {
+     "title": "おひざのうえのお話会",
+     "kind": "その他",
+     "dates": [
+      "2027-01-07"
+     ],
+     "days": [],
+     "time": "11:00〜11:15",
+     "booking": "無料・公式ページで確認",
+     "note": "0〜1歳と保護者。",
+     "source": "https://event.city.kobe.lg.jp/event/vzic9XaAKRChp4ob4jsX",
+     "ages": [
+      "0〜2歳"
+     ]
+    },
+    {
+     "title": "よつばおはなし会",
+     "kind": "その他",
+     "dates": [
+      "2027-01-09"
+     ],
+     "days": [],
+     "time": "15:00〜15:30",
+     "booking": "無料・先着20名",
+     "note": "4歳〜小学生。",
+     "source": "https://event.city.kobe.lg.jp/event/cMTq1jYEc7I9ITkuCHtp",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lib-tarumi",
+   "name": "神戸市立垂水図書館",
+   "ward": "垂水区",
+   "address": "神戸市垂水区日向1丁目4番2号",
+   "phone": "078-709-7712",
+   "lat": 34.6298458,
+   "lng": 135.0556778,
+   "coord_level": "exact",
+   "category": "図書館",
+   "other": true,
+   "ages": "親子・子ども",
+   "hours": "平日（土曜を含む）10時00分～20時00分、日祝休日10時00分～18時00分、休館日：毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始",
+   "booking": "行事は公式ページで確認（原則無料）",
+   "hp_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/facilities/index.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/kaikan/index.html",
+   "events": [
+    {
+     "title": "おはなし会",
+     "kind": "その他",
+     "dates": [
+      "2027-01-06"
+     ],
+     "days": [],
+     "time": "15:30〜16:00",
+     "booking": "無料・公式ページで確認",
+     "note": "",
+     "source": "https://event.city.kobe.lg.jp/event/MvuHtZldYb6lvPkMb1h1",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ]
+    },
+    {
+     "title": "おはなし会",
+     "kind": "その他",
+     "dates": [
+      "2027-01-09"
+     ],
+     "days": [],
+     "time": "11:30〜12:00",
+     "booking": "無料・公式ページで確認",
+     "note": "",
+     "source": "https://event.city.kobe.lg.jp/event/Bi5gflINmfcKfgQHSwBU",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ]
+    }
+   ],
+   "open": {
+    "closed_days": [
+     1
+    ],
+    "note": "休館日は毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始"
+   }
+  },
+  {
+   "id": "lib-nishi",
+   "name": "神戸市立西図書館",
+   "ward": "西区",
+   "address": "神戸市西区美賀多台1丁目1番1号",
+   "phone": "078-991-8311",
+   "lat": 34.7195553,
+   "lng": 135.0154764,
+   "coord_level": "exact",
+   "category": "図書館",
+   "other": true,
+   "ages": "親子・子ども",
+   "hours": "平日（土曜を含む）10時00分～20時00分、日祝休日9時00分～17時00分、休館日：毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始",
+   "booking": "行事は公式ページで確認（原則無料）",
+   "hp_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/facilities/index.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a09222/kosodate/lifelong/toshokan/kaikan/index.html",
+   "events": [
+    {
+     "title": "おはなし会",
+     "kind": "その他",
+     "dates": [
+      "2026-12-20"
+     ],
+     "days": [],
+     "time": "11:00〜11:30",
+     "booking": "無料・公式ページで確認",
+     "note": "",
+     "source": "https://event.city.kobe.lg.jp/event/lOz8EXhfmTruQ90R1OUP",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ]
+    }
+   ],
+   "open": {
+    "closed_days": [
+     1
+    ],
+    "note": "休館日は毎週月曜日（祝休日の場合は開館し直後の平日休館）、年末年始"
+   }
+  },
+  {
+   "id": "ward-tamatsu",
+   "name": "西区玉津支所",
+   "ward": "西区",
+   "address": "神戸市西区玉津町小山180番地の3",
+   "phone": "078-965-6400",
+   "lat": 34.6827864,
+   "lng": 134.9817744,
+   "coord_level": "exact",
+   "category": "区役所",
+   "other": true,
+   "ages": "子育て世帯・親子",
+   "hours": "月曜日～金曜日9時00分～17時00分（祝日・年末年始を除く）",
+   "booking": "行事ごとに公式ページで確認",
+   "hp_url": "https://www.city.kobe.lg.jp/z/nishi/sisyo-syuttyousyo.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "events": []
+  },
+  {
+   "id": "other-seaworld",
+   "name": "神戸須磨シーワールド（有料）",
+   "ward": "須磨区",
+   "address": "神戸市須磨区若宮町1丁目3番5号",
+   "phone": "078-731-7301",
+   "lat": 34.6441711,
+   "lng": 135.1285514,
+   "coord_level": "exact",
+   "category": "遊べる場所",
+   "other": true,
+   "ages": "親子・子ども",
+   "hours": "営業時間・休館日は公式ページで確認",
+   "booking": "有料・入館料がかかります（時期により変動、公式ページで確認）。行事は公式ページで確認",
+   "hp_url": "https://www.kobesuma-seaworld.jp/",
+   "hp_label": "公式HP",
+   "source_url": "https://www.kobesuma-seaworld.jp/guide/event/11550/",
+   "events": [
+    {
+     "title": "生きものスマシースクール（アシカ・アザラシ）",
+     "kind": "その他",
+     "dates": [
+      "2027-01-09",
+      "2027-01-11",
+      "2027-01-16",
+      "2027-01-23",
+      "2027-01-30"
+     ],
+     "days": [],
+     "time": "公式ページで確認",
+     "booking": "参加費無料・別途入館料・要申込",
+     "note": "小1〜6年生と保護者。申込は公式ページで確認。",
+     "source": "https://www.kobesuma-seaworld.jp/guide/event/11550/",
+     "ages": [
+      "小学生"
+     ]
+    },
+    {
+     "title": "生きものスマシースクール（シャチ）",
+     "kind": "その他",
+     "dates": [
+      "2027-01-10",
+      "2027-01-17",
+      "2027-01-24",
+      "2027-01-31"
+     ],
+     "days": [],
+     "time": "公式ページで確認",
+     "booking": "参加費無料・別途入館料・要申込",
+     "note": "小1〜6年生と保護者。申込は公式ページで確認。",
+     "source": "https://www.kobesuma-seaworld.jp/guide/event/11550/",
+     "ages": [
+      "小学生"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "other-rokkosan",
+   "name": "神戸市立六甲山牧場（有料）",
+   "ward": "灘区",
+   "address": "神戸市灘区六甲山町中一里山1番1号",
+   "phone": "078-891-0280",
+   "lat": 34.7481653,
+   "lng": 135.2093569,
+   "coord_level": "exact",
+   "category": "遊べる場所",
+   "other": true,
+   "ages": "親子・子ども",
+   "hours": "9:00〜17:00（入場は16:30まで）、火曜日定休（祝日の場合は営業）。年末年始・点検休業は公式ページで確認",
+   "booking": "有料・入場料 大人400円（12〜2月）、小・中学生200円、幼児無料。行事は公式ページで確認",
+   "hp_url": "https://rokkosan.jp/",
+   "hp_label": "公式HP",
+   "source_url": "https://rokkosan.jp/",
+   "events": [
+    {
+     "title": "乳しぼり体験",
+     "kind": "その他",
+     "dates": [
+      "2026-12-19"
+     ],
+     "days": [],
+     "time": "12:15〜13:00",
+     "booking": "有料・入場料別途、公式ページで確認",
+     "note": "雨天決行。",
+     "source": "https://rokkosan.jp/",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ]
+    },
+    {
+     "title": "シープレース",
+     "kind": "その他",
+     "dates": [
+      "2026-12-19",
+      "2026-12-20"
+     ],
+     "days": [],
+     "time": "13:30発走",
+     "booking": "有料・入場料別途、公式ページで確認",
+     "note": "",
+     "source": "https://rokkosan.jp/",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前",
+      "小学生"
+     ]
+    },
+    {
+     "title": "師走の大声コンテスト",
+     "kind": "その他",
+     "dates": [
+      "2026-12-19",
+      "2026-12-20"
+     ],
+     "days": [],
+     "time": "12:00〜",
+     "booking": "有料・入場料別途、公式ページで確認",
+     "note": "",
+     "source": "https://rokkosan.jp/",
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
      ]
     }
    ]
