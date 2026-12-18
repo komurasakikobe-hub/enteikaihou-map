@@ -339,3 +339,44 @@ table.adm-table th.enname a,table.adm-table th.enname small{overflow-wrap:break-
 @supports not (word-break:auto-phrase){
  body,.evrow .judge .j.wrapj,.iwjudge .j.wrapj,.evrow .evtitle,.iw h3,.iwsec,.iwev,.facility h3,.fmeta,.adm2-name,table.adm-table th.enname,table.adm-table th.enname a,table.adm-table th.enname small,.iw p,.badge.wrapj{word-break:keep-all;overflow-wrap:break-word}
 }
+
+/* v52: 余白を詰める（2026-12-19 本人実画面「この余白もいらない」）＋
+   申込状況は前回の地図あり仕様（地図→一覧の順）に戻す。
+   1園=1行・定員の黒い線と申込の青い棒・昨年最低点は右に大きく、は維持。 */
+.adm2-main{padding:10px 12px 40px;line-height:1.5}
+.adm2-main h1{margin:0 0 4px}
+.adm2-main .backlink{margin:0 0 8px}
+.adm2-main .lede{line-height:1.55;margin:0 0 2px}
+.adm2-controls{margin:12px 0 0;gap:8px 14px}
+.adm2-subcontrols{margin:8px 0 0;gap:6px 20px}
+.adm2-mapwrap{margin:12px 0 0}
+#adm2-map{height:300px}
+@media(min-width:641px){#adm2-map{height:420px}}
+.adm2-countline,#adm2-count{margin:6px 0 0}
+.adm2-legend{margin:2px 0 0;line-height:1.5}
+.adm2-cols{margin:12px 0 0}
+.adm2-list{margin:6px 0 0}
+.adm2-head{padding:10px 2px;gap:12px;min-height:0}
+.adm2-num{width:26px;height:26px;margin-top:1px}
+.adm2-name{font-size:16px;line-height:1.35}
+.adm2-addr{line-height:1.4;margin-top:1px}
+.adm2-bar{height:8px;margin-top:7px}
+.adm2-barapp{height:8px}
+.adm2-barcap{top:-3px;height:14px}
+.adm2-nums{margin-top:5px;gap:2px 18px;font-size:14px;line-height:1.35}
+.adm2-nums b{font-size:18px}
+.adm2-st{margin-top:2px;line-height:1.45}
+.adm2-border b{font-size:24px;line-height:1.15}
+.adm2-border b.adm2-bnone{font-size:15px;padding-top:2px}
+.adm2-border span{line-height:1.45;margin-top:1px}
+.adm2-hist{padding:0 2px 12px 38px}
+#adm2-sum{margin-top:16px}
+@media(max-width:640px){
+ .adm2-main{padding:8px 8px 36px}
+ .adm2-head{gap:10px;padding:9px 2px}
+ .adm2-border b{font-size:21px}
+ .adm2-name{font-size:15.5px}
+}
+/* v52追補: 行内の .adm2-main にページ本体 .adm2-main の下余白40pxが当たっていた（行の下の空きの正体） */
+.adm2-head>.adm2-main{padding:0;max-width:none;line-height:1.5}
+.adm2-head{padding:8px 2px}

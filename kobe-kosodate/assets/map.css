@@ -720,3 +720,32 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:break-word}
 
 /* v51: 上部2行削除。検索ボタンだけ右に残す */
 #top .toprow{display:flex;justify-content:flex-end;align-items:center;min-height:36px;margin:0}
+
+/* v52: 上部の空き行をなくす（2026-12-19 本人実画面「この余白もいらない」）。
+   題字を消した後に残った「絞り込み＋検索だけの行」を、入口・日付の行へ重ねる。 */
+#top .toprow{position:absolute;top:calc(2px + env(safe-area-inset-top));right:16px;min-height:0;z-index:3}
+#topbar2{padding-right:118px}
+@media(max-width:640px){
+ #topbar2{padding-right:16px}
+ #purpose{padding-right:104px}
+ #purpose button{padding-right:4px;min-height:44px}
+ #purpose button+button{padding-left:6px}
+ #purpose a{padding:0 4px 0 6px}
+ #purpose .plabel{font-size:13px}
+ #whenchips .chip{min-height:40px;padding:8px 0 6px}
+}
+@media(min-width:900px){
+ #top .toprow{right:20px}
+ #topbar2{padding-right:124px}
+}
+@media(max-width:640px){#purpose{flex:1 1 auto;min-width:0}}
+@media(max-width:640px){
+ #purpose .plabel{font-size:12.5px;letter-spacing:-.02em}
+ #purpose button{padding-right:3px}
+ #purpose button+button{padding-left:5px}
+ #purpose a{padding:0 2px 0 5px}
+}
+@media(max-width:640px){
+ #purpose{padding-right:112px}
+ #purpose .plabel{font-size:12px}
+}
