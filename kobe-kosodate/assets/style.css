@@ -296,3 +296,34 @@ body.adm-page nav.main .inner{padding:0 12px}
 .agecell i{font-style:normal;color:var(--sub);margin-right:.35em}
 .agecell b{font-weight:600}
 @media(max-width:640px){.agerow{grid-template-columns:4.6em repeat(6,minmax(2.6em,1fr));gap:2px 3px;font-size:12.5px}.agecell i{margin-right:.2em}}
+
+/* v47 あんこ案「近い順、その園の枠」申込: 1園=1行、定員の線と申込の棒、昨年最低点は右に大きく */
+.adm2-cols{display:flex;justify-content:space-between;gap:16px;margin:18px 0 0;font-size:12.5px;color:var(--faint)}
+.adm2-head{align-items:flex-start;padding:18px 2px;gap:14px;text-align:left}
+.adm2-main{flex:1 1 auto;min-width:0;display:block}
+.adm2-name{display:block;font-size:17px;font-weight:600;line-height:1.4}
+.adm2-addr{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.adm2-bar{display:block;position:relative;height:10px;background:#f0f0f3;margin-top:12px}
+.adm2-barapp{display:block;height:10px;background:linear-gradient(92deg,#0090ff,#7b2ff7)}
+.adm2-barcap{position:absolute;top:-4px;height:18px;border-right:2px solid var(--ink)}
+.adm2-nums{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px;font-size:14.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.adm2-nums b{font-size:20px;font-weight:700}
+.adm2-nlab{color:var(--sub);font-size:13px}
+.adm2-nnote{color:var(--sub);font-size:13px}
+.adm2-st{display:block;font-size:13px;color:var(--sub);margin-top:3px}
+.adm2-border{flex:0 0 118px;text-align:right;display:block}
+.adm2-border b{display:block;font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.2;font-variant-numeric:tabular-nums}
+.adm2-border b.adm2-bnone{font-size:16px;color:var(--blue);padding-top:5px}
+.adm2-border span{display:block;font-size:12px;color:var(--sub);line-height:1.5;margin-top:2px}
+.adm2-border .adm2-cmp{font-size:12.5px;font-weight:600}
+#adm2-sum{margin-top:28px}
+#adm2-wardtable{margin-top:6px}
+@media(max-width:640px){
+ .adm2-head{gap:10px;padding:16px 2px}
+ .adm2-border{flex-basis:96px}
+ .adm2-border b{font-size:22px}
+ .adm2-name{font-size:16px}
+}
+.adm2-bar{max-width:760px}
+.adm2-border{flex-basis:142px}
+@media(max-width:640px){.adm2-border{flex-basis:108px}}
