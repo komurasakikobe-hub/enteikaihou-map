@@ -480,7 +480,7 @@ body.largefont .badge{font-size:15px}
 #searchrow{margin:6px 0 8px}
 #maplegend{left:8px;top:calc(90px + env(safe-area-inset-top));padding:3px 8px;font-size:11.5px;
  border-radius:6px;white-space:nowrap;max-width:calc(100vw - 64px);overflow:hidden;text-overflow:ellipsis}
-#zoomctl{right:8px;top:calc(122px + env(safe-area-inset-top));transform:none;gap:6px}
+#zoomctl{right:8px;top:calc(144px + env(safe-area-inset-top));transform:none;gap:6px}
 #zoomctl button{width:38px;height:38px;font-size:22px;border-radius:8px}
 #mapnotice{top:auto;bottom:calc(140px + env(safe-area-inset-bottom));left:8px;transform:none;
  max-width:min(78vw,420px);padding:6px 10px;font-size:12.5px;line-height:1.45;border-radius:8px}
@@ -636,3 +636,11 @@ html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
 @media(min-width:900px){#purposechips{flex-wrap:wrap}}
 @media(min-width:900px) and (max-width:1500px){#topbar2{padding-right:8px}#purpose button{padding-right:6px}#purpose button+button{padding-left:6px}#whenchips{column-gap:10px;padding-left:10px}.datechip input{max-width:118px}}
 @media(min-width:900px) and (max-width:1500px){.datechip input{max-width:104px;font-size:13px}#purpose .plabel{font-size:14px}#whenchips .chip{font-size:14px}}
+
+/* v46: 日付だけ表示し、クリックでカレンダー。年/月/日は出さない */
+.datechip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.datechip{position:relative}
+/* v46: 施設詳細を開いたら、その施設以外の表示を出さない（広い画面も） */
+#sheet.hasdetail #sheethead{display:none}
+#sheet.hasdetail #list{display:none}
+#sheet.hasdetail #detailpanel{flex:1 1 auto;min-height:0;overflow:auto}

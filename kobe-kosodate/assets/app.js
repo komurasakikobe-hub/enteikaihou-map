@@ -126,8 +126,8 @@
         : (d.getMonth() + 1) + "/" + d.getDate() + "（" + WD[d.getDay()] + "）";
       var regularLabel = x.grouped
         ? "定例：" + e.days.map(function (wd) { return WD[wd]; }).join("・") +
-          "曜（その日に行われるか分かりません）"
-        : (x.regular ? "定例（その日に行われるか分かりません）" : "");
+          "曜"
+        : (x.regular ? "定例" : "");
       var ages = (e.ages && e.ages.length) ? e.ages.join("・") : "対象年齢は施設に確認";
       return "<li><div class=\"ev-date\">" + dateLabel +
         (isToday ? " <span class=\"today\">今日</span>" : "") + "</div>" +
@@ -184,7 +184,7 @@
                  "・おやつ" + (f.snack_provided ? "あり" : "なし") +
                  "・一時保育" + (f.temporary_care ? "あり" : "なし");
       var site = f.website
-        ? "<a href=\"" + esc(f.website) + "\" target=\"_blank\" rel=\"noopener\">園HP</a>"
+        ? "<a href=\"" + esc(f.website) + "\" target=\"_blank\" rel=\"noopener\">公式ページ</a>"
         : "<span class=\"unconfirmed\">園のホームページは分かりません</span>";
       var dm = distM(place, f);
       return "<div class=\"facility\"><h3>" + esc(f.name) + "</h3>" +
@@ -273,7 +273,7 @@
           (f.newsletter_issue ? "（" + esc(f.newsletter_issue) + "）" : "") + "</a>"
         : "<span class=\"unconfirmed\">おたよりは分かりません</span>";
       var site = f.site_url
-        ? "<a href=\"" + esc(f.site_url) + "\" target=\"_blank\" rel=\"noopener\">館サイト</a>"
+        ? "<a href=\"" + esc(f.site_url) + "\" target=\"_blank\" rel=\"noopener\">公式ページ</a>"
         : "<span class=\"unconfirmed\">館のホームページは分かりません</span>";
       return "<div class=\"facility\"><h3>" + esc(f.name) + "</h3>" +
         "<p class=\"addr\">" + esc(f.ward) + "　" +
@@ -284,8 +284,8 @@
         (f.operator ? esc(f.operator) : "<span class=\"unconfirmed\">運営法人は分かりません</span>") +
         "</p>" +
         "<p class=\"fmeta\">" + news + "　" + site +
-        "　<a href=\"" + esc(f.official_ward_url) +
-        "\" target=\"_blank\" rel=\"noopener\">神戸市公式の区別一覧</a></p></div>";
+        (f.official_ward_url ? "　<a href=\"" + esc(f.official_ward_url) +
+        "\" target=\"_blank\" rel=\"noopener\">神戸市公式の区別一覧</a>" : "") + "</p></div>";
     }
     function apply() {
       var rows = (data.facilities || []).filter(function (f) {
