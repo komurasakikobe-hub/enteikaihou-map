@@ -1,7 +1,7 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.18-48";
+var SITE_VERSION="2026.12.18-49";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -303,65 +303,65 @@ function judgeLine(r){
    var pt=parseTime(r.e.time),now=NOW.getHours()*60+NOW.getMinutes(),left=pt.start==null?null:pt.start-now;
    if(left!=null&&left>0&&left<=120){
     if(r.dist!=null){var walk=Math.max(1,Math.round(r.dist/80)),margin=left-walk;
-     parts.push(margin>=15?"<span class='j reach'>あと約"+durLabel(left)+"・徒歩約"+durLabel(walk)+"で間に合う目安</span>"
-      :margin>=0?"<span class='j soon'>あと約"+durLabel(left)+"・急げば間に合うかも</span>"
-      :"<span class='j ended'>あと約"+durLabel(left)+"・開始には間に合わない目安</span>")}
-    else parts.push("<span class='j soon'>あと約"+durLabel(left)+"で開始</span>")}}
+     parts.push(margin>=15?"<span class='j reach wrapj'><span class='nb'>あと約"+durLabel(left)+"</span>・<span class='nb'>徒歩約"+durLabel(walk)+"で</span><span class='nb'>間に合う目安</span></span>"
+      :margin>=0?"<span class='j soon wrapj'><span class='nb'>あと約"+durLabel(left)+"</span>・<span class='nb'>急げば間に合うかも</span></span>"
+      :"<span class='j ended wrapj'><span class='nb'>あと約"+durLabel(left)+"</span>・<span class='nb'>開始には間に合わない目安</span></span>")}
+    else parts.push("<span class='j soon wrapj'><span class='nb'>あと約"+durLabel(left)+"で</span><span class='nb'>開始</span></span>")}}
   var bc=bookingClass(r.e);
   if(bc==="free")parts.push("<span class='j free'>予約不要</span>");
   else if(bc==="required")parts.push(r.risk?"<span class='j risk'>要申込・締切に注意</span>":"<span class='j req'>要申込</span>");
   else parts.push("<span class='j unknown'>予約は施設に確認</span>");
   var al=ageLabel(r.e);
-  if(al)parts.push("<span class='j'>"+esc(al)+"</span>");
+  if(al)parts.push("<span class='j wrapj'>"+esc(al)+"</span>");
   else if(state.age)parts.push("<span class='j unknown'>対象年齢は施設に確認</span>");
   if(r.undated)parts.push("<span class='j unknown'>日付未確定</span>");
   if(r.regular)parts.push("<span class='j unknown'>毎週の行事</span>");
   if(/雨天中止/.test(r.e.note||""))parts.push("<span class='j'>雨天中止</span>");
   else if(/室内/.test(r.e.note||""))parts.push("<span class='j'>室内あり</span>");
-  if(r.e.title===r.kind)parts.unshift("<span class='j'>"+esc(r.kind)+"</span>");
-  else parts.unshift("<span class='j fac'>"+esc(r.f.name)+"</span>");
+  if(r.e.title===r.kind)parts.unshift("<span class='j wrapj'>"+esc(r.kind)+"</span>");
+  else parts.unshift("<span class='j fac wrapj'>"+esc(r.f.name)+"</span>");
   if(r.f.ward&&r.f.ward!=="東灘区")parts.push("<span class='j'>"+esc(r.f.ward)+"</span>");
  }else if(r.kind==="開いている場所"){
   parts.push("<span class='j free'>開館曜日から判定</span>");
   if(r.f.hiroba){
-   if(r.f.hiroba.hours)parts.push("<span class='j'>"+esc(r.f.hiroba.hours)+"</span>");
-   if(r.f.hiroba.booking)parts.push("<span class='j'>"+esc(r.f.hiroba.booking)+"</span>");
+   if(r.f.hiroba.hours)parts.push("<span class='j wrapj'>"+esc(r.f.hiroba.hours)+"</span>");
+   if(r.f.hiroba.booking)parts.push("<span class='j wrapj'>"+esc(r.f.hiroba.booking)+"</span>");
   }else if(r.f.jidokan){
-   parts.push("<span class='j'>児童館 月〜土 9:30〜17:00</span>")}
+   parts.push("<span class='j wrapj'><span class='nb'>児童館</span> <span class='nb'>月〜土</span> <span class='nb'>9:30〜17:00</span></span>")}
   parts.push("<span class='j'>"+esc(r.f.ward)+"</span>");
  }else if(r.kind==="誰でも通園"){
   parts.push("<span class='j req'>申込み・面談が必要</span>");
-  parts.push("<span class='j'>受入 "+r.f.daretsu.accepted_ages.map(function(a){return a+"歳"}).join("・")+"</span>");
+  parts.push("<span class='j wrapj'>受入 "+r.f.daretsu.accepted_ages.map(function(a){return a+"歳"}).join("・")+"</span>");
   parts.push("<span class='j'>"+esc(r.f.ward)+"</span>");
  }else if(r.kind==="園"){
-  parts.push("<span class='j'>"+esc(r.f.en.category)+"</span>");
-  if(r.f.en.accept_from)parts.push("<span class='j'>受入 "+esc(r.f.en.accept_from)+"〜</span>");
+  parts.push("<span class='j wrapj'>"+esc(r.f.en.category)+"</span>");
+  if(r.f.en.accept_from)parts.push("<span class='j wrapj'>受入 "+esc(r.f.en.accept_from)+"〜</span>");
   if(r.f.daretsu)parts.push("<span class='j req'>誰でも通園あり</span>");
   parts.push("<span class='j'>"+esc(r.f.ward)+"</span>");
-  if(r.f.en.coord_level==="town")parts.push("<span class='j'>ピンは町名レベルの概略</span>");
+  if(r.f.en.coord_level==="town")parts.push("<span class='j wrapj'><span class='nb'>ピンは</span><span class='nb'>町名レベルの概略</span></span>");
  }else if(r.kind==="子育て施設"){
-   parts.push("<span class='j'>"+esc(r.f.city)+"</span>");
-   parts.push("<span class='j'>"+esc(r.f.hyogo.category||"子育て施設")+"</span>");
-   if(!r.f.lat)parts.push("<span class='j unknown'>地図ピンなし（住所未掲載）</span>");
-   else if(r.f.hyogo.coord_level==="town")parts.push("<span class='j'>ピンは町名レベルの概略</span>");
-   else if(r.f.hyogo.coord_level==="block")parts.push("<span class='j'>ピンは街区レベルの概略</span>");
-   if(r.f.hyogo.hours)parts.push("<span class='j'>"+esc(r.f.hyogo.hours)+"</span>");
+   parts.push("<span class='j wrapj'>"+esc(r.f.city)+"</span>");
+   parts.push("<span class='j wrapj'>"+esc(r.f.hyogo.category||"子育て施設")+"</span>");
+   if(!r.f.lat)parts.push("<span class='j unknown wrapj'><span class='nb'>地図ピンなし</span><span class='nb'>（住所未掲載）</span></span>");
+   else if(r.f.hyogo.coord_level==="town")parts.push("<span class='j wrapj'><span class='nb'>ピンは</span><span class='nb'>町名レベルの概略</span></span>");
+   else if(r.f.hyogo.coord_level==="block")parts.push("<span class='j wrapj'><span class='nb'>ピンは</span><span class='nb'>街区レベルの概略</span></span>");
+   if(r.f.hyogo.hours)parts.push("<span class='j wrapj'>"+esc(r.f.hyogo.hours)+"</span>");
  }else if(r.kind==="子育てひろば"){
   parts.push("<span class='j'>子育てひろば</span>");
-  if(r.f.hiroba.ages)parts.push("<span class='j'>"+esc(r.f.hiroba.ages)+"</span>");
-  if(r.f.hiroba.hours)parts.push("<span class='j'>"+esc(r.f.hiroba.hours)+"</span>");
-  if(r.f.hiroba.booking)parts.push("<span class='j'>"+esc(r.f.hiroba.booking)+"</span>");
+  if(r.f.hiroba.ages)parts.push("<span class='j wrapj'>"+esc(r.f.hiroba.ages)+"</span>");
+  if(r.f.hiroba.hours)parts.push("<span class='j wrapj'>"+esc(r.f.hiroba.hours)+"</span>");
+  if(r.f.hiroba.booking)parts.push("<span class='j wrapj'>"+esc(r.f.hiroba.booking)+"</span>");
   parts.push("<span class='j'>"+esc(r.f.ward)+"</span>");
  }else{
-  parts.push("<span class='j'>"+esc(r.f.jidokan?"児童館":r.kind)+"</span>");
+  parts.push("<span class='j wrapj'>"+esc(r.f.jidokan?"児童館":r.kind)+"</span>");
   parts.push("<span class='j'>"+esc(r.f.ward)+"</span>");
  }
  return parts.join("<span class='jsep'>・</span>")}
 // 詳細画面の状態表示（従来の1つだけ表示を維持）
 function badges(r){
  if(r.ts==="ended")return "<span class='badge ended'>本日終了</span>";
- if(r.risk)return "<span class='badge risk'>事前申込・締切に注意</span>";
- if(r.ts==="ongoing")return "<span class='badge ongoing'>開催中・途中参加は施設に確認</span>";
+ if(r.risk)return "<span class='badge risk wrapj'><span class='nb'>事前申込・</span><span class='nb'>締切に注意</span></span>";
+ if(r.ts==="ongoing")return "<span class='badge ongoing wrapj'><span class='nb'>開催中・</span><span class='nb'>途中参加は施設に確認</span></span>";
  if(r.ageUnknown)return "<span class='badge unknown'>対象年齢は施設に確認</span>";
  if(r.undated)return "<span class='badge unknown'>日付未確定</span>";
  return ""}
@@ -384,20 +384,17 @@ function upcomingEvents(f,limit){
    if(timeState(dt,e)==="ended")return;
    out.push({date:dt,e:e,regular:isRegular(e,dt)})})}
  return out}
-function dayWord(d){
- var diff=Math.round((d-BASE)/86400000);
- if(diff===0)return"今日";if(diff===1)return"明日";return""}
 function eventJudge(f,x){
  var e=x.e,parts=[];
- parts.push(esc(e.title));
+ parts.push("<span class='j wrapj'>"+esc(e.title)+"</span>");
  var bc=bookingClass(e);
  if(bc==="free")parts.push("<span class='j free'>予約不要</span>");
  else if(bc==="required")parts.push(deadlineRisk(x.date,e)?"<span class='j risk'>要申込・締切に注意</span>":"<span class='j req'>要申込</span>");
  else parts.push("<span class='j unknown'>予約は施設に確認</span>");
  var al=ageLabel(e);
- parts.push(al?esc(al):"<span class='j unknown'>対象年齢は施設に確認</span>");
- if(/雨天中止/.test(e.note||""))parts.push("雨天中止");
- else if(/室内/.test(e.note||""))parts.push("室内あり");
+ parts.push(al?"<span class='j wrapj'>"+esc(al)+"</span>":"<span class='j unknown'>対象年齢は施設に確認</span>");
+ if(/雨天中止/.test(e.note||""))parts.push("<span class='j'>雨天中止</span>");
+ else if(/室内/.test(e.note||""))parts.push("<span class='j'>室内あり</span>");
  if(timeState(x.date,e)==="ongoing")parts.push("<span class='j ongoing'>開催中</span>");
  if(timeState(x.date,e)==="ended")parts.push("<span class='j ended'>本日終了</span>");
  return parts.join("<span class='jsep'>・</span>")}
@@ -553,10 +550,9 @@ function detailHtml(f,ctx,inIW){
   "<button class='favbtn iwfav' data-fav='"+esc(f.id)+"' aria-label='お気に入り' title='お気に入り'>"+(favs[f.id]?"★":"☆")+"</button>"+
   (inIW?"<button class='iwclose' aria-label='閉じる'>×</button>":"")+"</div>";
  if(sum){
-  var dw=dayWord(sum.date);
-  if(state.when==="tomorrow"&&Math.round((sum.date-BASE)/86400000)>1&&!(ctx&&ctx.e))
+   if(state.when==="tomorrow"&&Math.round((sum.date-BASE)/86400000)>1&&!(ctx&&ctx.e))
    h+="<div class='iwnote'>明日の行事は載っていません。次回は</div>";
-  h+="<div class='iwstatus'>"+(dw?esc(dw)+" ":"")+lab(sum.date)+(sum.ended?" 本日終了":"")+
+  h+="<div class='iwstatus'>"+lab(sum.date)+(sum.ended?" 本日終了":"")+
    (sum.e.time?"　"+esc(sum.e.time):"")+"</div>";
   h+="<div class='iwjudge'>"+eventJudge(f,sum)+
    (isRegular(sum.e,sum.date)?"<span class='jsep'>・</span><span class='j unknown'>毎週の行事</span>":"")+"</div>";
@@ -613,7 +609,7 @@ function detailHtml(f,ctx,inIW){
  if(rest.length){
   more+="<div class='iwsec'><b>今後の日程</b>";
   rest.forEach(function(x){
-   more+="<div class='iwev'>"+esc(x.e.title)+"　"+(iso(x.date)===iso(BASE)?"本日":lab(x.date))+(x.regular?"（毎週の行事）":"")+"<br>"+esc(x.e.time||"")+"　"+esc(x.e.booking||"")+
+   more+="<div class='iwev'>"+esc(x.e.title)+"　"+lab(x.date)+(x.regular?"（毎週の行事）":"")+"<br>"+esc(x.e.time||"")+"　"+esc(x.e.booking||"")+
     "<br>対象："+esc((x.e.ages||[]).join("・")||"対象年齢は施設に確認")+
     (x.e.note?"<br><small>"+esc(cleanNote(x.e.note))+"</small>":"")+
     (x.e.source?"<br><a href='"+esc(safeUrl(x.e.source))+"' target='_blank' rel='noopener'>出典・公式ページ</a>":"")+
@@ -664,7 +660,7 @@ function detailHtml(f,ctx,inIW){
   more+="<div class='iwsec'><b>開館曜日</b><br>"+
    (f.hiroba?esc(f.hiroba.hours||""):("児童館は原則 月〜土 9:30〜17:00、日曜・祝日・年末年始休館"+
     (JIDO_OPEN_UNKNOWN_SUN.indexOf(f.name)>=0?"。この館は開館日時が異なると公式案内にあるため、詳しい開館日時は分かりません":"")))+
-   "<br>今日 "+lab(BASE)+" は開館曜日から「"+
+   "<br>"+lab(BASE)+"は開館曜日から「"+
    (ost==="open"?"開いている":ost==="closed"?"休館":"分かりません")+"」です。臨時休館かどうかは分からないため、行く前に公式ページ・電話で確認をしてください。</div>"}
  // 期限切れ行事は消さずに「更新待ち」（項目2）
  var expired=f.events.filter(function(e){return e.valid_until&&parseISO(e.valid_until)<BASE});
@@ -981,8 +977,8 @@ function openPlaceRows(){
 function render(){
  syncUrl();
  var rs=rows();
- var whenLabel=state.when==="today"?"今日 "+lab(BASE):state.when==="tomorrow"?"明日 "+lab(addDays(BASE,1)):
-  state.when==="week"?"7日以内（今日〜"+lab(addDays(BASE,6))+"）":state.when==="weekend"?"今週末":
+ var whenLabel=state.when==="today"?lab(BASE):state.when==="tomorrow"?lab(addDays(BASE,1)):
+  state.when==="week"?"7日以内（"+lab(BASE)+"〜"+lab(addDays(BASE,6))+"）":state.when==="weekend"?"今週末":
   state.when==="facility"?"施設を探す":
   lab(parseISO(state.when.slice(5)));
  if(state.city==="尼崎市"||state.city==="明石市")whenLabel=state.city+"の子育て施設";
@@ -1119,8 +1115,8 @@ function renderWeek(){
  var el=document.getElementById("weekstrip");if(!el)return;
  var h="<span class='wlab'>日付</span>";
  for(var i=0;i<14;i++){var d=addDays(BASE,i),k="date:"+iso(d);
-  h+="<button class='chip daychip"+(d.getDay()===0?" sun":d.getDay()===6?" sat":"")+"' data-v='"+k+"' aria-pressed='"+(state.when===k)+"'>"+
-   (i===0?"今日":i===1?"明日":lab(d))+"</button>"}
+  h+="<button class='chip daychip"+(d.getDay()===0?" sun":d.getDay()===6?" sat":"")+"' data-v='"+k+"' aria-pressed='"+(state.when===k||(i===0&&state.when==="today")||(i===1&&state.when==="tomorrow"))+"'>"+
+   lab(d)+"</button>"}
  el.innerHTML=h;
  Array.prototype.forEach.call(el.querySelectorAll(".daychip"),function(b){
   b.addEventListener("click",function(){state.when=b.dataset.v;ga("when_select",{when:"date"});render()})})}

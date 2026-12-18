@@ -327,3 +327,14 @@ body.adm-page nav.main .inner{padding:0 12px}
 .adm2-bar{max-width:760px}
 .adm2-border{flex-basis:142px}
 @media(max-width:640px){.adm2-border{flex-basis:108px}}
+
+/* v49: 改行は言葉の単位で（本人指摘2026-12-18）。文節で折り返し、数字と単位は割らない。 */
+body{line-break:strict;word-break:auto-phrase;overflow-wrap:break-word}
+.facility h3,.fmeta,.adm2-name{overflow-wrap:break-word;word-break:auto-phrase}
+table.adm-table th.enname{word-break:auto-phrase}
+table.adm-table th.enname a,table.adm-table th.enname small{overflow-wrap:break-word;word-break:auto-phrase}
+
+/* v49追補: auto-phrase非対応ブラウザ向け。言葉の途中では切らず、収まらないときだけ折る。 */
+@supports not (word-break:auto-phrase){
+ body,.evrow .judge .j.wrapj,.iwjudge .j.wrapj,.evrow .evtitle,.iw h3,.iwsec,.iwev,.facility h3,.fmeta,.adm2-name,table.adm-table th.enname,table.adm-table th.enname a,table.adm-table th.enname small,.iw p,.badge.wrapj{word-break:keep-all;overflow-wrap:break-word}
+}
