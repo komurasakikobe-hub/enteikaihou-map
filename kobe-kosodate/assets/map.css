@@ -632,3 +632,7 @@ html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
 .datechip{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.datechip input{border:0;background:transparent;font:inherit;color:inherit;max-width:132px}
 @media(max-width:640px){#purpose button{padding:10px 8px 10px 0;min-height:52px}#purpose button+button{padding-left:8px}#purpose .plabel{font-size:14px}#purpose .pcount{display:none}.datechip{gap:4px}.datechip input{max-width:112px;font-size:13px}}
 @media(max-width:640px){#topbar2{flex-wrap:wrap;overflow-x:visible;padding-right:16px}#whenchips{border-left:none;padding-left:0;margin-left:0;column-gap:14px}.datechip input{max-width:124px}}
+
+@media(min-width:900px){#purposechips{flex-wrap:wrap}}
+@media(min-width:900px) and (max-width:1500px){#topbar2{padding-right:8px}#purpose button{padding-right:6px}#purpose button+button{padding-left:6px}#whenchips{column-gap:10px;padding-left:10px}.datechip input{max-width:118px}}
+@media(min-width:900px) and (max-width:1500px){.datechip input{max-width:104px;font-size:13px}#purpose .plabel{font-size:14px}#whenchips .chip{font-size:14px}}

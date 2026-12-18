@@ -128,7 +128,7 @@
         ? "定例：" + e.days.map(function (wd) { return WD[wd]; }).join("・") +
           "曜（その日に行われるか分かりません）"
         : (x.regular ? "定例（その日に行われるか分かりません）" : "");
-      var ages = (e.ages && e.ages.length) ? e.ages.join("・") : "年齢の記載なし";
+      var ages = (e.ages && e.ages.length) ? e.ages.join("・") : "対象年齢は施設に確認";
       return "<li><div class=\"ev-date\">" + dateLabel +
         (isToday ? " <span class=\"today\">今日</span>" : "") + "</div>" +
         "<div><div class=\"ev-name\"><span class=\"kind\">" + esc(e.kind) + "</span>　" +
@@ -150,7 +150,7 @@
         var part = rows.filter(function (x) { return s.test(x.date); });
         el.innerHTML = part.length
           ? "<ul class=\"events\">" + part.map(itemHtml).join("") + "</ul>"
-          : "<p class=\"empty\">この期間に、条件に合う確認済みの日程はありません。</p>";
+          : "<p class=\"empty\">この期間に、条件に合う日程はありません。</p>";
       });
       var uEl = document.getElementById("list-undated");
       uEl.innerHTML = undated.length
@@ -216,7 +216,7 @@
         : "<p class=\"empty\">条件に合う施設はありません。絞り込みを変えてみてください。</p>";
       document.getElementById("d-count").textContent =
         "表示中 " + rows.length + "施設／全" + data.facilities.length +
-        "施設（公式一覧2026-10-01版、取得2026-12-17。空き状況は載せていません）";
+        "施設（空きは施設へご確認ください）";
     }
     [wardSel, ageSel, mealSel, usageSel].forEach(function (s) {
       s.addEventListener("change", apply);
@@ -243,7 +243,7 @@
         }) +
         row("電話・問い合わせ", function (f) { return esc(f.phone) + (f.inquiry_hours ? "<br>" + esc(f.inquiry_hours) : ""); }) +
         row("開始", function (f) { return esc(f.start_period); }) +
-        "</table></div><p class=\"small\">空き状況は公式の公開データがないため比較に入れていません。申込み前に電話で確認してください。</p>";
+        "</table></div><p class=\"small\">空きは載せていません。申込み前に電話で確認してください。</p>";
     }
     mount.addEventListener("change", function (ev) {
       var id = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-cmp");
@@ -302,7 +302,7 @@
         : "<p class=\"empty\">条件に合う児童館はありません。絞り込みを変えてみてください。</p>";
       document.getElementById("j-count").textContent =
         "表示中 " + rows.length + "件／全" + data.facilities.length +
-        "件（公式区別一覧、取得2026-12-17。だよりリンクは確認できた分のみ）";
+        "件";
     }
     [wardSel, newsSel].forEach(function (s) { s.addEventListener("change", apply); });
     if (qIn) qIn.addEventListener("input", apply);
