@@ -618,3 +618,9 @@ html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
  #topbar2{padding-right:76px}
  #whenchips{padding-left:10px;column-gap:14px}
 }
+
+/* v34: 詳しく見るを開いてスクロールしても×が常に見える（2026-12-18 本人指摘・再発修正）
+   原因: 広い画面の吹き出し(InfoWindow)は内容全体がスクロールし、見出し行の×が流れていた。
+   v24の固定はスマホ下部シート(detailbar)だけだった。見出し行自体を上部に固定する。 */
+.gm-style-iw-d .iwhead{position:sticky;top:-1px;z-index:6;background:#fff;padding:2px 0 6px;box-shadow:0 -14px 0 #fff}
+.detailbar{top:-8px;margin-top:-8px;z-index:7;background:#fff;box-shadow:0 -14px 0 #fff}

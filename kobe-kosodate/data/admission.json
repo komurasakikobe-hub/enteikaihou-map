@@ -6,7 +6,7 @@
   "application_note": "2027年4月入園1次の申込児童数（第1希望のみ集計）。年齢は2027年4月1日時点。この版に受入予定人数の欄はない。",
   "old_as_of": "2026-11-05",
   "old_note": "2027年4月入園の受入予定人数と申込児童数（第1希望のみ）。公式に確認できたのは兵庫区・西区のみ。他9地区は置換済みで未確認。",
-  "border_note": "ボーダー点数は、保留者が発生した施設・クラスで内定した人の中で最も低い利用調整点数。空欄は保留者なし、内定1名・入所なし・枠なしの表記がある。年齢別の数字はサイトへの転記がまだのため載せず、公式表へリンクする。",
+  "border_note": "ボーダー点数は、保留者が発生した施設・クラスで内定した人の中で最も低い利用調整点数。空欄は保留者なし、内定1名・入所なし・枠なしの表記がある。年齢別の数字は公式表PDFから座標付き抽出で転記した（2026-12-18）。空欄は保留者なし、または対象外の年齢。",
   "source_page": "https://www.city.kobe.lg.jp/a65174/kosodate/yochien/moshikomijokyo.html",
   "border_page": "https://www.city.kobe.lg.jp/z/kodomokatekyoku/kosodateshien/riyochoseikekka.html",
   "archive_check": {
