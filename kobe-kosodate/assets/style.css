@@ -297,7 +297,7 @@ body.adm-page nav.main .inner{padding:0 12px}
 .agecell b{font-weight:600}
 @media(max-width:640px){.agerow{grid-template-columns:4.6em repeat(6,minmax(2.6em,1fr));gap:2px 3px;font-size:12.5px}.agecell i{margin-right:.2em}}
 
-/* v47 あんこ案「近い順、その園の枠」申込: 1園=1行、定員の線と申込の棒、昨年最低点は右に大きく */
+/* v48 あんこ案「近い順、その園の枠」申込: 1園=1行、定員の線と申込の棒、昨年最低点は右に大きく */
 .adm2-cols{display:flex;justify-content:space-between;gap:16px;margin:18px 0 0;font-size:12.5px;color:var(--faint)}
 .adm2-head{align-items:flex-start;padding:18px 2px;gap:14px;text-align:left}
 .adm2-main{flex:1 1 auto;min-width:0;display:block}

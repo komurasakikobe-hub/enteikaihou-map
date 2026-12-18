@@ -645,7 +645,7 @@ html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
 #sheet.hasdetail #list{display:none}
 #sheet.hasdetail #detailpanel{flex:1 1 auto;min-height:0;overflow:auto}
 
-/* v47 あんこ案「近い順、その園の枠」: 距離を一覧の主役に、総数は見出しから降ろす */
+/* v48 あんこ案「近い順、その園の枠」: 距離を一覧の主役に、総数は見出しから降ろす */
 #locline{flex:1 1 100%;font-size:13.5px;color:var(--sub);margin-top:6px;line-height:1.55}
 #locline b{color:var(--ink);font-weight:600}
 #locline button{color:var(--blue);font-size:13.5px;font-weight:600;padding:6px 0;min-height:36px}
@@ -664,4 +664,41 @@ html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
  .evrow .tm.distcol{flex-basis:82px}
  .evrow .distnum{font-size:24px}
  #locline .locnote{display:block;margin-left:0}
+}
+
+/* v48: 日付タブ（今日・明日・日付）を常に見せる（2026-12-18 本人指摘「日付のタブが消えてる」）
+   原因1: スマホで一覧シートを全開（88dvh）にすると、シート上端が日付行（上部約80〜124px）を覆っていた。
+   原因2: 中間幅では入口＋日付が横スクロール1行に入り、日付が右へ押し出されて見えなかった。
+   対策: 日付行は横スクロールに入れず、入らない幅では2行目に折り返す。
+         シート全開でも上部（題名・入口・日付）の下までしか伸ばさない。 */
+#topbar2{flex-wrap:wrap;overflow-x:visible}
+#whenchips{flex:0 0 auto;overflow-x:visible}
+.datechip.on{font-weight:600;border-bottom:3px solid;border-image:var(--grad) 1}
+@media(max-width:899px){
+ #sheet.expanded{height:calc(100dvh - var(--topbottom,140px));max-height:calc(100dvh - var(--topbottom,140px))}
+}
+@media(max-width:640px){
+ #whenchips{flex:1 1 100%}
+}
+
+/* v48追補: 上部高さはJS実測（--topbottom）に追従。文字拡大・折返し・向き変更でも日付行を覆わない */
+/* v48追補2: 狭幅でも「並び」を操作できるようにする（Codex最終再確認の必須修正）。
+   入らない幅では日付群の中で折り返し、上部高さは--topbottom実測に追従する。 */
+@media(max-width:640px){
+ #whenchips{flex-wrap:wrap}
+ #whenchips #sortbtn{display:inline-flex;align-items:center}
+}
+/* v48追補3: 320pxで入口行が切れず、ズーム・凡例が上部に隠れない（Codex必須修正）。
+   入口は折り返し可、ズームと凡例は上部実測下端（--topbottom）の下に置く。 */
+@media(max-width:640px){
+ #purpose{flex-wrap:wrap}
+}
+@media(max-width:899px){
+ #zoomctl{top:calc(var(--topbottom,140px) + 8px);transform:none}
+ #maplegend{top:calc(var(--topbottom,140px) + 8px)}
+}
+@media(max-width:360px){
+ #purpose .plabel{font-size:12.5px}
+ #purpose button{padding-right:2px}
+ #purpose button+button{padding-left:6px}
 }

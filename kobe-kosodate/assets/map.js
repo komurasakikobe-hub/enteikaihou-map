@@ -1,13 +1,13 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.18-47";
+var SITE_VERSION="2026.12.18-48";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
 function pad(n){return (n<10?"0":"")+n}
 function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
-function parseISO(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function parseISO(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||""));if(!m)return new Date(NaN);var d=new Date(+m[1],+m[2]-1,+m[3]);return(d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3])?d:new Date(NaN)}
 function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function cleanNote(n){if(!n)return"";var a=String(n).split("。").filter(function(x){return x&&!/抽出|取得|転記|未確認|テキスト|だより|確認でき|市の定例情報|各日の実施/.test(x)});return a.length?a.join("。")+"。":""}
 function today(){var m=/[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);var d=m?parseISO(m[1]):new Date();d.setHours(0,0,0,0);return d}
@@ -150,6 +150,7 @@ var state={when:qs.get("when")||"today",kinds:{},age:qs.get("age")||"",ward:qs.g
  freeOnly:qs.get("free")==="1",indoorOnly:qs.get("indoor")==="1",favOnly:qs.get("fav")==="1",sort:"time",radius:qs.get("radius")||"",facility:qs.get("facility")||""};
 (qs.get("kind")||"").split(",").forEach(function(k){if(k)state.kinds[k]=true});
 if(state.when==="all")state.when="facility"; // v26: 「すべて」は廃止し施設モードへ
+if(!/^(today|tomorrow|week|weekend|facility)$/.test(state.when)&&!(/^date:/.test(state.when)&&!isNaN(parseISO(state.when.slice(5)).getTime())))state.when="today"; // 不正な日付指定は今日へ寄せ、表示と絞り込みを一致させる
 if(!qs.get("when")&&(state.ward||state.q||(state.city&&state.city!=="神戸市")))state.when="facility";
 var eveningDefault=false;
 if(!qs.get("when")&&!qs.get("today")&&state.when==="today"&&NOW.getHours()>=17){state.when="tomorrow";eveningDefault=true}
@@ -1106,7 +1107,7 @@ function render(){
   var p=b.dataset.purpose,on=p==="event"?(state.kinds["児童館"]&&state.kinds["親子活動"]):
    p==="entei"?!!state.kinds["園庭開放"]:!!state.kinds["誰でも通園"];
   b.setAttribute("aria-pressed",!!on)});
- renderLocline();renderPlaces();renderWeek();purposeCounts();
+ renderLocline();renderPlaces();renderWeek();purposeCounts();syncDateLabel();
  var lm=document.getElementById("legendmain"),ld=document.getElementById("legenddot");
  if(lm){var facMode=state.when==="facility"||state.kinds["誰でも通園"]||state.kinds["園"]||state.kinds["子育て施設"]||state.kinds["子育てひろば"];
   lm.textContent=facMode?"灰＝施設（拡大で表示）":"赤＝今日の行事・緑＝開館中";
@@ -1149,7 +1150,9 @@ function renderPlaces(){
 // ---- 操作 ----
 function bindChips(id,fn){Array.prototype.forEach.call(document.querySelectorAll("#"+id+" .chip[data-v]"),function(b){
  b.addEventListener("click",function(){fn(b)})})}
-function syncDateLabel(){var wd=document.getElementById("whendate"),lb=document.getElementById("whendatelabel");if(!wd||!lb)return;var v=wd.value||iso(BASE);var d=parseISO(v);lb.textContent=(d.getMonth()+1)+"/"+d.getDate()+"（"+WD[d.getDay()]+"）"}
+function syncDateLabel(){var wd=document.getElementById("whendate"),lb=document.getElementById("whendatelabel");if(!wd||!lb)return;var sel=/^date:/.test(state.when)?state.when.slice(5):"";var d=sel?parseISO(sel):null;if(d&&isNaN(d.getTime())){sel="";d=null}if(wd.value!==sel)wd.value=sel;if(!d)d=state.when==="tomorrow"?addDays(BASE,1):BASE;lb.textContent=(d.getMonth()+1)+"/"+d.getDate()+"\uFF08"+WD[d.getDay()]+"\uFF09";var chip=wd.closest(".datechip");if(chip)chip.classList.toggle("on",!!sel)}
+function syncTopBottom(){var top=document.getElementById("top");if(!top)return;document.documentElement.style.setProperty("--topbottom",Math.ceil(top.getBoundingClientRect().bottom)+"px")}
+(function(){syncTopBottom();window.addEventListener("resize",syncTopBottom);window.addEventListener("orientationchange",syncTopBottom);if(window.ResizeObserver){var top=document.getElementById("top");if(top)new ResizeObserver(syncTopBottom).observe(top)}})();
 bindChips("whenchips",function(b){state.when=b.dataset.v;var wd=document.getElementById("whendate");if(wd)wd.value="";syncDateLabel();ga("when_select",{when:state.when});render();fitVisible()});
 (function(){var wd=document.getElementById("whendate");if(!wd)return;wd.min=iso(BASE);
  if(/^date:/.test(state.when))wd.value=state.when.slice(5);syncDateLabel();
@@ -1458,7 +1461,7 @@ window.initMap=function(){mapFailed=false;
 setTimeout(function(){if(!MAP){mapFailed=true;render()}},8000);
 // v17 入口3つ：件数は実データから集計し、1タップで専用一覧へ（相談採用）
 function purposeCounts(){
- // v47: 総件数はタブの主役にしない（件数は一覧の補足行に小さく出す）
+ // v48: 総件数はタブの主役にしない（件数は一覧の補足行に小さく出す）
  ["pc-event","pc-entei","pc-daretsu"].forEach(function(id){
   var e=document.getElementById(id);if(e)e.textContent=""});
 }
