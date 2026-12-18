@@ -207,7 +207,11 @@ table.adm-table th.enname small{overflow-wrap:anywhere}
 
 /* v29 案3 地図と一覧＋園ごとの履歴。第二の脳の型: 白基調・青の差し色・細い罫線。
    角丸カード・ピル型札・影・太字多用は使わない。数値と単位は割らない。 */
-.adm2-main{max-width:880px;line-height:1.6}
+.adm2-main{max-width:1500px;line-height:1.6;padding:16px 12px 48px}
+body.adm-page header.site{padding:14px 12px 6px}
+body.adm-page header.site .inner,body.adm-page nav.main .inner,body.adm-page footer.site .inner{max-width:1500px}
+body.adm-page nav.main .inner{padding:0 12px}
+.adm2-main .lede{max-width:1080px}
 .adm2-main h1,.adm2-main p{text-wrap:pretty}
 .nb{display:inline-block;white-space:nowrap}
 .adm2-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:18px 0 0}
@@ -221,7 +225,7 @@ table.adm-table th.enname small{overflow-wrap:anywhere}
  border:1px solid var(--line);border-radius:6px;background:#fff;font-family:inherit}
 .adm2-check input{width:20px;height:20px;accent-color:var(--blue-deep)}
 .adm2-mapwrap{position:relative;margin:16px 0 0;border:1px solid var(--line)}
-#adm2-map{height:320px;background:#eef3f8}
+#adm2-map{height:360px;background:#eef3f8}
 #adm2-fallback{position:absolute;inset:0;overflow:hidden;background:#f4f8fc;
  background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);
  background-size:56px 56px}
@@ -259,5 +263,7 @@ table.adm-table th.enname small{overflow-wrap:anywhere}
 .adm2-notes{margin-top:36px;border-top:1px solid var(--line);padding-top:6px}
 .adm2-notes h2{font-size:17px;margin:22px 0 6px}
 .adm2-notes p{font-size:14px;color:var(--ink);margin:6px 0}
-@media(min-width:641px){#adm2-map{height:420px}.adm2-controls{grid-template-columns:220px 220px 1fr}}
-@media(max-width:640px){.adm2-hist{padding-left:2px}.adm2-y{flex-basis:100%}}
+@media(min-width:641px){#adm2-map{height:560px}.adm2-controls{grid-template-columns:220px 220px 1fr}}
+@media(max-width:640px){.adm2-hist{padding-left:2px}.adm2-y{flex-basis:100%}.adm2-main{padding:12px 8px 40px}body.adm-page header.site{padding:12px 8px 4px}body.adm-page nav.main .inner{padding:0 8px}}
+
+.adm2-more{display:block;width:100%;min-height:52px;margin:8px 0 0;background:none;border:1px solid var(--line);border-radius:6px;font-size:15px;font-weight:600;color:var(--blue-deep);cursor:pointer;font-family:inherit}
