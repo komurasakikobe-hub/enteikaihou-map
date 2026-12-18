@@ -1,7 +1,7 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.19-58";
+var SITE_VERSION="2026.12.19-59";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -156,9 +156,13 @@ var eveningDefault=false;
 if(!qs.get("when")&&!qs.get("today")&&state.when==="today"&&NOW.getHours()>=17){state.when="tomorrow";eveningDefault=true}
 var places=[];try{places=(JSON.parse(localStorage.getItem("kosodate-places")||"[]")||[]).filter(function(x){return x&&isFinite(x.lat)&&isFinite(x.lng)&&x.lat>34.4&&x.lat<35&&x.lng>134.7&&x.lng<135.5})}catch(e){}
 if(!places.length){try{var old=JSON.parse(localStorage.getItem("kosodate-home")||"null");if(old)places=[old]}catch(e){}}
-var home=places[0]||null; if(home)state.sort="dist";
+var home=null;try{var _sel=localStorage.getItem("kosodate-place-selected");
+ home=places.filter(function(x){return (x.name||"自宅")===_sel})[0]||places[0]||null}catch(e){home=places[0]||null}
+if(home)state.sort="dist";
 var favs={};try{favs=JSON.parse(localStorage.getItem("kosodate-favs")||"{}")}catch(e){}
-function savePlaces(){try{localStorage.setItem("kosodate-places",JSON.stringify(places.slice(0,3)))}catch(e){}}
+function savePlaces(){try{localStorage.setItem("kosodate-places",JSON.stringify(places.slice(0,3)));
+ if(home)localStorage.setItem("kosodate-place-selected",home.name||"自宅");
+ else localStorage.removeItem("kosodate-place-selected")}catch(e){}}
 function saveFavs(){try{localStorage.setItem("kosodate-favs",JSON.stringify(favs))}catch(e){}}
 function syncUrl(){var p=new URLSearchParams();
  if(state.when!=="today"||state.q||state.ward)p.set("when",state.when);if(state.ward)p.set("ward",state.ward);if(state.city)p.set("city",state.city);
@@ -1144,7 +1148,7 @@ function renderPlaces(){
    if(home===gone)home=places[0]||null;savePlaces();if(!home)state.sort="time";
    drawHome();render();msg("「"+(gone.name||"自宅")+"」を消しました。")})});
  Array.prototype.forEach.call(el.querySelectorAll("[data-place]"),function(b){
-  b.addEventListener("click",function(){home=places[+b.dataset.place];state.sort="dist";drawHome();render();
+  b.addEventListener("click",function(){home=places[+b.dataset.place];state.sort="dist";savePlaces();drawHome();render();
    if(MAP)MAP.panTo({lat:home.lat,lng:home.lng})})})}
 
 // ---- 操作 ----
@@ -1267,20 +1271,41 @@ qIn.addEventListener("focus",function(){if(window.innerWidth<900)setSheet("peek"
 document.getElementById("sortbtn").addEventListener("click",function(){
  if(!home){openHomebar();msg("住所や現在地を登録すると、近い順に並び替えます。");return}
  state.sort=state.sort==="dist"?"time":"dist";render()});
-// 生年月→年齢フィルタ
-var birthIn=document.getElementById("birthym");
-try{birthIn.value=localStorage.getItem("kosodate-birthym")||""}catch(e){}
-function applyBirth(){var v=birthIn.value,msgEl=document.getElementById("birthmsg");
- if(!v){msgEl.textContent="";return}
+// 生年月→年齢フィルタ（年4桁で自動的に月へ。202412と続けて打てる）
+var birthY=document.getElementById("birthyear"),birthM=document.getElementById("birthmonth");
+function birthDigits(s){return String(s||"").replace(/[０-９]/g,function(c){
+ return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[^0-9]/g,"")}
+function birthValue(){var y=birthY.value,m=birthM.value;
+ if(y.length!==4||!m)return "";
+ var mi=parseInt(m,10);if(mi<1||mi>12)return "";
+ return y+"-"+(mi<10?"0":"")+mi}
+try{var _saved=(localStorage.getItem("kosodate-birthym")||"").split("-");
+ if(_saved.length===2){birthY.value=_saved[0];birthM.value=String(parseInt(_saved[1],10))}}catch(e){}
+function applyBirth(){var v=birthValue(),msgEl=document.getElementById("birthmsg");
+ if(!v){if(birthY.value.length===4&&birthM.value)msgEl.textContent="生年月を確認してください。";
+  else msgEl.textContent="";return}
  var p=v.split("-"),months=(BASE.getFullYear()- +p[0])*12+(BASE.getMonth()+1- +p[1]);
  if(months<0){msgEl.textContent="未来の生年月です。";return}
  var years=Math.floor(months/12);
  state.age=years>=6?"elem":years>=3?"3":String(years);ageSel.value=state.age;
  msgEl.textContent="いま"+years+"歳"+(months%12)+"か月として年齢で絞り込みました。";
  try{localStorage.setItem("kosodate-birthym",v)}catch(e){}render()}
-birthIn.addEventListener("change",applyBirth);
+birthY.addEventListener("input",function(){
+ var d=birthDigits(birthY.value);
+ if(d.length>4){birthM.value=d.slice(4,6);d=d.slice(0,4)}
+ birthY.value=d;
+ if(d.length===4){birthM.focus();birthM.select();if(birthM.value)applyBirth()}});
+birthM.addEventListener("input",function(){
+ var d=birthDigits(birthM.value).slice(0,2);birthM.value=d;
+ if(d.length===2||(d.length===1&&+d>1))applyBirth()});
+birthM.addEventListener("keydown",function(e){
+ if(e.key==="Backspace"&&!birthM.value){e.preventDefault();birthY.focus();
+  birthY.setSelectionRange(birthY.value.length,birthY.value.length)}
+ if(e.key==="Enter")applyBirth()});
+birthY.addEventListener("change",applyBirth);
+birthM.addEventListener("change",applyBirth);
 document.getElementById("birthclear").addEventListener("click",function(){
- birthIn.value="";try{localStorage.removeItem("kosodate-birthym")}catch(e){}
+ birthY.value="";birthM.value="";try{localStorage.removeItem("kosodate-birthym")}catch(e){}
  document.getElementById("birthmsg").textContent="";state.age="";ageSel.value="";render()});
 
 // ---- 地点登録（最大3地点） ----
@@ -1291,7 +1316,8 @@ document.getElementById("homebtn").addEventListener("click",function(){homebar.c
 function setHome(lat,lng,name){
  var p={lat:lat,lng:lng,name:name||"自宅"};
  var ix=places.findIndex(function(x){return x.name===p.name});
- if(ix>=0)places[ix]=p;else{places.unshift(p);places=places.slice(0,3)}
+ if(ix>=0)places.splice(ix,1);
+ places.unshift(p);places=places.slice(0,3);
  home=p;savePlaces();state.sort="dist";pickMode=false;msg("「"+p.name+"」を登録しました。近い順に並び替えています。");
  ga("home_register",{});drawHome();render();if(MAP)MAP.panTo({lat:lat,lng:lng})}
 function drawHome(){
@@ -1356,7 +1382,7 @@ document.getElementById("addrbtn").addEventListener("click",function(){
  }else fallback()});
 document.getElementById("homeclear").addEventListener("click",function(){
  places=[];home=null;savePlaces();
- try{localStorage.removeItem("kosodate-home")}catch(e){}
+ try{localStorage.removeItem("kosodate-home");localStorage.removeItem("kosodate-place-selected")}catch(e){}
  state.sort="time";drawHome();render();msg("登録地点を消しました。")});
 
 function highlightRow(fid){
@@ -1486,7 +1512,7 @@ function purposeCounts(){
   if(open){if(window.innerWidth<900)setSheet("peek");document.getElementById("q").focus()}})})();
 
 render();
-if(birthIn.value&&!qs.get("age"))applyBirth();
+if(birthValue()&&!qs.get("age"))applyBirth();
 if(state.facility){var _df=FAC.filter(function(f){return f.id===state.facility||(f.en&&f.en.id===state.facility)})[0];if(_df)setTimeout(function(){openFacility(_df);if(qs.get("adm")==="1"||qs.get("prof")==="1")setTimeout(function(){var d=document.querySelector(".iwmore");if(d)d.open=true;var s=document.querySelector(qs.get("prof")==="1"?".profsec":".admsec");if(s)s.scrollIntoView({block:"start"})},700)},600)}
 setInterval(function(){var n=new Date();
  if(iso(n)!==iso(BASE)&&!/[?&]today=/.test(location.search)){location.reload();return}

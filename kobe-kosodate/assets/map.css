@@ -100,6 +100,10 @@ select{
 #homename{flex:0 1 140px;min-width:0}
 #homebar .hbnote{margin:12px 0 0;font-size:13px;color:var(--sub);line-height:1.6}
 #homebar label{font-size:13px;color:var(--sub);display:inline-flex;align-items:center;gap:6px}
+.birthym{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--sub)}
+#homebar .birthym input{padding:8px 6px;text-align:center}
+#birthyear{width:76px}
+#birthmonth{width:56px}
 #msg{font-size:13px;color:var(--red)}
 .placewrap{display:inline-flex;align-items:center;gap:2px;color:var(--ink)}
 .placedel{color:var(--sub);font-size:16px;min-width:36px;min-height:44px;padding:0 2px}
