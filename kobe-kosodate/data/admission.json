@@ -12,7 +12,7 @@
   "archive_check": {
    "checked": "2026-12-18",
    "target_page": "https://www.city.kobe.lg.jp/a65174/kosodate/yochien/moshikomijokyo.html",
-   "result": "Web Archiveの保存一覧へのアクセスが403で、過去年度の園別申込状況・受入予定は取得できなかった。検索でも過去PDF・Archive保存記録は確認できなかった。",
+   "result": "Web Archiveを実ブラウザで直接確認したが、申込状況ページ自体の保存記録（2026・2025・2024年分）はあるものの、園別データの区別PDFは保存されておらず、過去年度の園別申込状況・受入予定は取得できなかった。",
    "past_application_years": {
     "2026": "未確認（全9区・11地区）",
     "2025": "未確認（全9区・11地区）",
