@@ -1,7 +1,7 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.18-50";
+var SITE_VERSION="2026.12.19-51";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -941,7 +941,7 @@ function footHtml(){
  "出典：神戸市公式ページと各施設の公式情報です。<br>"+
  ""+
  "登録した地点・生年月・お気に入りはこの端末の中だけに保存されます。住所検索の入力は、検索のためにGoogle／国土地理院へ送信されます。閲覧状況の把握にGoogle Analyticsを利用し、Cookie等で端末を識別します。登録地点・住所入力・生年月は解析に送信しません。距離は直線距離、徒歩時間は分速80mの目安です。<br>"+
- "版 "+SITE_VERSION+"（2026-12-18更新）<br><a href='navi.html'>預け先の手続きナビ</a>　<a href='guide.html'>目的・年齢・相談の入口（公式ガイド）</a>　<a href='daretsu.html'>こども誰でも通園の一覧</a>　<a href='jidokan.html'>児童館の一覧</a>　<a href='about.html'>出典・更新・誤りについて</a>　<a href='../index.html'>園庭開放マップ（東灘・中央）</a></div>"}
+ "版 "+SITE_VERSION+"（2026-12-19更新）<br><a href='navi.html'>預け先の手続きナビ</a>　<a href='guide.html'>目的・年齢・相談の入口（公式ガイド）</a>　<a href='daretsu.html'>こども誰でも通園の一覧</a>　<a href='jidokan.html'>児童館の一覧</a>　<a href='about.html'>出典・更新・誤りについて</a>　<a href='../index.html'>園庭開放マップ（東灘・中央）</a></div>"}
 function selectedDate(){
  if(state.when==="today")return BASE;
  if(state.when==="tomorrow")return addDays(BASE,1);

@@ -717,3 +717,6 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:break-word}
 @supports not (word-break:auto-phrase){
  body,.evrow .judge .j.wrapj,.iwjudge .j.wrapj,.evrow .evtitle,.iw h3,.iwsec,.iwev,.facility h3,.fmeta,.adm2-name,table.adm-table th.enname,table.adm-table th.enname a,table.adm-table th.enname small,.iw p,.badge.wrapj{word-break:keep-all;overflow-wrap:break-word}
 }
+
+/* v51: 上部2行削除。検索ボタンだけ右に残す */
+#top .toprow{display:flex;justify-content:flex-end;align-items:center;min-height:36px;margin:0}

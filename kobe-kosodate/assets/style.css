@@ -28,7 +28,8 @@ header.site h1{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em;lin
 header.site h1 a{color:var(--ink);text-decoration:none}
 header.site p{margin:4px 0 0;font-size:13px;color:var(--sub)}
 .proto{font-size:12.5px;color:var(--faint);margin-left:10px;vertical-align:3px}
-nav.main{border-bottom:1px solid var(--line)}
+nav.main{position:relative;border-bottom:1px solid var(--line)}
+nav.main::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
 nav.main .inner{
   max-width:880px;margin:0 auto;padding:0;
   display:flex;flex-wrap:wrap;column-gap:26px;
