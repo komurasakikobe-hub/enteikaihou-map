@@ -380,3 +380,10 @@ table.adm-table th.enname a,table.adm-table th.enname small{overflow-wrap:break-
 /* v52追補: 行内の .adm2-main にページ本体 .adm2-main の下余白40pxが当たっていた（行の下の空きの正体） */
 .adm2-head>.adm2-main{padding:0;max-width:none;line-height:1.5}
 .adm2-head{padding:8px 2px}
+
+/* v53: 区を選んだときの地図範囲（2026-12-19 本人実画面「東灘区を選んだときの範囲が広すぎる」）。
+   地図が横長すぎると、区の縦の広がりに合わせて縮小され、横は大阪〜須磨まで見えてしまう。
+   地図の横幅を抑えて縦を伸ばし、区のピンが画面いっぱいに収まる形にする。 */
+.adm2-mapwrap{max-width:940px;margin-left:auto;margin-right:auto}
+#adm2-map{height:440px}
+@media(min-width:641px){#adm2-map{height:660px}}
