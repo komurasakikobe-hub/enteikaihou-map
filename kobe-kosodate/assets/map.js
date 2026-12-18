@@ -1,7 +1,7 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.18-30";
+var SITE_VERSION="2026.12.18-31";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -498,6 +498,23 @@ function admissionHtml(f){
  }
  h+="</div></div>";
  return h}
+
+// 園の様子（v31）: 神戸市公式施設一覧の項目を転載（出典明記）。
+// ここdeサーチはWAM NET利用条件で転載原則禁止・リンク自由のためリンクのみ。
+function profileHtml(f){
+ if(!f.en||!f.en.profile)return "";
+ var p=f.en.profile,h="<div class='iwsec'><b>園の様子</b>";
+ if(p.movement)h+="<br>"+esc(p.movement);
+ if(p.lines&&p.lines.length)h+="<br>"+p.lines.map(esc).join("<br>")+
+  (p.lines.join(" ").indexOf("*")>=0?"<br><small>定員の「*」は、1号と2・3号の定員を合わせた数・別途定員がある印です（神戸市公式施設一覧の注記）。</small>":"")+
+  "<br><small>出典：神戸市「教育・保育施設一覧」2026年度（12月4日版）</small>";
+ var idx=admIndex()[f.en.id];
+ if(idx&&idx.app.length){var tot=idx.app.reduce(function(a,x){return a+x.row.total},0);
+  h+="<br>2027年4月入園1次の申込は合計"+tot+"人です（2026年11月30日時点、第1希望のみ。出典：神戸市公式「申込状況」）。"}
+ if(p.third)h+="<br>"+esc(p.third);
+ if(p.kokode)h+="<br><a href='https://www.wam.go.jp/kokodesearch/' target='_blank' rel='noopener'>ここdeサーチ（WAM NET）で園名を検索する</a>"+
+  "<br><small>職員体制・給食・実費などの公表情報は、ここdeサーチで園名を検索してご確認ください。</small>";
+ return h+"</div>"}
 // 鮮度（v26項目2）: カテゴリごとに「いつの情報か」「次に古くなる日」
 function freshnessLine(f){
  var parts=[];
@@ -587,6 +604,7 @@ function detailHtml(f,ctx,inIW){
  f.events.filter(function(e){return e.undated&&!(e.valid_until&&parseISO(e.valid_until)<BASE)}).forEach(function(e){
   more+="<div class='iwsec'><b>日付未確定 "+esc(e.title)+"</b><br>"+esc(e.time||"")+"　"+esc(e.booking||"")+
    (e.note?"<br><small>"+esc(e.note)+"</small>":"")+"</div>"});
+ more+=profileHtml(f);
  if(f.phone)more+="<div class='iwsec'>"+phoneHtml(f)+"</div>";
  if(f.jidokan&&f.jidokan.coord_approx)more+="<div class='iwsec'><small>ピンの位置は町名レベルの概略です。</small></div>";
  if(f.hyogo&&f.hyogo.coord_level==="town")more+="<div class='iwsec'><small>ピンの位置は町名・丁目レベルの概略です（国土地理院住所検索）。</small></div>";
@@ -1405,7 +1423,7 @@ function purposeCounts(){
 
 render();
 if(birthIn.value&&!qs.get("age"))applyBirth();
-if(state.facility){var _df=FAC.filter(function(f){return f.id===state.facility||(f.en&&f.en.id===state.facility)})[0];if(_df)setTimeout(function(){openFacility(_df);if(qs.get("adm")==="1")setTimeout(function(){var d=document.querySelector(".iwmore");if(d)d.open=true;var s=document.querySelector(".admsec");if(s)s.scrollIntoView({block:"start"})},700)},600)}
+if(state.facility){var _df=FAC.filter(function(f){return f.id===state.facility||(f.en&&f.en.id===state.facility)})[0];if(_df)setTimeout(function(){openFacility(_df);if(qs.get("adm")==="1"||qs.get("prof")==="1")setTimeout(function(){var d=document.querySelector(".iwmore");if(d)d.open=true;var s=document.querySelector(qs.get("prof")==="1"?".profsec":".admsec");if(s)s.scrollIntoView({block:"start"})},700)},600)}
 setInterval(function(){var n=new Date();
  if(iso(n)!==iso(BASE)&&!/[?&]today=/.test(location.search)){location.reload();return}
  NOW=n;render()},300000);
