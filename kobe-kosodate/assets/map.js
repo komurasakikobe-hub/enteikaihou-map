@@ -1,7 +1,7 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.19-54";
+var SITE_VERSION="2026.12.19-55";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -912,7 +912,7 @@ function refreshMarkers(vis,eventVis,liveVis,rowOrder,openVis){
   FAC.forEach(function(f){if(f.lat&&currentEventVis[f.id]&&inB(f)){evFac++;if(textSet[f.id])evShown++}});
   var facMode2=state.when==="facility"||state.kinds["誰でも通園"]||state.kinds["園"]||state.kinds["子育て施設"];
   lm2.textContent=facMode2?"灰＝施設（拡大で表示）":
-   "赤＝イベント有り"+(evFac>evShown?"・地図は一部、全件は一覧に":"");
+   "赤＝行事有り"+(evFac>evShown?"・地図は一部、全件は一覧に":"");
   var lf2=document.getElementById("legendfac");
   if(lf2)lf2.style.display=facMode2?"none":"";
   var ld2=document.getElementById("legenddot");if(ld2)ld2.style.background=facMode2?"#9aa0a6":"#d93025"}
@@ -1110,7 +1110,7 @@ function render(){
  renderLocline();renderPlaces();renderWeek();purposeCounts();syncDateLabel();
  var lm=document.getElementById("legendmain"),ld=document.getElementById("legenddot");
  if(lm){var facMode=state.when==="facility"||state.kinds["誰でも通園"]||state.kinds["園"]||state.kinds["子育て施設"];
-  lm.textContent=facMode?"灰＝施設（拡大で表示）":"赤＝イベント有り";
+  lm.textContent=facMode?"灰＝施設（拡大で表示）":"赤＝行事有り";
   var lf=document.getElementById("legendfac");if(lf)lf.style.display=facMode?"none":"";
   if(ld)ld.style.background=facMode?"#9aa0a6":"#d93025"}
 }

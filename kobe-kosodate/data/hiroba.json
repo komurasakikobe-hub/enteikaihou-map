@@ -1,13 +1,14 @@
 {
  "meta": {
   "title": "神戸市 子育てひろば・遊べる場所（児童館を除く）",
-  "total": 31,
+  "total": 42,
   "checked": "2026-12-19",
   "source": "神戸市公式「子育てひろば」「こべっこランド」「こべっこあそびひろば」「おやこふらっとひろば」「大学等による子育てひろば」",
   "scope": "こべっこランド1・こべっこあそびひろば3・おやこふらっとひろば10・大学・民間連携11。411件の内訳からは24件（大学民間連携11・おやこふらっと10・こべっこあそび3）を採り、411の外のこべっこランド1件を加えて25件。児童館121館は既掲載のため除く。こどもの居場所238・食支援17・中高生拠点11は別カテゴリのため未掲載。",
   "coord": "住所から地図検索で付与。岡場は国土地理院住所検索の番地地点",
   "open_days": "開館曜日は各施設のhours（神戸市公式、2026-12-18確認）から構造化。祝日・年末年始の扱いは施設により異なるため、祝日は未確認として表示する。",
-  "v54": "2026-12-19 本人指示で、こべっこランド・こべっこあそびひろば3・ときわん3を「その他（遊べる場所）」にし、新開地アートひろばてててパーク・兵庫図書館・こども本の森神戸・バンドー神戸青少年科学館・王子動物園・灘浜サイエンススクエアを追加。公式確認できた行事だけ収録。"
+  "v54": "2026-12-19 本人指示で、こべっこランド・こべっこあそびひろば3・ときわん3を「その他（遊べる場所）」にし、新開地アートひろばてててパーク・兵庫図書館・こども本の森神戸・バンドー神戸青少年科学館・王子動物園・灘浜サイエンススクエアを追加。公式確認できた行事だけ収録。",
+  "v55": "2026-12-19 こべっこ4・ときわん4（タルミ含む）網羅確認。区役所9区＋北神区役所・北須磨支所を追加し、2026-12-19〜2027-01-31の子育て行事を公式確認分だけ収録。"
  },
  "facilities": [
   {
@@ -446,7 +447,7 @@
   },
   {
    "id": "hiroba-013",
-   "name": "おやこふらっとひろば垂水",
+   "name": "おやこふらっとひろば垂水（ときわんタルミ）",
    "ward": "垂水区",
    "address": "神戸市垂水区日向1丁目5-1（レバンテ垂水2番館4階）",
    "phone": "078-754-9660",
@@ -470,7 +471,8 @@
      6
     ],
     "nth_sunday": 4
-   }
+   },
+   "other": true
   },
   {
    "id": "hiroba-014",
@@ -1007,6 +1009,568 @@
     ]
    },
    "events": []
+  },
+  {
+   "id": "ward-higashinada",
+   "name": "東灘区役所",
+   "ward": "東灘区",
+   "address": "神戸市東灘区住吉東町5丁目2-1",
+   "phone": "078-841-4131",
+   "lat": 34.7203636,
+   "lng": 135.2658467,
+   "coord_level": "exact",
+   "category": "区役所",
+   "other": true,
+   "ages": "子育て世帯・親子",
+   "hours": "月曜日～金曜日（祝日・年末年始を除く）",
+   "booking": "行事ごとに公式ページで確認",
+   "hp_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "events": [
+    {
+     "title": "なかよしキッズ",
+     "kind": "その他",
+     "dates": [
+      "2026-12-21",
+      "2027-01-18"
+     ],
+     "days": [],
+     "time": "10:00〜11:45",
+     "booking": "申込不要・無料",
+     "note": "東灘区役所3階33会議室。発達が気になるお子さんや障がいのあるお子さん（乳幼児〜18歳未満）を持つ保護者。",
+     "source": "https://event.city.kobe.lg.jp/event/UsWnCNibUj5MmqmdBLlh",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前",
+      "小学生"
+     ]
+    },
+    {
+     "title": "東灘区ふたごくらぶ（育児中の方／妊娠中の方）",
+     "kind": "その他",
+     "dates": [
+      "2026-12-21"
+     ],
+     "days": [],
+     "time": "10:00〜11:30",
+     "booking": "要予約・無料（締切12/21 9:00）",
+     "note": "ふたご・みつごを妊娠中の方と家族、ふたご・みつごの乳幼児と家族。",
+     "source": "https://event.city.kobe.lg.jp/event/hvG8AoWYDAR4kyHx70Zo",
+     "ages": [
+      "0〜2歳"
+     ]
+    },
+    {
+     "title": "東灘区すくすく赤ちゃんセミナー（12月開催）",
+     "kind": "その他",
+     "dates": [
+      "2026-12-23"
+     ],
+     "days": [],
+     "time": "13:30〜15:30",
+     "booking": "要申込・無料（締切12/21）",
+     "note": "東灘区役所5階。生後5〜6か月児を第1子にもつ保護者。",
+     "source": "https://event.city.kobe.lg.jp/event/gn1PdfprePhGviOKwQVd",
+     "ages": [
+      "0〜2歳"
+     ]
+    },
+    {
+     "title": "東灘区ふたごくらぶ",
+     "kind": "その他",
+     "dates": [
+      "2027-01-25"
+     ],
+     "days": [],
+     "time": "10:00〜11:30",
+     "booking": "要予約（申込方法は公式ページで確認）",
+     "note": "ふたご・みつごを妊娠中の方と家族、ふたご・みつごの乳幼児と家族。",
+     "source": "https://www.city.kobe.lg.jp/documents/56074/r8tataijikyoushitsu.pdf",
+     "ages": [
+      "0〜2歳"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ward-nada",
+   "name": "灘区役所",
+   "ward": "灘区",
+   "address": "神戸市灘区桜口町4丁目2-1",
+   "phone": "078-843-7001",
+   "lat": 34.7125475,
+   "lng": 135.2396128,
+   "coord_level": "exact",
+   "category": "区役所",
+   "other": true,
+   "ages": "子育て世帯・親子",
+   "hours": "月曜日～金曜日（祝日・年末年始を除く）",
+   "booking": "行事ごとに公式ページで確認",
+   "hp_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "events": [
+    {
+     "title": "灘区すくすく赤ちゃんセミナー",
+     "kind": "その他",
+     "dates": [
+      "2027-01-06"
+     ],
+     "days": [],
+     "time": "13:30〜15:45",
+     "booking": "要申込・無料（締切1/3 17:30）",
+     "note": "灘区役所5階健康教育室。灘区在住の原則第一子の乳児（生後5・6か月頃）と保護者。",
+     "source": "https://event.city.kobe.lg.jp/event/iwarwFG8eG8qQ98lSMVG",
+     "ages": [
+      "0〜2歳"
+     ]
+    },
+    {
+     "title": "ふたばの会（ふたご・みつごの集い）",
+     "kind": "その他",
+     "dates": [
+      "2027-01-07"
+     ],
+     "days": [],
+     "time": "10:00〜11:30",
+     "booking": "育児中は要申込・無料（締切1/4 17:00）、妊娠中は予約不要",
+     "note": "灘区役所5階健康教育室。",
+     "source": "https://event.city.kobe.lg.jp/event/TtVoag44cIa65ZLN97Q6",
+     "ages": [
+      "0〜2歳"
+     ]
+    },
+    {
+     "title": "パパベビーキャラバン",
+     "kind": "その他",
+     "dates": [
+      "2027-01-23"
+     ],
+     "days": [],
+     "time": "10:00〜11:30",
+     "booking": "要申込・無料（締切1/12）",
+     "note": "灘区役所4階ABC会議室。灘区在住の3か月〜7か月の乳児とパパ＋ママ。",
+     "source": "https://event.city.kobe.lg.jp/event/1bC2ssyzxBRscpJnyZFk",
+     "ages": [
+      "0〜2歳"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ward-chuo",
+   "name": "中央区役所",
+   "ward": "中央区",
+   "address": "神戸市中央区東町115番地",
+   "phone": "078-335-7511",
+   "lat": 34.6897439,
+   "lng": 135.1949342,
+   "coord_level": "exact",
+   "category": "区役所",
+   "other": true,
+   "ages": "子育て世帯・親子",
+   "hours": "月曜日～金曜日（祝日・年末年始を除く）",
+   "booking": "行事ごとに公式ページで確認",
+   "hp_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "events": [
+    {
+     "title": "中央区すくすく赤ちゃんセミナー",
+     "kind": "その他",
+     "dates": [
+      "2027-01-12"
+     ],
+     "days": [],
+     "time": "13:30〜15:30",
+     "booking": "要申込・無料（締切1/5 18:00）",
+     "note": "中央区役所3階健康教育室。生後5、6か月の子どもがいる保護者。",
+     "source": "https://event.city.kobe.lg.jp/event/xtWaOViG1RiRZbpnVUru",
+     "ages": [
+      "0〜2歳"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ward-hyogo",
+   "name": "兵庫区役所",
+   "ward": "兵庫区",
+   "address": "神戸市兵庫区荒田町1丁目21番1号",
+   "phone": "078-511-2111",
+   "lat": 34.6804056,
+   "lng": 135.1654472,
+   "coord_level": "exact",
+   "category": "区役所",
+   "other": true,
+   "ages": "子育て世帯・親子",
+   "hours": "月曜日～金曜日（祝日・年末年始を除く）",
+   "booking": "行事ごとに公式ページで確認",
+   "hp_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "events": []
+  },
+  {
+   "id": "ward-kita",
+   "name": "北区役所",
+   "ward": "北区",
+   "address": "神戸市北区鈴蘭台北町1丁目9番1号",
+   "phone": "078-593-1111",
+   "lat": 34.7247839,
+   "lng": 135.1463458,
+   "coord_level": "exact",
+   "category": "区役所",
+   "other": true,
+   "ages": "子育て世帯・親子",
+   "hours": "月曜日～金曜日（祝日・年末年始を除く）",
+   "booking": "行事ごとに公式ページで確認",
+   "hp_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "events": [
+    {
+     "title": "北区すくすく赤ちゃんセミナー（鈴蘭台）",
+     "kind": "その他",
+     "dates": [
+      "2026-12-25"
+     ],
+     "days": [],
+     "time": "13:30〜15:30",
+     "booking": "要申込・無料（締切12/22）",
+     "note": "北区役所5階健診・教室スペース。5か月から7か月のお子さんの保護者。",
+     "source": "https://event.city.kobe.lg.jp/event/QJaHPJxKOqbvdI2Kt3LY",
+     "ages": [
+      "0〜2歳"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ward-hokushin",
+   "name": "北神区役所",
+   "ward": "北区",
+   "address": "神戸市北区藤原台中町1丁目2番1号（北神中央ビル）",
+   "phone": "078-981-5377",
+   "lat": 34.821514,
+   "lng": 135.220642,
+   "coord_level": "exact",
+   "category": "区役所",
+   "other": true,
+   "ages": "子育て世帯・親子",
+   "hours": "月曜日～金曜日（祝日・年末年始を除く）",
+   "booking": "行事ごとに公式ページで確認",
+   "hp_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "events": [
+    {
+     "title": "北神ふたばクラブ：多胎児子育て教室",
+     "kind": "その他",
+     "dates": [
+      "2027-01-12"
+     ],
+     "days": [],
+     "time": "10:00〜11:30",
+     "booking": "要申込・無料（1/9まで）",
+     "note": "ふたご・みつごを妊娠中の方と家族、ふたご・みつごの乳幼児と家族。",
+     "source": "https://event.city.kobe.lg.jp/event/F0kat6WAeyjaZCii69hk",
+     "ages": [
+      "0〜2歳"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ward-nagata",
+   "name": "長田区役所",
+   "ward": "長田区",
+   "address": "神戸市長田区北町3丁目4番3号",
+   "phone": "078-579-2311",
+   "lat": 34.6657797,
+   "lng": 135.1507736,
+   "coord_level": "exact",
+   "category": "区役所",
+   "other": true,
+   "ages": "子育て世帯・親子",
+   "hours": "月曜日～金曜日（祝日・年末年始を除く）",
+   "booking": "行事ごとに公式ページで確認",
+   "hp_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "events": [
+    {
+     "title": "カンガルーステーション",
+     "kind": "その他",
+     "dates": [
+      "2026-12-28",
+      "2027-01-25"
+     ],
+     "days": [],
+     "time": "10:00〜12:00",
+     "booking": "公式ページで確認",
+     "note": "長田区役所4階。子育てや妊娠中の心配ごとについて主任児童委員が相談に応じます。毎月第4月曜。",
+     "source": "https://www.city.kobe.lg.jp/h36062/kuyakusho/nagataku/hoken/syuninnjidouiinnrennrakukai.html",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ward-suma",
+   "name": "須磨区役所",
+   "ward": "須磨区",
+   "address": "神戸市須磨区大黒町4丁目1番1号",
+   "phone": "078-731-4341",
+   "lat": 34.6586692,
+   "lng": 135.1336289,
+   "coord_level": "exact",
+   "category": "区役所",
+   "other": true,
+   "ages": "子育て世帯・親子",
+   "hours": "月曜日～金曜日（祝日・年末年始を除く）",
+   "booking": "行事ごとに公式ページで確認",
+   "hp_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "events": []
+  },
+  {
+   "id": "ward-kitasuma",
+   "name": "北須磨支所",
+   "ward": "須磨区",
+   "address": "神戸市須磨区中落合2丁目2番6号",
+   "phone": "078-793-1212",
+   "lat": 34.678125,
+   "lng": 135.0931178,
+   "coord_level": "exact",
+   "category": "区役所",
+   "other": true,
+   "ages": "子育て世帯・親子",
+   "hours": "月曜日～金曜日（祝日・年末年始を除く）",
+   "booking": "行事ごとに公式ページで確認",
+   "hp_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "events": [
+    {
+     "title": "ふたごくらぶ（多胎児子育て教室）",
+     "kind": "その他",
+     "dates": [
+      "2027-01-12"
+     ],
+     "days": [],
+     "time": "10:00〜11:30",
+     "booking": "要申込・無料（Webは1/10まで）",
+     "note": "会場は公式情報で食い違うため、施設に確認してください。ふたご・みつごのママ・パパ、多胎妊娠中の方。",
+     "source": "https://event.city.kobe.lg.jp/event/qf5XnlC3IxJl3VaH0Ijx",
+     "ages": [
+      "0〜2歳"
+     ]
+    },
+    {
+     "title": "【北須磨支所】すくすく赤ちゃんセミナー",
+     "kind": "その他",
+     "dates": [
+      "2027-01-13"
+     ],
+     "days": [],
+     "time": "13:45〜15:45",
+     "booking": "要申込・無料（締切1/11）",
+     "note": "北須磨支所3階健康教育室。須磨区在住の生後5〜7か月ごろの赤ちゃんと保護者。",
+     "source": "https://event.city.kobe.lg.jp/event/fntQQ9krsewv4Rrnkomx",
+     "ages": [
+      "0〜2歳"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ward-tarumi",
+   "name": "垂水区役所",
+   "ward": "垂水区",
+   "address": "神戸市垂水区日向1丁目5番1号",
+   "phone": "078-708-5151",
+   "lat": 34.6305958,
+   "lng": 135.0569806,
+   "coord_level": "exact",
+   "category": "区役所",
+   "other": true,
+   "ages": "子育て世帯・親子",
+   "hours": "月曜日～金曜日（祝日・年末年始を除く）",
+   "booking": "行事ごとに公式ページで確認",
+   "hp_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "events": [
+    {
+     "title": "ツインエンジェルの会",
+     "kind": "その他",
+     "dates": [
+      "2027-01-15"
+     ],
+     "days": [],
+     "time": "10:00〜11:30",
+     "booking": "要申込・無料（締切1/14）",
+     "note": "垂水区役所2階健康教育室。多胎児を妊娠中の方と家族、多胎児の乳幼児・保護者と家族。",
+     "source": "https://event.city.kobe.lg.jp/event/1tGGOVXKC7L4nX60f6Ew",
+     "ages": [
+      "0〜2歳"
+     ]
+    },
+    {
+     "title": "すくすく赤ちゃんセミナー",
+     "kind": "その他",
+     "dates": [
+      "2027-01-20"
+     ],
+     "days": [],
+     "time": "13:30〜15:30",
+     "booking": "要申込・無料（締切1/13）",
+     "note": "垂水区役所2階健康教育室。垂水区在住の生後5〜6か月の赤ちゃんと保護者（原則第1子）。",
+     "source": "https://event.city.kobe.lg.jp/event/WnXzJgolELOiQnaM1l7c",
+     "ages": [
+      "0〜2歳"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ward-nishi",
+   "name": "西区役所",
+   "ward": "西区",
+   "address": "神戸市西区糀台5丁目4番1号",
+   "phone": "078-940-9501",
+   "lat": 34.7209656,
+   "lng": 135.0193567,
+   "coord_level": "exact",
+   "category": "区役所",
+   "other": true,
+   "ages": "子育て世帯・親子",
+   "hours": "月曜日～金曜日（祝日・年末年始を除く）",
+   "booking": "行事ごとに公式ページで確認",
+   "hp_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "hp_label": "公式HP",
+   "source_url": "https://www.city.kobe.lg.jp/a84453/shise/institution/kuyakusho.html",
+   "open": {
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "events": [
+    {
+     "title": "西区すくすく赤ちゃんセミナー",
+     "kind": "その他",
+     "dates": [
+      "2027-01-08"
+     ],
+     "days": [],
+     "time": "14:00〜16:00",
+     "booking": "要申込・無料（締切1/1 17:30）",
+     "note": "西区役所4階。生後5〜6か月ごろの子どもと保護者（原則第1子）。",
+     "source": "https://event.city.kobe.lg.jp/event/8CvFEk3sQRIRdXZAvXn9",
+     "ages": [
+      "0〜2歳"
+     ]
+    }
+   ]
   }
  ]
 }
