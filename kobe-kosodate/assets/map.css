@@ -765,3 +765,38 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:break-word}
 .evrow{content-visibility:auto;contain-intrinsic-size:auto 76px}
 #list{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 body,.evrow,.evrow .judge .j.wrapj,.iwjudge .j.wrapj,.iw h3,.iw p,.iwsec,.iwev,.sechead,.secnote,#sheethead .sub,.none,.foot{word-break:normal}
+
+/* v68: 一段ナビ・申込季節導線・鮮度行・一覧最上段案内 */
+#admission-season{font-size:14px;padding:8px 0 2px}
+#admission-season a{color:var(--pink);font-weight:600;text-decoration:none}
+#admission-season a:hover{text-decoration:underline;text-underline-offset:3px}
+.lochint{padding:10px 0;border-bottom:1px solid var(--hair)}
+.lochint button{color:var(--blue);font-size:14.5px;font-weight:600;padding:6px 0;min-height:40px;text-align:left}
+.iwfresh{font-size:13px;color:var(--sub);margin-top:6px}
+.iwfresh a{color:var(--blue)}
+.iwsub .icsbtn{color:var(--blue);font-size:15px;font-weight:600;padding:10px 0;min-height:44px}
+.icsbtn{color:var(--blue);font-size:14px;padding:6px 0;min-height:36px}
+#homescreen-close{color:var(--sub);text-decoration:underline;padding:4px 2px;min-height:36px}
+
+/* v68目視修正 */
+#admission-season{font-size:13.5px;padding:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iwfresh a{white-space:nowrap}
+@media(max-width:640px){
+ #whenchips #sortbtn{display:none}
+ #topbar2{flex-wrap:nowrap}
+ #purpose a{padding:0 8px 0 0}
+ #whenchips{column-gap:14px;padding-right:76px}
+}
+
+@media(max-width:640px){
+ #topbar2{display:flex;flex-wrap:wrap;overflow-x:visible}
+ #whenchips{order:1;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;padding-right:0;column-gap:16px}
+ #purpose{order:2;display:flex;gap:20px}
+ #purpose a{min-height:36px;padding:4px 0}
+ #sheethead .locnote{display:none}
+}
+
+@media(max-width:640px){
+ #whenchips{padding-right:118px}
+ #purpose a{border-left:none}
+}

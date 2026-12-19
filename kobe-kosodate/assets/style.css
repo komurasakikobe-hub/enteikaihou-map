@@ -299,6 +299,7 @@ body.adm-page nav.main .inner{padding:0 12px}
 @media(max-width:640px){.agerow{grid-template-columns:4.6em repeat(6,minmax(2.6em,1fr));gap:2px 3px;font-size:12.5px}.agecell i{margin-right:.2em}}
 
 /* v48 あんこ案「近い順、その園の枠」申込: 1園=1行、定員の線と申込の棒、昨年最低点は右に大きく */
+.adm2-basis{font-size:13.5px;color:var(--sub);margin:12px 0 0;line-height:1.6}
 .adm2-cols{display:flex;justify-content:space-between;gap:16px;margin:18px 0 0;font-size:12.5px;color:var(--faint)}
 .adm2-head{align-items:flex-start;padding:18px 2px;gap:14px;text-align:left}
 .adm2-main{flex:1 1 auto;min-width:0;display:block}
@@ -400,10 +401,45 @@ html.adm-other main>.lede,html.adm-other main>.notice,html.adm-other main>.filte
 html.adm-other #daretsu-mount,html.adm-other main>h3,html.adm-other main>table,
 html.adm-other main>p.small,html.adm-other main>ul,
 html.adm-other .adm2-controls,html.adm-other .adm2-subcontrols,html.adm-other .adm2-mapwrap,
-html.adm-other #adm2-count,html.adm-other .adm2-legend,html.adm-other .adm2-cols,
+html.adm-other #adm2-count,html.adm-other .adm2-legend,html.adm-other .adm2-cols,html.adm-other .adm2-basis,
 html.adm-other #adm2-list,html.adm-other #adm2-sum,html.adm-other #adm2-wardtable,
 html.adm-other .adm2-notes,html.adm-other #d-count,html.adm-other #d-compare{display:none}
 
 /* v66 軽量化: 画面外の行を描画しない */
 .facility,.adm2-row{content-visibility:auto;contain-intrinsic-size:auto 96px}
 body,.facility h3,.fmeta,.adm2-name{word-break:normal}
+
+/* v68: 市入口ページ・申込案1・希望園リスト */
+.city-main{max-width:880px}
+.city-main h1{font-size:28px;margin:18px 0 6px;letter-spacing:-.01em}
+.city-lede{color:var(--sub);line-height:1.7;margin:0 0 14px}
+.city-actions{display:flex;flex-wrap:wrap;gap:6px 22px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:6px 0;margin:0 0 8px}
+.city-actions a{font-weight:600;text-decoration:none;padding:8px 0;min-height:40px;display:inline-flex;align-items:center}
+.city-events{list-style:none;margin:0;padding:0}
+.city-events li{padding:10px 0;border-bottom:1px solid var(--hair);line-height:1.6}
+.city-events .city-date{font-weight:600;margin-right:8px;white-space:nowrap}
+.city-events .city-sechead{font-size:13px;font-weight:600;color:var(--sub);padding:14px 0 2px;border-bottom:none}
+.city-ward{color:var(--sub);font-size:13px;margin-left:6px}
+.city-links a{font-weight:600;text-decoration:none;padding:6px 0;display:inline-block;min-height:36px}
+.adm-sitename{font-size:13px;margin:14px 0 0}
+.adm-sitename a{color:var(--sub);text-decoration:none}
+.adm-title-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.adm-title-row h1{font-size:28px;margin:2px 0 0;letter-spacing:-.01em}
+.adm-title-sub{color:var(--sub);font-size:13.5px}
+.adm-agetabs{display:flex;gap:22px;border-bottom:1px solid var(--hair);margin:14px 0 0;overflow-x:auto;scrollbar-width:none}
+.adm-agetabs button{font-size:16px;padding:10px 0 8px;min-height:44px;white-space:nowrap;border-bottom:3px solid transparent;color:var(--ink)}
+.adm-agetabs button[aria-pressed="true"]{font-weight:600;border-bottom:3px solid;border-image:var(--grad) 1}
+.adm-wish{margin:18px 0 0;border-top:1px solid var(--hair);padding-top:10px}
+.adm-wish h2{font-size:16px;margin:0 0 4px}
+.adm-wish ol{margin:6px 0;padding-left:22px;line-height:1.9}
+.adm-wish button{color:var(--blue);padding:4px 6px;min-height:36px;font-size:14px}
+.adm-wish .adm-wish-empty{color:var(--sub);font-size:14px;margin:4px 0}
+.adm2-rowtop{display:flex;align-items:stretch}
+.adm2-rowtop .adm2-head{flex:1 1 auto;min-width:0}
+.adm-wishbtn{flex:0 0 auto;width:48px;font-size:20px;color:var(--amber);align-self:flex-start;padding-top:14px;min-height:48px}
+
+/* v68目視修正: 年齢タブ・希望園ボタンは箱にしない */
+.adm-agetabs button{background:none;border:none;border-bottom:3px solid transparent;font-family:inherit;cursor:pointer}
+.adm-agetabs button[aria-pressed="true"]{border-bottom:3px solid;border-image:var(--grad) 1}
+.adm-wish button{background:none;border:none;font-family:inherit;cursor:pointer}
+.cityswitch .locnote{color:var(--sub);font-size:12.5px}

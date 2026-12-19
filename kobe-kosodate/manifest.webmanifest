@@ -1,6 +1,6 @@
 {
- "name": "神戸市 子育て地域サイト",
- "short_name": "神戸子育てマップ",
+ "name": "神戸・西宮・芦屋・尼崎・大阪 子育てマップ",
+ "short_name": "5市子育てマップ",
  "start_url": "index.html",
  "display": "standalone",
  "background_color": "#ffffff",
@@ -11,5 +11,6 @@
    "sizes": "1200x630",
    "type": "image/png"
   }
- ]
+ ],
+ "description": "神戸市・西宮市・芦屋市・尼崎市・大阪市の今日・今週末に行ける園庭開放・児童館・子育てひろばを地図と一覧で探せます。"
 }
