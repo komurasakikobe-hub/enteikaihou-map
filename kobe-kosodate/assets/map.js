@@ -1,7 +1,7 @@
 // 神戸・西宮・芦屋・尼崎・大阪 子育てマップ 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.19-77";
+var SITE_VERSION="2026.12.19-79";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -659,7 +659,7 @@ function freshnessLine(f){
  var parts=[];
  if(f.events&&f.events.length){
   var vu=f.events.map(function(e){return e.valid_until}).filter(Boolean).sort();
-  if(vu.length)parts.push("行事は"+vu[0]+"までの予定です");
+  if(vu.length)parts.push("行事は"+vu[vu.length-1]+"までの予定です");
   else parts.push("行事日程は確認できた分だけ（定例は"+REGULAR_UNTIL+"まで表示）")}
  if(f.jidokan&&f.city==="神戸市")parts.push("児童館の開館曜日は神戸市の原則です（例外は分かりません）");
  else if(f.jidokan)parts.push("児童館・プラザの開館曜日は施設ごとに違います");
