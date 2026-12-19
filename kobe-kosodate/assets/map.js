@@ -1,7 +1,7 @@
 // 神戸・西宮・芦屋・尼崎・大阪 子育てマップ 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.19-71";
+var SITE_VERSION="2026.12.19-74";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -374,10 +374,9 @@ function judgeLine(r){
   var bc=bookingClass(r.e);
   if(bc==="free")parts.push("<span class='j free'>予約不要</span>");
   else if(bc==="required")parts.push(r.risk?"<span class='j risk'>要申込・締切に注意</span>":"<span class='j req'>要申込</span>");
-  else parts.push("<span class='j unknown'>予約は施設に確認</span>");
+  // v72: 予約要否が公式に分からない行事（unknown）は表示しない（推測で埋めない）
   var al=ageLabel(r.e);
   if(al)parts.push("<span class='j wrapj'>"+esc(al)+"</span>");
-  else if(state.age)parts.push("<span class='j unknown'>対象年齢は施設に確認</span>");
   if(r.undated)parts.push("<span class='j unknown'>日付未確定</span>");
   if(r.regular)parts.push("<span class='j unknown'>毎週の行事</span>");
   if(/雨天中止/.test(r.e.note||""))parts.push("<span class='j'>雨天中止</span>");
@@ -435,7 +434,6 @@ function badges(r){
  if(r.ts==="ended")return "<span class='badge ended'>本日終了</span>";
  if(r.risk)return "<span class='badge risk wrapj'><span class='nb'>事前申込・</span><span class='nb'>締切に注意</span></span>";
  if(r.ts==="ongoing")return "<span class='badge ongoing wrapj'><span class='nb'>開催中・</span><span class='nb'>途中参加は施設に確認</span></span>";
- if(r.ageUnknown)return "<span class='badge unknown'>対象年齢は施設に確認</span>";
  if(r.undated)return "<span class='badge unknown'>日付未確定</span>";
  return ""}
 function hasEvidence(f){ // 収録日表示の根拠: 出典URLがどこかに実在する施設だけ（URLの存在は確認の証明ではないため、表示文言は収録日にする）
@@ -452,6 +450,14 @@ function hasEvidence(f){ // 収録日表示の根拠: 出典URLがどこかに�
 function recordedLabel(f){if(!hasEvidence(f))return "";
  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(f.checked||"");
  return m?("出典：公式ページ等（"+(+m[2])+"月"+(+m[3])+"日収録）"):""}
+// v73 鮮度: 収録日から35日を超えたら、その旨を1行出す（表示日付は更新しない）。
+// 月次更新は毎月25日実施・月末期限。25日同士の間隔は最長31日なので、
+// 期限内に更新されれば注記はほぼ出ず、更新が遅れた分だけ残る（14日だと常態化する）。
+// 出典リンクの無い施設は収録日自体を表示しないため注記も出さない（台帳v73に記録）。
+function staleNote(f){if(!hasEvidence(f))return "";
+ var d=parseISO(f.checked||"");if(isNaN(d.getTime()))return "";
+ var diff=Math.round((BASE-d)/86400000);
+ return diff>35?("収録から"+diff+"日たっています。公式ページでご確認ください。"):""}
 function stableUrl(f,date,e){var p=new URLSearchParams();p.set("facility",f.id);
  if(date&&e){p.set("date",iso(date));p.set("event",e.title)}
  return location.origin+location.pathname+"?"+p.toString()}
@@ -492,9 +498,8 @@ function eventJudge(f,x){
  var bc=bookingClass(e);
  if(bc==="free")parts.push("<span class='j free'>予約不要</span>");
  else if(bc==="required")parts.push(deadlineRisk(x.date,e)?"<span class='j risk'>要申込・締切に注意</span>":"<span class='j req'>要申込</span>");
- else parts.push("<span class='j unknown'>予約は施設に確認</span>");
  var al=ageLabel(e);
- parts.push(al?"<span class='j wrapj'>"+esc(al)+"</span>":"<span class='j unknown'>対象年齢は施設に確認</span>");
+ if(al)parts.push("<span class='j wrapj'>"+esc(al)+"</span>");
  if(/雨天中止/.test(e.note||""))parts.push("<span class='j'>雨天中止</span>");
  else if(/室内/.test(e.note||""))parts.push("<span class='j'>室内あり</span>");
  if(timeState(x.date,e)==="ongoing")parts.push("<span class='j ongoing'>開催中</span>");
@@ -688,11 +693,11 @@ function detailHtml(f,ctx,inIW){
  h+="<div class='iwaddr'>"+esc(f.address||"住所は公式ページでご確認ください")+(f.city==="神戸市"&&f.ward?"（"+esc(f.ward)+"）":"")+
   (home&&f.lat?"　登録地点から "+distLabel(distM(home,f)).replace("<small>","（").replace("</small>","）"):"")+"</div>";
   var _src=(sum&&safeUrl(sum.e.source))||safeUrl(f.source_url)||facLinks(f).hp;
-  var _fresh=recordedLabel(f);
+  var _fresh=recordedLabel(f),_stale=staleNote(f);
   if(_fresh||_src)h+="<div class='iwfresh'>"+esc(_fresh)+
    (_src?(_fresh?"　":"")+"<a href='"+esc(_src)+"' target='_blank' rel='noopener'>出典・公式ページ</a>":"")+
    "　<a href='mailto:info@shikasoken.com?subject="+encodeURIComponent("情報の誤り報告："+f.name)+
-   "&body="+encodeURIComponent("施設名："+f.name+"\nページ："+stableUrl(f,sum?sum.date:null,sum?sum.e:null)+"\n版："+SITE_VERSION+"\n\n違う内容：")+"'>情報が違う</a></div>";
+   "&body="+encodeURIComponent("施設名："+f.name+"\nページ："+stableUrl(f,sum?sum.date:null,sum?sum.e:null)+"\n版："+SITE_VERSION+"\n\n違う内容：")+"'>情報が違う</a>"+(_stale?"<br>"+esc(_stale):"")+"</div>";
   var telOk=f.phone&&/^0/.test(telNum(f.phone));
  var lk=facLinks(f);
  // 公式ページは常に出す（v46 本人指摘2026-12-18「なぜ公式ページがないの？」）。
@@ -727,7 +732,7 @@ function detailHtml(f,ctx,inIW){
   more+="<div class='iwsec'><b>今後の日程</b>";
   rest.forEach(function(x){
    more+="<div class='iwev'>"+esc(x.e.title)+"　"+lab(x.date)+(x.regular?"（毎週の行事）":"")+"<br>"+esc(x.e.time||"")+"　"+esc(x.e.booking||"")+
-    "<br>対象："+esc((x.e.ages||[]).join("・")||"対象年齢は施設に確認")+
+     ((x.e.ages||[]).length?"<br>対象："+esc(x.e.ages.join("・")):"")+
     (x.e.note?"<br><small>"+esc(cleanNote(x.e.note))+"</small>":"")+
     (safeUrl(x.e.source)?"<br><a href='"+esc(safeUrl(x.e.source))+"' target='_blank' rel='noopener'>出典・公式ページ</a>":"")+
      (calLink(f,x.date,x.e)?" <button type='button' class='icsbtn' data-ics='"+esc(f.id)+"' data-icsdate='"+iso(x.date)+"' data-icstitle='"+esc(x.e.title)+"'>カレンダーに入れる</button>":"")+"</div>"});
@@ -1140,6 +1145,34 @@ function openPlaceRows(){
   var ha=a.f.hiroba?0:1,hb=b.f.hiroba?0:1;if(ha!==hb)return ha-hb;
   return a.f.name<b.f.name?-1:1});
  return{rows:out,unknown:unknown}}
+// v72 案6 / v73 日ごと判定: 市の公式ページ（サイト内で出典として使っている公式URL）
+// 注記の市は絞り込み市 state.city から引く。申込み・誰でも通園の市 admCity とは別。
+var CITY_OFFICIAL={"神戸市":"https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/",
+ "西宮市":"https://www.nishi.or.jp/kosodate/kosodate/asobiba/kosodateshien.html",
+ "芦屋市":"https://www.city.ashiya.lg.jp/kodomo/kosodatec/kosodatec.html",
+ "尼崎市":"https://www.city.amagasaki.hyogo.jp/kosodate-kyoiku/service/1001892/047tsudoi_hiroba.html",
+ "大阪市":"https://www.city.osaka.lg.jp/kodomo/page/0000002462.html"};
+function thinCityNoteHtml(dates,zero){
+ var when=dates?dates.map(function(d){return lab(d)}).join("・"):"この期間";
+ return "<div class='none'>"+when+"は、この一覧に載っている行事が"+(zero?"ありません。":"少なく、")+"載っていない行事もあります。" +
+  "<a href='"+CITY_OFFICIAL[state.city]+"' target='_blank' rel='noopener'>"+esc(state.city)+"公式ページ</a>もご覧ください。</div>"}
+// v73: 今週末は土日合算でなく日ごとに判定する（例: 尼崎12/19は行事あり・12/20は0件）。
+// 件数は表示中の一覧（日付確認済み＋定例）の基準で、文言も「この一覧に載っている」と明示する。
+function thinCityNotes(rs){
+ if(!CITY_OFFICIAL[state.city]||state.when==="facility")return "";
+ if(state.when==="week"){
+  var total=rs.filter(function(r){return r.e&&!r.undated}).length;
+  return total<=2?thinCityNoteHtml(null,total===0):""}
+ var dates;
+ if(state.when==="weekend"){
+  var dow=BASE.getDay();
+  dates=dow===0?[BASE]:[addDays(BASE,6-dow),addDays(BASE,7-dow)]}
+ else{var sd=selectedDate();if(!sd)return "";dates=[sd]}
+ var html="";
+ dates.forEach(function(d){
+  var n=rs.filter(function(r){return r.e&&!r.undated&&r.date&&iso(r.date)===iso(d)}).length;
+  if(n===0)html+=thinCityNoteHtml([d],true);else if(n<=2)html+=thinCityNoteHtml([d],false)});
+ return html}
 function render(){
  syncUrl();
  var rs=rows();
@@ -1157,6 +1190,7 @@ function render(){
  var openInfo=openPlaceRows(),openRows=openInfo.rows;
  var openExpanded=state.openExpanded!=null?state.openExpanded:(evN===0&&state.when!=="facility");
  document.getElementById("sheettitle").textContent=whenLabel+
+  (state.city&&state.city!=="明石市"?"　"+state.city:"")+
   (home&&state.sort==="dist"?"　近い順":"");
  var hasRegular=regRows.length>0;
  var subParts=[];
@@ -1183,7 +1217,10 @@ function render(){
   if(state.ward)extra+="<br>"+esc(state.ward)+"の行事はまだ載せていないものもあります。園・誰でも通園・児童館・子育てひろばの施設は地図・一覧で探せます。";
    if(state.q&&state.when==="today")extra+="<br>「"+esc(state.q)+"」は今日の行事にはありません。「施設を探す」で施設名から探せる場合があります。";
   if(state.city==="明石市"&&(state.freeOnly||state.indoorOnly||state.age))extra+="<br>"+esc(state.city)+"の施設は、予約不要・室内・年齢の条件では絞れません（公式一覧にその情報がないため）。条件を消すと表示されます。";
-  list.innerHTML="<div class='none'>条件に合うものがありません。日付を変えるか「施設を探す」に切り替えるか、絞り込みの「条件をすべて消す」を押してみてください。"+extra+"</div>"+footHtml();
+  // v74: 空結果でも日ごとの0件注記を出す。今週末は selectedDate() が null のため、
+  // 汎用の0件文では土日どちらの日付も付かなかった。thinCityNotes(rs) に任せると
+  // 両日0件でも土日それぞれの日付付き0件文と市公式導線が出る（単日・7日以内も同じ経路）。
+  list.innerHTML="<div class='none'>条件に合うものがありません。日付を変えるか「施設を探す」に切り替えるか、絞り込みの「条件をすべて消す」を押してみてください。"+extra+"</div>"+thinCityNotes(rs)+footHtml();
  }else{
   var endedShown=false,regularShown=false,openShown=false,farShown=false;
   // 表示順: 日付確認済み行事 → 開いている場所 → 曜日定例（施設行・日付未確定は末尾側の元の順）
@@ -1199,11 +1236,12 @@ function render(){
    items=items.slice(0,insertAt).concat(openItems).concat(items.slice(insertAt))}
   rs.forEach(function(r){if(r.regular)items.push({r:r})});
   var _locHint=home?"":"<div class='lochint'><button type='button' id='listlocbtn'>住所を登録すると近い順になります</button></div>";
-  list.innerHTML=_locHint+items.slice(0,state.limit||60).map(function(it,i){
+  var _thin=thinCityNotes(rs);
+  list.innerHTML=_thin+_locHint+items.slice(0,state.limit||60).map(function(it,i){
    if(it.head==="open"){
     var dlab=selectedDate()?lab(selectedDate()):"";
     return "<div class='sechead'><button type='button' id='opentoggle' aria-expanded='"+openExpanded+"'>"+
-     dlab+"に開いている場所 "+openRows.length+"件（開館曜日から判定）"+(openExpanded?" −":" ＋")+"</button>"+
+     dlab+"に開いている場所 "+openRows.length+"件（開館曜日から判定）"+(openExpanded?"　閉じる":"　開く")+"</button>"+
      (openInfo.unknown.length?"<div class='secnote'>"+openInfo.unknown.map(function(f){return esc(f.name)}).join("・")+
       "は開館日時が異なると公式案内にあるため、件数に入れていません（詳しくは分かりません）。</div>":"")+"</div>"}
    var r=it.r;
