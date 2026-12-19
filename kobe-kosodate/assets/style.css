@@ -387,3 +387,19 @@ table.adm-table th.enname a,table.adm-table th.enname small{overflow-wrap:break-
 .adm2-mapwrap{max-width:940px;margin-left:auto;margin-right:auto}
 #adm2-map{height:440px}
 @media(min-width:641px){#adm2-map{height:660px}}
+
+/* v60: 申込み・誰でも通園の市切り替え */
+.cityswitch{margin:10px 0;font-size:15px}
+.cityswitch select{font-size:15px;padding:6px 4px;border:1px solid #c9d4e2;border-radius:6px;background:#fff;min-height:40px}
+.citynote{color:#5a6b7d;font-size:13.5px;margin-left:8px}
+.citysec{margin:22px 0}
+.cityfaclist{list-style:none;padding:0;margin:16px 0}
+.cityfaclist li{padding:12px 0;border-bottom:1px solid #e3e9f1;line-height:1.6}
+.citysmall{font-size:12px;color:#5a6b7d;margin-left:6px;white-space:nowrap}
+html.adm-other main>.lede,html.adm-other main>.notice,html.adm-other main>.filters,
+html.adm-other #daretsu-mount,html.adm-other main>h3,html.adm-other main>table,
+html.adm-other main>p.small,html.adm-other main>ul,
+html.adm-other .adm2-controls,html.adm-other .adm2-subcontrols,html.adm-other .adm2-mapwrap,
+html.adm-other #adm2-count,html.adm-other .adm2-legend,html.adm-other .adm2-cols,
+html.adm-other #adm2-list,html.adm-other #adm2-sum,html.adm-other #adm2-wardtable,
+html.adm-other .adm2-notes,html.adm-other #d-count,html.adm-other #d-compare{display:none}

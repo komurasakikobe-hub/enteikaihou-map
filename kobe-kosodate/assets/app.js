@@ -43,8 +43,9 @@
   function registeredPlace() {
     try {
       var ps = JSON.parse(localStorage.getItem("kosodate-places") || "[]") || [];
-      var x = ps[0];
-      if (x && isFinite(x.lat) && isFinite(x.lng) && x.lat > 34.4 && x.lat < 35 && x.lng > 134.7 && x.lng < 135.5) return x;
+      var sel = localStorage.getItem("kosodate-place-selected");
+      var x = ps.filter(function (p) { return p && (p.name || "自宅") === sel; })[0] || ps[0];
+      if (x && isFinite(x.lat) && isFinite(x.lng) && x.lat > 34.4 && x.lat < 35 && x.lng > 134.7 && x.lng < 135.75) return x;
     } catch (e) {}
     return null;
   }
