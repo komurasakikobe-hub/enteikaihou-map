@@ -1,7 +1,7 @@
 // 神戸・西宮・芦屋・尼崎・大阪 子育てマップ 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.19-81";
+var SITE_VERSION="2026.12.20-82";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -1114,7 +1114,7 @@ function refreshMarkers(vis,eventVis,liveVis,rowOrder,openVis){
   var ctr=MAP?MAP.getCenter():null,nearM=Infinity;
   if(ctr)FAC.forEach(function(f){if(f.lat&&currentLiveVis[f.id])
    nearM=Math.min(nearM,distM({lat:ctr.lat(),lng:ctr.lng()},f))});
-  if(liveIds.length&&zoom>=12&&(!inLive||nearM>2500)){document.getElementById("mapnoticetxt").textContent=
+  if(liveIds.length&&zoom>=12&&!FAC.some(function(f){return f.lat&&currentEventVis[f.id]&&bounds.contains({lat:f.lat,lng:f.lng})})){document.getElementById("mapnoticetxt").textContent=
    "この範囲の行事は載っていません。載っていない行事もあるので、施設のページもご覧ください。";
    notice.hidden=false}else notice.hidden=true}}
 // 区別内訳（v19）: どの区の行事が何件載っているか、載っていない区は未収録と分かる形で出す
