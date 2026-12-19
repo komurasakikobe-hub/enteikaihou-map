@@ -760,3 +760,8 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:break-word}
 .evrow .j.paid,.iwjudge .j.paid{color:var(--pink);font-weight:600}
 #locline .admsel{white-space:nowrap}
 #locline .admsel select{font-size:13.5px;padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-height:36px}
+
+/* v66 軽量化: 画面外の一覧行を描画せず、日本語の文節改行計算を一覧から外す */
+.evrow{content-visibility:auto;contain-intrinsic-size:auto 76px}
+#list{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body,.evrow,.evrow .judge .j.wrapj,.iwjudge .j.wrapj,.iw h3,.iw p,.iwsec,.iwev,.sechead,.secnote,#sheethead .sub,.none,.foot{word-break:normal}

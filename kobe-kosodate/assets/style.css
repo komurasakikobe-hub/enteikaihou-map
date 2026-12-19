@@ -403,3 +403,7 @@ html.adm-other .adm2-controls,html.adm-other .adm2-subcontrols,html.adm-other .a
 html.adm-other #adm2-count,html.adm-other .adm2-legend,html.adm-other .adm2-cols,
 html.adm-other #adm2-list,html.adm-other #adm2-sum,html.adm-other #adm2-wardtable,
 html.adm-other .adm2-notes,html.adm-other #d-count,html.adm-other #d-compare{display:none}
+
+/* v66 軽量化: 画面外の行を描画しない */
+.facility,.adm2-row{content-visibility:auto;contain-intrinsic-size:auto 96px}
+body,.facility h3,.fmeta,.adm2-name{word-break:normal}

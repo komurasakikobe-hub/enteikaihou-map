@@ -1,7 +1,7 @@
 // 神戸市子育て地域サイト 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.19-66";
+var SITE_VERSION="2026.12.19-67";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -1038,7 +1038,7 @@ function footHtml(){
  "行事は載っていないものもあります。参加前に各施設へご確認ください。<br>"+
  "市を跨いで探す："+["神戸市","西宮市","芦屋市","尼崎市","大阪市","明石市"].map(function(c){
    return "<a href='index.html?city="+encodeURIComponent(c)+"'>"+c+"</a>"}).join("　")+"　<a href='cities.html'>他の市</a><br>"+
- "児童館・ひろば・園庭開放・図書館などの行事は市を跨いで表示しています。幼稚園・保育の申込みとこども誰でも通園は、いま表示中の市の分だけを表示しています（手動で選んだ市は保存され、登録した地点の市より優先されます。登録地点を登録・変更すると、その地点の市に戻ります）。明石市は施設一覧です。"+"神戸市のこども誰でも通園は市外在住の方も利用できます（<a href='daretsu.html?adm="+encodeURIComponent("神戸市")+"'>神戸市の実施施設を見る</a>）。"+"市を越えた保育の申込み（広域入所）の入口は<a href='admission.html'>地域別申込状況</a>にあります。<br>"+
+ "児童館・ひろば・園庭開放・図書館などの行事は市を跨いで表示しています。幼稚園・保育の申込みとこども誰でも通園は、いま表示中の市の分だけを表示しています（手動で選んだ市は保存され、登録した地点の市より優先されます。登録地点を登録・変更すると、その地点の市に戻ります）。明石市は施設一覧です。"+"神戸市のこども誰でも通園は市外在住の方も利用できます（<a href='daretsu.html?adm="+encodeURIComponent("神戸市")+"'>市外から使える神戸市の実施施設を見る</a>）。"+"市を越えた保育の申込み（広域入所）の入口は<a href='admission.html'>地域別申込状況</a>にあります。<br>"+
  "区から探す："+wards.map(function(w){return"<a href='index.html?ward="+encodeURIComponent(w)+"'>"+w+"</a>"}).join("。")+"<br>"+
  "出典：各市の公式ページと各施設の公式情報です。尼崎市・明石市の施設一覧は各市オープンデータ、大阪市の拠点一覧等は大阪市公式ページ（出典記載で利用可）をもとにしています。座標は国土地理院住所検索で住所から付けたものです。<br>"+
  ""+
@@ -1222,7 +1222,7 @@ function renderWeek(){
    lab(d)+"</button>"}
  el.innerHTML=h;
  Array.prototype.forEach.call(el.querySelectorAll(".daychip"),function(b){
-  b.addEventListener("click",function(){state.when=b.dataset.v;ga("when_select",{when:"date"});render()})})}
+  b.addEventListener("click",function(){state.when=b.dataset.v;state.limit=60;ga("when_select",{when:"date"});render();resetListScroll()})})}
 function renderLocline(){
  var el=document.getElementById("locline");if(!el)return;
  var placeCity=cityOfPlace(home);
@@ -1264,13 +1264,14 @@ function bindChips(id,fn){Array.prototype.forEach.call(document.querySelectorAll
 function syncDateLabel(){var wd=document.getElementById("whendate"),lb=document.getElementById("whendatelabel");if(!wd||!lb)return;var sel=/^date:/.test(state.when)?state.when.slice(5):"";var d=sel?parseISO(sel):null;if(d&&isNaN(d.getTime())){sel="";d=null}if(wd.value!==sel)wd.value=sel;lb.textContent=d?(d.getMonth()+1)+"/"+d.getDate()+"（"+WD[d.getDay()]+"）":"日付";var chip=wd.closest(".datechip");if(chip)chip.classList.toggle("on",!!sel)}
 function syncTopBottom(){var top=document.getElementById("top");if(!top)return;document.documentElement.style.setProperty("--topbottom",Math.ceil(top.getBoundingClientRect().bottom)+"px")}
 (function(){syncTopBottom();window.addEventListener("resize",syncTopBottom);window.addEventListener("orientationchange",syncTopBottom);if(window.ResizeObserver){var top=document.getElementById("top");if(top)new ResizeObserver(syncTopBottom).observe(top)}})();
-bindChips("whenchips",function(b){state.when=b.dataset.v;var wd=document.getElementById("whendate");if(wd)wd.value="";syncDateLabel();ga("when_select",{when:state.when});render();fitVisible()});
+function resetListScroll(){var l=document.getElementById("list");if(l)l.scrollTop=0}
+bindChips("whenchips",function(b){state.when=b.dataset.v;state.limit=60;var wd=document.getElementById("whendate");if(wd)wd.value="";syncDateLabel();ga("when_select",{when:state.when});render();resetListScroll();fitVisible()});
 (function(){var wd=document.getElementById("whendate");if(!wd)return;wd.min=iso(BASE);
  if(/^date:/.test(state.when))wd.value=state.when.slice(5);syncDateLabel();
  var chip=wd.closest(".datechip");if(chip)chip.addEventListener("click",function(ev){ev.preventDefault();if(wd.showPicker)try{wd.showPicker();return}catch(e){}wd.focus();wd.click()});
- wd.addEventListener("change",function(){if(!wd.value)return;state.when="date:"+wd.value;
+ wd.addEventListener("change",function(){if(!wd.value)return;state.when="date:"+wd.value;state.limit=60;
   Array.prototype.forEach.call(document.querySelectorAll("#whenchips .chip[data-v]"),function(x){x.setAttribute("aria-pressed","false")});
-  syncDateLabel();ga("when_select",{when:"date"});render();fitVisible()})})();
+  syncDateLabel();ga("when_select",{when:"date"});render();resetListScroll();fitVisible()})})();
 bindChips("kindchips",function(b){var k=b.dataset.v;state.kinds[k]=!state.kinds[k];ga("kind_select",{kind:k});render()});
 var wardSel=document.getElementById("f-ward"),ageSel=document.getElementById("f-age"),qIn=document.getElementById("q"),radSel=document.getElementById("radius"),citySel=document.getElementById("f-city");
 wardSel.value=state.ward;ageSel.value=state.age;qIn.value=state.q;if(radSel)radSel.value=state.radius;if(citySel)citySel.value=state.city;

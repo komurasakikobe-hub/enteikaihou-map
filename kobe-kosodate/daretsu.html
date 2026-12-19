@@ -75,7 +75,7 @@ function esc2(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
   return "登録した地点から約"+(m<1000?Math.round(m/10)*10+"m":(m/1000).toFixed(1)+"km")+"（直線）"}
  var h="<p class='lede'>"+esc2(cur)+"のこども誰でも通園実施施設です。空き状況は載せていません。申込みの前に施設へお問い合わせください。</p>";
  h+="<div class='notice'><p>"+[sys.dare_target,sys.dare_hours,sys.dare_fee,sys.dare_apply,sys.dare_residence].filter(Boolean).map(esc2).join("<br>")+"</p></div>";
- h+="<div class='notice'><p>神戸市のこども誰でも通園は、市外在住の方も利用できます"+"（予約開始は市内30日前・市外25日前。認定申請はお住まいの自治体へ）。"+"<br><a href='daretsu.html?adm="+encodeURIComponent("神戸市")+"'>神戸市の実施施設を見る</a>"+"　<a href='admission.html?adm="+encodeURIComponent(cur)+"'>"+esc2(cur)+"の申込みの進め方・広域入所の入口</a></p></div>";
+ h+="<div class='notice'><p>神戸市のこども誰でも通園は、市外在住の方も利用できます"+"（予約開始は市内30日前・市外25日前。認定申請はお住まいの自治体へ）。"+"<br><a href='daretsu.html?adm="+encodeURIComponent("神戸市")+"'>市外から使える神戸市の実施施設を見る</a>"+"　<a href='admission.html?adm="+encodeURIComponent(cur)+"'>"+esc2(cur)+"の申込みの進め方・広域入所の入口</a></p></div>";
  h+="<ul class='cityfaclist'>";
  (cd.facilities||[]).forEach(function(f){
   h+="<li><b>"+esc2(f.name)+"</b>"+(f.ward?"<span class='citysmall'>"+esc2(cur+f.ward)+"</span>":"")+
