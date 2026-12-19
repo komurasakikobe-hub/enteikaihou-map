@@ -1,7 +1,7 @@
 // 神戸・西宮・芦屋・尼崎・大阪 子育てマップ 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.19-74";
+var SITE_VERSION="2026.12.19-77";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -45,12 +45,13 @@ function fac(o){o.city=o.city||"神戸市";var key=o.city+"|"+o.name+"|"+(o.ward
   if(o.events)f.events=f.events.concat(o.events); if(o.daretsu)f.daretsu=o.daretsu; if(o.jidokan)f.jidokan=o.jidokan;
   if(o.hyogo)f.hyogo=o.hyogo; if(o.en)f.en=o.en; if(o.hiroba)f.hiroba=o.hiroba; if(o.category&&!f.category)f.category=o.category; mergeLinks(f,o);
   applyRoles(f,o);
-  if(!f.phone&&o.phone)f.phone=o.phone; if(!f.lat&&o.lat){f.lat=o.lat;f.lng=o.lng} return f}
+  if(!f.phone&&o.phone)f.phone=o.phone; if(!f.lat&&o.lat){f.lat=o.lat;f.lng=o.lng}
+  if(!f.checked&&o.checked)f.checked=o.checked; return f}
   o.events=o.events||[];applyRoles(o,o);FAC.push(o);byName[key]=o;return o}
 (TOP.facilities||[]).forEach(function(f){fac(Object.assign({id:(typeof f.id==="number"?"t"+f.id:f.id),city:f.city,name:f.name,ward:f.ward,address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:f.events||[],daretsu:null,jidokan:null,checked:f.checked,category:f.category,roles:f.roles,services:f.services,source_url:f.source_url,coord_level:f.coord_level},linkFields(f)))});
-(JIDO.facilities||[]).forEach(function(f){fac(Object.assign({id:f.id,name:f.name,ward:f.ward,address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:[],daretsu:null,jidokan:f},linkFields(f)))});
-(DARE.facilities||[]).forEach(function(f){fac(Object.assign({id:f.id,name:f.name,ward:f.ward,address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:[],daretsu:f,jidokan:null},linkFields(f)))});
-(HYOGO.facilities||[]).forEach(function(f){fac(Object.assign({id:f.id,city:f.city,name:f.name,ward:"",address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:[],daretsu:null,jidokan:null,hyogo:f},linkFields(f)))});
+(JIDO.facilities||[]).forEach(function(f){fac(Object.assign({id:f.id,name:f.name,ward:f.ward,address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:[],daretsu:null,jidokan:f,checked:f.checked_at||(JIDO.meta&&JIDO.meta.fetched_at)},linkFields(f)))});
+(DARE.facilities||[]).forEach(function(f){fac(Object.assign({id:f.id,name:f.name,ward:f.ward,address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:[],daretsu:f,jidokan:null,checked:DARE.meta&&DARE.meta.fetched_at},linkFields(f)))});
+(HYOGO.facilities||[]).forEach(function(f){fac(Object.assign({id:f.id,city:f.city,name:f.name,ward:"",address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:[],daretsu:null,jidokan:null,hyogo:f,checked:HYOGO.meta&&HYOGO.meta.checked},linkFields(f)))});
 // 神戸市の園（保育所・幼稚園・認定こども園・地域型保育）全9区。
 // 以前は園データが東灘区の園庭開放32園だけで、他区の園は誰でも通園に
 // 入っている分だけ「誰」ピンで出ていた（2026-12-17 本人報告）。
@@ -62,9 +63,10 @@ function phoneDigits(p){return String(p||"").replace(/\D/g,"").replace(/^078/,""
  FAC.forEach(function(x){if(hit||x.city!=="神戸市"||x.ward!==f.ward)return;
   if(normName(x.name)===normName(f.name)||(streetOf(x.address)===streetOf(f.address)&&phoneDigits(f.phone)&&phoneDigits(x.phone)===phoneDigits(f.phone)))hit=x});
  if(hit&&hit.en&&normName(hit.en.name)!==normName(f.name))hit=null; // 同住所・同電話でも別の園は上書きしない
- if(hit){hit.en=f;mergeLinks(hit,f);if(!hit.phone&&f.phone)hit.phone=f.phone;if(!hit.lat&&f.lat){hit.lat=f.lat;hit.lng=f.lng}return}
- fac(Object.assign({id:f.id,name:f.name,ward:f.ward,address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:[],daretsu:null,jidokan:null,en:f},linkFields(f)))});
-(HIROBA.facilities||[]).forEach(function(f){fac(Object.assign({id:f.id,name:f.name,ward:f.ward,address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:f.events||[],daretsu:null,jidokan:null,hiroba:f,category:f.category},linkFields(f)))});
+ if(hit){hit.en=f;mergeLinks(hit,f);if(!hit.phone&&f.phone)hit.phone=f.phone;if(!hit.lat&&f.lat){hit.lat=f.lat;hit.lng=f.lng}
+  if(!hit.checked&&EN.meta&&EN.meta.checked)hit.checked=EN.meta.checked;return}
+ fac(Object.assign({id:f.id,name:f.name,ward:f.ward,address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:[],daretsu:null,jidokan:null,en:f,checked:EN.meta&&EN.meta.checked},linkFields(f)))});
+(HIROBA.facilities||[]).forEach(function(f){fac(Object.assign({id:f.id,name:f.name,ward:f.ward,address:f.address,phone:f.phone,lat:f.lat,lng:f.lng,events:f.events||[],daretsu:null,jidokan:null,hiroba:f,category:f.category,checked:HIROBA.meta&&HIROBA.meta.checked},linkFields(f)))});
 // 同一座標のピン重なりを微小オフセットで回避（表示位置のみ）
 var seenCoord={};
 FAC.forEach(function(f){if(!f.lat)return;var k=f.lat.toFixed(5)+","+f.lng.toFixed(5);var n=seenCoord[k]||0;seenCoord[k]=n+1;
@@ -122,7 +124,9 @@ function timeState(date,e){ // 今日のみ判定
  if(pt.start!=null&&now>=pt.start)return"ongoing";
  if(pt.start!=null&&pt.start-now<=60)return"soon";
  return""}
-function bookingClass(e){if(e&&e.booking_status)return e.booking_status;var b=(e&&e.booking)||"";
+function bookingClass(e){var b=(e&&e.booking)||"";
+ if(e&&(e.booking_status==="free"||e.booking_status==="required"))return e.booking_status;
+ if(/要予約|電話で予約|電話予約|申込制|事前申込|要申込|要事前申込/.test(b))return"required";
  if(/予約不要|申込不要|直接来園|当日参加可/.test(b)&&!/申込制|要予約/.test(b.replace(/通常予約不要[^／]*/,"")))return"free";
  if(/通常予約不要/.test(b))return"free";
  if(/要予約|申込|予約|先着|定員/.test(b))return"required";
@@ -152,6 +156,7 @@ function dareAgeMatch(f,age){if(!age)return true;if(age==="elem"||age==="3")retu
  if(!f.daretsu.accepted_ages)return true; // 受入年齢が施設ごとに違う市は絞り込みで落とさない
  return f.daretsu.accepted_ages.indexOf(+age)>=0}
 function enAgeMatch(f,age){if(!age)return true;
+ if(age==="elem")return false; // 園（保育所・幼稚園）は小学生の対象ではない（全市共通）
  if(f.en&&f.city!=="神戸市"&&(!f.en.age_classes||!f.en.age_classes.length))return true;
  if(!f.en||!f.en.age_classes||!f.en.age_classes.length)return false;
  if(age==="elem")return false;
@@ -184,6 +189,9 @@ var ADM_CITIES=["神戸市","西宮市","芦屋市","尼崎市","大阪市"];
 var admOverride=qs.get("adm")||"";
 if(ADM_CITIES.indexOf(admOverride)<0){try{admOverride=localStorage.getItem("kosodate-adm-city")||""}catch(e){admOverride=""}}
 if(ADM_CITIES.indexOf(admOverride)<0)admOverride="";
+// v75: 市入口などから city=他市 で来たときは、申込み・誰でも通園の市もその市に合わせる
+// （adm= の明示指定があるときはそちらを優先し、端末内保存は上書きしない）。
+if(!qs.get("adm")&&ADM_CITIES.indexOf(state.city)>=0)admOverride=state.city;
 function cityOfPlace(p){if(!p)return "";
  if(ADM_CITIES.indexOf(p.city)>=0)return p.city;
  var best=null,bd=1e12;FAC.forEach(function(f){if(!f.lat)return;
@@ -203,8 +211,7 @@ function visibleKinds(f){var ks={};Object.keys(f.kinds).forEach(function(k){
   ks[k]=1});return ks}
 function hasVisibleRole(f){return !!(f.jidokan||f.hiroba||f.other||dareVisible(f)||enVisible(f)||
  hyogoVisible(f)||(f.services&&f.services.length)||f.events.length)}
-function cityLabel(f){if(f.city==="神戸市")return f.ward||"神戸市";
- return f.city+(f.ward||"")}
+function cityLabel(f){return f.city+(f.ward||"")}
 var favs={};try{favs=JSON.parse(localStorage.getItem("kosodate-favs")||"{}")}catch(e){}
 function savePlaces(){try{localStorage.setItem("kosodate-places",JSON.stringify(places.slice(0,3)));
  if(home)localStorage.setItem("kosodate-place-selected",home.name||"自宅");
@@ -241,9 +248,22 @@ function periodEvents(f){
  f._pe[key]=out;return out}
 // イベントの主対象は児童館（2026-12-19本人指示）。遊べる場所は「その他」。
 // 種類未選択のとき行事は児童館・その他だけ出し、園庭開放・親子活動は種類を選んだときに出す。検索・お気に入り時は全種類出す。
-function kindOn(k){var any=Object.keys(state.kinds).some(function(x){return state.kinds[x]});if(any)return!!state.kinds[k];return k==="児童館"||k==="その他"||!!state.q||state.favOnly}
-function indoorEvent(e){if(!e)return false;if(e.kind==="児童館")return true;var n=(e.note||"")+" "+(e.title||"");return /室内|ホール開放|保育室/.test(n)&&!/雨天中止/.test(n)}
-function facQ(f){if(f._q==null)f._q=normQ(f.name+f.address+f.ward+f.city+(f.category||"")+(f.hyogo?f.hyogo.category:"")+(f.en?f.en.category+f.en.name:"")+(f.hiroba?f.hiroba.category+"子育てひろば":"")+(f.other?f.other.category:"")+((f.services||[]).map(function(s){return s.label}).join("")));return f._q}
+function kindOn(k){var any=Object.keys(state.kinds).some(function(x){return state.kinds[x]});if(any)return!!state.kinds[k];
+ // v75: 市・区を指定したときは、その市の行事を種類で沈めない（大阪の拠点・西宮の親子活動等）。
+ // 市未指定の初期表示は従来どおり児童館・その他を主にする。
+ if(state.city||state.ward)return true;
+ return k==="児童館"||k==="その他"||!!state.q||state.favOnly}
+function indoorEvent(e,f){if(!e)return false;var n=(e.note||"")+" "+(e.title||"");
+ if(/雨天中止/.test(n))return false;
+ if(/室内|ホール開放|保育室/.test(n))return true;
+ if(e.kind==="園庭開放")return false;
+ if(e.kind==="児童館")return true;
+ if(!f)return false;
+ if(/屋外|冒険遊び場|公園|動物園|牧場/.test((f.category||"")+f.name))return false;
+ if(f.jidokan)return true;
+ if(f.hiroba&&!f.hiroba.other)return true;
+ return /図書館|つどいのひろば|つどいの広場|子育てひろば|地域子育て支援拠点|子ども・子育てプラザ|児童センター|児童館|公民館|生涯学習プラザ|すこやかプラザ|博物館|美術館|科学館|水族館/.test(f.category||"")}
+function facQ(f){if(f._q==null)f._q=normQ(f.name+f.address+f.ward+f.city+(f.category||"")+(f.hyogo?f.hyogo.category:"")+(f.en?f.en.category+f.en.name+((f.en.profile&&((f.en.profile.lines||[]).join("")+(f.en.profile.lines2||[]).join("")))||""):"")+(f.hiroba?f.hiroba.category+"子育てひろば":"")+(f.other?f.other.category:"")+((f.services||[]).map(function(s){return s.label}).join("")));return f._q}
 function evQ(e){if(e._q==null)e._q=normQ(e.title+" "+(e.note||"")+" "+(e.booking||"")+" "+e.kind);return e._q}
 function rows(){
  var out=[],nq=state.q?normQ(state.q):"";
@@ -297,14 +317,14 @@ function rows(){
    if(!kindOn(x.e.kind)||!evMatch(x.e))return;
    var am=ageMatch(x.e,state.age);if(am===false)return;
    if(state.freeOnly&&bookingClass(x.e)!=="free")return;
-   if(state.indoorOnly&&!indoorEvent(x.e))return;
+   if(state.indoorOnly&&!indoorEvent(x.e,f))return;
    out.push({f:f,date:x.date,e:x.e,kind:x.e.kind,dist:d,ageUnknown:am===null,regular:x.regular,ts:timeState(x.date,x.e),risk:deadlineRisk(x.date,x.e)})});
   // 日付未確定の行事は種類を選んだときに出す
   if(Object.keys(state.kinds).some(function(k){return state.kinds[k]})){
    f.events.filter(function(e){return e.undated&&!(e.valid_until&&parseISO(e.valid_until)<BASE)}).forEach(function(e){
     if(!kindOn(e.kind)||!evMatch(e))return;var am=ageMatch(e,state.age);if(am===false)return;
     if(state.freeOnly&&bookingClass(e)!=="free")return;
-    if(state.indoorOnly&&!indoorEvent(e))return;
+    if(state.indoorOnly&&!indoorEvent(e,f))return;
     out.push({f:f,date:null,e:e,kind:e.kind,dist:d,ageUnknown:am===null,undated:true})})}
  });
  out.sort(function(a,b){
@@ -345,10 +365,12 @@ function pinLabel(f){
  return"施"}
 
 var MAP=null,MK={},IW=null,homeMarker=null,homeCircle=null,homeRings=[],pickMode=false,mapFailed=false;
-function telNum(p){p=String(p||"");return /^\d{3}-\d{4}$/.test(p)?"078-"+p:p}
+function telNum(p,city){p=String(p||"");
+ // 市外局番なしの番号に 078 を補うのは神戸市の施設だけ（他市は推測で補わない）
+ return city==="神戸市"&&/^\d{3}-\d{4}$/.test(p)?"078-"+p:p}
 function phoneHtml(f){if(!f.phone)return"";
  var note=(f.hiroba&&f.hiroba.phone_note)?"（"+esc(f.hiroba.phone_note)+"）":"";
- var tn=telNum(f.phone);if(/^0/.test(tn))return"<a href='tel:"+esc(tn)+"'>電話 "+esc(tn)+note+"</a>";
+ var tn=telNum(f.phone,f.city);if(/^0/.test(tn))return"<a href='tel:"+esc(tn)+"'>電話 "+esc(tn)+note+"</a>";
  return"<span class='nophone'>電話 "+esc(f.phone)+"</span>"}
 function ageLabel(e){var a=e.ages||[];if(!a.length)return"";
  var has02=a.indexOf("0〜2歳")>=0,has3=a.indexOf("3歳〜就学前")>=0,hasEl=a.indexOf("小学生")>=0;
@@ -383,8 +405,7 @@ function judgeLine(r){
   else if(/室内/.test(r.e.note||""))parts.push("<span class='j'>室内あり</span>");
   if(r.e.title===r.kind)parts.unshift("<span class='j wrapj'>"+esc(r.kind)+"</span>");
   else parts.unshift("<span class='j fac wrapj'>"+esc(r.f.name)+"</span>");
-  if(r.f.city!=="神戸市")parts.push("<span class='j citysmall'>"+esc(cityLabel(r.f))+"</span>");
-  else if(r.f.ward&&r.f.ward!=="東灘区")parts.push("<span class='j'>"+esc(r.f.ward)+"</span>");
+  parts.push("<span class='j citysmall'>"+esc(cityLabel(r.f))+"</span>");
  }else if(r.kind==="開いている場所"){
   parts.push("<span class='j free'>開館曜日から判定</span>");
   if(r.f.hiroba){
@@ -393,7 +414,8 @@ function judgeLine(r){
   }else if(r.f.jidokan){
    var oi=r.f.jidokan.open;
    parts.push(oi?("<span class='j wrapj'>"+esc((r.f.category||"児童館")+" "+(oi.label||"")+" "+(oi.hours||""))+"</span>")
-    :"<span class='j wrapj'><span class='nb'>児童館</span> <span class='nb'>月〜土</span> <span class='nb'>9:30〜17:00</span></span>")}
+    :r.f.city==="神戸市"?"<span class='j wrapj'><span class='nb'>児童館</span> <span class='nb'>月〜土</span> <span class='nb'>9:30〜17:00</span></span>"
+    :"<span class='j wrapj'>"+esc(r.f.category||"児童館")+"</span>")}
   parts.push("<span class='j'>"+esc(cityLabel(r.f))+"</span>");
  }else if(r.kind==="誰でも通園"){
   parts.push("<span class='j req'>申込み・面談が必要</span>");
@@ -459,6 +481,7 @@ function staleNote(f){if(!hasEvidence(f))return "";
  var diff=Math.round((BASE-d)/86400000);
  return diff>35?("収録から"+diff+"日たっています。公式ページでご確認ください。"):""}
 function stableUrl(f,date,e){var p=new URLSearchParams();p.set("facility",f.id);
+ if(ADM_CITIES.indexOf(f.city)>=0)p.set("adm",f.city);
  if(date&&e){p.set("date",iso(date));p.set("event",e.title)}
  return location.origin+location.pathname+"?"+p.toString()}
 function icsText(f,date,e){var pt=parseTime(e.time);if(!date||pt.start==null)return "";
@@ -519,7 +542,8 @@ function facLinks(f){
  // イベント専用リンクが無く施設HPだけある場合は公式ページと同じURLになる（詳細では重複させない）
  if(!ev.url&&hp.url)ev={url:hp.url,key:"hp_fallback"};
  // ボタン名はリンク先と一致させる（市の案内を施設HPと偽らない等）
- return{hp:hp.url,ev:ev.url,explicit:!!(hpLab||evLab),
+ var src=pick(["source_url"]);
+ return{hp:hp.url,ev:ev.url,src:src.url,explicit:!!(hpLab||evLab),
   hpLabel:(hpLab==="公式HP"?"公式ページ":hpLab)||(hp.key==="official_ward_url"?"神戸市の施設案内":"公式ページ"),
   evLabel:evLab||(ev.key==="event_url"?"イベント":
    ev.key==="newsletter_url"?"館だより":
@@ -637,10 +661,11 @@ function freshnessLine(f){
   var vu=f.events.map(function(e){return e.valid_until}).filter(Boolean).sort();
   if(vu.length)parts.push("行事は"+vu[0]+"までの予定です");
   else parts.push("行事日程は確認できた分だけ（定例は"+REGULAR_UNTIL+"まで表示）")}
- if(f.jidokan)parts.push("児童館の開館曜日は市の原則です（例外は分かりません）");
+ if(f.jidokan&&f.city==="神戸市")parts.push("児童館の開館曜日は神戸市の原則です（例外は分かりません）");
+ else if(f.jidokan)parts.push("児童館・プラザの開館曜日は施設ごとに違います");
  if(f.hiroba)parts.push("子育てひろばの祝日・年末年始の扱いは分かりません");
- if(f.en)parts.push("出典：神戸市「教育・保育施設一覧」");
- if(f.daretsu)parts.push("出典：神戸市公式「こども誰でも通園」実施施設一覧");
+ if(f.en&&f.city==="神戸市")parts.push("出典：神戸市「教育・保育施設一覧」");
+ if(f.daretsu&&f.city==="神戸市")parts.push("出典：神戸市公式「こども誰でも通園」実施施設一覧");
  if(f.hyogo)parts.push(f.city==="明石市"?"出典：明石市「子育て施設一覧」":"出典：尼崎市「子育て施設一覧」");
  if(f.city!=="神戸市"&&f.city!=="明石市")parts.push("出典："+f.city+"公式ページと各施設の公式情報");
  if(!parts.length)parts.push("掲載は確認できた分だけです");
@@ -658,7 +683,7 @@ function detailHtml(f,ctx,inIW){
  if(!sum&&ups.length)sum=ups[0];
  if(!sum){var et=eventsOn(f,BASE);if(et.length)sum={date:BASE,e:et[0],ended:true}}
  var h="<div class='iw'>";
- h+="<div class='iwhead'><h3>"+esc(f.name)+(f.city!=="神戸市"?"<span class='citysmall'>"+esc(cityLabel(f))+"</span>":"")+"</h3>"+
+ h+="<div class='iwhead'><h3>"+esc(f.name)+"<span class='citysmall'>"+esc(cityLabel(f))+"</span></h3>"+
   "<button class='favbtn iwfav' data-fav='"+esc(f.id)+"' aria-label='お気に入り' title='お気に入り'>"+(favs[f.id]?"★":"☆")+"</button>"+
   (inIW?"<button class='iwclose' aria-label='閉じる'>×</button>":"")+"</div>";
  if(sum){
@@ -698,18 +723,19 @@ function detailHtml(f,ctx,inIW){
    (_src?(_fresh?"　":"")+"<a href='"+esc(_src)+"' target='_blank' rel='noopener'>出典・公式ページ</a>":"")+
    "　<a href='mailto:info@shikasoken.com?subject="+encodeURIComponent("情報の誤り報告："+f.name)+
    "&body="+encodeURIComponent("施設名："+f.name+"\nページ："+stableUrl(f,sum?sum.date:null,sum?sum.e:null)+"\n版："+SITE_VERSION+"\n\n違う内容：")+"'>情報が違う</a>"+(_stale?"<br>"+esc(_stale):"")+"</div>";
-  var telOk=f.phone&&/^0/.test(telNum(f.phone));
+  var telOk=f.phone&&/^0/.test(telNum(f.phone,f.city));
  var lk=facLinks(f);
  // 公式ページは常に出す（v46 本人指摘2026-12-18「なぜ公式ページがないの？」）。
  // 以前は公式とイベントが同じURLだと公式ボタンを消し「イベント」だけ出していたため、
  // 住之江児童館など39館で公式ページが見えなかった。同じURLならイベント側を省く。
  var sameLink=lk.hp&&lk.ev&&lk.hp===lk.ev;
  var evBtn=(lk.ev&&!sameLink)?"<a class='iwbtn' target='_blank' rel='noopener' href='"+esc(lk.ev)+"'>"+esc(lk.evLabel)+"</a>":"";
- var hpBtn=lk.hp?"<a class='iwbtn"+(sum?"":" primary")+"' target='_blank' rel='noopener' href='"+esc(lk.hp)+"'>"+esc(lk.hpLabel)+"</a>":"";
+ var hpBtn=lk.hp?"<a class='iwbtn"+(sum?"":" primary")+"' target='_blank' rel='noopener' href='"+esc(lk.hp)+"'>"+esc(lk.hpLabel)+"</a>"
+  :(lk.src?"<a class='iwbtn"+(sum?"":" primary")+"' target='_blank' rel='noopener' href='"+esc(lk.src)+"'>"+esc(f.city)+"公式ページ</a>":"");
  var newsUrl=f.jidokan&&safeUrl(f.jidokan.newsletter_url);
  var newsBtn=(newsUrl&&newsUrl!==lk.hp&&newsUrl!==lk.ev)?"<a class='iwbtn' target='_blank' rel='noopener' href='"+esc(newsUrl)+"'>館だより</a>":"";
  var dirBtn=f.lat?"<a class='iwbtn"+(sum?" primary":"")+"' target='_blank' rel='noopener' href='https://www.google.com/maps/dir/?api=1&destination="+f.lat+","+f.lng+"'>道順</a>":"";
- var telBtn=telOk?"<a class='iwbtn' href='tel:"+esc(telNum(f.phone))+"'>電話</a>":"";
+ var telBtn=telOk?"<a class='iwbtn' href='tel:"+esc(telNum(f.phone,f.city))+"'>電話</a>":"";
  h+="<div class='iwactions'>"+
   // 日付データが無い施設はイベント系ボタンを先頭で強調する
   hpBtn+evBtn+newsBtn+dirBtn+telBtn+
@@ -782,9 +808,9 @@ function detailHtml(f,ctx,inIW){
   +(hb.booking?"<br>予約・定員："+esc(hb.booking):"<br>予約要否は公式ページでご確認ください")
   +(hb.coord_level==="town"?"<br><small>ピンの位置は町名レベルの概略です。</small>":"")
   +"<br><small>祝日・年末年始の休みは公式ページでご確認ください。</small>"
-  +(hb.source_url?"<br><small>出典：<a href='"+esc(safeUrl(hb.source_url))+"' target='_blank' rel='noopener'>神戸市公式ページ</a></small>":"")+"</div>"}
+  +(hb.source_url?"<br><small>出典：<a href='"+esc(safeUrl(hb.source_url))+"' target='_blank' rel='noopener'>"+esc(f.city)+"公式ページ</a></small>":"")+"</div>"}
  if(f.jidokan&&f.jidokan.official_ward_url&&lk.hp!==safeUrl(f.jidokan.official_ward_url)&&lk.ev!==safeUrl(f.jidokan.official_ward_url))
-  more+="<div class='iwsec iwlinks'><a href='"+esc(safeUrl(f.jidokan.official_ward_url))+"' target='_blank' rel='noopener'>神戸市公式ページ</a></div>";
+  more+="<div class='iwsec iwlinks'><a href='"+esc(safeUrl(f.jidokan.official_ward_url))+"' target='_blank' rel='noopener'>"+esc(f.city)+"公式ページ</a></div>";
  if(f.other){var ot=f.other;
   more+="<div class='iwsec'><b>"+esc(ot.category||"その他")+"</b>（"+esc(cityLabel(f))+"）"
   +(ot.ages?"<br>対象："+esc(ot.ages):"")
@@ -806,8 +832,10 @@ function detailHtml(f,ctx,inIW){
   var oi2=(f.hiroba&&f.hiroba.open)||(f.jidokan&&f.jidokan.open);
   more+="<div class='iwsec'><b>開館曜日</b><br>"+
    (oi2?esc(((oi2.label||"")+" "+(oi2.hours||"")).trim()||(f.hiroba?f.hiroba.hours||"":""))
-    :f.hiroba?esc(f.hiroba.hours||""):("児童館は原則 月〜土 9:30〜17:00、日曜・祝日・年末年始休館"+
-    (JIDO_OPEN_UNKNOWN_SUN.indexOf(f.name)>=0?"。この館は開館日時が異なると公式案内にあるため、詳しい開館日時は分かりません":"")))+
+    :f.hiroba?esc(f.hiroba.hours||"")
+    :f.city==="神戸市"?("児童館は原則 月〜土 9:30〜17:00、日曜・祝日・年末年始休館"+
+     (JIDO_OPEN_UNKNOWN_SUN.indexOf(f.name)>=0?"。この館は開館日時が異なると公式案内にあるため、詳しい開館日時は分かりません":""))
+    :"開館曜日はこのサイトに載せていません。公式ページ・電話でご確認ください")+
    "<br>"+lab(BASE)+"は開館曜日から「"+
    (ost==="open"?"開いている":ost==="closed"?"休館":"分かりません")+"」です。臨時休館かどうかは分からないため、行く前に公式ページ・電話で確認をしてください。</div>"}
  // 期限切れ行事は消さずに「更新待ち」（項目2）
@@ -1112,7 +1140,7 @@ function footHtml(){
  (function(){var seen=false;try{seen=localStorage.getItem("kosodate-homescreen-hint")==="1"}catch(e){}
    var standalone=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches;
    return seen||standalone?"":"よく使う場合はブラウザのメニューから「ホーム画面に追加」すると、地点・年齢を覚えたまま開けます。<button type='button' id='homescreen-close'>閉じる</button><br>"})()+
- "版 "+SITE_VERSION+"（2026-12-19更新）<br><a href='navi.html'>預け先の手続きナビ</a>　<a href='guide.html'>目的・年齢・相談の入口（公式ガイド）</a>　<a href='daretsu.html'>こども誰でも通園の一覧</a>　<a href='jidokan.html'>児童館の一覧</a>　<a href='about.html'>出典・更新・誤りについて</a>　<a href='../index.html'>園庭開放マップ（東灘・中央）</a></div>"}
+ "版 "+SITE_VERSION+"（2026-12-19更新）<br><a href='navi.html'>預け先の手続きナビ</a>　<a href='guide.html'>目的・年齢・相談の入口（公式ガイド）</a>　<a href='daretsu.html'>こども誰でも通園の一覧</a>　<a href='jidokan.html'>児童館の一覧（神戸市）</a>　<a href='about.html'>出典・更新・誤りについて</a>　<a href='../index.html'>園庭開放マップ（東灘・中央）</a></div>"}
 function selectedDate(){
  if(state.when==="today")return BASE;
  if(state.when==="tomorrow")return addDays(BASE,1);
@@ -1201,7 +1229,13 @@ function render(){
  if(home)subParts.push("「"+(home.name||"自宅")+"」から"+(state.sort==="dist"?"近い順":"時間順")+"（徒歩は直線の目安）");
  if(state.city==="明石市")subParts.push(state.city+"は施設一覧です");
   if(hasRegular)subParts.push("曜日で繰り返す行事は下段です");
- if(openRows.length&&state.when!=="facility")subParts.push("開館中"+openRows.length+"か所");
+ if(openRows.length&&state.when!=="facility"){
+  // v76: 他市は開館曜日・時間の未収録施設が多く、開館判定できる施設だけの数だと明記する
+  // （「今日開いている所が3か所だけ」と読ませない）。神戸市選択時は従来どおり。
+  if(state.city&&state.city!=="神戸市")subParts.push("開館中"+openRows.length+
+   "か所（開館日を収録している施設のみ。"+state.city+"の多くは開館日が未収録です）");
+  else if(!state.city)subParts.push("開館中"+openRows.length+"か所（開館日が分かる施設のみ）");
+  else subParts.push("開館中"+openRows.length+"か所")}
   if(/^date:/.test(state.when)&&state.kinds["誰でも通園"])subParts.push("誰でも通園は実施施設を表示しています（その日の空きは施設へお問い合わせください）");
  if(/^date:/.test(state.when)&&state.kinds["園庭開放"])subParts.push("園庭開放は、その日に実施する園だけを表示しています");
  document.getElementById("sheetsub").textContent=subParts.join("。");
@@ -1324,15 +1358,22 @@ function renderWeek(){
   b.addEventListener("click",function(){state.when=b.dataset.v;state.limit=60;ga("when_select",{when:"date"});render();resetListScroll()})})}
 function renderSeason(){
  var el=document.getElementById("admission-season");if(!el)return;
- var k=iso(BASE),msg="";
- // 神戸市公式「教育・保育給付認定（2・3号認定）の申請・利用申込」で確認（2026-12-19）。
- // 2027年4月入園: 1次 2026-10-19〜11-30、2次 2026-12-01〜2027-02-10（結果2027-03-01頃）。
- // 期間を過ぎたら自動で引く。翌年度分は公式日程を確認してから足す。
- if(k>="2026-10-19"&&k<="2026-11-30")msg="2027年4月入園・1次申込は11月30日まで ›";
- else if(k>="2026-12-01"&&k<="2027-02-10")msg="2027年4月入園・2次申込は2月10日まで ›";
+ var k=iso(BASE),city=admCity(),msg="";
+ // 2027年4月入園 2次の期限（各市公式、2026-12-19収録の cities-admission.json で確認）。
+ // 神戸 2次2026-12-01〜2027-02-10／西宮 第2次〜2027-01-29 17時／
+ // 芦屋 二次募集締切2027-01-08／尼崎 2次2026-11-16〜2027-02-03必着（郵送のみ）／
+ // 大阪 2次調整 受付2027-01-08〜02-05。期間を過ぎたら自動で引く。
+ var SEASON={
+  "神戸市":{from:"2026-12-01",to:"2027-02-10",msg:"神戸市 2027年4月入園2次は2月10日まで ›"},
+  "西宮市":{from:"2026-12-01",to:"2027-01-29",msg:"西宮市 2027年4月入園第2次は1月29日17時まで ›"},
+  "芦屋市":{from:"2026-12-01",to:"2027-01-08",msg:"芦屋市 2027年4月入所二次募集は1月8日まで ›"},
+  "尼崎市":{from:"2026-11-16",to:"2027-02-03",msg:"尼崎市 2027年4月入所2次は2月3日必着・郵送のみ ›"},
+  "大阪市":{from:"2026-12-01",to:"2027-02-05",msg:"大阪市 2027年4月入所2次調整は1月8日〜2月5日 ›"}};
+ var sd=SEASON[city];
+ if(sd&&k>=sd.from&&k<=sd.to)msg=sd.msg;
  if(!msg){el.hidden=true;el.innerHTML="";return}
  el.hidden=false;
- el.innerHTML="<a href='admission.html?adm="+encodeURIComponent(admCity())+"'>"+msg+"</a>"}
+ el.innerHTML="<a href='admission.html?adm="+encodeURIComponent(city)+"'>"+msg+"</a>"}
 function renderLocline(){
  var el=document.getElementById("locline");if(!el)return;
  var placeCity=cityOfPlace(home);
@@ -1384,13 +1425,32 @@ bindChips("whenchips",function(b){state.when=b.dataset.v;state.limit=60;var wd=d
   syncDateLabel();ga("when_select",{when:"date"});render();resetListScroll();fitVisible()})})();
 bindChips("kindchips",function(b){var k=b.dataset.v;state.kinds[k]=!state.kinds[k];render()});
 var wardSel=document.getElementById("f-ward"),ageSel=document.getElementById("f-age"),qIn=document.getElementById("q"),radSel=document.getElementById("radius"),citySel=document.getElementById("f-city");
-wardSel.value=state.ward;ageSel.value=state.age;qIn.value=state.q;if(radSel)radSel.value=state.radius;if(citySel)citySel.value=state.city;
+// v75: 区の選択肢は市に連動する（神戸9区・大阪24区。他市は区なし）
+var WARDS={"神戸市":["東灘区","灘区","中央区","兵庫区","北区","長田区","須磨区","垂水区","西区"],
+ "大阪市":["北区","都島区","福島区","此花区","中央区","西区","港区","大正区","天王寺区","浪速区","西淀川区","淀川区","東淀川区","東成区","生野区","旭区","城東区","鶴見区","阿倍野区","住之江区","住吉区","東住吉区","平野区","西成区"]};
+function syncWardOptions(){
+ var city=WARDS[state.city]?state.city:(!state.city&&state.ward?"神戸市":"");
+ var list=WARDS[city]||[];
+ var lab=document.getElementById("f-ward-label");
+ if(lab)lab.textContent=city?("区（"+city+"）"):"区";
+ wardSel.innerHTML="<option value=''>すべての区</option>"+list.map(function(w){
+  return "<option value='"+w+"'>"+w+"</option>"}).join("");
+ wardSel.disabled=!list.length;
+ if(state.ward&&list.indexOf(state.ward)<0)state.ward="";
+ wardSel.value=state.ward}
+syncWardOptions();
+ageSel.value=state.age;qIn.value=state.q;if(radSel)radSel.value=state.radius;if(citySel)citySel.value=state.city;
 if(citySel)citySel.addEventListener("change",function(e){state.city=e.target.value;state.cityTouched=true;
- if(state.city&&state.city!=="神戸市"){state.ward="";wardSel.value=""}
+ // 絞り込み市を変えたら申込み・誰でも通園の市も連動させる（園が理由なく消えないように）
+ if(ADM_CITIES.indexOf(state.city)>=0)setAdmCity(state.city);
+ if(!WARDS[state.city])state.ward="";
+ syncWardOptions();
  if(state.city==="明石市")state.when="facility";
  render();fitVisible()});
 wardSel.addEventListener("change",function(e){state.ward=e.target.value;
- if(state.ward){state.city="神戸市";if(citySel)citySel.value="神戸市"}render();fitVisible()});
+ if(state.ward&&!state.city){state.city="神戸市";if(citySel)citySel.value="神戸市"}
+ if(state.ward&&ADM_CITIES.indexOf(state.city)>=0)setAdmCity(state.city);
+ render();fitVisible()});
 ageSel.addEventListener("change",function(e){state.age=e.target.value;render()});
 // 検索で地名・施設名を入れたら、その場所へ地図を寄せる（2026-12-18 本人指示）
 function zoomToSearch(){
@@ -1398,28 +1458,33 @@ function zoomToSearch(){
  if(!state.q){fitVisible();return}
  var nq=normQ(state.q),hits=FAC.filter(function(f){if(!f.lat)return false;
   // 区名が完全に入力されたときは区で絞る（「灘区」で東灘区が当たらないように）
-  if(/区$/.test(state.q)&&FAC.some(function(x){return x.ward===state.q}))return f.ward===state.q;
+  if(/区$/.test(state.q)&&FAC.some(function(x){return x.ward===state.q}))
+   return f.ward===state.q&&(!state.city||f.city===state.city);
   return normQ(f.name+f.address+f.ward+f.city).indexOf(nq)>=0});
+ // 「北区」「中央区」等は神戸・大阪の両方にある。市未指定なら申込み・誰でも通園の市に寄せる
+ if(/区$/.test(state.q)&&hits.length&&!state.city){
+  var _pref=hits.filter(function(f){return f.city===admCity()});
+  if(_pref.length)hits=_pref}
  document.body.dataset.searchHits=hits.length;
  if(!hits.length)return; // 該当なしは地図を動かさない（一覧に無い旨が出る）
  var wide=window.innerWidth>=900,topH=(document.getElementById("top")||{}).offsetHeight||132;
  var pad=wide?{top:topH+20,bottom:40,left:30,right:440}:{top:topH+16,bottom:140,left:24,right:24};
  if(hits.length===1){MAP.panTo({lat:hits[0].lat,lng:hits[0].lng});MAP.setZoom(16);return}
- // 該当が遠く離れた複数地域にまたがる場合（例：「元町」は神戸市中央区と
- // 尼崎市に該当）は、全部を収める広域表示にせず、該当件数が最も多い
- // 地域に寄せる。神戸市内に該当があれば神戸市内を優先する
- // （「元町」は尼崎市側の該当の方が多いため、件数だけでは尼崎へ寄ってしまう）。
- // 一覧表示は全該当のまま変えない（寄せ先の選び方だけを直す）。
+ // 該当が遠く離れた複数地域にまたがる場合（例：「元町」「北区」）は、
+ // 全部を収める広域表示にせず、該当件数が最も多い地域に寄せる。
+ // 寄せ先の市は、絞り込み市→申込み・誰でも通園の市の順で優先する
+ // （神戸固定の優先はしない）。一覧表示は全該当のまま変えない。
  var R=3000,focus=hits;
  function distM(a,c){var dy=(a.lat-c.lat)*111320,dx=(a.lng-c.lng)*111320*Math.cos(a.lat*Math.PI/180);return Math.sqrt(dx*dx+dy*dy)}
  var best=null,la0=99,la1=-99,ln0=999,ln1=-999;
  hits.forEach(function(a){la0=Math.min(la0,a.lat);la1=Math.max(la1,a.lat);ln0=Math.min(ln0,a.lng);ln1=Math.max(ln1,a.lng)});
  var span=distM({lat:la0,lng:ln0},{lat:la1,lng:ln1});
- var pool=hits.some(function(f){return f.city==="神戸市"})?hits.filter(function(f){return f.city==="神戸市"}):hits;
+ var prefCity=state.city||admCity();
+ var pool=hits.some(function(f){return f.city===prefCity})?hits.filter(function(f){return f.city===prefCity}):hits;
  if(span>8000)pool.forEach(function(seed){
   var grp=pool.filter(function(f){return distM(seed,f)<=R});
-  var kobe=grp.filter(function(f){return f.city==="神戸市"}).length;
-  if(!best||grp.length>best.grp.length||(grp.length===best.grp.length&&kobe>best.kobe))best={grp:grp,kobe:kobe}});
+  var pref=grp.filter(function(f){return f.city===prefCity}).length;
+  if(!best||grp.length>best.grp.length||(grp.length===best.grp.length&&pref>best.pref))best={grp:grp,pref:pref}});
  if(best&&best.grp.length<hits.length)focus=best.grp;
  document.body.dataset.searchFocus=focus.length;
  document.body.dataset.searchCenter=(focus.reduce(function(s,f){return s+f.lat},0)/focus.length).toFixed(5)+","+(focus.reduce(function(s,f){return s+f.lng},0)/focus.length).toFixed(5);
@@ -1439,11 +1504,17 @@ document.getElementById("filterdone").addEventListener("click",function(){
 document.getElementById("clearbtn").addEventListener("click",function(){
  state.kinds={};state.freeOnly=false;state.indoorOnly=false;state.favOnly=false;
  state.ward="";state.city="";state.age="";state.q="";state.radius="";
- wardSel.value="";ageSel.value="";qIn.value="";if(radSel)radSel.value="";if(citySel)citySel.value="";
+ ageSel.value="";qIn.value="";if(radSel)radSel.value="";if(citySel)citySel.value="";syncWardOptions();
  render()});
 document.getElementById("sharebtn").addEventListener("click",function(){
  var p=new URLSearchParams();if(state.when!=="today")p.set("when",state.when);
  if(state.city)p.set("city",state.city);if(state.ward)p.set("ward",state.ward);
+ if(state.age)p.set("age",state.age);if(state.q)p.set("q",state.q);
+ var _ks=Object.keys(state.kinds).filter(function(k){return state.kinds[k]});
+ if(_ks.length)p.set("kind",_ks.join(","));
+ if(state.freeOnly)p.set("free","1");if(state.indoorOnly)p.set("indoor","1");
+ if(state.favOnly)p.set("fav","1");if(state.radius)p.set("radius",state.radius);
+ p.set("adm",admCity());
  var url=location.origin+location.pathname+(p.toString()?"?"+p:"");
  if(navigator.share)navigator.share({title:document.title,url:url}).catch(function(){});
  else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){msg("リンクをコピーしました。LINEなどで送れます。")});
@@ -1652,6 +1723,13 @@ function fitVisible(){
  if(!MAP)return;
  // 市・区の指定がない初期表示と、神戸市を選んだ場合は神戸市街に寄せる。
  // 市の選択欄を操作して「すべての市」に戻した場合は従来どおり全市に合わせる。
+ if(!state.ward&&!state.q&&!state.city&&!state.cityTouched&&admCity()!=="神戸市"){
+  var _ac=admCity(),_b=new google.maps.LatLngBounds(),_n=0;
+  FAC.forEach(function(f){if(f.lat&&f.city===_ac&&(f.events.length||f.jidokan||f.hiroba)){_b.extend({lat:f.lat,lng:f.lng});_n++}});
+  if(_n){var _wide=window.innerWidth>=900,_topH=(document.getElementById("top")||{}).offsetHeight||132;
+   MAP.fitBounds(_b,_wide?{top:_topH+20,bottom:40,left:30,right:440}:{top:_topH+16,bottom:140,left:24,right:24});
+   document.body.dataset.mapFit="adm-city-initial";
+   document.body.dataset.mapFitCity=_ac;return}}
  if(!state.ward&&!state.q&&(state.city==="神戸市"||(!state.city&&!state.cityTouched))){fitKobeInitial();return}
  var b=new google.maps.LatLngBounds(),n=0;
  // 初期表示は「表示中の行事」が見える範囲に合わせる（全施設に合わせると
@@ -1713,7 +1791,14 @@ window.initMap=function(){mapFailed=false;
  MAP.addListener("idle",function(){refreshMarkers()});
  MAP.addListener("dragstart",function(){
   if(window.innerWidth<900&&document.getElementById("detailpanel").hidden)setSheet("peek")});
- drawHome();render();if(state.q)zoomToSearch();else if(!home)fitVisible()};
+ drawHome();render();
+ // v76 初期地図の優先順位: 検索 ＞ 絞り込み市・区 ＞ 申込み市（他市なら登録地点があってもその市）
+ // ＞ 登録地点中心（申込み市が神戸市のとき）＞ 神戸市街。
+ if(state.q)zoomToSearch();
+ else if(state.city||state.ward||(!state.cityTouched&&admCity()!=="神戸市"))fitVisible();
+ else if(home){document.body.dataset.mapFit="home-initial";
+  document.body.dataset.mapFitCity=cityOfPlace(home)||"神戸市"}
+ else fitVisible()};
 setTimeout(function(){if(!MAP){mapFailed=true;render()}},8000);
 // 検索は初期画面から収納し、ヘッダーの「検索」で開く
 (function(){var t=document.getElementById("searchtoggle"),row=document.getElementById("searchrow");

@@ -400,6 +400,7 @@ table.adm-table th.enname a,table.adm-table th.enname small{overflow-wrap:break-
 html.adm-other main>.lede,html.adm-other main>.notice,html.adm-other main>.filters,
 html.adm-other #daretsu-mount,html.adm-other main>h3,html.adm-other main>table,
 html.adm-other main>p.small,html.adm-other main>ul,
+html.adm-other .adm-agetabs,html.adm-other .adm-wish,
 html.adm-other .adm2-controls,html.adm-other .adm2-subcontrols,html.adm-other .adm2-mapwrap,
 html.adm-other #adm2-count,html.adm-other .adm2-legend,html.adm-other .adm2-cols,html.adm-other .adm2-basis,
 html.adm-other #adm2-list,html.adm-other #adm2-sum,html.adm-other #adm2-wardtable,
@@ -443,3 +444,17 @@ body,.facility h3,.fmeta,.adm2-name{word-break:normal}
 .adm-agetabs button[aria-pressed="true"]{border-bottom:3px solid;border-image:var(--grad) 1}
 .adm-wish button{background:none;border:none;font-family:inherit;cursor:pointer}
 .cityswitch .locnote{color:var(--sub);font-size:12.5px}
+
+/* v75: 他市の園の場所（申込状況ページ） */
+.city-en-controls{display:grid;grid-template-columns:1fr 220px;gap:10px;margin:12px 0 0}
+.city-en-controls select,.city-en-controls input[type=search]{font-size:16px;min-height:44px;padding:6px 10px;color:var(--ink);border:1px solid var(--line);border-radius:6px;background:#fff;font-family:inherit;width:100%;min-width:0}
+.city-en-mapwrap{max-width:940px;margin-left:auto;margin-right:auto}
+html.adm-other .city-en-mapwrap{display:block}
+#city-en-map{height:440px;background:#eef3f8}
+#city-en-fallback{position:absolute;inset:0;overflow:hidden;background:#f4f8fc;background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:56px 56px}
+@media(min-width:641px){#city-en-map{height:660px}}
+@media(max-width:640px){.city-en-controls{grid-template-columns:1fr}}
+
+/* v75: 市間差修正 */
+html.adm-other footer .kobe-source{display:none}
+.dare-other-filters{margin-top:14px}
