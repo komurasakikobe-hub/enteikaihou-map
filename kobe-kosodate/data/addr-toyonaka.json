@@ -1,0 +1,278 @@
+[
+ {
+  "name": "子育て支援センターほっぺ",
+  "city": "豊中",
+  "address": "豊中市岡上の町2丁目1番8号 とよなかハートパレット2階",
+  "lat": 34.783935,
+  "lng": 135.4646367,
+  "coord_source": "map.geocode（住所「大阪府豊中市岡上の町2丁目1番8号」で検索、STREET一致のみ・番地までの一致ではないため概略位置）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/hoppe/gaiyou.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/hoppe/kosodateshien_cord.html",
+  "record_numbers": [
+   29,
+   30
+  ],
+  "status": "確認済み",
+  "note": "出典の概要ページ本文に住所記載がなかったため、豊中市公式の子育て支援コーディネーター相談ページの「予約・問い合わせ先」記載（豊中市岡上の町2丁目1番8号 とよなかハートパレット2階）で確認。座標はSTREET一致のみ。"
+ },
+ {
+  "name": "島田こども園地域子育て支援センター",
+  "city": "豊中",
+  "address": "豊中市庄内栄町3丁目12番18号",
+  "lat": 34.7477386,
+  "lng": 135.4649678,
+  "coord_source": "map.geocode（住所「大阪府豊中市庄内栄町3丁目12番18号」で検索、FULL_ADDRESS一致）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/shimada.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/shimada.html",
+  "record_numbers": [
+   31
+  ],
+  "status": "確認済み",
+  "note": "豊中市公式ページに住所記載。"
+ },
+ {
+  "name": "マイ子育てひろば（制度）",
+  "city": "豊中",
+  "address": null,
+  "lat": null,
+  "lng": null,
+  "coord_source": null,
+  "official_url": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/mykosodate.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/mykosodate.html",
+  "record_numbers": [
+   32
+  ],
+  "status": "確認済み",
+  "note": "施設ではなく制度。豊中市公式ページ「子育て支援施設に利用者登録し…ご利用いただける制度です」。住所・座標は対象外（null）。"
+ },
+ {
+  "name": "螢池こども園地域子育て支援センター",
+  "city": "豊中",
+  "address": "豊中市螢池西町1丁目18番5号",
+  "lat": 34.7938586,
+  "lng": 135.4457661,
+  "coord_source": "map.geocode（住所「大阪府豊中市螢池西町1丁目18番5号」で検索、FULL_ADDRESS一致）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/hotarugaike.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/hotarugaike.html",
+  "record_numbers": [
+   33,
+   34
+  ],
+  "status": "確認済み",
+  "note": "豊中市公式ページに住所記載。"
+ },
+ {
+  "name": "桜井谷こども園地域子育て支援センター",
+  "city": "豊中",
+  "address": "豊中市柴原町3丁目11番35号",
+  "lat": 34.8045792,
+  "lng": 135.4623583,
+  "coord_source": "map.geocode（住所「大阪府豊中市柴原町3丁目11番35号」で検索、FULL_ADDRESS一致）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/sakuraidani.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/sakuraidani.html",
+  "record_numbers": [
+   38,
+   39
+  ],
+  "status": "確認済み",
+  "note": "豊中市公式ページに住所記載。番号39の14園の一つ。"
+ },
+ {
+  "name": "北緑丘こども園地域子育て支援センター",
+  "city": "豊中",
+  "address": "豊中市北緑丘2丁目2番1号",
+  "lat": 34.8167953,
+  "lng": 135.4785458,
+  "coord_source": "map.geocode（住所「大阪府豊中市北緑丘2丁目2番1号」で検索、FULL_ADDRESS一致）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/kitamidorigaoka.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/kitamidorigaoka.html",
+  "record_numbers": [
+   35,
+   39
+  ],
+  "status": "確認済み",
+  "note": "豊中市公式ページに住所記載。番号35と39で重複のため統合。"
+ },
+ {
+  "name": "西丘こども園地域子育て支援センター",
+  "city": "豊中",
+  "address": "豊中市新千里西町2丁目2番1号",
+  "lat": 34.8088436,
+  "lng": 135.4897258,
+  "coord_source": "map.geocode（住所「大阪府豊中市新千里西町2丁目2番1号」で検索、FULL_ADDRESS一致）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/nisioka.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/nisioka.html",
+  "record_numbers": [
+   37,
+   39
+  ],
+  "status": "確認済み",
+  "note": "豊中市公式ページの住所記載は「新千里西町2丁目2番1号」（市名はページの市で補記）。"
+ },
+ {
+  "name": "東丘こども園地域子育て支援センター",
+  "city": "豊中",
+  "address": "豊中市新千里東町2丁目6番1号",
+  "lat": 34.8102214,
+  "lng": 135.5009997,
+  "coord_source": "map.geocode（住所「大阪府豊中市新千里東町2丁目6番1号」で検索、FULL_ADDRESS一致）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/higasiokacenter.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/higasiokacenter.html",
+  "record_numbers": [
+   39
+  ],
+  "status": "確認済み",
+  "note": "豊中市公式ページに住所記載。"
+ },
+ {
+  "name": "東豊中こども園地域子育て支援センター",
+  "city": "豊中",
+  "address": "豊中市東豊中町5丁目3番1号",
+  "lat": 34.7951692,
+  "lng": 135.4842853,
+  "coord_source": "map.geocode（住所「大阪府豊中市東豊中町5丁目3番1号」で検索、FULL_ADDRESS一致）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/higasitoyonaka.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/higasitoyonaka.html",
+  "record_numbers": [
+   39
+  ],
+  "status": "確認済み",
+  "note": "豊中市公式ページに住所記載。"
+ },
+ {
+  "name": "旭丘こども園地域子育て支援センター",
+  "city": "豊中",
+  "address": "豊中市西泉丘1丁目9番1号",
+  "lat": 34.7853933,
+  "lng": 135.4830689,
+  "coord_source": "map.geocode（住所「大阪府豊中市西泉丘1丁目9番1号」で検索、FULL_ADDRESS一致）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/asahigaoka.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/asahigaoka.html",
+  "record_numbers": [
+   39
+  ],
+  "status": "確認済み",
+  "note": "豊中市公式ページに住所記載。"
+ },
+ {
+  "name": "本町こども園地域子育て支援センター",
+  "city": "豊中",
+  "address": "豊中市本町5丁目8番52号",
+  "lat": 34.7874311,
+  "lng": 135.4671669,
+  "coord_source": "map.geocode（住所「大阪府豊中市本町5丁目8番52号」で検索、FULL_ADDRESS一致）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/honmaticenter.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/honmaticenter.html",
+  "record_numbers": [
+   39
+  ],
+  "status": "確認済み",
+  "note": "豊中市公式ページに住所記載。"
+ },
+ {
+  "name": "ともだちこども園地域子育て支援センター",
+  "city": "豊中",
+  "address": "豊中市岡町北3丁目13番7号",
+  "lat": 34.7818572,
+  "lng": 135.4604339,
+  "coord_source": "map.geocode（住所「大阪府豊中市岡町北3丁目13番7号」で検索、FULL_ADDRESS一致）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/tomodati.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/tomodati.html",
+  "record_numbers": [
+   39
+  ],
+  "status": "確認済み",
+  "note": "豊中市公式ページに住所記載。"
+ },
+ {
+  "name": "服部こども園地域子育て支援センター",
+  "city": "豊中",
+  "address": "豊中市服部本町2丁目5番7号",
+  "lat": 34.7650064,
+  "lng": 135.4771861,
+  "coord_source": "map.geocode（住所「大阪府豊中市服部本町2丁目5番7号」で検索、FULL_ADDRESS一致）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/hattoricenter.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/hattoricenter.html",
+  "record_numbers": [
+   39
+  ],
+  "status": "確認済み",
+  "note": "豊中市公式ページに住所記載。"
+ },
+ {
+  "name": "小曽根こども園地域子育て支援センター",
+  "city": "豊中",
+  "address": "豊中市北条町3丁目15番1号",
+  "lat": 34.7653425,
+  "lng": 135.4856767,
+  "coord_source": "map.geocode（住所「大阪府豊中市北条町3丁目15番1号」で検索、FULL_ADDRESS一致）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/ozone.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/ozone.html",
+  "record_numbers": [
+   35,
+   39
+  ],
+  "status": "確認済み",
+  "note": "豊中市公式ページに住所記載。番号35と39で重複のため統合。"
+ },
+ {
+  "name": "野田こども園地域子育て支援センター",
+  "city": "豊中",
+  "address": "豊中市野田町1番2号",
+  "lat": 34.7531,
+  "lng": 135.4730475,
+  "coord_source": "map.geocode（住所「大阪府豊中市野田町1番2号」で検索、FULL_ADDRESS一致）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/nodacenter.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/nodacenter.html",
+  "record_numbers": [
+   39
+  ],
+  "status": "確認済み",
+  "note": "豊中市公式ページに住所記載。"
+ },
+ {
+  "name": "栄町こども園地域子育て支援センター",
+  "city": "豊中",
+  "address": "豊中市島江町1丁目3番9号101",
+  "lat": 34.74157,
+  "lng": 135.4676403,
+  "coord_source": "map.geocode（住所「大阪府豊中市島江町1丁目3番9号101」で検索、FULL_ADDRESS一致）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/sakaemati.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/sakaemati.html",
+  "record_numbers": [
+   39
+  ],
+  "status": "確認済み",
+  "note": "2026-12-21再取得で豊中市公式ページに住所記載を確認（朝の429は解消）。"
+ },
+ {
+  "name": "豊南西こども園地域子育て支援センター",
+  "city": "豊中",
+  "address": "豊中市豊南町西4丁目16番1号",
+  "lat": 34.7473444,
+  "lng": 135.4812697,
+  "coord_source": "map.geocode（住所「大阪府豊中市豊南町西4丁目16番1号」で検索、FULL_ADDRESS一致）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/hounan.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/hounan.html",
+  "record_numbers": [
+   39
+  ],
+  "status": "確認済み",
+  "note": "2026-12-21再取得で豊中市公式ページに住所記載を確認（朝の429は解消）。"
+ },
+ {
+  "name": "てしまこども園地域子育て支援センター",
+  "city": "豊中",
+  "address": "豊中市曽根南町2丁目19番2号",
+  "lat": 34.7659592,
+  "lng": 135.4668203,
+  "coord_source": "map.geocode（住所「大阪府豊中市曽根南町2丁目19番2号」で検索、FULL_ADDRESS一致）",
+  "official_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/teshima12gatu.html",
+  "address_source_url": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/teshima12gatu.html",
+  "record_numbers": [
+   39
+  ],
+  "status": "確認済み",
+  "note": "2026-12-21再取得で豊中市公式ページに住所記載を確認（朝の429は解消）。"
+ }
+]

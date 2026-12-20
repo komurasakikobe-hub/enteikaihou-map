@@ -1,0 +1,180 @@
+[
+ {
+  "name": "高司児童館",
+  "city": "宝塚",
+  "address": "〒665-0051 宝塚市高司4-4-24",
+  "lat": 34.7847028,
+  "lng": 135.3673536,
+  "coord_source": "map.geocodeで住所「兵庫県宝塚市高司4-4-24」を検索しFULL_ADDRESS一致で取得",
+  "official_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "address_source_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "record_numbers": [
+   9,
+   10
+  ],
+  "status": "確認済み",
+  "note": "宝塚市公式「地域児童館」一覧の1ブロック欄で名称・住所確認。個別ホームページへの外部リンクも同ページにあり（フルURLは未取得のため公式URLは市公式一覧ページ）。"
+ },
+ {
+  "name": "野上児童館",
+  "city": "宝塚",
+  "address": "〒665-0022 宝塚市野上2-3-38",
+  "lat": 34.7960672,
+  "lng": 135.3463914,
+  "coord_source": "map.geocodeで住所「兵庫県宝塚市野上2-3-38」を検索しFULL_ADDRESS一致で取得",
+  "official_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "address_source_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "record_numbers": [
+   9,
+   10
+  ],
+  "status": "確認済み",
+  "note": "宝塚市公式「地域児童館」一覧の2ブロック欄で名称・住所確認。個別ホームページへの外部リンクも同ページにあり（フルURLは未取得のため公式URLは市公式一覧ページ）。"
+ },
+ {
+  "name": "御殿山児童館",
+  "city": "宝塚",
+  "address": "〒665-0841 宝塚市御殿山2-1-70",
+  "lat": 34.8153597,
+  "lng": 135.3482872,
+  "coord_source": "map.geocodeで住所「兵庫県宝塚市御殿山2-1-70」を検索しFULL_ADDRESS一致で取得",
+  "official_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "address_source_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "record_numbers": [
+   9,
+   10
+  ],
+  "status": "確認済み",
+  "note": "宝塚市公式「地域児童館」一覧の3ブロック欄で名称・住所確認。個別ホームページへの外部リンクも同ページにあり（フルURLは未取得のため公式URLは市公式一覧ページ）。"
+ },
+ {
+  "name": "安倉児童館",
+  "city": "宝塚",
+  "address": "〒665-0823 宝塚市安倉南1-2-1",
+  "lat": 34.7984789,
+  "lng": 135.3735078,
+  "coord_source": "map.geocodeで住所「兵庫県宝塚市安倉南1-2-1」を検索しFULL_ADDRESS一致で取得",
+  "official_url": "https://jidoukan-akr.jimdofree.com/",
+  "address_source_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "record_numbers": [
+   9,
+   10,
+   11
+  ],
+  "status": "確認済み",
+  "note": "宝塚市公式「地域児童館」一覧の4ブロック欄で名称・住所確認。公式URLはレコード11の出典URLで、市公式一覧からも同ドメインへの外部リンク（安倉児童館ブログ）を確認。本文取得済み。"
+ },
+ {
+  "name": "中筋児童館",
+  "city": "宝塚",
+  "address": "〒665-0874 宝塚市中筋2-10-18",
+  "lat": 34.8196047,
+  "lng": 135.3779742,
+  "coord_source": "map.geocodeで住所「兵庫県宝塚市中筋2-10-18」を検索しFULL_ADDRESS一致で取得",
+  "official_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "address_source_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "record_numbers": [
+   9,
+   10
+  ],
+  "status": "確認済み",
+  "note": "宝塚市公式「地域児童館」一覧の5ブロック欄で名称・住所確認。個別ホームページへの外部リンクも同ページにあり（フルURLは未取得のため公式URLは市公式一覧ページ）。"
+ },
+ {
+  "name": "山本山手子ども館",
+  "city": "宝塚",
+  "address": "〒665-0887 宝塚市山手台東1-4-1",
+  "lat": 34.8255817,
+  "lng": 135.382085,
+  "coord_source": "map.geocodeで住所「兵庫県宝塚市山手台東1-4-1」を検索しFULL_ADDRESS一致で取得",
+  "official_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "address_source_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "record_numbers": [
+   9,
+   10
+  ],
+  "status": "確認済み",
+  "note": "宝塚市公式「地域児童館」一覧の6ブロック子ども館欄で名称・住所確認。子ども館共通ホームページへの外部リンクも同ページにあり（フルURLは未取得のため公式URLは市公式一覧ページ）。"
+ },
+ {
+  "name": "中山台子ども館",
+  "city": "宝塚",
+  "address": "〒665-0877 宝塚市中山桜台2-2-5",
+  "lat": 34.8325914,
+  "lng": 135.3674719,
+  "coord_source": "map.geocodeで住所「兵庫県宝塚市中山桜台2-2-5」を検索しFULL_ADDRESS一致で取得",
+  "official_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "address_source_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "record_numbers": [
+   9,
+   10
+  ],
+  "status": "確認済み",
+  "note": "宝塚市公式「地域児童館」一覧の6ブロック子ども館欄で名称・住所確認。子ども館共通ホームページへの外部リンクも同ページにあり（フルURLは未取得のため公式URLは市公式一覧ページ）。"
+ },
+ {
+  "name": "ひばり子ども館",
+  "city": "宝塚",
+  "address": "〒665-0807 宝塚市長尾台1-1-1",
+  "lat": 34.8351311,
+  "lng": 135.4002408,
+  "coord_source": "map.geocodeで住所「兵庫県宝塚市長尾台1-1-1」を検索しFULL_ADDRESS一致で取得",
+  "official_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "address_source_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "record_numbers": [
+   9,
+   10
+  ],
+  "status": "確認済み",
+  "note": "宝塚市公式「地域児童館」一覧の6ブロック子ども館欄で名称・住所確認。子ども館共通ホームページへの外部リンクも同ページにあり（フルURLは未取得のため公式URLは市公式一覧ページ）。"
+ },
+ {
+  "name": "西谷児童館",
+  "city": "宝塚",
+  "address": "〒669-1211 宝塚市大原野字炭屋1-1",
+  "lat": 34.9058606,
+  "lng": 135.3076956,
+  "coord_source": "map.geocodeで住所「兵庫県宝塚市大原野字炭屋1-1」を検索しFULL_ADDRESS一致で取得",
+  "official_url": "https://nisitani.com/nisitanijidoukan/",
+  "address_source_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "record_numbers": [
+   9,
+   10,
+   11
+  ],
+  "status": "確認済み",
+  "note": "宝塚市公式「地域児童館」一覧の7ブロック欄で名称・住所確認。公式URLはレコード11の出典URLで、市公式一覧からも同ドメインへの外部リンク（西谷児童館ホームページ）を確認。ただし2026-12-21の本文取得はネットワークエラーで失敗（到達可否は未確認）。"
+ },
+ {
+  "name": "平井児童館",
+  "city": "宝塚",
+  "address": "〒665-0816 宝塚市平井2-12-25",
+  "lat": 34.8249264,
+  "lng": 135.3905117,
+  "coord_source": "map.geocodeで住所「兵庫県宝塚市平井2-12-25」を検索しFULL_ADDRESS一致で取得",
+  "official_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "address_source_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
+  "record_numbers": [
+   9,
+   10
+  ],
+  "status": "確認済み",
+  "note": "宝塚市公式「地域児童館」一覧の平井児童館欄で名称・住所確認。個別ホームページの外部リンクは同ページになく、公式URLは市公式一覧ページ。"
+ },
+ {
+  "name": "きらきらひろば",
+  "city": "宝塚",
+  "address": "〒665-0867 宝塚市売布東の町12-8（フレミラ宝塚内）",
+  "lat": 34.8158961,
+  "lng": 135.3647972,
+  "coord_source": "map.geocodeで住所「兵庫県宝塚市売布東の町12-8」を検索しFULL_ADDRESS一致で取得",
+  "official_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009340.html",
+  "address_source_url": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009342/1000556.html",
+  "record_numbers": [
+   12,
+   13
+  ],
+  "status": "確認済み",
+  "note": "宝塚市公式「子ども家庭支援センター（事業案内・アクセス）」で、きらきらひろばが子ども家庭支援センター（フレミラ宝塚内）の事業であることとアクセス住所「宝塚市売布東の町12-8(フレミラ宝塚内)」を確認。レコード12・13の出典ページ（子ども家庭支援センター・きらきらひろば）の問い合わせ欄も同住所。"
+ }
+]

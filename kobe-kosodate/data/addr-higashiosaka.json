@@ -1,0 +1,383 @@
+[
+ {
+  "name": "つどいの広場 キッズステーション",
+  "city": "東大阪",
+  "address": "東大阪市善根寺町4丁目2番38号",
+  "lat": 34.7009394,
+  "lng": 135.6444311,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.comm-w.com/place/",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22,
+   23
+  ],
+  "status": "確認済み",
+  "note": "運営者ページではオフィス山添1F。市一覧・運営者で住所一致"
+ },
+ {
+  "name": "つどいの広場 親子deカフェ あ・ん",
+  "city": "東大阪",
+  "address": "東大阪市中石切町4丁目6番19号",
+  "lat": 34.6882181,
+  "lng": 135.6445703,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "つどいの広場 ピッコロ",
+  "city": "東大阪",
+  "address": "東大阪市立花町14番10号",
+  "lat": 34.6757092,
+  "lng": 135.6503361,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.comm-w.com/place/",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22,
+   23
+  ],
+  "status": "確認済み",
+  "note": "市一覧・運営者で住所一致"
+ },
+ {
+  "name": "つどいの広場 みんなの あ・ん",
+  "city": "東大阪",
+  "address": "東大阪市六万寺町3丁目3番34号",
+  "lat": 34.6553969,
+  "lng": 135.6405486,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "つどいの広場 Twinkle(とぅいんくる)",
+  "city": "東大阪",
+  "address": "東大阪市加納1丁目5番11号",
+  "lat": 34.6943372,
+  "lng": 135.6204225,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.comm-w.com/place/",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22,
+   23
+  ],
+  "status": "確認済み",
+  "note": "市一覧・運営者で住所一致"
+ },
+ {
+  "name": "つどいの広場 コロボックル",
+  "city": "東大阪",
+  "address": "東大阪市今米1丁目8番18号",
+  "lat": 34.683205,
+  "lng": 135.628305,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.comm-w.com/place/",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22,
+   23
+  ],
+  "status": "確認済み",
+  "note": "市一覧・運営者で住所一致"
+ },
+ {
+  "name": "つどいの広場 くすのきわんぱくクラブ",
+  "city": "東大阪",
+  "address": "東大阪市菱江3丁目12番13号（くすのきこども園内）",
+  "lat": 34.6776947,
+  "lng": 135.6154394,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "つどいの広場 若江岩田みんなの広場 きらりっこ",
+  "city": "東大阪",
+  "address": "東大阪市岩田町4丁目3番22号206号室（若江岩田駅前希来里2階）",
+  "lat": 34.6639369,
+  "lng": 135.6080989,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "つどいの広場 すまいる",
+  "city": "東大阪",
+  "address": "東大阪市玉串元町1丁目1番16号",
+  "lat": 34.6562383,
+  "lng": 135.6171925,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22,
+   26
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "つどいの広場 わんぱく広場",
+  "city": "東大阪",
+  "address": "東大阪市稲田本町3丁目19番6号（さわらび保育園内）",
+  "lat": 34.6886169,
+  "lng": 135.5814064,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "つどいの広場 あ・そ・ぼ",
+  "city": "東大阪",
+  "address": "東大阪市森河内西2丁目27番4号",
+  "lat": 34.68509,
+  "lng": 135.5675881,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "つどいの広場 こども広場",
+  "city": "東大阪",
+  "address": "東大阪市西堤学園町3丁目1番1号（東大阪大学こども研究センター内）",
+  "lat": 34.6760411,
+  "lng": 135.5815953,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "つどいの広場 ほしのこくらぶ",
+  "city": "東大阪",
+  "address": "東大阪市小阪本町1丁目5番26号（小阪商店街内）",
+  "lat": 34.6625836,
+  "lng": 135.5816178,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "つどいの広場 つみき",
+  "city": "東大阪",
+  "address": "東大阪市宝持4丁目6番3号",
+  "lat": 34.6559906,
+  "lng": 135.5919086,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "つどいの広場 ほんわかルーム",
+  "city": "東大阪",
+  "address": "東大阪市長堂1丁目18番1号",
+  "lat": 34.6672639,
+  "lng": 135.562605,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "つどいの広場 はぐHUGひしの美",
+  "city": "東大阪",
+  "address": "東大阪市菱屋西1丁目16番20号",
+  "lat": 34.6515494,
+  "lng": 135.5782319,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "つどいの広場 きらら~me.too.SATSUKI~",
+  "city": "東大阪",
+  "address": "東大阪市友井2丁目1番25号",
+  "lat": 34.6454383,
+  "lng": 135.5843792,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22,
+   24
+  ],
+  "status": "確認済み",
+  "note": "園舎建て替えのため2026-12-01から当面移転先。移転前は近江堂2丁目6番30号（さつきこども園内）"
+ },
+ {
+  "name": "つどいの広場 木の実わんぱく広場",
+  "city": "東大阪",
+  "address": "東大阪市岸田堂西1丁目6番37号（木の実キッズキャンパス内）",
+  "lat": 34.6557869,
+  "lng": 135.5593842,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000005999.html",
+  "record_numbers": [
+   22
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "石切子育て支援センター(そらっこ)",
+  "city": "東大阪",
+  "address": "東大阪市中石切町4丁目12番28号",
+  "lat": 34.6901125,
+  "lng": 135.6463397,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000034120.html",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000034120.html",
+  "record_numbers": [
+   27
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "長瀬子育て支援センター",
+  "city": "東大阪",
+  "address": "東大阪市長瀬町3丁目6番3号",
+  "lat": 34.6503939,
+  "lng": 135.5724236,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000012354.html",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000012354.html",
+  "record_numbers": [
+   28
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "認定こども園 桃の里幼稚園",
+  "city": "東大阪",
+  "address": "東大阪市稲田本町1丁目11-2",
+  "lat": 34.6871614,
+  "lng": 135.5762647,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://momonosato.ed.jp/",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000006791.html",
+  "record_numbers": [
+   48
+  ],
+  "status": "確認済み",
+  "note": "園公式サイトでも同住所を確認"
+ },
+ {
+  "name": "認定こども園 徳庵愛和幼稚園",
+  "city": "東大阪",
+  "address": "東大阪市稲田上町1-9-20",
+  "lat": 34.6920864,
+  "lng": 135.5827647,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://aiwa.ed.jp/",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000006791.html",
+  "record_numbers": [
+   49
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "認定こども園 朝陽ヶ丘幼稚園",
+  "city": "東大阪",
+  "address": "東大阪市森河内西1-3-25",
+  "lat": 34.6807067,
+  "lng": 135.5647964,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "https://asahikindergarten.com/",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000006791.html",
+  "record_numbers": [
+   50
+  ],
+  "status": "確認済み",
+  "note": "園公式サイトでも同住所を確認"
+ },
+ {
+  "name": "認定こども園 石切山手幼稚園",
+  "city": "東大阪",
+  "address": "東大阪市東石切町4-15-32",
+  "lat": 34.6872264,
+  "lng": 135.6551469,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "http://www.ishikiriyamate.ed.jp/",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000006791.html",
+  "record_numbers": [
+   51
+  ],
+  "status": "確認済み",
+  "note": ""
+ },
+ {
+  "name": "認定子ども園 源氏ケ丘幼稚園",
+  "city": "東大阪",
+  "address": "東大阪市吉松1-11-3",
+  "lat": 34.6475578,
+  "lng": 135.5782653,
+  "coord_source": "map.geocode 住所検索（FULL_ADDRESS一致）2026-12-21",
+  "official_url": "http://genjigaoka-kindergarten.jp/",
+  "address_source_url": "https://www.city.higashiosaka.lg.jp/kosodate/0000006791.html",
+  "record_numbers": [
+   52
+  ],
+  "status": "確認済み",
+  "note": "市一覧表記は「認定子ども園 源氏ケ丘幼稚園」"
+ }
+]
