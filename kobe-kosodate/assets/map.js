@@ -1,7 +1,7 @@
 // 関西子育てマップ 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.21-85";
+var SITE_VERSION="2026.12.21-86";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -111,23 +111,249 @@ FAC.forEach(function(f){f.today=eventsOn(f,BASE);f.tomorrow=eventsOn(f,addDays(B
  f.kinds={};f.events.forEach(function(e){f.kinds[e.kind]=1});if(f.daretsu)f.kinds["誰でも通園"]=1;if(f.jidokan)f.kinds["児童館"]=1;if(f.hyogo)f.kinds["子育て施設"]=1;if(f.en)f.kinds["園"]=1;if(f.hiroba)f.kinds[f.hiroba.other?"その他":"子育てひろば"]=1;if(f.other)f.kinds["その他"]=1});
 
 // ---- 時刻・予約・年齢の構造化 ----
+// [round8-time-start]
 var _ptCache={};
-function parseTime(t){if(!t)return{start:null,end:null};
+// parseTime: 原文の最初/最後の時刻と複合かどうか（並び順・原文表示の判定用）。
+// 開催中/本日終了の判定には使わない。複合時刻（曜日・対象別）では
+// 最初開始〜最後終了が連続していないため、そのまま判定すると誤る
+// （レゴランド平日18時終了なのに19時まで開催中、閉館中も開催中等）。
+function parseTime(t){if(!t)return{start:null,end:null,sessions:null,complex:false};
  if(_ptCache[t])return _ptCache[t];
- var str=String(t).replace(/[（(][^）)]*受付[^）)]*[）)]/g,"");
- var ms=str.match(/(\d{1,2}):(\d{2})/g);if(!ms)return _ptCache[t]={start:null,end:null};
- var v=ms.map(function(s){var p=s.split(":");return +p[0]*60+ +p[1]});
- var end=v.length>1?v[v.length-1]:null;if(end!=null&&end<=v[0])end=null;
- return _ptCache[t]={start:v[0],end:end}}
-function timeState(date,e){ // 今日のみ判定
+ var raw=String(t),out=raw.replace(/[（(][^）)]*[）)]/g,"").trim();
+ function mins(s){var p=s.split(":");return +p[0]*60+ +p[1]}
+ var RANGE=/(\d{1,2}:\d{2})\s*[–\-〜~～]\s*(\d{1,2}:\d{2})/g;
+ var sessions=null,mm;
+ if(/^(?:\d{1,2}:\d{2}\s*[–\-〜~～]\s*\d{1,2}:\d{2}\s*[／\/・、,]\s*)*\d{1,2}:\d{2}\s*[–\-〜~～]\s*\d{1,2}:\d{2}$/.test(out)){
+  sessions=[];
+  while((mm=RANGE.exec(out))){var st=mins(mm[1]),en=mins(mm[2]);sessions.push({start:st,end:en>st?en:null})}
+ }else if(/^(?:\d{1,2}:\d{2}\s*[／\/・、,]\s*)+\d{1,2}:\d{2}$/.test(out)){
+  var dur=/各回約(\d+)分/.exec(raw);
+  sessions=out.match(/\d{1,2}:\d{2}/g).map(function(s){var st2=mins(s);return{start:st2,end:dur?st2+ +dur[1]:null,startOnly:true}});
+ }else if(/^\d{1,2}:\d{2}$/.test(out)){
+  sessions=[{start:mins(out),end:null,startOnly:true}];
+ }else if(/^(?:[①②③④⑤]|第\d+部)\s*\d{1,2}:\d{2}\s*[–\-〜~～]\s*\d{1,2}:\d{2}(?:\s*[／\/・、, ]\s*(?:[①②③④⑤]|第\d+部)\s*\d{1,2}:\d{2}\s*[–\-〜~～]\s*\d{1,2}:\d{2})*$/.test(out)){
+  sessions=[];
+  while((mm=RANGE.exec(out))){var st3=mins(mm[1]),en3=mins(mm[2]);sessions.push({start:st3,end:en3>st3?en3:null})}
+ }
+ if(sessions&&sessions.length){
+  sessions.sort(function(a,b){return a.start-b.start});
+  return _ptCache[t]={start:sessions[0].start,
+   end:sessions[sessions.length-1].end,sessions:sessions,complex:false}}
+ var ms=out.match(/\d{1,2}:\d{2}/g)||raw.match(/\d{1,2}:\d{2}/g);
+ if(!ms)return _ptCache[t]={start:null,end:null,sessions:null,complex:true};
+ var v=ms.map(mins),start=v[0],end=null;
+ if(v.length>1){end=Math.max.apply(null,v);if(end<=start)end=null}
+ else{var mx=Math.max.apply(null,raw.match(/\d{1,2}:\d{2}/g).map(mins));if(mx>start)end=mx}
+ return _ptCache[t]={start:start,end:end,sessions:null,complex:true}}
+function fmtMin(min){return Math.floor(min/60)+":"+pad(min%60)}
+function sessionsLabel(rt){ // 回の表示（開始のみは開始だけ、終了のみは〜終了）
+ if(!rt||!rt.sessions)return "";
+ return rt.sessions.map(function(s){
+  if(s.start==null)return "〜"+fmtMin(s.end);
+  return fmtMin(s.start)+(s.end!=null&&!s.startOnly?"〜"+fmtMin(s.end):"")}).join("／")}
+// ---- 対象日で時刻を解決する（修正ループ8） ----
+// 戻り: {known:true, sessions:[{start,end,startOnly}], noEnded, endBound, closure}
+//       {known:false, sessions:null, endBound, closure} 判定不能（断定表示しない）
+// 曜日・日付条件はその日に合う回だけ、対象・プログラム別は同日に順に
+// 並ぶ回だけを採用する。重なる対象別（マーケット/ロープウェイ、点灯/開門）は
+// 判定不能とし、全区間の終了が分かる場合だけ最後の終了後を本日終了とする。
+// 開始のみ（終了不明）は開始時刻だけが確かなので、開催中・本日終了は出さない。
+var _rtCache={};
+function _mins(s){var p=s.split(":");return +p[0]*60+ +p[1]}
+function _ranges(text){var re=/(\d{1,2}:\d{2})\s*[–\-〜~～]\s*(\d{1,2}:\d{2})/g,out=[],m;
+ while((m=re.exec(text))){var st=_mins(m[1]),en=_mins(m[2]);out.push({start:st,end:en>st?en:null})}return out}
+function _closureOf(e){ // 昼の閉館・閉室・休み（時刻欄の括弧／注記の原文）
+ var texts=[(e&&e.time)||"",(e&&e.note)||""],i,m;
+ for(i=0;i<texts.length;i++){
+  m=/(\d{1,2}):(\d{2})\s*[–\-〜~～]\s*(\d{1,2}):(\d{2})\s*(?:閉館|閉室|休み)/.exec(texts[i])||
+    /(\d{1,2}):(\d{2})\s*[–\-〜~～]\s*(\d{1,2}):(\d{2})は休み/.exec(texts[i]);
+  if(m)return{start:+m[1]*60+ +m[2],end:+m[3]*60+ +m[4]};
+  m=/(\d{1,2})時(\d{1,2})分\s*[〜～\-–]\s*(\d{1,2})時(\d{1,2})分\s*(?:閉館|閉室|休み)/.exec(texts[i]);
+  if(m)return{start:+m[1]*60+ +m[2],end:+m[3]*60+ +m[4]};
+  m=/\((\d{1,2})\s*[〜～]\s*(\d{1,2})時(\d{1,2})分\s*(?:休み|閉室|閉館)\)/.exec(texts[i]);
+  if(m)return{start:+m[1]*60,end:+m[2]*60+ +m[3]};
+  m=/\((\d{1,2})\s*[〜～]\s*(\d{1,2})時\s*(?:休み|閉室|閉館)\)/.exec(texts[i]);
+  if(m)return{start:+m[1]*60,end:+m[2]*60};
+ }
+ return null}
+function _condMatch(cond,date,forceWeekend){
+ var dow=date.getDay(),hol=HOL.has(iso(date));
+ if(forceWeekend&&cond==="土日祝")return true;
+ if(forceWeekend&&cond==="平日")return false;
+ if(cond==="平日")return dow>=1&&dow<=5&&!hol;
+ if(cond==="土日祝")return dow===0||dow===6||hol;
+ if(cond==="祝日")return hol;
+ if(cond==="月〜土")return dow>=1&&dow<=6&&!hol;
+ if(cond==="月・土")return (dow===1||dow===6)&&!hol;
+ if(cond==="水・木")return dow===3||dow===4;
+ var map={"日":0,"月":1,"火":2,"水":3,"木":4,"金":5,"土":6};
+ if(cond.length===2&&cond.charAt(1)==="曜")return dow===map[cond.charAt(0)];
+ if(cond.length===1&&map[cond]!=null)return dow===map[cond];
+ return false}
+function _parseRest(rest){ // 区間の時刻部分だけ
+ rest=rest.trim();
+ if(/未確認|未定/.test(rest))return{unknown:true};
+ var rs=_ranges(rest);
+ if(rs.length&&/^(?:\d{1,2}:\d{2}\s*[–\-〜~～]\s*\d{1,2}:\d{2}\s*(?:頃|ごろ)?\s*[・／\/、]?\s*)+$/.test(rest))
+  return{sessions:rs};
+ var m=/^(\d{1,2}:\d{2})\s*(?:[〜～\-–]\s*)?(?:頃|ごろ)?\s*[〜～]?$/.exec(rest);
+ if(m&&/[〜～\-–]|頃|ごろ/.test(rest))return{sessions:[{start:_mins(m[1]),end:null,startOnly:true}]};
+ if(/^\d{1,2}:\d{2}$/.test(rest))return{sessions:[{start:_mins(rest),end:null,startOnly:true}]};
+ return null}
+function _parseSegment(seg){
+ seg=seg.trim().replace(/^(?:[①②③④⑤]|第\d+部)\s*/,"");
+ if(!seg)return null;
+ var m;
+ m=/^(\d{1,2})\/(\d{1,2})(?:\s*[〜～]\s*(\d{1,2})|・(\d{1,2}))?\s*は?\s*(.+)$/.exec(seg);
+ if(m)return{condType:"date",month:+m[1],day:+m[2],dayTo:m[3]?+m[3]:null,day2:m[4]?+m[4]:null,
+  rest:_parseRest(m[5])||{unknown:true}};
+ m=/^(\d{1,2})月分は\s*(.+)$/.exec(seg);
+ if(m)return{condType:"month",month:+m[1],rest:_parseRest(m[2])||{unknown:true}};
+ m=/^(平日|土日祝|月〜土|月・土|水・木|祝日|[日月火水木金土]曜|[日月火水木金土])\s*(.+)$/.exec(seg);
+ if(m&&/^\d/.test(m[2].trim()))
+  return{condType:"weekday",cond:m[1],rest:_parseRest(m[2])||{unknown:true}};
+ if(/^\d/.test(seg)){var r0=_parseRest(seg);if(r0)return{condType:null,rest:r0}} // 10:30～等をラベルと誤認しない
+ if(/^.+?\d{1,2}:\d{2}\s*[–\-〜~～]\s*\d{1,2}:\d{2}内$/.test(seg))return{unknown:true}; // ひろば内・開始不明
+ m=/^(.+?)(\d{1,2}:\d{2}\s*[–\-〜~～]\s*\d{1,2}:\d{2}(?:頃|ごろ)?)$/.exec(seg);
+ if(m)return{condType:"label",label:m[1],rest:_parseRest(m[2])};
+ m=/^(.+?)(\d{1,2}:\d{2})\s*[〜～]$/.exec(seg);
+ if(m)return{condType:"label",label:m[1],rest:{sessions:[{start:_mins(m[2]),end:null,startOnly:true}]}};
+ m=/^(.+?)(\d{1,2}:\d{2})\s*[–\-〜~～]\s*\D.*$/.exec(seg); // 開門10:00–第12レース締切
+ if(m)return{condType:"label",label:m[1],rest:{sessions:[{start:_mins(m[2]),end:null,startOnly:true}]}};
+ m=/^(\d{1,2}:\d{2})(?:\s|[^\d:–\-〜~～]).*$/.exec(seg); // 10:00 児童館で…／10:20受付／16:00の回
+ if(m&&seg.match(/\d{1,2}:\d{2}/g).length===1)
+  return{condType:null,rest:{sessions:[{start:_mins(m[1]),end:null,startOnly:true}]}};
+ var r=_parseRest(seg);
+ if(r)return{condType:null,rest:r};
+ return{unknown:true}}
+function resolveTime(e,date){
+ var t=(e&&e.time)||"",d=date||BASE,closure=_closureOf(e);
+ var key=t+"|"+iso(d)+"|"+(closure?closure.start+"-"+closure.end:"");
+ if(_rtCache[key])return _rtCache[key];
+ var raw=String(t);
+ function done(rt){rt.closure=closure;
+  if(rt.known&&closure&&rt.sessions){
+   var out=[];
+   rt.sessions.forEach(function(s){
+    if(s.end==null||s.start==null||closure.end<=s.start||closure.start>=s.end){out.push(s);return}
+    if(closure.start>s.start)out.push({start:s.start,end:closure.start,startOnly:s.startOnly});
+    if(closure.end<s.end)out.push({start:closure.end,end:s.end,startOnly:s.startOnly})});
+   if(out.length)rt.sessions=out;else{rt.known=false;rt.sessions=null}}
+  return _rtCache[key]=rt}
+ function unknown(endBound){return done({known:false,sessions:null,endBound:endBound||null})}
+ if(!/\d{1,2}:\d{2}/.test(raw))return unknown();
+ if(/ポケットタイム標準時刻|閉館時間は日により異なります|工作の開始時刻は施設にご確認/.test(raw))return unknown();
+ if(/。[^。]*\d{1,2}:\d{2}[^。]*表記/.test(raw))return unknown(); // 2つの表記が食い違う
+ var cm=/(\d{1,2})\/(\d{1,2})・(\d{1,2})は[^）)]*時刻は施設にご確認/.exec(raw);
+ if(cm&&d.getMonth()+1===+cm[1]&&(d.getDate()===+cm[2]||d.getDate()===+cm[3]))return unknown();
+ var nm=/（第(\d)(?:・(\d))?([日月火水木金土])曜/.exec(raw); // （第2・3木曜）等
+ if(nm){var nth=Math.floor((d.getDate()-1)/7)+1;
+  if(WD[d.getDay()]!==nm[3]||(nth!==+nm[1]&&nth!==+nm[2]))return unknown()}
+ if(/夏休み中/.test(raw)&&(d.getMonth()===6||d.getMonth()===7))return unknown();
+ var forceWeekend=false;
+ var fm=/（(\d{1,2})\/(\d{1,2})・(\d{1,2})は土日祝の時間）/.exec(raw);
+ if(fm&&d.getMonth()+1===+fm[1]&&(d.getDate()===+fm[2]||d.getDate()===+fm[3]))forceWeekend=true;
+ var am=/^午前中（(.+)）$/.exec(raw); // 午前中（月曜は10:30～、水曜の絵本タイムは11:20～）
+ if(am){var found=null;
+  am[1].split("、").forEach(function(p){
+   var mm=/^([日月火水木金土])曜(?:の[^は]*)?は(\d{1,2}:\d{2})[〜～]$/.exec(p.trim());
+   if(mm&&WD[d.getDay()]===mm[1])found={start:_mins(mm[2]),end:null,startOnly:true}});
+  return found?done({known:true,sessions:[found]}):unknown()}
+ var em=/は(\d{1,2})\/(\d{1,2})\s*(\d{1,2}:\d{2})まで$/.exec(raw); // 祝祭広場は12/25 17:00まで
+ if(em)return (d.getMonth()+1===+em[1]&&d.getDate()===+em[2])?
+  done({known:true,sessions:[{start:null,end:_mins(em[3])}]}):unknown();
+ // ラベル（曜日）時刻→曜日 時刻／開館時間（範囲）→範囲 に寄せる
+ var work=raw.replace(/[^\d／、（(]+（([日月火水木金土](?:・[日月火水木金土])*)）(?=\d)/g,"$1 ")
+             .replace(/開館時間（([^）]+)）/g,"$1");
+ var out=work.replace(/[（(][^）)]*[）)]/g,"").trim();
+ if(!/\d{1,2}:\d{2}/.test(out))return unknown(); // 記載なし（プログラムは10:00〜）等
+ var pt=parseTime(work),sessions=null,noEnded=false,endBound=null;
+ if(pt.sessions&&pt.sessions.length&&!pt.complex){
+  sessions=pt.sessions.map(function(s){return{start:s.start,end:s.end,startOnly:s.startOnly}});
+ }else{
+  var eo=/^[〜～]\s*(\d{1,2}:\d{2})$/.exec(out)||/^[^0-9]*[–\-〜~～]\s*(\d{1,2}:\d{2})$/.exec(out);
+  if(eo)return done({known:true,sessions:[{start:null,end:_mins(eo[1])}]}); // ～12:00／開園–16:30
+  var segs=out.replace(/および/g,"／").split(/[／、]/).map(_parseSegment);
+  if(segs.some(function(s){return !s}))return unknown();
+  var condSegs=segs.filter(function(s){
+   return s.condType==="weekday"||s.condType==="date"||s.condType==="month"});
+  if(condSegs.length){
+   if(condSegs.length!==segs.length)return unknown();
+   var matched=segs.filter(function(s){
+    if(s.condType==="weekday")return _condMatch(s.cond,d,forceWeekend);
+    if(s.condType==="month")return d.getMonth()+1===s.month;
+    return d.getMonth()+1===s.month&&(d.getDate()===s.day||d.getDate()===s.day2||
+     (s.dayTo!=null&&d.getDate()>=s.day&&d.getDate()<=s.dayTo))});
+   if(matched.length!==1||matched[0].rest.unknown||!matched[0].rest.sessions)return unknown();
+   sessions=matched[0].rest.sessions;
+  }else{
+   if(segs.some(function(s){return s.unknown||!s.rest||s.rest.unknown||!s.rest.sessions}))
+    return unknown();
+   sessions=[];
+   segs.forEach(function(s){sessions=sessions.concat(s.rest.sessions)});
+   sessions.sort(function(a,b){return (a.start||0)-(b.start||0)});
+   for(var i=1;i<sessions.length;i++){
+    var prev=sessions[i-1],cur=sessions[i];
+    if(cur.start==null||cur.start<=prev.start||(prev.end!=null&&cur.start<prev.end)){
+     var maxEnd=null;
+     sessions.forEach(function(x){if(x.end!=null&&(maxEnd==null||x.end>maxEnd))maxEnd=x.end});
+     return unknown(sessions.every(function(x){return x.end!=null})?maxEnd:null)}}}}
+ // 括弧注記の例外・補正
+ var dm=/（(\d{1,2})\/(\d{1,2})のみ\s*(\d{1,2}:\d{2})\s*[–\-〜~～]\s*(\d{1,2}:\d{2})）/.exec(raw);
+ if(dm&&d.getMonth()+1===+dm[1]&&d.getDate()===+dm[2])
+  sessions=[{start:_mins(dm[3]),end:_mins(dm[4])}];
+ if(/（土曜は12:00まで）/.test(raw)&&d.getDay()===6&&sessions.length===1&&sessions[0].end>720)
+  sessions=[{start:sessions[0].start,end:720}];
+ if(/午後は事前連絡|午前のみ・未確認/.test(raw))noEnded=true;
+ var bm=/（おべんとうひろばがない場合は(\d{1,2}:\d{2})まで）/.exec(raw);
+ if(bm&&sessions.length===1){endBound=sessions[0].end;
+  sessions=[{start:sessions[0].start,end:_mins(bm[1])}];noEnded=true}
+ var dur=/（各回約(\d+)分）|（各(\d+)分）|（約(\d+)分）|\((\d+)分程\)/.exec(raw);
+ var durMin=dur?+(dur[1]||dur[2]||dur[3]||dur[4]):null;
+ var rangeDur=/（(\d+)～(\d+)分程度）/.exec(raw);
+ var until=/（市一覧は(\d{1,2}:\d{2})まで）/.exec(raw);
+ sessions=sessions.map(function(s){
+  if(s.end==null&&s.start!=null){
+   if(until)return{start:s.start,end:_mins(until[1]),startOnly:true};
+   if(durMin)return{start:s.start,end:s.start+durMin,startOnly:true};
+   if(rangeDur){noEnded=true;endBound=s.start+ +rangeDur[2];
+    return{start:s.start,end:s.start+ +rangeDur[1],startOnly:true}}}
+  return s});
+ return done({known:true,sessions:sessions,noEnded:noEnded,endBound:endBound})}
+function nextSessionStart(rt,now){ // 次に始まる回の開始（判定できる回だけ）
+ if(!rt||!rt.known||!rt.sessions)return null;
+ for(var i=0;i<rt.sessions.length;i++){var s=rt.sessions[i];
+  // 開始のみの回が始まった後は、その回が続いているか分からないので
+  // 次の回までの「あと約◯分で開始」も出さない
+  if(s.start!=null&&s.start<=now&&s.end==null)return null;
+  if(s.start!=null&&s.start>now)return s.start}
+ return null}
+function breakLabel(e,date){var ns=nextSessionStart(resolveTime(e,date||BASE),NOW.getHours()*60+NOW.getMinutes());
+ return "休止中"+(ns!=null?"・次は"+fmtMin(ns)+"開始":"")}
+function sortStart(e,date){var rt=resolveTime(e,date||BASE);
+ if(rt.known&&rt.sessions&&rt.sessions.length){
+  var s=rt.sessions[0];return s.start!=null?s.start:s.end}
+ return parseTime(e&&e.time).start}
+function timeState(date,e){ // 今日のみ判定。判定できない時刻は断定しない
  if(!date||iso(date)!==iso(BASE))return"";
- var pt=parseTime(e&&e.time),now=NOW.getHours()*60+NOW.getMinutes();
- if(pt.end!=null&&now>=pt.end)return"ended";
- if(pt.start!=null&&now>=pt.start)return"ongoing";
- if(pt.start!=null&&pt.start-now<=60)return"soon";
- return""}
+ var rt=resolveTime(e,date),now=NOW.getHours()*60+NOW.getMinutes();
+ if(!rt.known)return rt.endBound!=null&&now>=rt.endBound?"ended":"";
+ var ss=rt.sessions||[];
+ for(var i=0;i<ss.length;i++){var s=ss[i];
+  if(s.start!=null&&now<s.start){
+   if(i>0&&ss[i-1].end!=null&&now>=ss[i-1].end)return"break";
+   if(i>0&&ss[i-1].end==null)return""; // 前の回（開始のみ）が続いているか不明
+   return s.start-now<=60?"soon":""}
+  if(s.end!=null&&now>=s.end)continue;
+  if(s.start!=null&&now>=s.start){
+   if(s.end!=null)return"ongoing";
+   continue} // 開始のみ: 終了が分からないので開催中と断定しない
+  return""} // 終了のみ・終了前
+ if(rt.endBound!=null&&now>=rt.endBound)return"ended";
+ return !rt.noEnded&&ss.length&&ss[ss.length-1].end!=null?"ended":""}
+// [round8-time-end]
 function bookingClass(e){var b=(e&&e.booking)||"";
- if(e&&(e.booking_status==="free"||e.booking_status==="required"))return e.booking_status;
+ if(e&&(e.booking_status==="free"||e.booking_status==="required"||e.booking_status==="unknown"))return e.booking_status; // unknownは本文の「予約要否は未確認」等で要申込と誤判定しない
  if(/要予約|電話で予約|電話予約|申込制|事前申込|要申込|要事前申込/.test(b))return"required";
  if(/予約不要|申込不要|直接来園|当日参加可/.test(b)&&!/申込制|要予約/.test(b.replace(/通常予約不要[^／]*/,"")))return"free";
  if(/通常予約不要/.test(b))return"free";
@@ -344,18 +570,18 @@ function rows(){
    return a.f.name<b.f.name?-1:a.f.name>b.f.name?1:0}
   if(state.sort==="dist"&&home){var dd=(a.dist==null?1e12:a.dist)-(b.dist==null?1e12:b.dist);if(dd)return dd;
    var da2=a.date?a.date.getTime():8.64e15,db2=b.date?b.date.getTime():8.64e15;if(da2!==db2)return da2-db2;
-   var sa2=parseTime(a.e&&a.e.time).start,sb2=parseTime(b.e&&b.e.time).start;
+   var sa2=sortStart(a.e,a.date),sb2=sortStart(b.e,b.date);
    return (sa2==null?9999:sa2)-(sb2==null?9999:sb2)}
   var da=a.date?a.date.getTime():8.64e15,db=b.date?b.date.getTime():8.64e15;
   if(da!==db)return da-db;
-  var sa=parseTime(a.e&&a.e.time).start,sb=parseTime(b.e&&b.e.time).start;
+  var sa=sortStart(a.e,a.date),sb=sortStart(b.e,b.date);
   if(sa!==sb)return (sa==null?9999:sa)-(sb==null?9999:sb);
   return a.f.city===b.f.city?(a.f.name<b.f.name?-1:a.f.name>b.f.name?1:0):(a.f.city<b.f.city?-1:1)});
  return out}
 // ピンの階層（v13）: 全部同じ大きさの円で出すと、園587施設が
 // 地図を埋めて見にくい（2026-12-17 本人スマホ報告）。主役だけを
 // 文字つきピンにし、その他は小さな点に落とし、密集地は件数でまとめる。
-// 赤は「今日これから／開催中の行事」だけ。本日終了は赤にしない。
+// 赤は今日の行事があり本日終了と判定できない施設（時刻判定不能を含む）。本日終了は赤にしない。
 function liveToday(f){return f.today.some(function(e){return timeState(BASE,e)!=="ended"})}
 function colorOf(f){return liveToday(f)?"#d93025":"#515154"}
 function pinLabel(f){
@@ -388,8 +614,9 @@ function judgeLine(r){
  if(r.e){
   if(r.ts==="ended")parts.push("<span class='j ended'>本日終了</span>");
   else if(r.ts==="ongoing")parts.push("<span class='j ongoing'>開催中</span>");
+  else if(r.ts==="break")parts.push("<span class='j soon'>"+breakLabel(r.e,r.date)+"</span>");
   else if(r.date&&iso(r.date)===iso(BASE)){
-   var pt=parseTime(r.e.time),now=NOW.getHours()*60+NOW.getMinutes(),left=pt.start==null?null:pt.start-now;
+   var now=NOW.getHours()*60+NOW.getMinutes(),_nx=nextSessionStart(resolveTime(r.e,r.date),now),left=_nx==null?null:_nx-now;
    if(left!=null&&left>0&&left<=120){
     if(r.dist!=null){var walk=Math.max(1,Math.round(r.dist/80)),margin=left-walk;
      parts.push(margin>=15?"<span class='j reach wrapj'><span class='nb'>あと約"+durLabel(left)+"</span>・<span class='nb'>徒歩約"+durLabel(walk)+"で</span><span class='nb'>間に合う目安</span></span>"
@@ -403,9 +630,11 @@ function judgeLine(r){
   // v72: 予約要否が公式に分からない行事（unknown）は表示しない（推測で埋めない）
   var al=ageLabel(r.e);
   if(al)parts.push("<span class='j wrapj'>"+esc(al)+"</span>");
+  else if(state.age)parts.push("<span class='j unknown wrapj'>対象年齢未確認</span>");
   if(r.undated)parts.push("<span class='j unknown'>日付未確定</span>");
   if(r.regular)parts.push("<span class='j unknown'>毎週の行事</span>");
-  if(/雨天中止/.test(r.e.note||""))parts.push("<span class='j'>雨天中止</span>");
+  var rainM=(r.e.note||"").match(/(\d{1,2})\/(\d{1,2})[^。]*雨天中止/);
+  if(/雨天中止/.test(r.e.note||"")&&(!rainM||(r.date&&r.date.getMonth()+1===+rainM[1]&&r.date.getDate()===+rainM[2])))parts.push("<span class='j'>雨天中止</span>");
   else if(/室内/.test(r.e.note||""))parts.push("<span class='j'>室内あり</span>");
   if(r.e.title===r.kind)parts.unshift("<span class='j wrapj'>"+esc(r.kind)+"</span>");
   else parts.unshift("<span class='j fac wrapj'>"+esc(r.f.name)+"</span>");
@@ -460,6 +689,7 @@ function judgeLine(r){
 function badges(r){
  if(r.ts==="ended")return "<span class='badge ended'>本日終了</span>";
  if(r.risk)return "<span class='badge risk wrapj'><span class='nb'>事前申込・</span><span class='nb'>締切に注意</span></span>";
+ if(r.ts==="break")return "<span class='badge soon'>"+breakLabel(r.e,r.date)+"</span>";
  if(r.ts==="ongoing")return "<span class='badge ongoing wrapj'><span class='nb'>開催中・</span><span class='nb'>途中参加は施設に確認</span></span>";
  if(r.undated)return "<span class='badge unknown'>日付未確定</span>";
  return ""}
@@ -489,22 +719,73 @@ function stableUrl(f,date,e){var p=new URLSearchParams();p.set("facility",f.id);
  if(ADM_CITIES.indexOf(f.city)>=0)p.set("adm",f.city);
  if(date&&e){p.set("date",iso(date));p.set("event",e.title)}
  return location.origin+location.pathname+"?"+p.toString()}
-function icsText(f,date,e){var pt=parseTime(e.time);if(!date||pt.start==null)return "";
+// カレンダー登録は、開始・終了とも原文（または「各回約40分」等の
+// 所要時間の注記）から一意に決まる回だけ。終了不明（開始のみ）を
+// 開始+60分で確定登録しない（修正ループ9）。終了が幅・条件で決まらない
+// もの（「15～30分程度」「おべんとうひろばがない場合は12:00まで」）も
+// 同じく出さない。ボタン表示は calLink の有無で判定するため、
+// ICS と Google で条件をそろえる。
+function calSessions(e,date){var rt=resolveTime(e,date);
+ if(!date||!rt.known||!rt.sessions||!rt.sessions.length)return null;
+ if(rt.noEnded&&rt.endBound!=null)return null;
+ for(var i=0;i<rt.sessions.length;i++)
+  if(rt.sessions[i].start==null||rt.sessions[i].end==null)return null;
+ return rt}
+function icsText(f,date,e){var rt=calSessions(e,date);
+ if(!rt)return "";
  function fmt(d,min){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(Math.floor(min/60))+pad(min%60)+"00"}
  function escI(s){return String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
- var uid=f.id+"-"+iso(date)+"-"+pt.start+"@kosodate-map";
- return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//kosodate-map//JA","BEGIN:VEVENT",
-  "UID:"+uid,"DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z"),
-  "DTSTART:"+fmt(date,pt.start),"DTEND:"+fmt(date,pt.end!=null?pt.end:pt.start+60),
-  "SUMMARY:"+escI(f.name+"「"+e.title+"」"),
-  "LOCATION:"+escI(f.address||f.name),
-  "DESCRIPTION:"+escI((e.booking||"")+" 参加・申込みの前に電話で確認してください。 "+stableUrl(f,date,e)),
-  "END:VEVENT","END:VCALENDAR"].join("\r\n")}
-function calLink(f,date,e){var pt=parseTime(e.time);if(!date||pt.start==null)return"";
+ var sess=rt.sessions;
+ var lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//kosodate-map//JA"];
+ sess.forEach(function(s,i){
+  lines.push("BEGIN:VEVENT",
+   "UID:"+f.id+"-"+iso(date)+"-"+s.start+"@kosodate-map",
+   "DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z"),
+   "DTSTART:"+fmt(date,s.start),"DTEND:"+fmt(date,s.end),
+   "SUMMARY:"+escI(f.name+"「"+e.title+"」"+(sess.length>1?"（"+fmtMin(s.start)+"〜"+fmtMin(s.end)+"）":"")),
+   "LOCATION:"+escI(f.address||f.name),
+   "DESCRIPTION:"+escI((e.time?e.time+" ":"")+(e.booking||"")+
+    (sess.length>1?" 全"+sess.length+"つの時間帯（"+sessionsLabel(rt)+"）をまとめて登録しています。":"")+
+    " 参加・申込みの前に電話で確認してください。 "+stableUrl(f,date,e)),
+   "END:VEVENT")});
+ lines.push("END:VCALENDAR");return lines.join("\r\n")}
+// Googleカレンダーは1件ずつしか登録できないため、複数時間帯の行事は
+// 時間帯を選んで登録する（修正ループ10）。idx 省略時は第1回。
+// ICS（icsText）は全時間帯をまとめて登録する。その違いは
+// calButtonsHtml がボタン付近に明示する。
+function calLink(f,date,e,idx){var rt=calSessions(e,date);
+ if(!rt)return"";
+ var i=idx==null?0:idx;
+ if(i<0||i>=rt.sessions.length)return"";
  function fmt(d,min){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(Math.floor(min/60))+pad(min%60)+"00"}
- var s=fmt(date,pt.start),en=fmt(date,pt.end!=null?pt.end:pt.start+60);
- return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(f.name+"「"+e.title+"」")+
-  "&dates="+s+"/"+en+"&location="+encodeURIComponent(f.address)+"&details="+encodeURIComponent((e.booking||"")+" 参加・申込みの前に電話で確認してください。")}
+ var s0=rt.sessions[i],multi=rt.sessions.length>1;
+ var s=fmt(date,s0.start),en=fmt(date,s0.end);
+ return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+
+  encodeURIComponent(f.name+"「"+e.title+"」"+(multi?"（"+fmtMin(s0.start)+"〜"+fmtMin(s0.end)+"）":""))+
+  "&dates="+s+"/"+en+"&location="+encodeURIComponent(f.address)+"&details="+
+  encodeURIComponent((e.time?e.time+" ":"")+(e.booking||"")+
+   (multi?" 全"+rt.sessions.length+"つの時間帯（"+sessionsLabel(rt)+"）のうち、"+
+     fmtMin(s0.start)+"〜"+fmtMin(s0.end)+"のみの登録です。":"")+
+   " 参加・申込みの前に電話で確認してください。")}
+// カレンダーボタン一式。要約部（iwsub）と「今後の日程」の両方で使う。
+// 複数時間帯のときだけ、ICS=全時間帯／Google=選んだ時間帯のみ、を
+// ボタン付近に明示し、Googleリンクを時間帯ごとに並べる。
+// 「回目」と呼ばないのは、午前・午後の分割開室や対象年齢別の
+// 時間帯もここに含まれるため（全てに正確なのは「時間帯」）。
+function calButtonsHtml(f,date,e,cls){var rt=calSessions(e,date);
+ if(!rt)return"";
+ var sess=rt.sessions,multi=sess.length>1;
+ var h="<div class='"+cls+(multi?" calmulti":"")+"'>";
+ if(multi)h+="<span class='calnote'>この日は時間帯が"+sess.length+"つあります。"+
+  "「カレンダーに入れる」は全ての時間帯をまとめて登録します。"+
+  "Googleカレンダーは時間帯を選んでください（選んだ時間帯のみ登録されます）。</span>";
+ h+="<button type='button' class='"+(cls.indexOf("iwsub")>=0?"iwbtn icsbtn":"icsbtn")+"' data-ics='"+esc(f.id)+
+  "' data-icsdate='"+iso(date)+"' data-icstitle='"+esc(e.title)+
+  "'>カレンダーに入れる"+(multi?"（全"+sess.length+"つの時間帯）":"")+"</button>";
+ sess.forEach(function(s,i){
+  h+=" <a target='_blank' rel='noopener' href='"+calLink(f,date,e,i)+
+   "'>Googleカレンダー"+(multi?" "+fmtMin(s.start)+"〜"+fmtMin(s.end):"")+"</a>"});
+ return h+"</div>"}
 // v20（2026-12-17 本人報告＋ChatGPT・Claude実相談 consult-v20）:
 // 吹き出しは施設の詳細ページではなく「明日行くか」の要約。
 // 最初の高さは 施設名／直近の行事（明日を目立たせる）／予約・対象／
@@ -530,8 +811,13 @@ function eventJudge(f,x){
  if(al)parts.push("<span class='j wrapj'>"+esc(al)+"</span>");
  if(/雨天中止/.test(e.note||""))parts.push("<span class='j'>雨天中止</span>");
  else if(/室内/.test(e.note||""))parts.push("<span class='j'>室内あり</span>");
- if(timeState(x.date,e)==="ongoing")parts.push("<span class='j ongoing'>開催中</span>");
- if(timeState(x.date,e)==="ended")parts.push("<span class='j ended'>本日終了</span>");
+ var _ts=timeState(x.date,e);
+ if(_ts==="ongoing")parts.push("<span class='j ongoing'>開催中</span>");
+ if(_ts==="break")parts.push("<span class='j soon'>"+breakLabel(e,x.date)+"</span>");
+ if(_ts==="ended")parts.push("<span class='j ended'>本日終了</span>");
+ var _rt=resolveTime(e,x.date);
+ if(_rt.closure&&!/閉館|閉室|休み/.test(e.time||""))
+  parts.push("<span class='j wrapj'>"+fmtMin(_rt.closure.start)+"–"+fmtMin(_rt.closure.end)+"閉館</span>");
  return parts.join("<span class='jsep'>・</span>")}
 // 公式HP／イベントのリンク解決（v21）: 新フィールド hp_url/event_url を最優先し、
 // 無ければ既存フィールドから拾う。施設本体と各データ（児童館・誰でも通園・
@@ -746,9 +1032,7 @@ function detailHtml(f,ctx,inIW){
   hpBtn+evBtn+newsBtn+dirBtn+telBtn+
    "<button class='iwbtn sharefac' data-sharefac='"+esc(f.id)+"'"+
    (sum?" data-sharedate='"+iso(sum.date)+"' data-shareevent='"+esc(sum.e.title)+"'":"")+">共有</button></div>";
-  if(sum&&calLink(f,sum.date,sum.e))
-   h+="<div class='iwsub'><button type='button' class='iwbtn icsbtn' data-ics='"+esc(f.id)+"' data-icsdate='"+iso(sum.date)+"' data-icstitle='"+esc(sum.e.title)+"'>カレンダーに入れる</button>"+
-    " <a target='_blank' rel='noopener' href='"+calLink(f,sum.date,sum.e)+"'>Googleカレンダー</a></div>";
+  if(sum)h+=calButtonsHtml(f,sum.date,sum.e,"iwsub calbox");
  // ---- 詳しく見る（折りたたみ） ----
  var more="";
  if(sum&&(sum.e.booking||sum.e.note||sum.e.source)){
@@ -763,14 +1047,15 @@ function detailHtml(f,ctx,inIW){
   more+="<div class='iwsec'><b>今後の日程</b>";
   rest.forEach(function(x){
    more+="<div class='iwev'>"+esc(x.e.title)+"　"+lab(x.date)+(x.regular?"（毎週の行事）":"")+"<br>"+esc(x.e.time||"")+"　"+esc(x.e.booking||"")+
-     ((x.e.ages||[]).length?"<br>対象："+esc(x.e.ages.join("・")):"")+
+     ((x.e.ages||[]).length?"<br>対象："+esc(x.e.ages.join("・")):"<br>対象：対象年齢未確認")+
     (x.e.note?"<br><small>"+esc(cleanNote(x.e.note))+"</small>":"")+
     (safeUrl(x.e.source)?"<br><a href='"+esc(safeUrl(x.e.source))+"' target='_blank' rel='noopener'>出典・公式ページ</a>":"")+
-     (calLink(f,x.date,x.e)?" <button type='button' class='icsbtn' data-ics='"+esc(f.id)+"' data-icsdate='"+iso(x.date)+"' data-icstitle='"+esc(x.e.title)+"'>カレンダーに入れる</button>":"")+"</div>"});
+     calButtonsHtml(f,x.date,x.e,"calbox")+"</div>"});
   if(restAll.length>rest.length)more+="<div class='iwev'>ほかに"+(restAll.length-rest.length)+"件</div>";
   more+="</div>"}
  f.events.filter(function(e){return e.undated&&!(e.valid_until&&parseISO(e.valid_until)<BASE)}).forEach(function(e){
   more+="<div class='iwsec'><b>日付未確定 "+esc(e.title)+"</b><br>"+esc(e.time||"")+"　"+esc(e.booking||"")+
+   ((e.ages||[]).length?"<br>対象："+esc(e.ages.join("・")):"<br>対象：対象年齢未確認")+
    (e.note?"<br><small>"+esc(cleanNote(e.note))+"</small>":"")+"</div>"});
  more+=profileHtml(f);
  if(f.phone)more+="<div class='iwsec'>"+phoneHtml(f)+"</div>";
@@ -1302,29 +1587,55 @@ function render(){
     divider="<div class='sechead'>毎週"+(rd?rd+"曜":"")+"の行事 "+regRows.length+"件"+
      "<div class='secnote'>曜日で繰り返す定例情報です。その日に行われるかは施設へご確認ください。</div></div>"}
    else if(r.ts==="ended"&&!r.regular&&!endedShown&&!(state.sort==="dist"&&home)){endedShown=true;divider="<div class='endedhead'>本日終了した行事</div>"}
-   var tmHtml,timeMeta="";
+   var tmHtml,timeMeta="",rawTime=false,closureLab="";
    if(r.e&&r.undated)tmHtml="<span class='tmdate'>日付未確定</span>";
    else if(r.e){
-    var pt2=parseTime(r.e.time);
-    var startTxt=pt2.start!=null?Math.floor(pt2.start/60)+":"+pad(pt2.start%60):esc(r.e.time||"");
-    var endTxt=pt2.end!=null?"〜"+Math.floor(pt2.end/60)+":"+pad(pt2.end%60):"";
+    var pt2=parseTime(r.e.time),rt2=resolveTime(r.e,r.date||BASE);
     var dateTxt=(r.date&&iso(r.date)!==iso(BASE))?lab(r.date):"";
-    tmHtml=(dateTxt?"<span class='tmdate'>"+dateTxt+"</span>":"")+
-     "<span class='tmstart'>"+startTxt+"</span>"+(endTxt?"<span class='tmend'>"+endTxt+"</span>":"");
-    timeMeta=(dateTxt?dateTxt+" ":"")+startTxt+endTxt;
+    var dateHtml=dateTxt?"<span class='tmdate'>"+dateTxt+"</span>":"";
+    if(pt2.complex&&r.e.time&&/\d{1,2}:\d{2}/.test(r.e.time)){
+     // 曜日・年齢・対象などで分かれる複合表記は、判定行に原文を出して潰さない
+     var _lab=String(r.e.time).replace(/\d{1,2}:\d{2}/g,"").replace(/[\s　–\-〜~～／\/・、,]/g,"");
+     if(_lab.length>=2)rawTime=true;
+    }
+    if(rt2.closure&&!/閉館|閉室|休み/.test(r.e.time||""))
+     closureLab=fmtMin(rt2.closure.start)+"–"+fmtMin(rt2.closure.end)+"閉館";
+    if(rt2.known&&rt2.sessions&&rt2.sessions.length){
+     // 対象日に解決した回を表示（平日/土日祝・閉館で分かれた回も含む）
+     if(rt2.sessions.length>1){
+      tmHtml=dateHtml+rt2.sessions.map(function(s,i){
+       return "<span class='tmsess"+(i?" next":"")+"'>"+(s.start==null?"〜"+fmtMin(s.end):fmtMin(s.start))+"</span>"+
+        (s.start!=null&&s.end!=null&&!s.startOnly?"<span class='tmend'>〜"+fmtMin(s.end)+"</span>":"")}).join("");
+     }else{
+      var s2=rt2.sessions[0];
+      tmHtml=dateHtml+(s2.start==null?"<span class='tmstart'>〜"+fmtMin(s2.end)+"</span>"
+       :"<span class='tmstart'>"+fmtMin(s2.start)+"</span>"+
+        (s2.end!=null&&!s2.startOnly?"<span class='tmend'>〜"+fmtMin(s2.end)+"</span>":""));
+     }
+     timeMeta=(dateTxt?dateTxt+" ":"")+sessionsLabel(rt2);
+    }else{
+     // 判定できない複合時刻は開始時刻を断定表示せず、原文を判定行に出す
+     tmHtml=dateHtml+"<span class='tmstart'>"+(/\d{1,2}:\d{2}/.test(r.e.time||"")?"—":esc(r.e.time||""))+"</span>";
+     if(r.e.time&&/\d{1,2}:\d{2}/.test(r.e.time))rawTime=true;
+     timeMeta=(dateTxt?dateTxt+" ":"")+(rawTime?r.e.time:"");
+    }
    }else tmHtml="<span class='tmdate'>"+esc(r.kind)+"</span>";
    var title=r.e?(r.e.title===r.kind?esc(r.f.name):esc(r.e.title)):esc(r.f.name);
    var far=!!(home&&state.sort==="dist"&&r.dist!=null&&r.dist>2000);
    if(far&&!farShown&&!r.regular&&r.ts!=="ended"){farShown=true;
     divider+="<div class='farhead'>少し遠い（2kmより先）</div>"}
    var leftHtml,judgeHtml=judgeLine(r);
+   if(closureLab)judgeHtml="<span class='j evtime raw'>"+esc(closureLab)+"</span>"+
+    (judgeHtml?"<span class='jsep'>・</span>"+judgeHtml:"");
    if(home&&r.dist!=null){
     var dt=distText(r.dist),dnum=dt.replace(/(m|km)$/,""),dunit=dt.slice(dnum.length);
     leftHtml="<span class='tm distcol'><span class='distnum'>"+dnum+"<small>"+dunit+"</small></span>"+
      "<span class='distwalk'>徒歩約"+durLabel(r.dist/80)+"</span></span>";
-    if(timeMeta)judgeHtml="<span class='j evtime'>"+esc(timeMeta)+"</span>"+
+    if(timeMeta)judgeHtml="<span class='j evtime"+(rawTime?" raw":"")+"'>"+esc(timeMeta)+"</span>"+
      (judgeHtml?"<span class='jsep'>・</span>"+judgeHtml:"");
-   }else leftHtml="<span class='tm'>"+tmHtml+"</span>";
+   }else{leftHtml="<span class='tm'>"+tmHtml+"</span>";
+    if(rawTime)judgeHtml="<span class='j evtime raw'>"+esc(r.e.time)+"</span>"+
+     (judgeHtml?"<span class='jsep'>・</span>"+judgeHtml:"")}
    return divider+"<div class='evrow"+(r.ts==="ended"?" ended":"")+(far?" far":"")+(state.facility===r.f.id?" selected":"")+"' role='button' tabindex='0' data-i='"+i+"' data-fid='"+esc(r.f.id)+"'>"+
     leftHtml+"<div class='evmain'><span class='evtitle'>"+title+"</span>"+
     "<span class='judge'>"+judgeHtml+"</span></div></div>"}).join("")+

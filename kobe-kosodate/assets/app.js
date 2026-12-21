@@ -129,7 +129,7 @@
         ? "定例：" + e.days.map(function (wd) { return WD[wd]; }).join("・") +
           "曜"
         : (x.regular ? "定例" : "");
-      var ages = (e.ages && e.ages.length) ? e.ages.join("・") : "対象年齢は施設に確認";
+      var ages = (e.ages && e.ages.length) ? e.ages.join("・") : "対象年齢未確認（施設に確認）";
       return "<li><div class=\"ev-date\">" + dateLabel +
         (isToday ? " <span class=\"today\">今日</span>" : "") + "</div>" +
         "<div><div class=\"ev-name\"><span class=\"kind\">" + esc(e.kind) + "</span>　" +
