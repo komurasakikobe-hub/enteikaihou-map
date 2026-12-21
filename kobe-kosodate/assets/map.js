@@ -1,7 +1,7 @@
 // 関西子育てマップ 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.21-89";
+var SITE_VERSION="2026.12.21-90";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -37,13 +37,13 @@ var FAC=[],byName={};
 var LINK_KEYS=["hp_url","event_url","hp_label","event_label","website","site_url","official_ward_url","newsletter_url","url"];
 function linkFields(o){var r={};if(o)LINK_KEYS.forEach(function(k){if(o[k])r[k]=o[k]});return r}
 function mergeLinks(f,o){if(o)LINK_KEYS.forEach(function(k){if(!f[k]&&o[k])f[k]=o[k]})}
-function applyRoles(f,o){if(o.roles){["daretsu","jidokan","en","hiroba","other"].forEach(function(k){
+function applyRoles(f,o){if(o.roles){["daretsu","jidokan","en","hiroba","other","byouji"].forEach(function(k){
    if(o.roles[k]&&!f[k])f[k]=o.roles[k]})}
   if(o.services&&o.services.length){f.services=f.services||[];
    o.services.forEach(function(s){if(!f.services.some(function(x){return x.label===s.label}))f.services.push(s)})}
   if(o.source_url&&!f.source_url)f.source_url=o.source_url}
 function fac(o){o.city=o.city||"神戸市";var key=o.city+"|"+o.name+"|"+(o.ward||"");if(byName[key]){var f=byName[key];
-  if(o.events)f.events=f.events.concat(o.events); if(o.daretsu)f.daretsu=o.daretsu; if(o.jidokan)f.jidokan=o.jidokan;
+  if(o.events)f.events=f.events.concat(o.events); if(o.daretsu)f.daretsu=o.daretsu; if(o.jidokan)f.jidokan=o.jidokan; if(o.byouji)f.byouji=o.byouji;
   if(o.hyogo)f.hyogo=o.hyogo; if(o.en)f.en=o.en; if(o.hiroba)f.hiroba=o.hiroba; if(o.category&&!f.category)f.category=o.category; mergeLinks(f,o);
   applyRoles(f,o);
   if(!f.phone&&o.phone)f.phone=o.phone; if(!f.lat&&o.lat){f.lat=o.lat;f.lng=o.lng}
@@ -402,7 +402,7 @@ var state={when:qs.get("when")||"today",kinds:{},age:qs.get("age")||"",ward:qs.g
  freeOnly:qs.get("free")==="1",indoorOnly:qs.get("indoor")==="1",favOnly:qs.get("fav")==="1",sort:"time",radius:qs.get("radius")||"",facility:qs.get("facility")||"",ageBoost:"",shareDate:qs.get("date")||"",shareEvent:qs.get("event")||""};
 (qs.get("kind")||"").split(",").forEach(function(k){if(k)state.kinds[k]=true});
 if(state.when==="all")state.when="facility"; // v26: 「すべて」は廃止し施設モードへ
-if(!/^(today|tomorrow|week|weekend|facility)$/.test(state.when)&&!(/^date:/.test(state.when)&&!isNaN(parseISO(state.when.slice(5)).getTime())))state.when="today"; // 不正な日付指定は今日へ寄せ、表示と絞り込みを一致させる
+if(!/^(today|tomorrow|week|weekend|facility|jidokan|events|daretsu|byouji)$/.test(state.when)&&!(/^date:/.test(state.when)&&!isNaN(parseISO(state.when.slice(5)).getTime())))state.when="today"; // 不正な日付指定は今日へ寄せ、表示と絞り込みを一致させる
 if(!qs.get("when")&&(state.ward||state.q||(state.city&&state.city!=="神戸市")))state.when="facility";
 var eveningDefault=false;
 if(!qs.get("when")&&!qs.get("today")&&state.when==="today"&&NOW.getHours()>=17){state.when="tomorrow";eveningDefault=true}
@@ -430,7 +430,7 @@ function admCity(){return admOverride||cityOfPlace(home)||"神戸市"}
 function setAdmCity(c){admOverride=ADM_CITIES.indexOf(c)>=0?c:"";
  try{if(admOverride)localStorage.setItem("kosodate-adm-city",admOverride);
   else localStorage.removeItem("kosodate-adm-city")}catch(e){}}
-function dareVisible(f){return !!(f.daretsu&&f.city===admCity())}
+function dareVisible(f){return !!(f.daretsu&&(f.city===admCity()||state.when==="daretsu"))}
 function enVisible(f){return !!(f.en&&f.city===admCity())}
 function hyogoVisible(f){return !!(f.hyogo&&(f.city==="明石市"||f.city===admCity()||state.city===f.city))}
 function visibleKinds(f){var ks={};Object.keys(f.kinds).forEach(function(k){
@@ -470,14 +470,14 @@ function periodEvents(f){
  if(key==="today")out=f.today.map(function(e){return{date:BASE,e:e,regular:isRegular(e,BASE)}});
  else if(key==="tomorrow"){var t=addDays(BASE,1);out=f.tomorrow.map(function(e){return{date:t,e:e,regular:isRegular(e,t)}})}
  else if(key==="weekend"){var dow=BASE.getDay(),satOff=dow===6?0:dow===0?-1:(6-dow),out2=[];[satOff,satOff+1].forEach(function(off){if(off<0)return;var d2=addDays(BASE,off);eventsOn(f,d2).forEach(function(e){out2.push({date:d2,e:e,regular:isRegular(e,d2)})})});out=out2}
- else if(key==="facility"){out=[]}
+ else if(key==="facility"||key==="jidokan"||key==="daretsu"||key==="byouji"){out=[]}
  else if(/^date:/.test(key)){var d=parseISO(key.slice(5));out=eventsOn(f,d).map(function(e){return{date:d,e:e,regular:isRegular(e,d)}})}
- else{out=[];var end=key==="week"?6:60;
+ else{out=[];var end=key==="week"?6:60; // eventsも60日分すべて
   for(var i=0;i<=end;i++){var dd=addDays(BASE,i);eventsOn(f,dd).forEach(function(e){out.push({date:dd,e:e,regular:isRegular(e,dd)})})}}
  f._pe[key]=out;return out}
 // イベントの主対象は児童館（2026-12-19本人指示）。遊べる場所は「その他」。
 // 種類未選択のとき行事は児童館・その他だけ出し、園庭開放・親子活動は種類を選んだときに出す。検索・お気に入り時は全種類出す。
-function kindOn(k){var any=Object.keys(state.kinds).some(function(x){return state.kinds[x]});if(any)return!!state.kinds[k];
+function kindOn(k){if(state.when==="events")return true;var any=Object.keys(state.kinds).some(function(x){return state.kinds[x]});if(any)return!!state.kinds[k];
  // v75: 市・区を指定したときは、その市の行事を種類で沈めない（大阪の拠点・西宮の親子活動等）。
  // 市未指定の初期表示は従来どおり児童館・その他を主にする。
  if(state.city||state.ward)return true;
@@ -505,6 +505,17 @@ function rows(){
   if(state.favOnly&&!favs[f.id])return;
   var d=home&&f.lat?distM(home,f):null;
   if(state.radius&&home&&(d==null||d>+state.radius))return;
+  if(state.when==="jidokan"||state.when==="daretsu"||state.when==="byouji"){
+   if(!facMatch)return;
+   var isJ=!!f.jidokan||/児童館|児童センター|子ども・子育てプラザ/.test(f.category||"");
+   var isD=!!f.daretsu;
+   var isB=!!f.byouji||/病児|病後児/.test((f.category||"")+f.name)||(f.services||[]).some(function(x){return /病児|病後児/.test(x.label||"")});
+   if(state.when==="jidokan"&&!isJ)return;
+   if(state.when==="daretsu"&&!isD)return;
+   if(state.when==="byouji"&&!isB)return;
+   if(state.when==="daretsu"&&state.age&&!dareAgeMatch(f,state.age))return;
+   out.push({f:f,date:null,e:null,kind:state.when==="jidokan"?"児童館":state.when==="daretsu"?"誰でも通園":"病児保育",dist:d,facility:true});
+   return}
   if(state.when==="facility"){
    // 施設を探すモード: 行事は展開せず、施設を1施設1行で出す（v26項目3）
    if(state.freeOnly||state.indoorOnly)return;
@@ -549,7 +560,7 @@ function rows(){
    if(state.indoorOnly&&!indoorEvent(x.e,f))return;
    out.push({f:f,date:x.date,e:x.e,kind:x.e.kind,dist:d,ageUnknown:am===null,regular:x.regular,ts:timeState(x.date,x.e),risk:deadlineRisk(x.date,x.e)})});
   // 日付未確定の行事は種類を選んだときに出す
-  if(Object.keys(state.kinds).some(function(k){return state.kinds[k]})){
+  if(state.when==="events"||Object.keys(state.kinds).some(function(k){return state.kinds[k]})){
    f.events.filter(function(e){return e.undated&&!(e.valid_until&&parseISO(e.valid_until)<BASE)}).forEach(function(e){
     if(!kindOn(e.kind)||!evMatch(e))return;var am=ageMatch(e,state.age);if(am===false)return;
     if(state.freeOnly&&bookingClass(e)!=="free")return;
@@ -590,6 +601,7 @@ function pinLabel(f){
  if(f.other)return /博物館|動物園|水族館|科学館|あそび|キッズ|公園|美術/.test((f.other.category||"")+f.name)?"遊":"施";
  if(f.en||f.events.length)return"園";
  if(f.hyogo)return /保育|幼稚園|こども園/.test((f.hyogo.category||"")+f.name)?"園":"施";
+ if(f.byouji)return"病";
  if(f.daretsu)return"園";
  if(f.hiroba)return"ひ";
  return"施"}
@@ -1500,7 +1512,7 @@ function render(){
  var rs=rows();
  var whenLabel=state.when==="today"?lab(BASE):state.when==="tomorrow"?lab(addDays(BASE,1)):
   state.when==="week"?"7日以内（"+lab(BASE)+"〜"+lab(addDays(BASE,6))+"）":state.when==="weekend"?(function(){var dow=BASE.getDay();return dow===0?"今週末 "+lab(BASE):"今週末 "+lab(addDays(BASE,6-dow))+"・"+lab(addDays(BASE,7-dow))})():
-  state.when==="facility"?"施設を探す":
+  state.when==="facility"?"施設を探す":state.when==="jidokan"?"児童館":state.when==="events"?"イベント（60日分すべて）":state.when==="daretsu"?"こども誰でも通園":state.when==="byouji"?"病児・病後児保育":
   lab(parseISO(state.when.slice(5)));
  if(FACILITY_CITIES.indexOf(state.city)>=0)whenLabel=state.city+"の子育て施設";
  var ended=rs.filter(function(r){return r.ts==="ended"&&!r.regular}).length;
@@ -1516,7 +1528,7 @@ function render(){
   (home&&state.sort==="dist"?"　近い順":"");
  var hasRegular=regRows.length>0;
  var subParts=[];
- if(state.when==="facility")subParts.push("施設"+facN+"件");
+ if(state.when==="facility"||state.when==="jidokan"||state.when==="daretsu"||state.when==="byouji")subParts.push("施設"+facN+"件");
  else if(evN)subParts.push("行事"+evN+"件・予約不要"+freeN+"件");
  else if(openRows.length)subParts.push("開いている場所"+openRows.length+"件");
  if(ended)subParts.push("本日終了"+ended+"件");
@@ -1722,8 +1734,7 @@ function renderLocline(){
  if(rs)rs.addEventListener("click",function(){setAdmCity("");render()});
  var admLink=document.getElementById("admtablink");
  if(admLink)admLink.href="admission.html?adm="+encodeURIComponent(admCity());
- var dareLink=document.getElementById("daretablink");
- if(dareLink)dareLink.href="daretsu.html?adm="+encodeURIComponent(admCity())}
+}
 function renderPlaces(){
  var el=document.getElementById("places");if(!el)return;
  el.innerHTML=places.map(function(p,i){
