@@ -1,7 +1,7 @@
 // 関西子育てマップ 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.21-90";
+var SITE_VERSION="2026.12.22-91";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -1434,7 +1434,7 @@ function footHtml(){
  "行事は載っていないものもあります。参加前に各施設へご確認ください。<br>"+
  "市ごとの入口："+[["神戸市","kobe.html"],["西宮市","nishinomiya.html"],["芦屋市","ashiya.html"],["尼崎市","amagasaki.html"],["大阪市","osaka.html"]].map(function(c){
    return "<a href='"+c[1]+"'>"+c[0]+"</a>"}).join("　")+"　"+FACILITY_CITIES.map(function(c){return "<a href='index.html?city="+encodeURIComponent(c)+"'>"+c+"（施設一覧）</a>"}).join("　")+"　<a href='cities.html'>市ごとの入口</a><br>"+
- "児童館・ひろば・園庭開放・図書館などの行事は市を跨いで表示しています。幼稚園・保育の申込みとこども誰でも通園は、選んだ市の分を表示しています。明石市・姫路市・宝塚市・豊中市・東大阪市は施設一覧です（日付のある行事は載せていません）。"+"神戸市のこども誰でも通園は市外在住の方も利用できます（<a href='daretsu.html?adm="+encodeURIComponent("神戸市")+"'>市外から使える神戸市の実施施設を見る</a>）。"+"市を越えた保育の申込み（広域入所）の入口は<a href='admission.html'>地域別申込状況</a>にあります。<br>"+
+ "児童館・ひろば・園庭開放・図書館などの行事は市を跨いで表示しています。幼稚園・保育の申込みとこども誰でも通園は、選んだ市の分を表示しています。明石市・姫路市・宝塚市・豊中市・東大阪市は、施設と、公式に日付が確認できた行事を載せています。行事が載っていない施設は「行事が無い」のではなく、このサイトで日付を確認できていない（未確認）場合があります。住所・開催場所が未確認の施設は、地図のピン位置が概略の場合があります。"+"神戸市のこども誰でも通園は市外在住の方も利用できます（<a href='daretsu.html?adm="+encodeURIComponent("神戸市")+"'>市外から使える神戸市の実施施設を見る</a>）。"+"市を越えた保育の申込み（広域入所）の入口は<a href='admission.html'>地域別申込状況</a>にあります。<br>"+
  "区から探す："+wards.map(function(w){return"<a href='index.html?ward="+encodeURIComponent(w)+"'>"+w+"</a>"}).join("。")+"<br>"+
  "出典：各市の公式ページと各施設の公式情報です。尼崎市・明石市の施設一覧は各市オープンデータ、大阪市の拠点一覧等は大阪市公式ページ（出典記載で利用可）をもとにしています。座標は国土地理院住所検索で住所から付けたものです。<br>"+
  ""+
@@ -1442,7 +1442,7 @@ function footHtml(){
  (function(){var seen=false;try{seen=localStorage.getItem("kosodate-homescreen-hint")==="1"}catch(e){}
    var standalone=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches;
    return seen||standalone?"":"よく使う場合はブラウザのメニューから「ホーム画面に追加」すると、地点・年齢を覚えたまま開けます。<button type='button' id='homescreen-close'>閉じる</button><br>"})()+
- "版 "+SITE_VERSION+"（2026-12-21更新）<br><a href='navi.html'>預け先の手続きナビ</a>　<a href='guide.html'>目的・年齢・相談の入口（公式ガイド）</a>　<a href='daretsu.html'>こども誰でも通園の一覧</a>　<a href='jidokan.html'>児童館の一覧（神戸市）</a>　<a href='about.html'>出典・更新・誤りについて</a>　<a href='../index.html'>園庭開放マップ（東灘・中央）</a></div>"}
+ "版 "+SITE_VERSION+"（2026-12-22更新）<br><a href='navi.html'>預け先の手続きナビ</a>　<a href='guide.html'>目的・年齢・相談の入口（公式ガイド）</a>　<a href='daretsu.html'>こども誰でも通園の一覧</a>　<a href='jidokan.html'>児童館の一覧（神戸市）</a>　<a href='about.html'>出典・更新・誤りについて</a>　<a href='../index.html'>園庭開放マップ（東灘・中央）</a></div>"}
 function selectedDate(){
  if(state.when==="today")return BASE;
  if(state.when==="tomorrow")return addDays(BASE,1);
@@ -1533,7 +1533,7 @@ function render(){
  else if(openRows.length)subParts.push("開いている場所"+openRows.length+"件");
  if(ended)subParts.push("本日終了"+ended+"件");
  if(home)subParts.push("「"+(home.name||"自宅")+"」から"+(state.sort==="dist"?"近い順":"時間順")+"（徒歩は直線の目安）");
- if(FACILITY_CITIES.indexOf(state.city)>=0)subParts.push(state.city+"は施設一覧です（日付のある行事は載せていません）");
+ if(FACILITY_CITIES.indexOf(state.city)>=0)subParts.push("行事は公式に日付が確認できた分だけ載せています（載っていない＝行事が無い、ではありません）");
   if(hasRegular)subParts.push(state.sort==="dist"&&home?"曜日定例も距離順に表示します。その日に行われるかは施設にご確認ください":"曜日で繰り返す行事は下段です");
  if(openRows.length&&state.when!=="facility"){
   // v76: 他市は開館曜日・時間の未収録施設が多く、開館判定できる施設だけの数だと明記する
