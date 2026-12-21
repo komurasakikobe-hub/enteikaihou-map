@@ -1,7 +1,7 @@
 // 関西子育てマップ 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.22-92";
+var SITE_VERSION="2026.12.22-93";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -102,6 +102,7 @@ function eventsOn(f,d){
  var k=iso(d);
  return f.events.filter(function(e){
   if(e.undated)return false;
+  if(e.valid_from&&parseISO(e.valid_from)>d)return false;
   if(e.valid_until&&parseISO(e.valid_until)<d)return false;
   if((e.dates||[]).indexOf(k)>=0)return true;
   if(e.days&&e.days.length&&e.days.indexOf(d.getDay())>=0&&!HOL.has(k)&&k<=REGULAR_UNTIL)return true;
@@ -687,6 +688,7 @@ function judgeLine(r){
   else parts.push("<span class='j unknown wrapj'>対象年齢は公式でご確認ください</span>");
   if(r.f.hiroba.hours)parts.push("<span class='j wrapj'>"+esc(r.f.hiroba.hours)+"</span>");
   if(r.f.hiroba.booking)parts.push("<span class='j wrapj'>"+esc(r.f.hiroba.booking)+"</span>");
+  if(r.f.hiroba.note)parts.push("<span class='j wrapj'>"+esc(r.f.hiroba.note)+"</span>");
   parts.push("<span class='j citysmall'>"+esc(cityLabel(r.f))+"</span>");
  }else if(r.kind==="その他"&&r.f.other){
   parts.push("<span class='j wrapj'>"+esc(r.f.other.category||"その他")+"</span>");
@@ -1108,6 +1110,7 @@ function detailHtml(f,ctx,inIW){
   more+="<div class='iwsec'><b>"+esc(hb.category)+"</b>（親子で一緒に過ごす場所です）"
   +(hb.ages?"<br>対象："+esc(hb.ages):"")+(hb.hours?"<br>開室："+esc(hb.hours):"")
   +(hb.booking?"<br>予約・定員："+esc(hb.booking):"<br>予約要否は公式ページでご確認ください")
+  +(hb.note?"<br>"+esc(hb.note):"")
   +(hb.coord_level==="town"?"<br><small>ピンの位置は町名レベルの概略です。</small>":"")
   +"<br><small>祝日・年末年始の休みは公式ページでご確認ください。</small>"
   +(hb.source_url?"<br><small>出典：<a href='"+esc(safeUrl(hb.source_url))+"' target='_blank' rel='noopener'>"+esc(f.city)+"公式ページ</a></small>":"")+"</div>"}
