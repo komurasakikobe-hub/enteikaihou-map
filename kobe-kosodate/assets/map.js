@@ -1,7 +1,7 @@
 // 関西子育てマップ 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.22-91";
+var SITE_VERSION="2026.12.22-92";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -1755,7 +1755,10 @@ function syncDateLabel(){var wd=document.getElementById("whendate"),lb=document.
 function syncTopBottom(){var top=document.getElementById("top");if(!top)return;document.documentElement.style.setProperty("--topbottom",Math.ceil(top.getBoundingClientRect().bottom)+"px")}
 (function(){syncTopBottom();window.addEventListener("resize",syncTopBottom);window.addEventListener("orientationchange",syncTopBottom);if(window.ResizeObserver){var top=document.getElementById("top");if(top)new ResizeObserver(syncTopBottom).observe(top)}})();
 function resetListScroll(){var l=document.getElementById("list");if(l)l.scrollTop=0}
-bindChips("whenchips",function(b){state.when=b.dataset.v;state.limit=60;var wd=document.getElementById("whendate");if(wd)wd.value="";syncDateLabel();ga("when_select",{when:state.when});render();resetListScroll();fitVisible()});
+
+function syncPurposeTabs(){Array.prototype.forEach.call(document.querySelectorAll("#purpose a[href*='when=']"),function(a){var m=/[?&]when=([^&]+)/.exec(a.getAttribute("href")||"");var on=!!(m&&m[1]===state.when);a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+(function(){Array.prototype.forEach.call(document.querySelectorAll("#purpose a[href*='when=']"),function(a){a.addEventListener("click",function(ev){var m=/[?&]when=([^&]+)/.exec(a.getAttribute("href")||"");if(!m)return;ev.preventDefault();state.when=m[1];state.limit=60;var wd=document.getElementById("whendate");if(wd)wd.value="";syncDateLabel();syncPurposeTabs();ga("when_select",{when:state.when});render();resetListScroll();fitVisible()})});syncPurposeTabs()})();
+bindChips("whenchips",function(b){state.when=b.dataset.v;state.limit=60;syncPurposeTabs();var wd=document.getElementById("whendate");if(wd)wd.value="";syncDateLabel();ga("when_select",{when:state.when});render();resetListScroll();fitVisible()});
 (function(){var wd=document.getElementById("whendate");if(!wd)return;wd.min=iso(BASE);
  if(/^date:/.test(state.when))wd.value=state.when.slice(5);syncDateLabel();
  var chip=wd.closest(".datechip");if(chip)chip.addEventListener("click",function(ev){ev.preventDefault();if(wd.showPicker)try{wd.showPicker();return}catch(e){}wd.focus();wd.click()});
