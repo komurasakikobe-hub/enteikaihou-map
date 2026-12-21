@@ -836,3 +836,8 @@ body.largefont .evrow .tmsess{font-size:17px}
  #purpose a .plabel{font-size:13.5px;letter-spacing:-.03em}
 }
 @media(min-width:641px){#purpose{max-width:760px}}
+
+#eventfilter{padding:0 20px;display:flex;gap:20px;border-bottom:1px solid #ddd}
+#eventfilter[hidden]{display:none}
+#eventfilter button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 0;color:#555;min-height:44px;font-size:14px;cursor:pointer}
+#eventfilter button[aria-pressed="true"]{border-bottom-color:#0a4fd6;color:#0a4fd6;font-weight:600}

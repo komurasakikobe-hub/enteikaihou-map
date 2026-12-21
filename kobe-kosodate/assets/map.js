@@ -1,7 +1,7 @@
 // 関西子育てマップ 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.22-93";
+var SITE_VERSION="2026.12.22-94";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -495,9 +495,11 @@ function indoorEvent(e,f){if(!e)return false;var n=(e.note||"")+" "+(e.title||""
  return /図書館|つどいのひろば|つどいの広場|子育てひろば|地域子育て支援拠点|子ども・子育てプラザ|児童センター|児童館|公民館|生涯学習プラザ|すこやかプラザ|博物館|美術館|科学館|水族館/.test(f.category||"")}
 function facQ(f){if(f._q==null)f._q=normQ(f.name+f.address+f.ward+f.city+(f.category||"")+(f.hyogo?f.hyogo.category:"")+(f.en?f.en.category+f.en.name+((f.en.profile&&((f.en.profile.lines||[]).join("")+(f.en.profile.lines2||[]).join("")))||""):"")+(f.hiroba?f.hiroba.category+"子育てひろば":"")+(f.other?f.other.category:"")+((f.services||[]).map(function(s){return s.label}).join("")));return f._q}
 function evQ(e){if(e._q==null)e._q=normQ(e.title+" "+(e.note||"")+" "+(e.booking||"")+" "+e.kind);return e._q}
+var eventFilter="all";
 function rows(){
  var out=[],nq=state.q?normQ(state.q):"";
  FAC.forEach(function(f){
+  if(state.when==="events"&&eventFilter!=="all"){var isJido=!!f.jidokan||/児童館|児童センター|子ども・子育てプラザ/.test((f.category||"")+f.name);if((eventFilter==="jido")!==isJido)return;}
   if(state.city&&f.city!==state.city)return;
   if(state.ward&&f.ward!==state.ward)return;
   var facMatch=!nq||facQ(f).indexOf(nq)>=0;
@@ -1512,6 +1514,8 @@ function thinCityNotes(rs){
  return html}
 function render(){
  syncUrl();
+ var filterEl=document.getElementById("eventfilter");filterEl.hidden=state.when!=="events";
+ filterEl.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.eventFilter===eventFilter))});
  var rs=rows();
  var whenLabel=state.when==="today"?lab(BASE):state.when==="tomorrow"?lab(addDays(BASE,1)):
   state.when==="week"?"7日以内（"+lab(BASE)+"〜"+lab(addDays(BASE,6))+"）":state.when==="weekend"?(function(){var dow=BASE.getDay();return dow===0?"今週末 "+lab(BASE):"今週末 "+lab(addDays(BASE,6-dow))+"・"+lab(addDays(BASE,7-dow))})():
@@ -1524,7 +1528,7 @@ function render(){
  var regRows=rs.filter(function(r){return r.e&&r.regular});
  var evN=confRows.length,facN=Object.keys(rs.reduce(function(a,r){a[r.f.id]=1;return a},{})).length;
  var freeN=confRows.filter(function(r){return bookingClass(r.e)==="free"&&r.ts!=="ended"}).length;
- var openInfo=openPlaceRows(),openRows=openInfo.rows;
+ var openInfo=openPlaceRows(),openRows=state.when==="events"?[]:openInfo.rows;
  var openExpanded=state.openExpanded!=null?state.openExpanded:(evN===0&&state.when!=="facility");
  document.getElementById("sheettitle").textContent=whenLabel+
   (state.city&&FACILITY_CITIES.indexOf(state.city)<0?"　"+state.city:"")+
@@ -1761,6 +1765,7 @@ function resetListScroll(){var l=document.getElementById("list");if(l)l.scrollTo
 
 function syncPurposeTabs(){Array.prototype.forEach.call(document.querySelectorAll("#purpose a[href*='when=']"),function(a){var m=/[?&]when=([^&]+)/.exec(a.getAttribute("href")||"");var on=!!(m&&m[1]===state.when);a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
 (function(){Array.prototype.forEach.call(document.querySelectorAll("#purpose a[href*='when=']"),function(a){a.addEventListener("click",function(ev){var m=/[?&]when=([^&]+)/.exec(a.getAttribute("href")||"");if(!m)return;ev.preventDefault();state.when=m[1];state.limit=60;var wd=document.getElementById("whendate");if(wd)wd.value="";syncDateLabel();syncPurposeTabs();ga("when_select",{when:state.when});render();resetListScroll();fitVisible()})});syncPurposeTabs()})();
+document.getElementById("eventfilter").addEventListener("click",function(e){var b=e.target.closest("button[data-event-filter]");if(!b)return;eventFilter=b.dataset.eventFilter;state.limit=60;render();resetListScroll();fitVisible()});
 bindChips("whenchips",function(b){state.when=b.dataset.v;state.limit=60;syncPurposeTabs();var wd=document.getElementById("whendate");if(wd)wd.value="";syncDateLabel();ga("when_select",{when:state.when});render();resetListScroll();fitVisible()});
 (function(){var wd=document.getElementById("whendate");if(!wd)return;wd.min=iso(BASE);
  if(/^date:/.test(state.when))wd.value=state.when.slice(5);syncDateLabel();

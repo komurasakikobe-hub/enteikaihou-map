@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version": "2026.12.22-93",
+    "version": "2026.12.22-94",
     "checked": "2026-12-22",
-    "note": "v93候補：行事追加。個館の例外・未確認項目は報告書参照。公開前検証用。"
+    "note": "v94候補：行事追加・イベント絞り込み。公開前検証用。"
   },
   "facilities": [
     {
@@ -2834,7 +2834,7 @@
           "booking_status": "unknown"
         },
         {
-          "title": "J-Family（乳幼児向け親子遊び）",
+          "title": "J-Family クリスマス会（乳幼児向け親子遊び）",
           "kind": "児童館",
           "time": "10:30～11:30",
           "dates": [
@@ -2915,6 +2915,22 @@
             "3歳〜就学前",
             "小学生"
           ]
+        },
+        {
+          "title": "クリスマスコンサート（小学生対象）",
+          "kind": "児童館",
+          "time": "14:00～",
+          "dates": [
+            "2026-12-24"
+          ],
+          "days": [],
+          "booking": "申込不要",
+          "note": "大学生によるクリスマスコンサート。対象は小学生。",
+          "source": "http://kobe-jido.com/uozaki/news/news.pdf",
+          "ages": [
+            "小学生"
+          ],
+          "booking_status": "free"
         }
       ],
       "city": "神戸市"
@@ -3945,6 +3961,22 @@
             "3歳〜就学前",
             "小学生"
           ]
+        },
+        {
+          "title": "絵馬づくり・願い事書き",
+          "kind": "児童館",
+          "time": "13:30～",
+          "dates": [
+            "2027-01-05"
+          ],
+          "days": [],
+          "booking": "当日申込・先着20人",
+          "note": "対象はお子さんと保護者、小学生～高校生。",
+          "source": "https://arinodaijidokan.jp/news/news.pdf",
+          "ages": [
+            "小学生"
+          ],
+          "booking_status": "required"
         }
       ],
       "city": "神戸市"
@@ -4495,6 +4527,22 @@
             "3歳〜就学前",
             "小学生"
           ]
+        },
+        {
+          "title": "クリスマス会（小学生以上・八多ふれあいセンター）",
+          "kind": "児童館",
+          "time": "13:15～14:30",
+          "dates": [
+            "2026-12-24"
+          ],
+          "days": [],
+          "booking": "要申込（詳しくは児童館へ）",
+          "note": "会場は八多ふれあいセンター。対象は小学生以上。マジックショー、ハンドベル、ゲーム。",
+          "source": "http://kobe-jido.com/hata/news/news.pdf",
+          "ages": [
+            "小学生"
+          ],
+          "booking_status": "required"
         }
       ],
       "city": "神戸市"
@@ -5652,6 +5700,22 @@
             "3歳〜就学前",
             "小学生"
           ]
+        },
+        {
+          "title": "児童館クリスマス会（小学生対象）",
+          "kind": "児童館",
+          "time": "14:00～",
+          "dates": [
+            "2026-12-24"
+          ],
+          "days": [],
+          "booking": "一般の参加希望者は事務室で申込",
+          "note": "小学生のクリスマス会。",
+          "source": "https://ikawadani-jidoukan.jp/cms/wp-content/uploads/2026/11/d87cced7702f43bfa8b01ee79ea0ad44.pdf",
+          "ages": [
+            "小学生"
+          ],
+          "booking_status": "required"
         }
       ],
       "city": "神戸市"
@@ -8170,6 +8234,20 @@
             "3歳〜就学前",
             "小学生"
           ]
+        },
+        {
+          "title": "キラ・メキ クリスマスフェスタ",
+          "kind": "児童館",
+          "time": "13:30～15:00",
+          "dates": [
+            "2026-12-24"
+          ],
+          "days": [],
+          "booking": "申込締切は12/18（当日の学童保育利用者は申込不要）",
+          "note": "一般の申込締切は過ぎています。対象年齢の記載なし。",
+          "source": "http://kobe-jido.com/hiyodoridai/news/news.pdf",
+          "ages": [],
+          "booking_status": "required"
         }
       ],
       "city": "神戸市"
@@ -8441,6 +8519,22 @@
             "3歳〜就学前",
             "小学生"
           ]
+        },
+        {
+          "title": "クリスマス会（小学生対象）",
+          "kind": "児童館",
+          "time": "14:00～15:00",
+          "dates": [
+            "2026-12-24"
+          ],
+          "days": [],
+          "booking": "12/7から来館申込・小学生先着25人",
+          "note": "乳幼児は参加できません。",
+          "source": "http://kobe-jido.com/mano/news/news.pdf",
+          "ages": [
+            "小学生"
+          ],
+          "booking_status": "required"
         }
       ],
       "city": "神戸市"
@@ -14975,6 +15069,22 @@
             "3歳〜就学前",
             "小学生"
           ]
+        },
+        {
+          "title": "じどうかんクリスマス会（ギターコンサート・小学生対象）",
+          "kind": "児童館",
+          "time": "13:30～14:40",
+          "dates": [
+            "2026-12-24"
+          ],
+          "days": [],
+          "booking": "申込不要・先着120人",
+          "note": "対象は小学生。ギター演奏（スペシャルコンサート）とこどもステージ。",
+          "source": "https://kitakukosodate.com/wp/wp-content/uploads/9f62be9b0648d6f8fdc5daadba67a47f.pdf",
+          "ages": [
+            "小学生"
+          ],
+          "booking_status": "free"
         }
       ],
       "city": "神戸市"
@@ -15106,6 +15216,22 @@
             "3歳〜就学前",
             "小学生"
           ]
+        },
+        {
+          "title": "クリスマス会（小学生対象）",
+          "kind": "児童館",
+          "time": "14:30～15:30",
+          "dates": [
+            "2026-12-24"
+          ],
+          "days": [],
+          "booking": "自由来館は申込制・先着15人（締切済み）",
+          "note": "対象は小学生。自由来館の申込は12/18で締切。",
+          "source": "http://www.kobe-okjidoukan.com/cgi-bin/info/list.cgi?eid=1795166035",
+          "ages": [
+            "小学生"
+          ],
+          "booking_status": "required"
         }
       ],
       "city": "神戸市"
@@ -15223,6 +15349,20 @@
             "3歳〜就学前",
             "小学生"
           ]
+        },
+        {
+          "title": "ミニクリスマス会（なかよしひろば つぼみ組・さくら組）",
+          "kind": "児童館",
+          "time": "",
+          "dates": [
+            "2026-12-24"
+          ],
+          "days": [],
+          "booking": "予約の要否は施設にご確認ください",
+          "note": "同日の「なかよしひろば」内の回。時刻はたよりに記載なし。",
+          "source": "http://kobe-jido.com/suzurandai/news/news.pdf",
+          "ages": [],
+          "booking_status": "unknown"
         }
       ],
       "city": "神戸市"
@@ -17575,6 +17715,22 @@
             "3歳〜就学前",
             "小学生"
           ]
+        },
+        {
+          "title": "年末お楽しみ会",
+          "kind": "児童館",
+          "time": "15:30～16:50",
+          "dates": [
+            "2026-12-22"
+          ],
+          "days": [],
+          "booking": "一般参加は12/3から来館申込",
+          "note": "学童の子どもの出し物とビンゴ大会。一般の参加も可。",
+          "source": "https://www.oota-hoikuen.or.jp/edayoshi-jidou/blog/wp-content/uploads/2026/11/64c8e6f40434b53f7df6141e602def71-1.pdf",
+          "ages": [
+            "小学生"
+          ],
+          "booking_status": "required"
         }
       ],
       "city": "神戸市"
@@ -78341,6 +78497,20 @@
           ],
           "valid_until": "2027-01-31",
           "valid_from": "2027-01-05"
+        },
+        {
+          "title": "クリスマス会・ビンゴ大会",
+          "kind": "児童館",
+          "time": "",
+          "dates": [
+            "2026-12-24"
+          ],
+          "days": [],
+          "booking": "参加条件は施設にご確認ください",
+          "note": "カレンダーの記載のみで、時刻・対象・申込の記載なし。",
+          "source": "https://www.koryojidokan.com/_files/ugd/8f8c12_15fc8d8bbdd143ba950c50f62a42aeef.pdf",
+          "ages": [],
+          "booking_status": "unknown"
         }
       ],
       "source_url": "https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/index.html"
