@@ -1,7 +1,7 @@
 // 関西子育てマップ 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.22-100";
+var SITE_VERSION="2026.12.22-101";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -10,7 +10,7 @@ function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate
 function parseISO(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||""));if(!m)return new Date(NaN);var d=new Date(+m[1],+m[2]-1,+m[3]);return(d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3])?d:new Date(NaN)}
 function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function cleanNote(n){if(!n)return"";var a=String(n).split("。").filter(function(x){return x&&!/抽出|取得|転記|未確認|テキスト|だより|確認でき|市の定例情報|各日の実施|記載なし|明記なし|出典は|収録|要再確認|推測/.test(x)});return a.length?a.join("。")+"。":""}
-function today(){var m=/[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);var d=m?parseISO(m[1]):new Date();if(isNaN(d.getTime()))d=new Date();d.setHours(0,0,0,0);return d}
+function today(){var m=/[?&]today=(\d{4}-\d{2}-\d{2})/.exec(window.ksQuery||location.search);var d=m?parseISO(m[1]):new Date();if(isNaN(d.getTime()))d=new Date();d.setHours(0,0,0,0);return d}
 var BASE=today(), NOW=new Date();
 function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
 function lab(d){return (d.getMonth()+1)+"/"+d.getDate()+"（"+WD[d.getDay()]+")"}
@@ -371,6 +371,7 @@ function deadlineRisk(date,e){ // 申込締切が今日以前に来ている行�
  return /前日|2日前|前月|申込開始|要予約|電話申込|電話予約|申込制/.test((e&&e.booking)||"")}
 function ageMatch(e,age){ // age: "0","1","2","3","elem" / 戻り: true=対象, false=対象外, null=記載なし
  if(!age)return true;var ages=e.ages||[];if(!ages.length)return null;
+ if(e.age_set)return e.age_set.indexOf(String(age))>=0;
  if(age==="elem")return ages.indexOf("小学生")>=0;
  if(age==="3")return ages.indexOf("3歳〜就学前")>=0;
  return ages.indexOf("0〜2歳")>=0}
@@ -415,7 +416,7 @@ function hirobaAgeMatch(f,age){if(!age||!f.hiroba)return true;var a=f.hiroba.age
  return true}
 
 // ---- 状態（URL・端末内保存） ----
-var qs=new URLSearchParams(location.search);
+var qs=new URLSearchParams(window.ksQuery||location.search);
 var state={when:qs.get("when")||"today",kinds:{},age:qs.get("age")||"",ward:qs.get("ward")||"",city:qs.get("city")||"",q:qs.get("q")||"",
  freeOnly:qs.get("free")==="1",indoorOnly:qs.get("indoor")==="1",favOnly:qs.get("fav")==="1",sort:"time",radius:qs.get("radius")||"",facility:qs.get("facility")||"",ageBoost:"",shareDate:qs.get("date")||"",shareEvent:qs.get("event")||""};
 (qs.get("kind")||"").split(",").forEach(function(k){if(k)state.kinds[k]=true});
@@ -475,8 +476,8 @@ function syncUrl(){var p=new URLSearchParams();
  if(state.age)p.set("age",state.age);if(state.q)p.set("q",state.q);
  var ks=Object.keys(state.kinds).filter(function(k){return state.kinds[k]});if(ks.length)p.set("kind",ks.join(","));
  if(state.freeOnly)p.set("free","1");if(state.indoorOnly)p.set("indoor","1");if(state.favOnly)p.set("fav","1");if(state.radius)p.set("radius",state.radius);if(state.facility)p.set("facility",state.facility);
- var t=/[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);if(t)p.set("today",t[1]);
- history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:"")+location.hash)}
+ var t=/[?&]today=(\d{4}-\d{2}-\d{2})/.exec(window.ksQuery||location.search);if(t)p.set("today",t[1]);
+ if(window.ksReplace)ksReplace(p.toString())}
 
 function distM(a,b){var R=6371000,p=Math.PI/180;var x=(b.lng-a.lng)*p*Math.cos((a.lat+b.lat)/2*p),y=(b.lat-a.lat)*p;return Math.sqrt(x*x+y*y)*R}
 function durLabel(min){min=Math.max(1,Math.round(min));if(min<60)return min+"分";
@@ -657,6 +658,7 @@ function phoneHtml(f){if(!f.phone)return"";
  var note=(f.hiroba&&f.hiroba.phone_note)?"（"+esc(f.hiroba.phone_note)+"）":"";
  var tn=telNum(f.phone,f.city);if(/^0/.test(tn))return"<a href='tel:"+esc(tn)+"'>電話 "+esc(tn)+note+"</a>";
  return"<span class='nophone'>電話 "+esc(f.phone)+"</span>"}
+function noAgeText(e){return e.age_status==="none_stated"?"対象年齢の記載なし":"対象年齢未確認"}
 function ageLabel(e){var a=e.ages||[];if(!a.length)return"";
  var has02=a.indexOf("0〜2歳")>=0,has3=a.indexOf("3歳〜就学前")>=0,hasEl=a.indexOf("小学生")>=0;
  if(has02&&has3)return"対象0歳〜就学前";if(has02)return"対象0〜2歳";
@@ -681,7 +683,7 @@ function judgeLine(r){
   // v72: 予約要否が公式に分からない行事（unknown）は表示しない（推測で埋めない）
   var al=ageLabel(r.e);
   if(al)parts.push("<span class='j wrapj'>"+esc(al)+"</span>");
-  else if(state.age)parts.push("<span class='j unknown wrapj'>対象年齢未確認</span>");
+  else if(state.age)parts.push("<span class='j unknown wrapj'>"+noAgeText(r.e)+"</span>");
   if(r.undated)parts.push("<span class='j unknown'>日付未確定</span>");
   if(r.regular)parts.push("<span class='j unknown'>毎週の行事</span>");
   var rainM=(r.e.note||"").match(/(\d{1,2})\/(\d{1,2})[^。]*雨天中止/);
@@ -1100,7 +1102,7 @@ function detailHtml(f,ctx,inIW){
   more+="<div class='iwsec'><b>今後の日程</b>";
   rest.forEach(function(x){
    more+="<div class='iwev'>"+esc(x.e.title)+"　"+lab(x.date)+(x.regular?"（毎週の行事）":"")+"<br>"+esc(x.e.time||"")+"　"+esc(x.e.booking||"")+
-     ((x.e.ages||[]).length?"<br>対象："+esc(x.e.ages.join("・")):"<br>対象：対象年齢未確認")+
+     ((x.e.ages||[]).length?"<br>対象："+esc(x.e.ages.join("・")):"<br>対象："+noAgeText(x.e))+
     (x.e.note?"<br><small>"+esc(cleanNote(x.e.note))+"</small>":"")+
     (safeUrl(x.e.source)?"<br><a href='"+esc(safeUrl(x.e.source))+"' target='_blank' rel='noopener'>出典・公式ページ</a>":"")+
      calButtonsHtml(f,x.date,x.e,"calbox")+"</div>"});
@@ -1108,7 +1110,7 @@ function detailHtml(f,ctx,inIW){
   more+="</div>"}
  f.events.filter(function(e){return e.undated&&!(e.valid_until&&parseISO(e.valid_until)<BASE)}).forEach(function(e){
   more+="<div class='iwsec'><b>日付未確定 "+esc(e.title)+"</b><br>"+esc(e.time||"")+"　"+esc(e.booking||"")+
-   ((e.ages||[]).length?"<br>対象："+esc(e.ages.join("・")):"<br>対象：対象年齢未確認")+
+   ((e.ages||[]).length?"<br>対象："+esc(e.ages.join("・")):"<br>対象："+noAgeText(e))+
    (e.note?"<br><small>"+esc(cleanNote(e.note))+"</small>":"")+"</div>"});
  more+=profileHtml(f);
  if(f.phone)more+="<div class='iwsec'>"+phoneHtml(f)+"</div>";
@@ -2214,6 +2216,6 @@ ga("entry",{page:"top",when:state.when,city:state.city||"all"});
 if(birthValue())applyBirth();
 if(state.facility){var _df=FAC.filter(function(f){return f.id===state.facility||(f.en&&f.en.id===state.facility)})[0];if(_df)setTimeout(function(){openFacility(_df);if(qs.get("adm")==="1"||qs.get("prof")==="1")setTimeout(function(){var d=document.querySelector(".iwmore");if(d)d.open=true;var s=document.querySelector(qs.get("prof")==="1"?".profsec":".admsec");if(s)s.scrollIntoView({block:"start"})},700)},600)}
 setInterval(function(){var n=new Date();
- if(iso(n)!==iso(BASE)&&!/[?&]today=/.test(location.search)){location.reload();return}
+ if(iso(n)!==iso(BASE)&&!/[?&]today=/.test(window.ksQuery||location.search)){location.reload();return}
  NOW=n;render()},300000);
 })();

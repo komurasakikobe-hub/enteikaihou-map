@@ -16,13 +16,13 @@ function stn(f) { var s = window.stationText ? window.stationText(f.lat, f.lng) 
   }
   // 検証用: ?today=2027-01-07 で基準日を差し替えられる（通常は端末の日付）
   function today() {
-    var m = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+    var m = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(window.ksQuery||location.search);
     var d = m ? parseISO(m[1]) : new Date();
     d.setHours(0, 0, 0, 0);
     return d;
   }
   function queryParam(name) {
-    var m = new RegExp("[?&]" + name + "=([^&]+)").exec(location.search);
+    var m = new RegExp("[?&]" + name + "=([^&]+)").exec(window.ksQuery||location.search);
     return m ? decodeURIComponent(m[1]) : "";
   }
   function embedded(id) {
@@ -117,6 +117,10 @@ function stn(f) { var s = window.stationText ? window.stationText(f.lat, f.lng) 
       if (ward && x.facility.ward !== ward) return false;
       if (kind && x.event.kind !== kind) return false;
       if (age === "記載なし") return !(x.event.ages && x.event.ages.length);
+      if (age && x.event.age_set) {
+        var keys = age === "0〜2歳" ? ["0", "1", "2"] : age === "3歳〜就学前" ? ["3"] : age === "小学生" ? ["elem"] : [];
+        return keys.some(function (k) { return x.event.age_set.indexOf(k) >= 0; });
+      }
       if (age) return (x.event.ages || []).indexOf(age) >= 0;
       return true;
     }
@@ -130,7 +134,7 @@ function stn(f) { var s = window.stationText ? window.stationText(f.lat, f.lng) 
         ? "定例：" + e.days.map(function (wd) { return WD[wd]; }).join("・") +
           "曜"
         : (x.regular ? "定例" : "");
-      var ages = (e.ages && e.ages.length) ? e.ages.join("・") : "対象年齢未確認（施設に確認）";
+      var ages = (e.ages && e.ages.length) ? e.ages.join("・") : e.age_status === "none_stated" ? "対象年齢の記載なし（施設に確認）" : "対象年齢未確認（施設に確認）";
       return "<li><div class=\"ev-date\">" + dateLabel +
         (isToday ? " <span class=\"today\">今日</span>" : "") + "</div>" +
         "<div><div class=\"ev-name\"><span class=\"kind\">" + esc(e.kind) + "</span>　" +

@@ -1374,8 +1374,17 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "カレンダー23日(水)欄は「親子館最終日・自由あそび」。12月の親子館事業は23日が最終、1月は8日(金)から。時刻は水曜定例のにこにこひろばの時間を参照。対象：乳幼児（0～就学前）の親子。",
      "source": "https://jidokan.jp/kitaogi/pdf/news_kitaogi.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -1534,8 +1543,16 @@
      "booking": "定員15組、定員になり次第締切。申込開始12/1(火)9:30～（電話不可）",
      "note": "対象：4ヶ月（首がすわっていること）～の乳幼児親子。",
      "source": "https://www.honjyo-jidokan.jp/data_files/view/144/mode:inline",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "4か月〜乳幼児"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "クリスマス広場（今年最後のなかよし広場）",
@@ -1833,8 +1850,16 @@
      "booking": "12/1から申込、先着15組",
      "note": "対象：0～4歳児。",
      "source": "https://kobeymca.org/fukushikai/wp/wp-content/uploads/2023/11/16500a44ab1ac1425445d35756cef0da.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜4歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "J-cafe",
@@ -2110,7 +2135,8 @@
      "note": "幼稚園で一緒に遊びましょう♪。対象年齢の明記なし（投稿ジャンルは乳児・幼児）。",
      "source": "https://pc.tamemap.net/2911001/event/164388/2026-12-18",
      "time": "午前",
-     "title": "みんなの幼稚園（ひよこ組）"
+     "title": "みんなの幼稚園（ひよこ組）",
+     "age_status": "none_stated"
     }
    ],
    "id": "tmp-chuo-azuma-yochien",
@@ -2137,7 +2163,8 @@
      "note": "手形でクリスマスのオーナメント作り＋保護者交流会（希望者のみ）。対象年齢の明記なし。",
      "source": "https://pc.tamemap.net/2911001/event/160067/2026-12-18",
      "time": "午前",
-     "title": "手形でクリスマスのオーナメントをつくろう！"
+     "title": "手形でクリスマスのオーナメントをつくろう！",
+     "age_status": "none_stated"
     }
    ],
    "id": "tmp-chuo-hyogo-even",
@@ -2240,7 +2267,8 @@
      "note": "対象年齢の明記なし（投稿ジャンルは乳児・幼児・こどもっとひろば）。投稿者は兵庫区社会福祉協議会。",
      "source": "https://pc.tamemap.net/2810511/event/152054/2026-12-18",
      "time": "午前",
-     "title": "おしゃべりほっとタイム"
+     "title": "おしゃべりほっとタイム",
+     "age_status": "none_stated"
     },
     {
      "title": "なかよしひろば",
@@ -2320,8 +2348,13 @@
      "booking": "要申込・先着15組・来館または電話",
      "note": "対象：首が座っている0歳児とその保護者。",
      "source": "https://kobe-jido.com/misaki/news/news.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "みさクリ(クリスマス会)",
@@ -2334,8 +2367,14 @@
      "booking": "要申込・先着40名・12/1 9:30から受付",
      "note": "対象は施設に確認。対象：4歳以上。",
      "source": "https://kobe-jido.com/misaki/news/news.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "4歳以上"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "カレンダーづくり",
@@ -2402,7 +2441,8 @@
      "note": "対象年齢の明記なし（投稿ジャンルは乳児・幼児・こどもっとひろば）。",
      "source": "https://pc.tamemap.net/2810511/event/164675/2026-12-18",
      "time": "午前",
-     "title": "絵本とあそぼう！おはなしの部屋"
+     "title": "絵本とあそぼう！おはなしの部屋",
+     "age_status": "none_stated"
     },
     {
      "title": "こどもっとひろば",
@@ -2460,8 +2500,14 @@
      "booking": "申し込み制・定員15組(12/1〜受付)",
      "note": "ツリー制作・サンタと撮影。対象：2歳児以上の乳幼児とその保護者。",
      "source": "http://jidokan.jp/pdf/news_matubara.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上の乳幼児"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "よちよちクラス(手形・足形アートのカレンダー作り・1月分)",
@@ -2474,8 +2520,13 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "無料。対象：1歳児とその保護者。",
      "source": "http://jidokan.jp/pdf/news_matubara.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "カレンダー作り(ひつじのカレンダー)",
@@ -2502,8 +2553,14 @@
      "booking": "当日申込・10名",
      "note": "対象は施設に確認。対象：4才〜。",
      "source": "http://jidokan.jp/pdf/news_matubara.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "4歳〜"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "クリスマス会(学童)",
@@ -2605,7 +2662,8 @@
      "note": "発達がゆっくりなお子さんとその保護者の居場所。対象年齢の明記なし。",
      "source": "https://pc.tamemap.net/2810511/event/164602",
      "time": "13:45〜15:15",
-     "title": "駅前J-cafe"
+     "title": "駅前J-cafe",
+     "age_status": "none_stated"
     }
    ],
    "id": "tmp-hyogo-canal-oyako",
@@ -2634,7 +2692,8 @@
      "note": "対象年齢の明記なし（投稿ジャンルは乳児・幼児・サロン）。",
      "source": "https://pc.tamemap.net/2810511/event/152445/2026-12-18",
      "time": "午前",
-     "title": "クリスマス会"
+     "title": "クリスマス会",
+     "age_status": "none_stated"
     }
    ],
    "id": "tmp-hyogo-hiyodori-salon",
@@ -2663,7 +2722,8 @@
      "note": "対象は兵庫区在住の保護者。主催は兵庫区自立支援協議会。子の対象年齢の明記なし。",
      "source": "https://www.city.kobe.lg.jp/e93965/kuyakusho/hyogoku/madoguchi/annai/minatogawahoal.html",
      "time": "10:00〜12:00",
-     "title": "ほっと一息 子育ておしゃべり会"
+     "title": "ほっと一息 子育ておしゃべり会",
+     "age_status": "none_stated"
     }
    ],
    "id": "tmp-hyogo-minatogawa-hall",
@@ -2992,8 +3052,17 @@
      "booking": "自由参加・無料",
      "note": "12/28が年内最終日、12/29～1/3休み。対象：0歳～小学就学前の乳幼児とその保護者。",
      "source": "http://www.eonet.ne.jp/~ueno-jidokan/news/news.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "みんなでおおそうじ",
@@ -3138,8 +3207,17 @@
      "booking": "12/14(月)～来館のみ受付・先着各回20名（チケット配付、友人の申込不可）",
      "note": "こどもスタッフが店員になりおもてなし。対象：1歳以上～大人まで。",
      "source": "https://kobe-jido.com/kawara/news/news.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳以上（大人まで）"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "ぴかぴか大作戦（児童館の大掃除）",
@@ -3355,8 +3433,15 @@
      "booking": "要申込・12/1(月)〜先着55名・来館または電話（078-371-2818）",
      "note": "対象に小学生を含む。参加券を渡すため電話は1週間以内に来館。対象：3歳〜小学生（幼児は保護者同伴）。",
      "source": "http://kobe-jido.com/seifu/news/news.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "3歳〜就学前",
+      "小学生"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "英語にチャレンジ",
@@ -3473,8 +3558,16 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "毎週月・土。12/26(土)まで、1/4(月)から再開。館だよりに12/28まで毎日実施との記載もあり12/28は日付確定せず。1月分は1/4以降の定例のみ記載対象：乳幼児（0歳児から就園前）と保護者。",
      "source": "http://kobe-jido.com/yagumo/news/news.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳〜就園前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "1歳児タイム（なかよしひろば内）",
@@ -3487,8 +3580,13 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "毎週水曜。プチタイム11:00〜11:15も実施。ひろばは12/24まで、1月は1/7(木)から。1月分は定例のみ対象：1歳児と保護者。",
      "source": "http://kobe-jido.com/yagumo/news/news.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -3562,8 +3660,17 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "なかよしひろば内の火曜プログラム。対象：1歳以上のお友達。",
      "source": "https://hirano.kyoseikai.org/wp-content/uploads/2026/11/news.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "0・1歳児サロン",
@@ -3576,8 +3683,14 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "なかよしひろば内の金曜プログラム。対象：0・1歳児。",
      "source": "https://hirano.kyoseikai.org/wp-content/uploads/2026/11/news.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0・1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1"
+     ]
     },
     {
      "title": "クリスマス会",
@@ -3721,8 +3834,15 @@
      "booking": "申込受付中(登録制)",
      "note": "毎週金曜予定。12/25のみ期間内で確認。年末年始の実施有無は記載なし。対象：1〜4歳児。",
      "source": "https://yuki.kyoseikai.org/wp-content/uploads/2026/11/news.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "1〜4歳"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "子育て講座＆サークル(カーリーままの子育て講座)",
@@ -4043,8 +4163,17 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "対象：0歳～未就学児の親子。",
      "source": "https://okkouyama-fukushikai.or.jp/obu/12gatu.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "親子ピラティス",
@@ -4057,8 +4186,17 @@
      "booking": "児童館に申込",
      "note": "対象：0歳～未就学児の親子（なかよしひろば内）。",
      "source": "https://okkouyama-fukushikai.or.jp/obu/12gatu.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "すずきたすまいるひろば",
@@ -4252,8 +4390,14 @@
      "booking": "登録制自由参加",
      "note": "1月分は別行に記載対象：0・1歳児と保護者。",
      "source": "https://www.aishinkai.ne.jp/cms/wp-content/uploads/2026/01/kanoko_letter_202612.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0・1歳"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1"
+     ]
     },
     {
      "title": "オリジナルカレンダー作り",
@@ -4282,8 +4426,14 @@
      "booking": "登録制自由参加",
      "note": "1月の予定として記載対象：0・1歳児と保護者。",
      "source": "https://www.aishinkai.ne.jp/cms/wp-content/uploads/2026/01/kanoko_letter_202612.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0・1歳"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1"
+     ]
     },
     {
      "title": "なかよしひろば（2歳児～未就園児）",
@@ -4299,8 +4449,14 @@
      "booking": "登録制自由参加",
      "note": "1月の予定として記載対象：2歳児～未就園児と保護者。",
      "source": "https://www.aishinkai.ne.jp/cms/wp-content/uploads/2026/01/kanoko_letter_202612.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "2歳〜未就園児"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -4425,8 +4581,17 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "対象：0歳～未就学児の親子。",
      "source": "https://okkouyama-fukushikai.or.jp/sakuranomiya-jidoukan/news/12gatu1.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -4625,9 +4790,17 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "期間2026-12-01～2027-02-26、日曜祝日を除く。参加費無料。年末年始（12/29～1/3）は休館。対象：0～3歳と保護者。",
      "source": "http://kobe-jido.com/ikeda/news/news.pdf",
-     "ages": [],
+     "ages": [
+      "0〜3歳"
+     ],
      "booking_status": "unknown",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -4843,8 +5016,14 @@
      "booking": "1年間登録制",
      "note": "毎週木曜。12/31は休館対象：満2～4歳の幼児親子（R8.4.1現在）。",
      "source": "http://www.eonet.ne.jp/~suganodai/news/news.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "2〜4歳"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ミニプログラム（ふれあいあそび・体操・絵本）",
@@ -4858,8 +5037,17 @@
      "booking": "自由参加",
      "note": "火・金曜。12/22はクリスマスイベントの日対象：0歳～就学前の乳幼児親子。",
      "source": "http://www.eonet.ne.jp/~suganodai/news/news.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "Suganodai Family Live♪",
@@ -4987,8 +5175,17 @@
      "booking": "予約なし",
      "note": "3学期開始日。タイムは1/12(火)から対象：0歳～就学前の親子。",
      "source": "https://www.kobeymca.org/program/suma/pdf/R8_12.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "スペシャルなかよし",
@@ -5001,8 +5198,15 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "月2回程度の木曜対象：1歳半頃～就学前のこどもと保護者。",
      "source": "https://www.kobeymca.org/program/suma/pdf/R8_12.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳半〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -5117,8 +5321,17 @@
      "booking": "申込み不要",
      "note": "来年のなかよしひろばは1/8(金)から対象：0歳児から保護者と一緒に。",
      "source": "http://kobe-jido.com/wakakusa/news/news.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -5441,8 +5654,16 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "対象：0歳～就園前の親子。",
      "source": "https://otogijidoukan.com/wp-content/uploads/2026/11/2026-おとぎじどうかんだより12月-2.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳〜就園前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "パパたちとあそぼうDAY",
@@ -5469,8 +5690,16 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "月曜は自由遊び＆10:30～親子ふれあい遊び。対象：0歳～就園前の親子。",
      "source": "https://otogijidoukan.com/wp-content/uploads/2026/11/2026-おとぎじどうかんだより12月-2.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳〜就園前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -5673,8 +5902,14 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "12月号に「新年は1月8日(金)ひよこひろばよりはじまります」と記載。対象：0・1歳の親子。",
      "source": "https://ikawadani-jidoukan.jp/cms/wp-content/uploads/2026/11/d87cced7702f43bfa8b01ee79ea0ad44.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0・1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -7839,7 +8074,10 @@
      "title": "大学生と遊ぼう！"
     },
     {
-     "ages": [],
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
      "booking": "予約の要否は施設にご確認ください",
      "booking_status": "unknown",
      "dates": [
@@ -7853,7 +8091,13 @@
      "note": "月・火・水・金曜実施。0歳児から小学校未就学の乳幼児と保護者対象。12月カレンダーでは12/21〜24に記載。冬休み期間中はおやすみのため、12/24の実施は施設に確認。",
      "source": "https://ayumi.or.jp/suminoejido/letter/upload/32-0link_file.pdf",
      "time": "9:30～12:00",
-     "title": "なかよしひろば"
+     "title": "なかよしひろば",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "ages": [],
@@ -7909,7 +8153,10 @@
    "lng": 135.204727,
    "events": [
     {
-     "ages": [],
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
      "booking": "予約の要否は施設にご確認ください",
      "booking_status": "unknown",
      "dates": [],
@@ -7925,7 +8172,13 @@
      "source": "http://kobe-jido.com/ikutagawa/news/news.pdf",
      "time": "",
      "title": "なかよしひろば",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "なかよしひろば",
@@ -7944,8 +8197,17 @@
      "booking": "予約の要否は施設にご確認ください（自由に遊べる遊び場）",
      "note": "月・火・水・金・土。12/29〜1/3休館、1/4(月)から再開。12/21〜28はおべんとうひろば休み対象：就学前の乳幼児と保護者。",
      "source": "http://kobe-jido.com/ikutagawa/news/news.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "赤ちゃん・1歳児タイム",
@@ -7958,8 +8220,14 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "毎週火曜、ふれあい遊び・絵本の読み聞かせ・足形アート等。1/12(火)から再開。対象：乳幼児と保護者（赤ちゃん・1歳児）。",
      "source": "http://kobe-jido.com/ikutagawa/news/news.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0・1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -8000,7 +8268,10 @@
    "lng": 135.209244,
    "events": [
     {
-     "ages": [],
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
      "booking": "予約の要否は施設にご確認ください",
      "booking_status": "unknown",
      "dates": [],
@@ -8017,7 +8288,13 @@
      "source": "http://kobe-jido.com/nagao/news/news.pdf",
      "time": "9:30～12:30",
      "title": "乳幼児プログラム（おもちゃひろば等）",
-     "valid_until": "2026-12-31"
+     "valid_until": "2026-12-31",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "ages": [],
@@ -8050,8 +8327,17 @@
      "booking": "予約の要否は施設にご確認ください（一部プログラムは要予約）",
      "note": "おもちゃひろば=12/21,24,25,26,28、絵本ひろば=12/23。12/29～1/3休館。対象：0歳～就学前の乳幼児と保護者。 12/22は要申込の0・1・2歳児ひろばの日で、並行して自由来館できるかは未確認のため自由遊びの日付から外しています。自由遊びの終了時刻は未確認です（12月号原本で要再確認。9:30–12:00か枠全体の9:30–12:30か確定していません）。",
      "source": "http://kobe-jido.com/nagao/news/news.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "0・1・2歳児ひろば「クリスマスツリーを作ろう＆クリスマス会」",
@@ -8064,8 +8350,15 @@
      "booking": "要申込（予約制）",
      "note": "対象：0・1・2歳児と保護者。",
      "source": "http://kobe-jido.com/nagao/news/news.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1",
+      "2"
+     ]
     },
     {
      "title": "おべんとうひろば",
@@ -8207,8 +8500,17 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "対象：乳幼児と親子（0歳から）。",
      "source": "http://kobe-jido.com/hiyodoridai/news/news.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -8247,7 +8549,8 @@
      "note": "一般の申込締切は過ぎています。対象年齢の記載なし。",
      "source": "http://kobe-jido.com/hiyodoridai/news/news.pdf",
      "ages": [],
-     "booking_status": "required"
+     "booking_status": "required",
+     "age_status": "none_stated"
     }
    ],
    "city": "神戸市"
@@ -8582,8 +8885,17 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "月～金実施。年末年始の実施有無は記載なし（12/29〜1/3休館）。対象：0歳～就学前の乳幼児とその保護者。",
      "source": "http://kobe-jido.com/iwaoka/news/news.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "おやこひろば",
@@ -8599,8 +8911,17 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "行事のない土曜・学校長期休業日・代休日に実施。対象：0歳～就学前の乳幼児とその保護者。",
      "source": "http://kobe-jido.com/iwaoka/news/news.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "絵本タイム",
@@ -8655,8 +8976,15 @@
      "booking": "申込QR（15組まで）",
      "note": "場所：岩岡第一地域福祉センター多目的ホール（岩岡出張所1階）。主催：岩岡地区民生委員児童委員協議会。対象：岩岡地域在住の0～2歳位の子と保護者。",
      "source": "http://kobe-jido.com/iwaoka/news/news.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -13644,8 +13972,17 @@
      "booking": "事前予約不要",
      "note": "対象：0歳児から就学前の乳幼児とその保護者。",
      "source": "http://kouyoujidoukan.kir.jp/news/news.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "なかよしひろば おたのしみ会（クリスマス）",
@@ -13658,8 +13995,17 @@
      "booking": "要申込（先着20組、12/7(月)から申込受付、申込時に参加券を渡す、電話申込不可）",
      "note": "12/24以降のなかよしひろばはカレンダーに記載なし。対象：就学前の乳幼児親子。",
      "source": "http://kouyoujidoukan.kir.jp/news/news.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "1月おりがみカレンダー",
@@ -13738,8 +14084,14 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "申込期間は終了済み。対象：年少児～6年生。",
      "source": "https://pc.tamemap.net/tamemapapi/detail/10689ebc-f781-4fa9-803c-cd49bb1c6b8b.jpeg",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "年少〜6年生"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "ちびっこクリスマスコンサート（M'sアンサンブル）",
@@ -13752,8 +14104,16 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "会場は遊戯室。対象：0歳～就園前のお子さま。",
      "source": "https://pc.tamemap.net/tamemapapi/detail/10689ebc-f781-4fa9-803c-cd49bb1c6b8b.jpeg",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳〜就園前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "みんなでワイワイサイコロトーク（ちびっこひろば）",
@@ -14057,8 +14417,17 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "12/22・24はなかよしひろばの記載なし（親子クリスマス会・リトミック）。12/29～31休館。対象：0歳児から小学校就学前の乳幼児と保護者。",
      "source": "https://motoyama-jidokan.jp/wp/wp-content/uploads/2026/11/0fca75ef042ab3968828a756707a393f.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "親子クリスマス会",
@@ -14085,8 +14454,15 @@
      "booking": "予約制",
      "note": "リトミック欄の日付表記は「9月10・24日(木)」と誤記されているが、カレンダーでは12/10・12/24(木)に記載。対象：0・1歳児、2歳児（親子）。",
      "source": "https://motoyama-jidokan.jp/wp/wp-content/uploads/2026/11/0fca75ef042ab3968828a756707a393f.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1",
+      "2"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -14139,8 +14515,17 @@
      "booking": "事前申込不要（自由参加）",
      "note": "定例は月火水金。小学校休業期間はお休み、HPに「なかよしひろばは1月8日から」と訂正あり。12/24以降の実施有無は記載なし対象：未就学乳幼児とその保護者。",
      "source": "http://www.motoyamahigashi-jidokan.com/wp-content/uploads/2026/11/d2aff1417831aa621c16cd5b95306b4b.png",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -14221,9 +14606,18 @@
      "booking": "自由参加制",
      "note": "対象：0歳児（ころりん）、1歳からの親子（トコトコ）。",
      "source": "https://shinohara.doho.or.jp/goannai.html",
-     "ages": [],
+     "ages": [
+      "0歳〜"
+     ],
      "booking_status": "free",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "つくルン♪タイム／ママ'sネット",
@@ -14253,9 +14647,15 @@
      "booking": "登録制",
      "note": "対象：2歳から就園前の親子（ルンルンくらぶは2歳になった親子）。",
      "source": "https://shinohara.doho.or.jp/goannai.html",
-     "ages": [],
+     "ages": [
+      "2歳〜就園前"
+     ],
      "booking_status": "required",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -14322,9 +14722,17 @@
      "booking": "登録なし",
      "note": "時間の記載なし。休館日は月曜・年末年始、年末年始の実施有無は記載なし。対象：0歳～3歳児親子。",
      "source": "http://npo-space.com/list/tsurukabutojidoukan",
-     "ages": [],
+     "ages": [
+      "0〜3歳"
+     ],
      "booking_status": "unknown",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "0歳児ひろば",
@@ -14337,9 +14745,14 @@
      "booking": "登録なし",
      "note": "時間の記載なし。休館日は月曜・年末年始、年末年始の実施有無は記載なし。対象：0歳児親子。",
      "source": "http://npo-space.com/list/tsurukabutojidoukan",
-     "ages": [],
+     "ages": [
+      "0歳"
+     ],
      "booking_status": "unknown",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "すこやかクラブ／キッズクラブ",
@@ -14353,9 +14766,15 @@
      "booking": "登録制",
      "note": "時間の記載なし。休館日は月曜・年末年始、年末年始の実施有無は記載なし。対象：すこやかクラブ：2歳～4歳前親子（4月全市一斉の登録）、キッズクラブ：すこやかクラブ登録親子。",
      "source": "http://npo-space.com/list/tsurukabutojidoukan",
-     "ages": [],
+     "ages": [
+      "2〜4歳未満"
+     ],
      "booking_status": "required",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -14495,9 +14914,17 @@
      "booking": "登録制",
      "note": "冬休み・年末年始の実施有無は記載なし。主な行事に「12月 お楽しみ会」とあるが日付・対象の記載なし対象：0歳児～入園前。",
      "source": "http://yahata.doho.or.jp/goannai.html",
-     "ages": [],
+     "ages": [
+      "0歳〜入園前"
+     ],
      "booking_status": "required",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "キッズタイム",
@@ -14525,9 +14952,14 @@
      "booking": "自由参加制",
      "note": "冬休み・年末年始の実施有無は記載なし。主な行事に「12月 お楽しみ会」とあるが日付・対象の記載なし対象：プレママ・0歳児。",
      "source": "http://yahata.doho.or.jp/goannai.html",
-     "ages": [],
+     "ages": [
+      "プレママ・0歳"
+     ],
      "booking_status": "free",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "すこやかクラブ",
@@ -14540,9 +14972,15 @@
      "booking": "登録制",
      "note": "冬休み・年末年始の実施有無は記載なし。主な行事に「12月 お楽しみ会」とあるが日付・対象の記載なし対象：2歳から就園前の親子。",
      "source": "http://yahata.doho.or.jp/goannai.html",
-     "ages": [],
+     "ages": [
+      "2歳〜就園前"
+     ],
      "booking_status": "required",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -14608,9 +15046,14 @@
      "booking": "申込不要・時間に集まる",
      "note": "時間の記載なし。休館日は日曜・祝日・年末年始、年末年始の実施有無は記載なし。対象：0歳（2カ月～11カ月）。",
      "source": "http://npo-space.com/list/rokkoumichijidoukan",
-     "ages": [],
+     "ages": [
+      "0歳"
+     ],
      "booking_status": "free",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "寝相アート",
@@ -14623,9 +15066,14 @@
      "booking": "申込不要・参加無料",
      "note": "時間の記載なし。休館日は日曜・祝日・年末年始、年末年始の実施有無は記載なし。対象：8カ月まで。",
      "source": "http://npo-space.com/list/rokkoumichijidoukan",
-     "ages": [],
+     "ages": [
+      "8か月まで"
+     ],
      "booking_status": "free",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "１・２歳児プログラム",
@@ -14638,9 +15086,15 @@
      "booking": "申込不要・時間に集まる",
      "note": "時間の記載なし。休館日は日曜・祝日・年末年始、年末年始の実施有無は記載なし。対象：1歳～親子。",
      "source": "http://npo-space.com/list/rokkoumichijidoukan",
-     "ages": [],
+     "ages": [
+      "1・2歳"
+     ],
      "booking_status": "free",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "1",
+      "2"
+     ]
     },
     {
      "title": "すこやかクラブ／ホッとカフェクラブ",
@@ -14655,9 +15109,15 @@
      "booking": "登録必要",
      "note": "時間の記載なし。休館日は日曜・祝日・年末年始、年末年始の実施有無は記載なし。対象：2～4歳児親子（ホッとカフェは登録親子）。",
      "source": "http://npo-space.com/list/rokkoumichijidoukan",
-     "ages": [],
+     "ages": [
+      "2〜4歳"
+     ],
      "booking_status": "unknown",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -14708,8 +15168,13 @@
      "booking": "各回14日前より予約受付（airRESERVE）",
      "note": "対象：0歳の子どもとその保護者（妊娠中の方も可）。",
      "source": "http://daiji-family-tachibana.com/wp/wp-content/uploads/2026/11/26_12月じどうかんカレンダー正方形.jpg",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "1歳タイム（バースデイ）",
@@ -14722,8 +15187,13 @@
      "booking": "各回14日前より予約受付（airRESERVE）",
      "note": "対象：1歳の子どもとその保護者。",
      "source": "http://daiji-family-tachibana.com/wp/wp-content/uploads/2026/11/26_12月じどうかんカレンダー正方形.jpg",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "2歳・3歳タイム（お楽しみ会）",
@@ -14736,8 +15206,14 @@
      "booking": "各回14日前より予約受付（airRESERVE）",
      "note": "対象：2歳・3歳の子どもとその保護者。",
      "source": "http://daiji-family-tachibana.com/wp/wp-content/uploads/2026/11/26_12月じどうかんカレンダー正方形.jpg",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2・3歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "木のおもちゃであそぼう",
@@ -14896,8 +15372,17 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "9:30–11:00自由あそび、11:00〜プログラム、12:00–12:30飲食可。12/24以降は場所に制限の可能性。 12/24から小学生冬休みで遊び場所が制限される場合あり対象：0歳〜未就学児と保護者。",
      "source": "https://kobe-jido.com/minatogawa/news/news.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "子育てコミュニティ クリスマス会",
@@ -15014,8 +15499,17 @@
      "booking": "予約の要否は施設にご確認ください（自由利用）",
      "note": "12/24～1/7は冬休みのためお休み。12/26(土)は土曜なかよし。対象：0歳～未就学児と保護者、妊婦。",
      "source": "https://kitakukosodate.com/wp/wp-content/uploads/d804dcc31662c624ea39b17eb8210761.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ぺたぺたポケット「大掃除アイテムを作ろう」（土曜なかよし）",
@@ -15028,8 +15522,17 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "毛糸を使う工作。対象：0歳～未就学児と保護者。",
      "source": "https://kitakukosodate.com/wp/wp-content/uploads/d804dcc31662c624ea39b17eb8210761.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ポケットタイム（すとろべりーじゃむ来館）",
@@ -15116,8 +15619,17 @@
      "booking": "初回のみ登録",
      "note": "月～土開催、12/19(土)はクリスマス会(小学生対象)の表示。対象：0歳から就学前の子どもと保護者。",
      "source": "http://kobe-jido.com/ozo/news/news.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "クリスマス会（腹話術・バルーンマジックショー等）",
@@ -15189,8 +15701,17 @@
      "booking": "予約不要",
      "note": "土曜は学童の小学生も同室。日付は表の並びから復元。年末年始12/29～1/3休館。対象：0歳児から未就学児の親子。",
      "source": "https://www.kobe-okjidoukan.com/info/upfiles/R%EF%BC%98%E5%B9%B412%E6%9C%88%E3%81%AA%E3%81%8B%E3%82%88%E3%81%97%E3%81%A0%E3%82%88%E3%82%8A.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -15275,8 +15796,17 @@
      "booking": "随時受付（プログラムにより事前申込あり）",
      "note": "12/22ひも通しあそび、12/23ふれあいあそび、12/24ミニクリスマス会。今年は12/24で終了、来年は1/5(火)から。1月の日付は毎週火～金の定例からの展開（祝日は実施しない）対象：0歳児から就学前の乳幼児とその保護者。",
      "source": "http://kobe-jido.com/suzurandai/news/news.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "らくらくひろば",
@@ -15290,8 +15820,17 @@
      "booking": "随時受付",
      "note": "毎週土曜（祝日は実施しない）。対象：0歳児から就学前の乳幼児とその保護者。",
      "source": "http://kobe-jido.com/suzurandai/news/news2.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "おべんとうひろば",
@@ -15408,9 +15947,15 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "毎週木曜（常設の定例）。年末年始12/29～1/3の実施有無は記載なし対象：2歳児～就学前児童と保護者。",
      "source": "https://public.renraku-ru.com/437/top",
-     "ages": [],
+     "ages": [
+      "2歳〜就学前"
+     ],
      "booking_status": "unknown",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "クリスマス会",
@@ -15527,8 +16072,14 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "登録制かは記載なし対象：0・1歳児とその保護者、妊婦。",
      "source": "https://midori-fukushikai.or.jp/minotani/wp-content/uploads/sites/3/2026/12/7246516da18cda33efed4f4d32ca1b72.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0・1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1"
+     ]
     },
     {
      "title": "にんじんクラブ お誕生日会・お茶会",
@@ -15541,8 +16092,14 @@
      "booking": "登録制",
      "note": "対象：2～4歳児。",
      "source": "https://midori-fukushikai.or.jp/minotani/wp-content/uploads/sites/3/2026/12/7246516da18cda33efed4f4d32ca1b72.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "2〜4歳"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "Papa's タイム（お正月製作）",
@@ -15585,8 +16142,14 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "13日新聞遊び【とまと】、20日ABC、27日ボール遊び【きゅうり】。登録制かは記載なし対象：0・1歳児とその保護者、妊婦。",
      "source": "https://midori-fukushikai.or.jp/minotani/wp-content/uploads/sites/3/2026/12/7246516da18cda33efed4f4d32ca1b72.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0・1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1"
+     ]
     },
     {
      "title": "にんじんクラブ（1月）",
@@ -15602,8 +16165,14 @@
      "booking": "登録制",
      "note": "7日ペーパーアート、14日みんなのプログラム、21日お話の会・サーキット、28日お誕生日会・節分あそび対象：2～4歳児。",
      "source": "https://midori-fukushikai.or.jp/minotani/wp-content/uploads/sites/3/2026/12/7246516da18cda33efed4f4d32ca1b72.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "2〜4歳"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "たまごやきクラブ（お弁当広場）",
@@ -15672,9 +16241,14 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "指導員のプログラムは11時から。年末年始の実施有無は記載なし。対象：0歳児とその保護者。",
      "source": "https://jido-kan.jp/",
-     "ages": [],
+     "ages": [
+      "0歳"
+     ],
      "booking_status": "unknown",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "いちごちゃんクラブ",
@@ -15687,9 +16261,14 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "指導員のプログラムは11時から。年末年始の実施有無は記載なし。対象：1歳児とその保護者。",
      "source": "https://jido-kan.jp/",
-     "ages": [],
+     "ages": [
+      "1歳"
+     ],
      "booking_status": "unknown",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "すこやかクラブ",
@@ -15702,9 +16281,15 @@
      "booking": "登録制（年額3,000円・広報こうべ4月号で募集）",
      "note": "年末年始の実施有無は記載なし。対象：2歳以上の未就園児とその保護者。",
      "source": "https://jido-kan.jp/",
-     "ages": [],
+     "ages": [
+      "2歳以上の未就園児"
+     ],
      "booking_status": "required",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "なかよし広場",
@@ -15717,9 +16302,18 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "プログラムなし。お弁当持参可。年末年始の実施有無は記載なし。対象：就学前の乳幼児とその保護者。",
      "source": "https://jido-kan.jp/",
-     "ages": [],
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
      "booking_status": "unknown",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -15773,8 +16367,15 @@
      "booking": "予約の要否は施設にご確認ください（当館へ直接申込）",
      "note": "火・水曜。1/19うたあそび、1/20エコ工作「くるくるタワー」、1/26おりがみカレンダー、1/27アラビアンナイト。12月は2学期最終日12/9で終了、12/14～20は予定なし対象：1歳半～4歳の幼児とその保護者（HP記載）。",
      "source": "http://www.keyaki-kobe.or.jp/custom_contents/cms/linkfile/2026.12.1.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳半〜4歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "すこやかクラブ",
@@ -15788,8 +16389,15 @@
      "booking": "登録制（年額3,000円）",
      "note": "木曜。対象：登録済みの親子（1歳半～4歳）。",
      "source": "http://www.keyaki-kobe.or.jp/custom_contents/cms/linkfile/2026.12.1.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "1歳半〜4歳"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "親子でのじゆうあそび（金曜）",
@@ -16158,8 +16766,17 @@
      "booking": "申込不要",
      "note": "3F プレイルーム。後に親子館クリスマス会対象：0歳～未就学児親子。",
      "source": "https://www.serio-corp.com/management/hyogo/itayado/itayado-kandayori.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "親子館クリスマス会",
@@ -16238,8 +16855,15 @@
      "booking": "申込12/1(火)～",
      "note": "ダンス・ハンドベル・サンタ登場など。申込期間は開始済み対象：2歳児親子～小学生・定員100名。",
      "source": "https://www.serio-corp.com/management/hyogo/ochiai/ochiai-kandayori.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳〜小学生"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "なかよしひろば",
@@ -16255,8 +16879,17 @@
      "booking": "自由参加（当日）",
      "note": "11:00～ショートプログラム（12/24実施）。12/21みんなで身体測定、12/22みんなで英語、12/23みんなでタッチケア。12/25・28は学童利用日。年末は新年1/4～開館。対象：0歳～就学前の親子。",
      "source": "https://www.serio-corp.com/management/hyogo/ochiai/ochiai-kandayori.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "プチなかよし",
@@ -16283,8 +16916,13 @@
      "booking": "申込制",
      "note": "対象：0歳児。",
      "source": "https://www.serio-corp.com/management/hyogo/ochiai/ochiai-kandayori.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -16422,8 +17060,16 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "HP常設記載（毎週火～金）。親子あそびや絵本の読み聞かせ等。12月号館だより未掲載。年末年始の実施有無は記載なし。対象：0～5歳児。",
      "source": "http://kobeymca.org/fukushikai/facility/takatori",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜5歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "わくわくクラブ",
@@ -16436,8 +17082,14 @@
      "booking": "登録クラブ（4月募集）",
      "note": "毎週月曜、HP常設記載。年末年始の実施有無は記載なし対象：2026年4月1日現在1歳半～2歳児の幼児と保護者。",
      "source": "http://kobeymca.org/fukushikai/facility/takatori",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳半〜2歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1",
+      "2"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -16576,8 +17228,17 @@
      "booking": "当日受付（自由来館）",
      "note": "12/29～1/3休館。対象：未就学児（0歳～6歳）とその保護者。",
      "source": "https://ayumi.or.jp/yokoojido/top_news/upload/48-0link_file.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "乳幼児スペース",
@@ -16594,8 +17255,17 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "なかよしひろばのない日に児童館で遊べる日対象：未就学児（0歳～6歳）とその保護者。",
      "source": "https://ayumi.or.jp/yokoojido/top_news/upload/48-0link_file.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "なかよしクリスマス会（ミュージカル）",
@@ -16608,8 +17278,17 @@
      "booking": "要申込み",
      "note": "みっくすじゅうすさんのミュージカル対象：未就学児親子。",
      "source": "https://ayumi.or.jp/yokoojido/top_news/upload/48-0link_file.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "大型遊具チャレンジデー",
@@ -16622,8 +17301,17 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "対象：未就学児親子。",
      "source": "https://ayumi.or.jp/yokoojido/top_news/upload/48-0link_file.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ギターで遊ぼう",
@@ -16636,8 +17324,17 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "対象：未就学児親子。",
      "source": "https://ayumi.or.jp/yokoojido/top_news/upload/48-0link_file.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -16695,8 +17392,17 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "毎週月～土・第4日曜の実施。12/28まで、年始は1/4から。対象：0歳～就学前の乳幼児親子。",
      "source": "http://kobe-jido.com/tarumi/wp-content/uploads/2026/11/c17030bcc00eb922b303adb95d37f10a.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "なかよしひろば（1月・定例）",
@@ -16714,9 +17420,18 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "12月号の「毎週月～土曜日・第4日曜」の定例表記から。年始は1/4から（年末年始は12/29～1/3休館）。1月のプログラム内容は記載なし対象：0歳～就学前の乳幼児親子。",
      "source": "http://kobe-jido.com/tarumi/wp-content/uploads/2026/11/c17030bcc00eb922b303adb95d37f10a.pdf",
-     "ages": [],
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
      "booking_status": "unknown",
-     "valid_until": "2027-01-31"
+     "valid_until": "2027-01-31",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "家族応援 2027年カレンダーを作ろう",
@@ -16730,7 +17445,8 @@
      "note": "12月号カレンダー表記「家族応援」。対象の明記なし（乳幼児向けプログラム表内）対象は施設に確認。",
      "source": "http://kobe-jido.com/tarumi/wp-content/uploads/2026/11/c17030bcc00eb922b303adb95d37f10a.pdf",
      "ages": [],
-     "booking_status": "unknown"
+     "booking_status": "unknown",
+     "age_status": "none_stated"
     },
     {
      "title": "サーキットあそび",
@@ -16786,7 +17502,8 @@
      "note": "12月号カレンダー表記「家族応援」。対象の明記なし（乳幼児向けプログラム表内）対象は施設に確認。",
      "source": "http://kobe-jido.com/tarumi/wp-content/uploads/2026/11/c17030bcc00eb922b303adb95d37f10a.pdf",
      "ages": [],
-     "booking_status": "unknown"
+     "booking_status": "unknown",
+     "age_status": "none_stated"
     },
     {
      "title": "おべんとうひろば",
@@ -16817,8 +17534,14 @@
      "booking": "12/8(火)9:30～12/18(金)16:30に来館または電話。多数の場合抽選（申込期間は終了）",
      "note": "期間1/7～3/18毎週木曜(全10回)・会費無料。1月分以外の日付は省略対象：令和9年1月1日現在 満2～満4歳の子と保護者 15組程度。",
      "source": "http://kobe-jido.com/tarumi/wp-content/uploads/2026/11/c17030bcc00eb922b303adb95d37f10a.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2〜4歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -16869,8 +17592,19 @@
      "booking": "事前申込制・定員20名",
      "note": "講師：ヨガインストラクター・管理栄養士。対象：0歳児から小学生のいる親子・プレパパママ（乳幼児の同室託児あり）。",
      "source": "http://www.eonet.ne.jp/~kasumigaoka/news/news.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前",
+      "小学生"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "スッキリ★ルーム「しめ縄飾り」",
@@ -16984,8 +17718,14 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "時間の記載なし。対象：0か月～1歳くらい（目安）。",
      "source": "http://www.eonet.ne.jp/~shioya-jidokan/news/news.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0か月〜1歳くらい"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1"
+     ]
     },
     {
      "title": "のびのび",
@@ -17248,8 +17988,17 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "12/19午後のみ。対象：0歳から小学校就学前の乳幼児とその保護者。",
      "source": "https://kodomo.mikarikai.jp/uploads/c036e26752fcd19d8342b96fca8a3b1b.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "こどもっとひろば（和室開放）",
@@ -17267,9 +18016,18 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "小学校の冬休み期間（12/25～1/6）は和室開放。12/29～1/3は休館。対象：0歳から小学校就学前の乳幼児とその保護者。",
      "source": "https://kodomo.mikarikai.jp/uploads/c036e26752fcd19d8342b96fca8a3b1b.pdf",
-     "ages": [],
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
      "booking_status": "unknown",
-     "valid_until": "2027-01-06"
+     "valid_until": "2027-01-06",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "こどもっとひろば（1月・定例）",
@@ -17439,7 +18197,8 @@
      "note": "対象の明記なし（親子向けの名称）。休館12/28～1/3、1/4開館対象は施設に確認。",
      "source": "https://momoyamadaijidoukan.com/wp-content/uploads/2026/11/１２月児童館だより.pdf",
      "ages": [],
-     "booking_status": "unknown"
+     "booking_status": "unknown",
+     "age_status": "none_stated"
     },
     {
      "title": "おやこcafe お正月工作",
@@ -17658,8 +18417,17 @@
      "booking": "予約不要",
      "note": "12/21自由あそび・12/22アスレチック遊び。年末年始12/29〜1/3休み。対象：0歳以上就学前の児童とその保護者。",
      "source": "https://www.oota-hoikuen.or.jp/edayoshi-jidou/blog/wp-content/uploads/2026/11/64c8e6f40434b53f7df6141e602def71-1.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "絵本のよみきかせ",
@@ -17672,8 +18440,17 @@
      "booking": "予約不要",
      "note": "対象：0歳以上就学前の児童とその保護者。",
      "source": "https://www.oota-hoikuen.or.jp/edayoshi-jidou/blog/wp-content/uploads/2026/11/64c8e6f40434b53f7df6141e602def71-1.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "乳幼児の自由あそび（★自由あそび）",
@@ -17688,8 +18465,17 @@
      "booking": "予約不要",
      "note": "学校休業日は小学生と同じ部屋で遊ぶ。対象：0歳～未就学児の親子。",
      "source": "https://www.oota-hoikuen.or.jp/edayoshi-jidou/blog/wp-content/uploads/2026/11/64c8e6f40434b53f7df6141e602def71-1.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "児童館の自由利用",
@@ -18005,8 +18791,14 @@
      "booking": "12/1(火)15時から事務所または電話、50名程度",
      "note": "場所：玉津南公民館。対象：3歳以上（未就学児は保護者同伴）。",
      "source": "https://www.deai-fukushikai.com/tamatsu/archives/301/",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "3歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "なかよしひろば",
@@ -18071,8 +18863,13 @@
      "booking": "予約の要否は施設にご確認ください",
      "note": "対象：1歳児親子。",
      "source": "https://www.deai-fukushikai.com/tamatsukita/archives/1960/",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "音楽リトミック",
@@ -18338,8 +19135,13 @@
      "booking": "登録・事前予約不要",
      "note": "ご利用案内の定例（第2・4金曜）から日付を算出。12月号・1月号未掲載で実施有無は未確認。対象：0歳児と保護者（親子サークル・登録不要）。",
      "source": "https://www.asahi-jidokan.jp/information/",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "1歳児サークル",
@@ -18352,8 +19154,13 @@
      "booking": "登録・事前予約不要",
      "note": "ご利用案内の定例（第1・3金曜）から日付を算出。12月号・1月号未掲載で実施有無は未確認。対象：1歳児と保護者（親子サークル・登録不要）。",
      "source": "https://www.asahi-jidokan.jp/information/",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "こぶた文庫",
@@ -19037,7 +19844,11 @@
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：余裕活用型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": [0, 1, 2],
+     "age_list": [
+      0,
+      1,
+      2
+     ],
      "use_label": null
     },
     "en": {
@@ -19767,7 +20578,10 @@
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：一般型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": [1, 2],
+     "age_list": [
+      1,
+      2
+     ],
      "use_label": null
     },
     "en": {
@@ -20077,7 +20891,12 @@
      "booking_status": "unknown",
      "note": "小学4年生対象。15:30–16:00 みんなであそぼっ",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/mutsumi202701.pdf",
-     "ages": []
+     "ages": [
+      "小学生"
+     ],
+     "age_set": [
+      "elem"
+     ]
     },
     {
      "title": "卓球教室",
@@ -20719,7 +21538,9 @@
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：余裕活用型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": [2],
+     "age_list": [
+      2
+     ],
      "use_label": null
     },
     "en": {
@@ -21234,8 +22055,17 @@
      "booking": "自由参加",
      "note": "0歳からの子と保護者。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/shiose202701_2.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "はじめまして赤ちゃんといっしょ",
@@ -21262,8 +22092,15 @@
      "booking": "自由参加",
      "note": "0歳から2歳の子と保護者。講師：図書館おはなしボランティア。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/shiose202701_2.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2"
+     ]
     },
     {
      "title": "子育て講座 よちよち広場「生活習慣について」",
@@ -21276,8 +22113,15 @@
      "booking": "自由参加",
      "note": "0歳から2歳の子と保護者。講師：保健師。※既存の未日付「子育て講座 よちよち広場」の1月確定日分。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/shiose202701_2.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2"
+     ]
     },
     {
      "title": "パパday",
@@ -21290,8 +22134,17 @@
      "booking": "自由参加",
      "note": "0歳からの子と保護者。11:40頃からふれあい遊び。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/shiose202701_2.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "音楽療法を取り入れたリトミック",
@@ -21304,8 +22157,17 @@
      "booking": "要申込（TEL可・受付中）",
      "note": "0歳からの子と保護者。講師：きりんタンバリン。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/shiose202701_2.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "なかよしぱーく",
@@ -21319,8 +22181,17 @@
      "booking": "自由参加",
      "note": "0歳からの子と保護者。11:40頃からふれあい遊び。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/shiose202701_2.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "赤ちゃん広場",
@@ -21347,8 +22218,17 @@
      "booking": "自由参加",
      "note": "0歳からの子と保護者。講師：齊藤美代先生。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/shiose202701_2.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "ENJOY TIME! ママのハンドマッサージ",
@@ -21361,8 +22241,17 @@
      "booking": "要ネット申込",
      "note": "0歳からの子と保護者。講師：大濱真佐子先生。フェイスタオル、マッサージ用オイルまたはハンドクリーム持参。申込が多い場合は抽選。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/shiose202701_2.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "ポトフ",
@@ -21375,8 +22264,17 @@
      "booking": "要申込（TEL可・受付中）",
      "note": "0歳からの子と保護者。講師：松田美穂先生。リトミックを楽しむ。子育てコンシェルジュが来る。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/shiose202701_2.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "親子でバランスボール",
@@ -21389,8 +22287,17 @@
      "booking": "要申込（TEL可・受付中）",
      "note": "0歳からの子と保護者。講師：森本美代先生。ジーパン不可。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/shiose202701_2.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "初詣 お参りして「キャップころがし」で運だめし！",
@@ -21422,8 +22329,13 @@
      "booking": "自由参加",
      "note": "小学生から。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/shiose202701_2.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "小学生"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "elem"
+     ]
     },
     {
      "title": "書道キッズ（書初め式）",
@@ -21480,8 +22392,14 @@
      "booking": "要申込（TEL可・受付中）",
      "note": "5歳から（幼児は保護者同伴）。講師：名塩老人会卓球クラブ。持ち物：上靴。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/shiose202701_2.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "5歳〜"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "ドッジボール",
@@ -21495,8 +22413,13 @@
      "booking": "自由参加",
      "note": "小学生から。午後イベント表ではドッジボール・ミニドッジは「行事がなく遊戯室が使える時」に実施し時間が変わる場合もあると注記あり。 行事がなく遊戯室を使用できる時に実施し、時間が変わる場合があります。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/shiose202701_2.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "小学生"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "elem"
+     ]
     },
     {
      "title": "おやこであそぼ 〜乳児クラス〜",
@@ -21523,8 +22446,13 @@
      "booking": "自由参加",
      "note": "小学生から。午後イベント表ではドッジボール・ミニドッジは「行事がなく遊戯室が使える時」に実施し時間が変わる場合もあると注記あり。 行事がなく遊戯室を使用できる時に実施し、時間が変わる場合があります。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/shiose202701_2.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "小学生"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "elem"
+     ]
     },
     {
      "title": "五色百人一首教室",
@@ -21551,8 +22479,13 @@
      "booking": "自由参加",
      "note": "小学生から。チーム対抗戦。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/shiose202701_2.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "小学生"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "elem"
+     ]
     }
    ],
    "coord_level": "block",
@@ -22336,7 +23269,11 @@
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：余裕活用型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": [0, 1, 2],
+     "age_list": [
+      0,
+      1,
+      2
+     ],
      "use_label": null
     },
     "en": {
@@ -23000,7 +23937,11 @@
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：余裕活用型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": [0, 1, 2],
+     "age_list": [
+      0,
+      1,
+      2
+     ],
      "use_label": null
     },
     "en": {
@@ -23730,8 +24671,17 @@
      "booking": "自由参加",
      "note": "0歳からの子と保護者。図書ボランティアによる絵本・紙芝居等の読み聞かせ。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "お正月あそび",
@@ -23744,8 +24694,14 @@
      "booking": "記載なし",
      "note": "5歳〜小学生。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "5歳〜"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "書初め",
@@ -23758,8 +24714,13 @@
      "booking": "要申込（12月19日10:00〜申込受付、電話可・本人のみ可）",
      "note": "硬筆1〜2年生（持ち物：かきかた鉛筆・消しゴム）、毛筆3〜6年生（持ち物：書道道具・半紙・新聞紙）。講師：谷口芝鳳先生。冬休みの宿題を持ってきてもよい（宿題の文字は12月25日までにお知らせ）。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "小学生"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "elem"
+     ]
     },
     {
      "title": "何つくる？「カレンダー」",
@@ -23773,8 +24734,13 @@
      "booking": "要申込（12月19日10:00〜申込受付、電話可・本人のみ可）",
      "note": "小学生。持ち物：好きな写真や切り抜き。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "小学生"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "elem"
+     ]
     },
     {
      "title": "何つくる？「カレンダー」",
@@ -23787,8 +24753,13 @@
      "booking": "要申込（12月19日10:00〜申込受付、電話可・本人のみ可）",
      "note": "小学生。持ち物：好きな写真や切り抜き。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "小学生"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "elem"
+     ]
     },
     {
      "title": "なかよしぱーく",
@@ -23801,8 +24772,17 @@
      "booking": "自由参加",
      "note": "0歳からの子と保護者。11:50〜ふれあいタイム。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "けん玉検定",
@@ -23818,8 +24798,13 @@
      "booking": "記載なし",
      "note": "1月号カレンダーの矢印は12日から15日まで。小学生対象。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "小学生"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "elem"
+     ]
     },
     {
      "title": "おやこであそぼ（ポッポクラス）",
@@ -23847,8 +24832,16 @@
      "booking": "オンライン申込（子育て支援行事。12月20日〜31日に申込、抽選。定員15組、お子さん1人につき2つまで、西宮市在住優先）",
      "note": "0歳から4歳の子と保護者。講師：きりんタンバリン。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0〜4歳"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "卓球教室",
@@ -23861,8 +24854,13 @@
      "booking": "要申込（12月19日10:00〜申込受付、電話可・本人のみ可）",
      "note": "小学生。講師：青木秀一先生。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "小学生"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "elem"
+     ]
     },
     {
      "title": "きくるすさんによる絵本のよみきかせ",
@@ -23875,8 +24873,17 @@
      "booking": "自由参加",
      "note": "0歳からの子と保護者。図書ボランティアによる絵本・紙芝居等の読み聞かせ。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "子育て講座 よちよち広場「生活習慣について」",
@@ -23889,8 +24896,15 @@
      "booking": "オンライン申込（子育て支援行事。12月20日〜31日に申込、抽選。定員15組、お子さん1人につき2つまで、西宮市在住優先）",
      "note": "0歳から2歳の子と保護者。保健師による話。共催：地域保健課。※既存の未日付「子育て講座 よちよち広場」（第3火曜）の1月確定日分。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1",
+      "2"
+     ]
     },
     {
      "title": "おやこであそぼ（ピヨピヨクラス）",
@@ -23918,8 +24932,14 @@
      "booking": "要申込（12月19日10:00〜申込受付、電話可・本人のみ可）",
      "note": "年中児〜小学生。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "年中〜小学生"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "何つくる？「ぶんぶんごま」",
@@ -23932,8 +24952,14 @@
      "booking": "要申込（12月19日10:00〜申込受付、電話可・本人のみ可）",
      "note": "年中児〜小学生。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "年中〜小学生"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "はじめまして赤ちゃんといっしょ",
@@ -23960,8 +24986,16 @@
      "booking": "オンライン申込（子育て支援行事。12月20日〜31日に申込、抽選。定員15組、お子さん1人につき2つまで、西宮市在住優先）",
      "note": "0歳から4歳の子と保護者。講師：大山ひかり先生。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0〜4歳"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "保育施設長によるスマイル子育て相談",
@@ -23974,8 +25008,17 @@
      "booking": "オンライン申込（子育て支援行事。12月20日〜31日に申込、抽選。定員15組、お子さん1人につき2つまで、西宮市在住優先）",
      "note": "0歳からの子と保護者。相談時間は1人10分。講師：甲東北保育所所長。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "赤ちゃん広場",
@@ -24002,8 +25045,17 @@
      "booking": "オンライン申込（子育て支援行事。12月20日〜31日に申込、抽選。定員15組、お子さん1人につき2つまで、西宮市在住優先）",
      "note": "0歳からの子と保護者。講師：ことことかたり。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "英語であそぼう",
@@ -24016,8 +25068,17 @@
      "booking": "オンライン申込（子育て支援行事。12月20日〜31日に申込、抽選。定員15組、お子さん1人につき2つまで、西宮市在住優先）",
      "note": "0歳からの子と保護者。講師：高松真衣子先生。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "パパday",
@@ -24030,8 +25091,17 @@
      "booking": "自由参加",
      "note": "0歳からの子と保護者。指導員によるふれあいタイムあり。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0歳〜"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "将棋教室",
@@ -24044,8 +25114,13 @@
      "booking": "要申込（12月19日10:00〜申込受付、電話可・本人のみ可）",
      "note": "小学生。将棋をいちから教える。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/danjo202701.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "小学生"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "elem"
+     ]
     }
    ],
    "coord_level": "exact",
@@ -24629,7 +25704,11 @@
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：一般型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": [0, 1, 2],
+     "age_list": [
+      0,
+      1,
+      2
+     ],
      "use_label": null
     },
     "en": {
@@ -25274,7 +26353,11 @@
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：余裕活用型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": [0, 1, 2],
+     "age_list": [
+      0,
+      1,
+      2
+     ],
      "use_label": null
     },
     "en": {
@@ -25673,7 +26756,11 @@
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：一般型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": [0, 1, 2],
+     "age_list": [
+      0,
+      1,
+      2
+     ],
      "use_label": null
     },
     "en": {
@@ -25894,7 +26981,11 @@
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：余裕活用型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": [0, 1, 2],
+     "age_list": [
+      0,
+      1,
+      2
+     ],
      "use_label": null
     },
     "en": {
@@ -27249,7 +28340,9 @@
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：一般型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": [2],
+     "age_list": [
+      2
+     ],
      "use_label": null
     },
     "en": {
@@ -28522,7 +29615,13 @@
      "booking_status": "required",
      "note": "",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/naruo202701.pdf",
-     "ages": []
+     "ages": [
+      "2歳〜"
+     ],
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ちいさいおはなし会",
@@ -30390,8 +31489,13 @@
      "booking": "予約不要",
      "note": "毎月第2・第4水曜（市公式ページ明記）の1月分。保健福祉センター2階プレイルーム。芦屋市在住の1歳児と保護者。",
      "source": "https://www.city.ashiya.lg.jp/kodomo/kosodatec/kosodatec.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "あそぼう会",
@@ -30407,8 +31511,14 @@
      "booking": "予約不要",
      "note": "第1〜4週の水曜（市公式ページ明記）の1月分。保健福祉センター1階運動室。2〜4歳と保護者。",
      "source": "https://www.city.ashiya.lg.jp/kodomo/kosodatec/kosodatec.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "2〜4歳"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "2",
+      "3"
+     ]
     }
    ],
    "coord_level": "exact",
@@ -31331,8 +32441,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "講師と一緒にテーマに基づいた話をする時間。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131503-6b28a7c7d7015.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ママぽけっと",
@@ -31345,8 +32463,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "絵本の読み聞かせ。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131503-6b28a7c7d7015.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "大きくなったかな？",
@@ -31359,8 +32485,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "子どもの体重測定。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131503-6b28a7c7d7015.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "親子遊び",
@@ -31373,8 +32507,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "手遊び・ふれあい遊び・音楽遊びなど10分程度。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131503-6b28a7c7d7015.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ようこそ！ウィーク",
@@ -31391,8 +32533,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "初めて来られた方に記念のチェキをプレゼント。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131503-6b28a7c7d7015.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     }
    ],
    "coord_level": "csv",
@@ -31523,8 +32673,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "講師と一緒にテーマに基づいた話をする時間。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131503-6b28a7c7d7015.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ママぽけっと",
@@ -31537,8 +32695,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "絵本の読み聞かせ。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131503-6b28a7c7d7015.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "大きくなったかな？",
@@ -31551,8 +32717,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "子どもの身体計測。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131503-6b28a7c7d7015.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "親子遊び",
@@ -31565,8 +32739,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "手遊び・ふれあい遊び・音楽遊びなど10分程度。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131503-6b28a7c7d7015.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ようこそ！ウィーク",
@@ -31583,8 +32765,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "初めて来られた方に記念のチェキをプレゼント。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131503-6b28a7c7d7015.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     }
    ],
    "coord_level": "csv",
@@ -31924,8 +33114,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "講師と一緒にテーマに基づいた話をする時間。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131517-6b28a7d552011.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "てがた記念日",
@@ -31952,8 +33150,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "子どもの身体計測。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131517-6b28a7d552011.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ママぽけっと",
@@ -31966,8 +33172,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "絵本の読み聞かせ。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131517-6b28a7d552011.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ふれあい体操",
@@ -31980,8 +33194,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "親子で体を動かす。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131517-6b28a7d552011.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ようこそ！ウィーク",
@@ -31998,8 +33220,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "初めて来られた方に記念のチェキをプレゼント。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131517-6b28a7d552011.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "赤ちゃんねんね写真ウィーク",
@@ -32016,8 +33246,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "撮影用の小物を使って子どもの写真を撮れる。グッズ持ち込み可。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131517-6b28a7d552011.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     }
    ],
    "coord_level": "csv",
@@ -32126,8 +33364,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "講師と一緒にテーマに基づいた話をする時間。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131517-6b28a7d552011.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "大きくなったかな？",
@@ -32140,8 +33386,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "子どもの身体計測。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131517-6b28a7d552011.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "保健師さんの日",
@@ -32154,8 +33408,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "地域担当の保健師と話ができる。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131517-6b28a7d552011.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ふれあい体操",
@@ -32168,8 +33430,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "親子で体を動かす。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131517-6b28a7d552011.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ママぽけっと",
@@ -32182,8 +33452,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "絵本の読み聞かせ。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131517-6b28a7d552011.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ようこそ！ウィーク",
@@ -32200,8 +33478,16 @@
      "booking": "申込記載なし（利用料無料）",
      "note": "初めて来られた方に記念のチェキをプレゼント。 対象：おおむね4歳までの乳幼児と保護者。",
      "source": "https://cdn.goope.jp/52664/261221131517-6b28a7d552011.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね4歳まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     }
    ],
    "coord_level": "csv",
@@ -40284,7 +41570,12 @@
      "booking_status": "required",
      "note": "対象・詳細は公式をご確認ください。",
      "source": "https://miokoko-net.miotsukushi.or.jp/sumiyoshi/events/20261201event-3505",
-     "ages": []
+     "ages": [
+      "0歳"
+     ],
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "すくすくたいむ",
@@ -42053,8 +43344,13 @@
      "booking": "行政オンラインシステムで予約（受付は令和8年11月8日までと案内）",
      "note": "区内在住の2〜5か月の第1子と母親。会場は北区子ども・子育てプラザ／北区保健福祉センターの2会場（回ごとの割当は未確認）。テキスト代1,100円。",
      "source": "https://www.city.osaka.lg.jp/kita/page/0000671864.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2〜5か月"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "おはなし大好き",
@@ -43656,8 +44952,13 @@
      "booking": "",
      "note": "運営者公式トップ「セミナー・イベント」掲載（2026-12-19公開の2027年1月おたより案内と同サイト）。",
      "source": "https://osaka-kosodate-joto.net/",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "小学生"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "elem"
+     ]
     },
     {
      "title": "ベビーリトミック（１月）",
@@ -45071,12 +46372,17 @@
      "days": [
       "日"
      ],
-     "ages": [],
+     "ages": [
+      "1歳未満"
+     ],
      "booking": "★予約要",
      "booking_status": "required",
      "note": "時刻は施設へお問い合わせください。天候・施設行事で変更の場合あり。（2026-12-19収録）",
      "source": "https://www.city.osaka.lg.jp/tennoji/cmsfiles/contents/0000596/596626/.-8-12.-en-tei-.pdf",
-     "valid_until": "2026-12-20"
+     "valid_until": "2026-12-20",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "誕生会",
@@ -47011,8 +48317,13 @@
      "booking": "",
      "note": "運営者公式トップ「イベント情報」掲載。1月号おたより自体はトップ未掲載（12月号まで）のため一覧掲載分のみ。",
      "source": "https://osaka-kosodate-plaza.jp/hirano/",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "小学生"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "elem"
+     ]
     },
     {
      "title": "大型ブロック",
@@ -47992,8 +49303,14 @@
      "booking": "",
      "note": "運営者公式トップ掲載。",
      "source": "https://osaka-kosodate-asahi.net/",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1〜2歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1",
+      "2"
+     ]
     },
     {
      "title": "親子たいそう【3才～】（１月）",
@@ -48006,8 +49323,14 @@
      "booking": "",
      "note": "運営者公式トップ掲載。",
      "source": "https://osaka-kosodate-asahi.net/",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "3歳〜"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "ダンス教室（１月）",
@@ -48965,8 +50288,15 @@
      "booking": "抽選（申込1/6〜1/12）",
      "note": "区公式1月号表面。対象：1歳以上の幼児と保護者。",
      "source": "https://www.city.osaka.lg.jp/higashisumiyoshi/cmsfiles/contents/0000387/387622/0901omote.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "おおきくなったかな？～身体測定～",
@@ -49007,8 +50337,13 @@
      "booking": "抽選（申込1/13〜1/19）",
      "note": "区公式1月号表面。対象：0歳児と保護者。",
      "source": "https://www.city.osaka.lg.jp/higashisumiyoshi/cmsfiles/contents/0000387/387622/0901omote.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "1月生まれおたんじょうかい",
@@ -52290,12 +53625,17 @@
       "水",
       "金"
      ],
-     "ages": [],
+     "ages": [
+      "0歳"
+     ],
      "booking": "",
      "booking_status": "unknown",
      "note": "浪速区 子育て施設行事カレンダー12月号（令和8年11月11日現在）。 時刻は施設へお問い合わせください。（2026-12-19収録）",
      "source": "https://www.city.osaka.lg.jp/naniwa/cmsfiles/contents/0000171/171013/2026-12.pdf",
-     "valid_until": "2026-12-25"
+     "valid_until": "2026-12-25",
+     "age_set": [
+      "0"
+     ]
     }
    ],
    "coord_level": "exact",
@@ -63856,12 +65196,17 @@
       "月",
       "木"
      ],
-     "ages": [],
+     "ages": [
+      "1歳未満"
+     ],
      "booking": "",
      "booking_status": "unknown",
      "note": "午前・午後は日により異なる。 鶴見区 すくすくカレンダー（親子で利用できる遊び場）。保育所・園名記載日は地域交流事業開催日。中止・変更・予約要の場合あり。 時刻は施設へお問い合わせください。（2026-12-19収録）",
      "source": "https://www.city.osaka.lg.jp/tsurumi/cmsfiles/contents/0000649/649851/sukusukiu12.pdf",
-     "valid_until": "2026-12-28"
+     "valid_until": "2026-12-28",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "０歳ルーム（1歳未満）",
@@ -63879,12 +65224,17 @@
       "月",
       "木"
      ],
-     "ages": [],
+     "ages": [
+      "1歳未満"
+     ],
      "booking": "",
      "booking_status": "unknown",
      "note": "午前・午後は日により異なる。 鶴見区 すくすくカレンダー（親子で利用できる遊び場）。保育所・園名記載日は地域交流事業開催日。中止・変更・予約要の場合あり。 時刻は施設へお問い合わせください。（2026-12-19収録）",
      "source": "https://www.city.osaka.lg.jp/tsurumi/cmsfiles/contents/0000649/649851/sukusuku1.pdf",
-     "valid_until": "2027-01-28"
+     "valid_until": "2027-01-28",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "地域子育て支援センター（開室時間）",
@@ -64965,8 +66315,16 @@
      "booking": "",
      "note": "要申込・8か月以上未就園児と保護者",
      "source": "https://www.city.himeji.lg.jp/waku2child/0000013341.html",
-     "ages": [],
-     "days": []
+     "ages": [
+      "8か月〜未就園児"
+     ],
+     "days": [],
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     }
    ],
    "coord_level": "approx",
@@ -65447,8 +66805,13 @@
      "booking": "",
      "note": "小学生募集",
      "source": "https://www.city.akashi.lg.jp/shise/koho/kohotext/2026/1201.html",
-     "ages": [],
-     "days": []
+     "ages": [
+      "小学生"
+     ],
+     "days": [],
+     "age_set": [
+      "elem"
+     ]
     },
     {
      "title": "こどもレポーター 9:00-15:00",
@@ -67829,8 +69192,14 @@
      "booking": "要予約",
      "note": "原則第3水曜。",
      "source": "https://akebonokai.net/akebono/support/",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0・1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1"
+     ]
     }
    ],
    "city": "豊中市",
@@ -68045,8 +69414,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/kodomoen_shienjigyo/chiikiouen.files/202701tone.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "公園ほっとタイム（雨天中止）",
@@ -68073,8 +69447,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/kodomoen_shienjigyo/chiikiouen.files/202701tone.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     }
    ],
    "city": "豊中市",
@@ -68647,8 +70026,13 @@
      "booking": "Googleフォームで予約",
      "note": "",
      "source": "https://www.otemon-youchien.ed.jp/cmsdirectory/wp-content/uploads/2026/12/1%E6%9C%88-%E3%83%95%E3%82%A9%E3%83%BC%E3%82%AD%E3%83%83%E3%82%BA.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "3〜10か月"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "ウィンターコンサート",
@@ -68900,8 +70284,15 @@
      "booking": "予約不要",
      "note": "雨天中止。",
      "source": "https://www.hijiri.ed.jp/contents/wp-content/uploads/2026/12/2026-3%E5%AD%A6%E6%9C%9F-%EF%BC%88012%E6%AD%B3%EF%BC%89%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%82%AD%E3%83%83%E3%82%BA%E3%83%AB%E3%83%BC%E3%83%A0%E3%81%AE%E6%A1%88%E5%86%85-2.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2"
+     ]
     },
     {
      "title": "2歳製作あそび",
@@ -68914,8 +70305,13 @@
      "booking": "要予約",
      "note": "",
      "source": "https://www.hijiri.ed.jp/contents/wp-content/uploads/2026/12/2026-3%E5%AD%A6%E6%9C%9F-%EF%BC%88012%E6%AD%B3%EF%BC%89%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%82%AD%E3%83%83%E3%82%BA%E3%83%AB%E3%83%BC%E3%83%A0%E3%81%AE%E6%A1%88%E5%86%85-2.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2"
+     ]
     },
     {
      "title": "子育ておしゃべり会",
@@ -69062,8 +70458,14 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/kodomoen_shienjigyo/chiikiouen.files/202701nobanoba.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "誕生会",
@@ -69252,8 +70654,16 @@
      "booking": "Googleフォームで予約（25組）",
      "note": "参加費100円。",
      "source": "https://higashitoyonaka-y.ed.jp/events.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜3歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "りんごらんど（1～3歳）",
@@ -69266,8 +70676,15 @@
      "booking": "公式で確認してください",
      "note": "参加費一家庭100円。",
      "source": "https://higashitoyonaka-y.ed.jp/events.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1〜3歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "さくらんぼるーむ（0・1歳）",
@@ -69280,8 +70697,14 @@
      "booking": "要予約（10組）",
      "note": "参加費100円。",
      "source": "https://higashitoyonaka-y.ed.jp/events.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0・1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1"
+     ]
     }
    ],
    "city": "豊中市",
@@ -69340,8 +70763,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/kodomoen_shienjigyo/chiikiouen.files/202701yutaka.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "ぴよぴよ（0歳・妊婦）",
@@ -69354,8 +70782,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/kodomoen_shienjigyo/chiikiouen.files/202701yutaka.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     }
    ],
    "city": "豊中市",
@@ -69727,8 +71160,14 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/kodomoen_shienjigyo/chiikiouen.files/202701syounisi.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "身体計測",
@@ -69755,8 +71194,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/kodomoen_shienjigyo/chiikiouen.files/202701syounisi.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     }
    ],
    "city": "豊中市",
@@ -69901,8 +71345,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/kodomoen_shienjigyo/chiikiouen.files/202701takagawa.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "ボールプールで遊ぼう",
@@ -70366,8 +71815,13 @@
      "booking": "要予約",
      "note": "",
      "source": "https://akebono.ed.jp/support/",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "ひなたぼっこ（1歳）",
@@ -70381,8 +71835,13 @@
      "booking": "要予約",
      "note": "",
      "source": "https://akebono.ed.jp/support/",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "ひなたぼっこ（2歳）",
@@ -70395,8 +71854,13 @@
      "booking": "要予約",
      "note": "",
      "source": "https://akebono.ed.jp/support/",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2"
+     ]
     }
    ],
    "city": "豊中市",
@@ -70643,8 +72107,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/kodomoen_shienjigyo/chiikiouen.files/202701harada.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "わんわん（1歳）",
@@ -70657,8 +72126,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/kodomoen_shienjigyo/chiikiouen.files/202701harada.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "誕生会",
@@ -70727,8 +72201,17 @@
      "booking": "1月1日から申込はおやこ手帳アプリ「イベント情報」から先着順（市政だより1月号13面の共通案内）",
      "note": "会場：五条老人センター。未就学児。10組。",
      "source": "https://www.city.higashiosaka.lg.jp/0000045636.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "わくわくtime サーキット",
@@ -70741,8 +72224,17 @@
      "booking": "申込記載なし（共通案内により申込不要）",
      "note": "未就学児。",
      "source": "https://www.city.higashiosaka.lg.jp/0000045636.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ママもホッとゆるまる♪歌とふれあいあそび",
@@ -70755,8 +72247,17 @@
      "booking": "1月15日から申込はおやこ手帳アプリ「イベント情報」から先着順（市政だより1月号13面の共通案内）",
      "note": "未就学児。15組。",
      "source": "https://www.city.higashiosaka.lg.jp/0000045636.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     }
    ],
    "city": "東大阪市",
@@ -70794,8 +72295,16 @@
      "booking": "1月1日から申込はおやこ手帳アプリ「イベント情報」から先着順（市政だより1月号13面の共通案内）",
      "note": "ハイハイ期〜3歳。12組。",
      "source": "https://www.city.higashiosaka.lg.jp/0000045636.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "ハイハイ期〜3歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "きらりっこさんによる人形劇",
@@ -70808,8 +72317,17 @@
      "booking": "1月1日から申込はおやこ手帳アプリ「イベント情報」から先着順（市政だより1月号13面の共通案内）",
      "note": "未就学児。20組。",
      "source": "https://www.city.higashiosaka.lg.jp/0000045636.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     }
    ],
    "city": "東大阪市",
@@ -70847,8 +72365,17 @@
      "booking": "申込はおやこ手帳アプリ「イベント情報」から先着順（市政だより1月号13面の共通案内）",
      "note": "未就学児。各回5組。ピンかクリップ持参。",
      "source": "https://www.city.higashiosaka.lg.jp/0000045636.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "おりがみであそぼう",
@@ -70861,8 +72388,17 @@
      "booking": "申込記載なし（共通案内により申込不要）",
      "note": "未就学児。",
      "source": "https://www.city.higashiosaka.lg.jp/0000045636.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     }
    ],
    "city": "東大阪市",
@@ -70982,8 +72518,15 @@
      "booking": "1月6日から申込はおやこ手帳アプリ「イベント情報」から先着順（市政だより1月号13面の共通案内）",
      "note": "0歳〜2歳11か月。10組。",
      "source": "https://www.city.higashiosaka.lg.jp/0000045636.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2"
+     ]
     }
    ],
    "city": "東大阪市",
@@ -71541,8 +73084,15 @@
      "booking": "要申込。12月3日9時から電話受付",
      "note": "全8回（1/14〜3/18毎週木曜）のうち1月分のみ収録。1歳半以上の就学前幼児と保護者12組。",
      "source": "https://himeji-fukusi.jp/photos/info/info-37-1.pdf?1783242348",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳半〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "赤ちゃんママ交流会",
@@ -71557,8 +73107,13 @@
      "booking": "要申込。12月18日9時から電話受付",
      "note": "全4回（1/15〜2/5毎週金曜）のうち1月分のみ収録。3〜5か月の乳児と保護者6組。",
      "source": "https://himeji-fukusi.jp/photos/info/info-37-1.pdf?1783242348",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "3〜5か月"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "児童センター開館（自由遊び）",
@@ -71686,8 +73241,17 @@
      "booking": "申込みの有無はおたよりで確認してください",
      "note": "おおむね1歳以上。 児童センターだより2027年1月号掲載。",
      "source": "http://www.himeji-jdcsnk.info/pdf/hirohata/center_info/center_202701.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "スキップランド",
@@ -71703,8 +73267,15 @@
      "booking": "申込みの有無はおたよりで確認してください",
      "note": "おおむね2歳以上。 児童センターだより2027年1月号掲載。",
      "source": "http://www.himeji-jdcsnk.info/pdf/hirohata/center_info/center_202701.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "親子で折り紙・工作",
@@ -71810,8 +73381,14 @@
      "booking": "申込みの有無はおたよりで確認してください",
      "note": "おおむね3歳以上。 児童センターだより2027年1月号掲載。",
      "source": "http://www.himeji-jdcsnk.info/pdf/hirohata/center_info/center_202701.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "3歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "3",
+      "elem"
+     ]
     }
    ],
    "city": "姫路市",
@@ -72943,8 +74520,13 @@
      "booking": "2週間前12:00からHPで受付（先着10組）",
      "note": "3～5歳と保護者。",
      "source": "https://ssl.himeji-hoshinoko.jp/pdf/dayori202701.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "3〜5歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "3"
+     ]
     },
     {
      "title": "紙ひこうきであそぼう",
@@ -72971,8 +74553,14 @@
      "booking": "2週間前12:00からHPで受付（先着30組）",
      "note": "3歳以上と保護者。参加費100円。",
      "source": "https://ssl.himeji-hoshinoko.jp/pdf/dayori202701.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "3歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "3",
+      "elem"
+     ]
     }
    ],
    "city": "姫路市",
@@ -73970,8 +75558,13 @@
      "booking": "一部を除き予約不要",
      "note": "おおむね1歳。",
      "source": "https://ssl.himeji-hoshinoko.jp/club_activity/nyuyouji.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "乳幼児クラブ かけっこクラス",
@@ -73986,8 +75579,14 @@
      "booking": "一部を除き予約不要",
      "note": "おおむね2歳～就学前。1/15は親子体操。",
      "source": "https://ssl.himeji-hoshinoko.jp/club_activity/nyuyouji.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "わんもあ★乳幼児クラブ",
@@ -74002,8 +75601,15 @@
      "booking": "一部を除き予約不要",
      "note": "1歳～就学前。",
      "source": "https://ssl.himeji-hoshinoko.jp/pdf/dayori202701.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1",
+      "2",
+      "3"
+     ]
     }
    ],
    "city": "姫路市",
@@ -74346,8 +75952,17 @@
      "booking": "申込不要・無料（就学前は保護者同伴）",
      "note": "月曜から土曜開館。日曜・祝日・年末年始（12/29–1/3）休館。館により正午から午後1時まで閉館する場合があるため要確認。2027年1月の個別行事のおたよりは市公式一覧に未掲載（御殿山・高司を除く）。 対象：18歳未満・就学前は保護者同伴。",
      "source": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "18歳未満"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     }
    ],
    "city": "宝塚市",
@@ -74394,8 +76009,17 @@
      "booking": "申込不要・無料（就学前は保護者同伴）",
      "note": "月曜から土曜開館。日曜・祝日・年末年始（12/29–1/3）休館。館により正午から午後1時まで閉館する場合があるため要確認。2027年1月の個別行事のおたよりは市公式一覧に未掲載（御殿山・高司を除く）。 対象：18歳未満・就学前は保護者同伴。",
      "source": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "18歳未満"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     }
    ],
    "city": "宝塚市",
@@ -74437,8 +76061,15 @@
      "booking": "当日先着8組",
      "note": "2歳頃〜の幼児と保護者。12・1月合併号おたよりより。",
      "source": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/009/353/2026.12sasikae.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "ベビーきらりん",
@@ -74523,8 +76154,13 @@
      "booking": "12月26日から申込（電話可）",
      "note": "小学生。定員16人。",
      "source": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/009/353/2026.12sasikae.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "小学生"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "elem"
+     ]
     },
     {
      "title": "親子リトミック",
@@ -74537,8 +76173,15 @@
      "booking": "12月24日から予約・先着15組",
      "note": "2歳頃〜の幼児と保護者。",
      "source": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/009/353/2026.12sasikae.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "給食試食会",
@@ -74579,8 +76222,14 @@
      "booking": "1月7日から予約・先着8組",
      "note": "3歳〜と保護者。",
      "source": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/009/353/2026.12sasikae.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "3歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "児童館・子ども館 開室（自由遊び）",
@@ -74598,8 +76247,17 @@
      "booking": "申込不要・無料（就学前は保護者同伴）",
      "note": "月曜から土曜開館。日曜・祝日・年末年始（12/29–1/3）休館。館により正午から午後1時まで閉館する場合があるため要確認。2027年1月の個別行事のおたよりは市公式一覧に未掲載（御殿山・高司を除く）。 対象：18歳未満・就学前は保護者同伴。",
      "source": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "18歳未満"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     }
    ],
    "city": "宝塚市",
@@ -74646,8 +76304,17 @@
      "booking": "申込不要・無料（就学前は保護者同伴）",
      "note": "月曜から土曜開館。日曜・祝日・年末年始（12/29–1/3）休館。館により正午から午後1時まで閉館する場合があるため要確認。2027年1月の個別行事のおたよりは市公式一覧に未掲載（御殿山・高司を除く）。 対象：18歳未満・就学前は保護者同伴。",
      "source": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "18歳未満"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     }
    ],
    "city": "宝塚市",
@@ -74694,8 +76361,17 @@
      "booking": "申込不要・無料（就学前は保護者同伴）",
      "note": "月曜から土曜開館。日曜・祝日・年末年始（12/29–1/3）休館。館により正午から午後1時まで閉館する場合があるため要確認。2027年1月の個別行事のおたよりは市公式一覧に未掲載（御殿山・高司を除く）。 対象：18歳未満・就学前は保護者同伴。",
      "source": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "18歳未満"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     }
    ],
    "city": "宝塚市",
@@ -74742,8 +76418,17 @@
      "booking": "申込不要・無料（就学前は保護者同伴）",
      "note": "月曜から土曜開館。日曜・祝日・年末年始（12/29–1/3）休館。館により正午から午後1時まで閉館する場合があるため要確認。2027年1月の個別行事のおたよりは市公式一覧に未掲載（御殿山・高司を除く）。 対象：18歳未満・就学前は保護者同伴。",
      "source": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "18歳未満"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     }
    ],
    "city": "宝塚市",
@@ -74790,8 +76475,17 @@
      "booking": "申込不要・無料（就学前は保護者同伴）",
      "note": "月曜から土曜開館。日曜・祝日・年末年始（12/29–1/3）休館。館により正午から午後1時まで閉館する場合があるため要確認。2027年1月の個別行事のおたよりは市公式一覧に未掲載（御殿山・高司を除く）。 対象：18歳未満・就学前は保護者同伴。",
      "source": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "18歳未満"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     }
    ],
    "city": "宝塚市",
@@ -74838,8 +76532,17 @@
      "booking": "申込不要・無料（就学前は保護者同伴）",
      "note": "月曜から土曜開館。日曜・祝日・年末年始（12/29–1/3）休館。館により正午から午後1時まで閉館する場合があるため要確認。2027年1月の個別行事のおたよりは市公式一覧に未掲載（御殿山・高司を除く）。 対象：18歳未満・就学前は保護者同伴。",
      "source": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "18歳未満"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     }
    ],
    "city": "宝塚市",
@@ -74904,8 +76607,17 @@
      "booking": "申込不要・無料（就学前は保護者同伴）",
      "note": "火曜から日曜開館、月曜・祝日・年末年始休館。2027年1月分を明示日付で収録（1/11は月曜・祝日のため休館）。 対象：18歳未満・就学前は保護者同伴。",
      "source": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "18歳未満"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     }
    ],
    "city": "宝塚市",
@@ -74968,8 +76680,17 @@
      "booking": "申込不要・無料（就学前は保護者同伴）",
      "note": "月曜から土曜開館、日曜・祝日・年末年始休館。2027年1月4日は市の年末年始一覧で休館のため除外した明示日付。 対象：18歳未満・就学前は保護者同伴。",
      "source": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009372/1009339.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "18歳未満"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     }
    ],
    "city": "宝塚市",
@@ -75296,8 +77017,16 @@
      "booking": "申込不要・無料（初めての方は登録が必要）",
      "note": "月曜から金曜。土日祝・第1・第3火曜（2027年1月は5日・19日）・年末年始は休みのため明示日付。おおむね0歳から3歳と保護者。専門職相談日（1/6・1/7・1/13・1/26）は既存データの阪神競馬場付行事と重複するため本patchには入れていない（付け替え要）。 対象：おおむね0歳〜3歳と保護者。",
      "source": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/1009340.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "おおむね0〜3歳"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "キッズコーナー（自由遊び）",
@@ -75451,8 +77180,16 @@
      "booking": "当日直接・申込不要",
      "note": "毎週月曜・水曜・金曜。雨天中止。土曜園庭開放は月2回程度で日付未特定のため未収録。市内在住の0歳から未就園児と保護者。 対象：0歳〜未就園児と保護者。",
      "source": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/gakkoshisetsu/1000105/1038837/1000241.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0歳〜未就園児"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "室内開放",
@@ -75466,8 +77203,16 @@
      "booking": "当日直接・申込不要",
      "note": "毎週火曜・木曜。市内在住の0歳から未就園児と保護者。 対象：0歳〜未就園児と保護者。",
      "source": "https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1061560/gakkoshisetsu/1000105/1038837/1000241.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0歳〜未就園児"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "みんなで一緒に運動あそび",
@@ -75764,8 +77509,17 @@
      "booking": "予約の記載なし。利用者カードが必要（市公式ページ）",
      "note": "開所9:00–17:00、休所は毎月最終水曜日・年末年始（1月カレンダー明記）。2027年1月は1日・2日・3日・27日が休所日。就学前の児童と保護者等が対象。",
      "source": "https://www.city.akashi.lg.jp/documents/36952/20261130113004.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "プレイルーム（自由遊び）",
@@ -75780,8 +77534,17 @@
      "booking": "予約の記載なし。利用者カードが必要（市公式ページ）",
      "note": "開所9:00–17:00、休所は毎月最終水曜日・年末年始（1月カレンダー明記）。2027年1月は1日・2日・3日・27日が休所日。就学前の児童と保護者等が対象。",
      "source": "https://www.city.akashi.lg.jp/documents/36952/20261130113004.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "シニア「おもちゃ箱」",
@@ -75850,8 +77613,13 @@
      "booking": "Googleフォームで申込み（12月1日から。電話・窓口受付なし）",
      "note": "対象：2024年12月1日〜2025年5月31日生まれのお子さんと保護者。会場：多目的ルーム。",
      "source": "https://www.city.akashi.lg.jp/documents/36952/20261130113004.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "子育てわいわいトーク",
@@ -75906,8 +77674,13 @@
      "booking": "Googleフォームで申込み（オンライン視聴はメール申込み、受付1月13日〜20日）",
      "note": "対象：1歳児とその保護者。オンラインは対象年齢関係なく参加可。会場：多目的ルーム。",
      "source": "https://www.city.akashi.lg.jp/documents/36952/20261130113004.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "のびのび発育測定",
@@ -76019,8 +77792,13 @@
      "booking": "要予約。1月4日から電話又はプレイルームで受付",
      "note": "0歳児親子（10か月まで）。※v90ではアスピア明石に付いている分の付け替え。",
      "source": "https://www.city.akashi.lg.jp/documents/36952/20261127143314.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "にこにこおしゃべり～防災のはなし～",
@@ -76047,8 +77825,14 @@
      "booking": "要予約。1月4日から電話又はプレイルームで受付",
      "note": "2・3歳児親子。汚れてもいい服装。※v90ではアスピア明石に付いている分の付け替え。",
      "source": "https://www.city.akashi.lg.jp/documents/36952/20261127143314.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2・3歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "パパとあそぼう",
@@ -76061,8 +77845,15 @@
      "booking": "要予約。1月4日から電話又はプレイルームで受付",
      "note": "0・1・2歳児父子。※v90ではアスピア明石に付いている分の付け替え。",
      "source": "https://www.city.akashi.lg.jp/documents/36952/20261127143314.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2"
+     ]
     },
     {
      "title": "プレイルーム（自由遊び）",
@@ -76080,8 +77871,17 @@
      "booking": "予約の記載なし",
      "note": "開所：月曜日〜日曜日9:00–17:00、休所日：原則第4日曜日・年末年始（市公式ページ）。2027年1月は1日・2日・3日・24日が休館日（1月カレンダー）。0歳から就学前までの子どもと保護者が対象。毎日、身長・体重測定可。",
      "source": "https://www.city.akashi.lg.jp/kodomo/kosodatesien/siencenter/akashinishi.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "プレイルーム（自由遊び）",
@@ -76096,8 +77896,17 @@
      "booking": "予約の記載なし",
      "note": "開所：月曜日〜日曜日9:00–17:00、休所日：原則第4日曜日・年末年始（市公式ページ）。2027年1月は1日・2日・3日・24日が休館日（1月カレンダー）。0歳から就学前までの子どもと保護者が対象。毎日、身長・体重測定可。",
      "source": "https://www.city.akashi.lg.jp/kodomo/kosodatesien/siencenter/akashinishi.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "おはなし会",
@@ -76183,8 +77992,19 @@
      "booking": "各70分・1日5回総入替制。利用者カードが必要（市公式ページ）",
      "note": "あかしこども広場（パピオスあかし5階）内。利用料金：明石市民無料、明石以外1人1回300円（市公式ページ）。休所日は毎月最終水曜日・年末年始で、2027年1月は1日・2日・3日（全館休館）と27日が休所（2026年度休館日カレンダー）。対象は小学生以下のこどもとその保護者（市公式ひとり親家庭支援ガイド2026年版）。",
      "source": "https://www.city.akashi.lg.jp/kodomo/kosodate_ka/event/kyukan.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前",
+      "小学生"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     },
     {
      "title": "親子交流スペース ハレハレ（自由遊び・入れ替え制）",
@@ -76199,8 +78019,19 @@
      "booking": "各70分・1日5回総入替制。利用者カードが必要（市公式ページ）",
      "note": "あかしこども広場（パピオスあかし5階）内。利用料金：明石市民無料、明石以外1人1回300円（市公式ページ）。休所日は毎月最終水曜日・年末年始で、2027年1月は1日・2日・3日（全館休館）と27日が休所（2026年度休館日カレンダー）。対象は小学生以下のこどもとその保護者（市公式ひとり親家庭支援ガイド2026年版）。",
      "source": "https://www.city.akashi.lg.jp/kodomo/kosodate_ka/event/kyukan.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前",
+      "小学生"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "elem"
+     ]
     }
    ],
    "city": "明石市",
@@ -77795,8 +79626,17 @@
      "booking": "1月7日から申込はおやこ手帳アプリ「イベント情報」から先着順（市政だより1月号13面の共通案内）",
      "note": "未就学児の保護者。保育あり。8組。参加費300円。",
      "source": "https://www.city.higashiosaka.lg.jp/0000045636.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     }
    ],
    "coord_level": "exact",
@@ -77836,8 +79676,13 @@
      "booking": "1月6日から申込はおやこ手帳アプリ「イベント情報」から先着順（市政だより1月号13面の共通案内）",
      "note": "生後6か月まで。6組。",
      "source": "https://www.city.higashiosaka.lg.jp/0000045636.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "生後6か月まで"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "PAPAPARK",
@@ -77850,8 +79695,17 @@
      "booking": "申込記載なし（共通案内により申込不要）",
      "note": "未就学児と父親。",
      "source": "https://www.city.higashiosaka.lg.jp/0000045636.html",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ワイワイランチタイム",
@@ -77924,8 +79778,16 @@
      "booking": "予約の記載なし。利用者カードが必要（市公式ページ）",
      "note": "開所：火曜日〜日曜日9:00–16:00、休所日：月曜日・年末年始（市公式ページ）。2027年1月1日〜3日は年末年始のため閉所（1月カレンダー）。0歳からおおむね3歳までの子どもと保護者が対象。毎日身体測定できます。",
      "source": "https://www.city.akashi.lg.jp/kodomo/kosodatesien/siencenter/okubo.html",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜3歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "子育て相談",
@@ -77994,8 +79856,13 @@
      "booking": "要予約・対象年齢の記載のないイベントはどなたでも参加できます（カレンダー注記）。",
      "note": "生後6ヶ月まで。サイコロトークでおしゃべりしましょう。",
      "source": "https://www.city.akashi.lg.jp/documents/36952/20261127142525.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "生後6か月まで"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "ふれあいマッサージ",
@@ -78008,8 +79875,13 @@
      "booking": "要予約。1月6日9時から来所・電話にて受付。先着8組",
      "note": "対象：生後2〜5ヶ月で初めて参加の親子。",
      "source": "https://www.city.akashi.lg.jp/documents/36952/20261127142525.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "生後2〜5か月"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "言語聴覚士によることばの相談",
@@ -78064,8 +79936,13 @@
      "booking": "要予約・対象年齢の記載のないイベントはどなたでも参加できます（カレンダー注記）。",
      "note": "7〜12ヶ月まで。",
      "source": "https://www.city.akashi.lg.jp/documents/36952/20261127142525.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "7〜12か月"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "移動プレイルームてくてく",
@@ -78092,8 +79969,13 @@
      "booking": "要予約。1月7日9:00から電話・来所にて受付。先着5組",
      "note": "対象：生後6ヶ月まで。移動プレイルームてくてく（会場：東江井安心コミュニティプラザ）の中で実施と読める吹き出し表記。",
      "source": "https://www.city.akashi.lg.jp/documents/36952/20261127142525.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "生後6か月まで"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "保健師による育児・健康相談",
@@ -78229,8 +80111,15 @@
      "booking": "",
      "note": "要申込・1歳半〜3歳0か月",
      "source": "https://www.city.himeji.lg.jp/waku2child/0000013341.html",
-     "ages": [],
-     "days": []
+     "ages": [
+      "1歳半〜3歳0か月"
+     ],
+     "days": [],
+     "age_set": [
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ひろば開放（自由遊び）",
@@ -79611,8 +81500,16 @@
      "booking": "予約の記載なし",
      "note": "開室：月・火・水・金・土曜日9:00–16:00（木・日・祝・年末年始はお休み）。2026年12月29日〜2027年1月3日は閉所、1月11日（成人の日）も休所日（1月カレンダー明記）。利用対象：0歳から3歳児（年少）の学年までのお子様と保護者。身体測定は常時計測可。",
      "source": "https://www.city.akashi.lg.jp/documents/36952/20261127143653.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜3歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "さくらんぼファミリーおしゃべりひろば",
@@ -79723,8 +81620,13 @@
      "booking": "要予約。先着10組。1月4日9:00から電話・来所で受付",
      "note": "生後1カ月からハイハイするまで。持ち物：バスタオル。",
      "source": "https://www.city.akashi.lg.jp/documents/36952/20261127143653.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1か月〜ハイハイ前後"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "魚住市民センター出張ひろば",
@@ -79794,8 +81696,16 @@
      "booking": "予約の記載なし",
      "note": "開所：月曜日〜金曜日9:00–16:00、休所日は原則土日祝・年末年始（1月カレンダー明記）。2027年1月1日〜3日・11日は休所日。利用対象：0歳から3歳児（年少）の学年まで。身体測定は常時計測可。",
      "source": "https://www.city.akashi.lg.jp/documents/36952/20261127143910.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜3歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "親子ふれあい遊び",
@@ -79906,8 +81816,13 @@
      "booking": "要予約・先着10組。申込み1月4日9:00から電話・来所にて受付（カレンダー吹き出し）",
      "note": "赤ちゃんの気持ちに寄り添って。1ヶ月からハイハイ前まで。",
      "source": "https://www.city.akashi.lg.jp/documents/36952/20261127143910.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1か月〜ハイハイ前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "出張ひろば（サンライフ明石2F）",
@@ -79934,8 +81849,13 @@
      "booking": "要予約・先着5組",
      "note": "会場：サンライフ明石2F（出張ひろば内）。1ヶ月からハイハイ前まで。",
      "source": "https://www.city.akashi.lg.jp/documents/36952/20261127143910.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1か月〜ハイハイ前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "お誕生日会",
@@ -80070,8 +81990,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/hotarugaike.files/202701hotaru.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "公園ほっとタイム",
@@ -80112,8 +82037,14 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/hotarugaike.files/202701hotaru.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "わんわん（1歳）",
@@ -80126,8 +82057,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/hotarugaike.files/202701hotaru.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "いるかグループ（2歳～3歳未満）",
@@ -80140,8 +82076,14 @@
      "booking": "申込1/4～13（来園か電話・抽選・12組）",
      "note": "全4回（1/29～2/19の金曜）。対象は令和6年2月～令和7年1月生まれ。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/hotarugaike.files/202701hotaru.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     }
    ],
    "roles": {
@@ -80197,8 +82139,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/sakuraidani.files/202701sakura.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2"
+     ]
     },
     {
      "title": "ほっとタイム",
@@ -80226,8 +82173,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/sakuraidani.files/202701sakura.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "ぴよぴよ（0歳・妊婦）",
@@ -80240,8 +82192,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/sakuraidani.files/202701sakura.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "公園ほっとタイム（雨天中止）",
@@ -80384,8 +82341,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/nisioka.files/202701nisi.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "みつばち（2歳～）",
@@ -80398,8 +82360,14 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/nisioka.files/202701nisi.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "午後ほっとタイム",
@@ -80469,8 +82437,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/higasiokacenter.files/202701higasi.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "みつばち（2歳～）",
@@ -80483,8 +82456,14 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/higasiokacenter.files/202701higasi.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "誕生会",
@@ -80539,8 +82518,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/higasiokacenter.files/202701higasi.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     }
    ],
    "roles": {
@@ -80626,8 +82610,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/higasitoyonaka.files/202701higasitoyo.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "みつばち（2歳～）",
@@ -80640,8 +82629,14 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/higasitoyonaka.files/202701higasitoyo.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "公園ほっとタイム（雨天中止）",
@@ -80682,8 +82677,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/higasitoyonaka.files/202701higasitoyo.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "子どもの言葉と育ちの講座",
@@ -80767,8 +82767,14 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/asahigaoka.files/202701asahi.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "ぴよぴよ（0歳・妊婦）",
@@ -80781,8 +82787,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/asahigaoka.files/202701asahi.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "公園ほっとタイム（雨天中止）",
@@ -80809,8 +82820,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/asahigaoka.files/202701asahi.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "ほっとタイム",
@@ -80837,8 +82853,15 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/asahigaoka.files/202701asahi.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳〜"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1",
+      "2",
+      "3"
+     ]
     }
    ],
    "roles": {
@@ -80908,8 +82931,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/honmaticenter.files/202701honnmati.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "みつばち（2歳～）",
@@ -80922,8 +82950,14 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/honmaticenter.files/202701honnmati.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "誕生会・ほっとタイム",
@@ -81010,8 +83044,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/tomodati.files/202701tomo.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "ほっとタイム",
@@ -81039,8 +83078,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/tomodati.files/202701tomo.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "みつばち（2歳～）",
@@ -81053,8 +83097,14 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/tomodati.files/202701tomo.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "誕生会",
@@ -81138,8 +83188,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/hattoricenter.files/202701hattori.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "ほっとタイム（地域誕生会）",
@@ -81180,8 +83235,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/hattoricenter.files/202701hattori.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     }
    ],
    "roles": {
@@ -81279,8 +83339,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/nodacenter.files/202701noda.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "みつばち（2歳～）",
@@ -81293,8 +83358,14 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/nodacenter.files/202701noda.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     },
     {
      "title": "わんわん（1歳）",
@@ -81307,8 +83378,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/nodacenter.files/202701noda.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     }
    ],
    "roles": {
@@ -81381,8 +83457,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/shimada.files/202701simada.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "わんわん（1歳）",
@@ -81395,8 +83476,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/shimada.files/202701simada.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "公園ほっとタイム（雨天中止）",
@@ -81451,8 +83537,14 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/shimada.files/202701simada.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     }
    ],
    "roles": {
@@ -81508,8 +83600,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/sakaemati.files/202701sakae.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "新年のつどい",
@@ -81550,8 +83647,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/sakaemati.files/202701sakae.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "絵本タイム",
@@ -81596,8 +83698,14 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/sakaemati.files/202701sakae.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳以上"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2",
+      "3"
+     ]
     }
    ],
    "roles": {
@@ -81684,8 +83792,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/hounan.files/202701hounann.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "わんわん（1歳）",
@@ -81698,8 +83811,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/hounan.files/202701hounann.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "センターで遊ぼう",
@@ -81754,8 +83872,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/hounan.files/202701hounann.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2"
+     ]
     }
    ],
    "roles": {
@@ -81825,8 +83948,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "内容・対象は1月の行事予定表で確認してください。変更・中止になる場合があります。",
      "source": "https://www.city.toyonaka.osaka.jp/shisetsu/kodomo_shounen/kosodateshiencenter/teshima12gatu.files/202701tesima.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     }
    ],
    "roles": {
@@ -81883,8 +84011,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "対象：妊婦、0歳～就学前の子どもと保護者。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/hoppe/gaiyou.files/2027.1.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "ふたごさんあつまれ",
@@ -81897,8 +84030,17 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "対象：妊婦、0歳～就学前の子どもと保護者。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/hoppe/gaiyou.files/2027.1.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "おしゃべりしましょ",
@@ -81911,8 +84053,17 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "対象：妊婦、0歳～就学前の子どもと保護者。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/hoppe/gaiyou.files/2027.1.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "2歳のひろば",
@@ -81925,8 +84076,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "対象：妊婦、0歳～就学前の子どもと保護者。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/hoppe/gaiyou.files/2027.1.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "2歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "2"
+     ]
     },
     {
      "title": "ほっこりひろば（6～8か月）",
@@ -81939,8 +84095,13 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "対象：妊婦、0歳～就学前の子どもと保護者。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/hoppe/gaiyou.files/2027.1.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "6〜8か月"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0"
+     ]
     },
     {
      "title": "子育て支援講座「ほめ上手になりませんか」",
@@ -81954,8 +84115,17 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "対象：妊婦、0歳～就学前の子どもと保護者。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/hoppe/gaiyou.files/2027.1.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "おはなし会",
@@ -81968,8 +84138,17 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "対象：妊婦、0歳～就学前の子どもと保護者。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/hoppe/gaiyou.files/2027.1.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "身体計測",
@@ -81982,8 +84161,17 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "対象：妊婦、0歳～就学前の子どもと保護者。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/hoppe/gaiyou.files/2027.1.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     },
     {
      "title": "言葉と身体の相談",
@@ -81996,8 +84184,17 @@
      "booking": "予約の記載なし（公式で確認してください）",
      "note": "対象：妊婦、0歳～就学前の子どもと保護者。",
      "source": "https://www.city.toyonaka.osaka.jp/kosodate/area_parenting_supp/hoppe/gaiyou.files/2027.1.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
     }
    ],
    "roles": {
@@ -82261,8 +84458,13 @@
      "booking": "申込みの要否・受付期間はおたよりで確認してください",
      "note": "わくわく広場などの1月おたより掲載。",
      "source": "https://www.city.himeji.lg.jp/waku2child/cmsfiles/contents/0000013/13393/R901kou.pdf",
-     "ages": [],
-     "booking_status": "unknown"
+     "ages": [
+      "1歳"
+     ],
+     "booking_status": "unknown",
+     "age_set": [
+      "1"
+     ]
     }
    ],
    "roles": {
@@ -84450,8 +86652,13 @@
      "booking": "広報たからづか・市公式LINE等で募集（申込制）",
      "note": "2日間講座。宝塚市内在住の12か月から1歳11か月の未就園児と保護者（初参加）12組。2026年10月発行通信の1月講座案内による。 会場：くらんど人権文化センター。",
      "source": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/000/242/2026.12sukoyakadayori.pdf",
-     "ages": [],
-     "booking_status": "required"
+     "ages": [
+      "12か月〜1歳11か月"
+     ],
+     "booking_status": "required",
+     "age_set": [
+      "1"
+     ]
     },
     {
      "title": "出前発達相談（うんどうの相談）",
@@ -84498,8 +86705,15 @@
      "booking": "自由参加",
      "note": "会場：生瀬市民館。0歳から2歳の子と保護者。講師：保健師。車での来場は遠慮。子育てコンシェルジュが来る。 会場は生瀬市民館。",
      "source": "https://www.nishi.or.jp/kosodate/kosodate/asobiba/event/jidokan/jidoukanndayori.files/shiose202701_2.pdf",
-     "ages": [],
-     "booking_status": "free"
+     "ages": [
+      "0〜2歳"
+     ],
+     "booking_status": "free",
+     "age_set": [
+      "0",
+      "1",
+      "2"
+     ]
     }
    ],
    "source_url": "https://www.nishi.or.jp/kenko/shakaifukushi/barrier-fre/barrier-free-info/chiikishisetsu/namaze.html",

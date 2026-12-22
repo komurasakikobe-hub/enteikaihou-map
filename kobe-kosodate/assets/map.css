@@ -49,7 +49,7 @@ button:focus-visible,.evrow:focus-visible,a:focus-visible,select:focus-visible,i
 }
 .chip:hover{color:var(--blue)}
 .chip[aria-pressed="true"]{font-weight:600;border-bottom:3px solid;border-image:var(--grad) 1}
-#whenchips{max-width:640px}
+
 #whenchips .chip{font-size:16px}
 #whenchips .chip.red[aria-pressed="true"]{color:var(--red);border-image:none;border-bottom-color:var(--red)}
 #whenchips #sortbtn{margin-left:auto;color:var(--sub);font-size:13px}
@@ -58,11 +58,8 @@ button:focus-visible,.evrow:focus-visible,a:focus-visible,select:focus-visible,i
 #purposechips .chip::after{content:" ›";color:var(--faint)}
 #purposechips .chip:hover{color:var(--blue)}
 .linkchip{display:inline-flex;align-items:center}
-#filterbox{border-top:1px solid var(--hair)}
-#filterbox>summary{
-  font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;padding:8px 0;list-style:none;
-  display:flex;justify-content:space-between;align-items:center;min-height:44px;
-}
+
+#filterbox>summary{font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;list-style:none}
 #filterbox>summary::-webkit-details-marker{display:none}
 #filterbox>summary::after{content:"＋";color:var(--sub);font-size:16px;font-weight:400}
 #filterbox[open]>summary::after{content:"−"}
@@ -208,9 +205,9 @@ body.largefont .badge{font-size:15px}
   #searchrow{margin:2px 0 0}
   #q{min-height:40px}
   #homebtn{min-height:40px;font-size:14px}
-  #whenchips{column-gap:16px}
+  
   #whenchips .chip{font-size:15px;min-height:40px;padding:8px 0 6px}
-  #filterbox>summary{min-height:40px;padding:6px 0}
+  
   #sheethead{padding-top:4px;padding-bottom:8px}
   .grabber{margin-bottom:4px}
   #sheethead h2{font-size:18px}
@@ -220,7 +217,7 @@ body.largefont .badge{font-size:15px}
   #detailpanel{padding-left:16px;padding-right:16px}
   .evrow{gap:12px}
   .evrow .tm{flex-basis:64px}
-  #whenchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  
   #whenchips::-webkit-scrollbar{display:none}
   #filterbody{max-height:56dvh}
   body.largefont .evrow .tm{flex-basis:76px}
@@ -252,15 +249,12 @@ body.largefont .badge{font-size:15px}
   #searchrow{margin:4px 0 0;gap:12px}
   #q{min-height:42px;padding:6px 12px}
   #homebtn{min-height:42px;font-size:14px}
-  #whenchips{column-gap:16px;padding-right:72px}
+  
   #whenchips .chip{font-size:15px;min-height:40px;padding:8px 0 6px}
   #whenchips #sortbtn{display:none}
   /* 絞り込みは期間チップ行の右端に置き、独立した行で地図を削らない */
-  #filterbox{border-top:none}
-  #filterbox>summary{
-    position:absolute;right:16px;bottom:0;min-height:40px;padding:8px 0 6px;
-    font-size:15px;font-weight:400;background:#fff;
-  }
+  
+  #filterbox>summary{font-size:15px;font-weight:400;background:#fff}
   #filterbox>summary::after{content:" ›";font-size:15px}
   #filterbox[open]>summary::after{content:" −"}
   #filterbody{
@@ -299,7 +293,7 @@ body.largefont .badge{font-size:15px}
 .herotitle{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin:0;
  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .herosub{font-size:13.5px;color:var(--sub);line-height:1.6;margin:6px 0 0;max-width:560px}
-#purpose{display:flex;margin:14px 0 2px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);max-width:720px}
+
 #purpose button{flex:1 1 0;text-align:left;padding:12px 14px 12px 0;min-height:64px;position:relative}
 #purpose button+button{border-left:1px solid var(--hair);padding-left:14px}
 #purpose .plabel{display:block;font-size:16px;font-weight:600;line-height:1.35;color:var(--ink)}
@@ -317,7 +311,7 @@ body.largefont .badge{font-size:15px}
  #hero{margin:10px 0 2px}
  .herotitle{font-size:26px}
  .herosub{font-size:13px}
- #purpose{margin-top:10px}
+ 
  #purpose button{padding:10px 10px 10px 0;min-height:60px}
  #purpose button+button{padding-left:10px}
  #purpose .plabel{font-size:15px}
@@ -330,14 +324,14 @@ body.largefont .badge{font-size:15px}
 }
 /* v17 目視後の微調整 */
 #top::before{background:none}
-#purpose{max-width:none}
+
 #purpose button:first-child{flex:1.3 1 0}
 @media(max-width:640px){
  #purpose button{min-height:56px;padding-top:9px;padding-bottom:9px}
  .herosub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 @media(max-width:640px){
- #whenchips{padding-right:158px}
+ 
  #purpose .pcount{font-size:12px;letter-spacing:-.02em}
 }
 
@@ -352,7 +346,7 @@ body.largefont .badge{font-size:15px}
 #top h1 nav a{margin-left:0;padding:10px 0}
 #searchtoggle{font-size:13px;color:var(--sub);padding:10px 0;min-height:44px}
 #searchtoggle:hover{color:var(--blue)}
-#purpose{margin:0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+
 #purpose button{flex:1 1 0;min-height:44px;padding:8px 8px 8px 0;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
 #purpose button+button{padding-left:12px}
 #purpose button:first-child{flex:1 1 0}
@@ -360,12 +354,11 @@ body.largefont .badge{font-size:15px}
 #purpose .pcount{display:inline;font-size:12.5px;margin-top:0;color:var(--blue)}
 #searchrow{display:none;margin:6px 0 8px}
 #searchrow.open{display:flex}
-#whenchips{min-height:44px;padding-right:96px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+
 #whenchips::-webkit-scrollbar{display:none}
 #whenchips .chip{min-height:44px;padding:10px 0 8px}
-#filterbox{border-top:none}
-#filterbox>summary{position:absolute;right:20px;bottom:0;min-height:44px;padding:10px 0 8px;
- font-size:15px;font-weight:400;background:#fff}
+
+#filterbox>summary{font-size:15px;font-weight:400;background:#fff}
 #filterbox>summary::after{content:" ›";font-size:15px}
 #filterbox[open]>summary::after{content:" −"}
 #banner:not(:empty){position:absolute;top:100%;left:16px;right:16px;max-width:560px;
@@ -384,9 +377,9 @@ body.largefont .badge{font-size:15px}
  #purpose button+button{padding-left:8px}
  #purpose .plabel{font-size:14.5px}
  #purpose .pcount{font-size:11.5px}
- #whenchips{padding-right:88px;column-gap:18px}
+ 
  #whenchips #sortbtn{display:none}
- #filterbox>summary{right:16px}
+ 
  #maplegend{left:12px;top:calc(140px + env(safe-area-inset-top));font-size:12px;padding:5px 8px}
  #mapnotice{top:auto;bottom:calc(144px + env(safe-area-inset-bottom))}
  #filterbody{top:0}
@@ -394,7 +387,7 @@ body.largefont .badge{font-size:15px}
 @media(min-width:900px){
  #maplegend{left:24px}
  #mapnotice{top:calc(186px + env(safe-area-inset-top))}
- #whenchips{padding-right:190px}
+ 
 }
 
 #purpose button{min-width:0;overflow:hidden}
@@ -463,20 +456,15 @@ body.largefont .badge{font-size:15px}
 #top h1 nav{display:flex;align-items:center}
 #searchtoggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;min-height:36px;padding:0;color:var(--sub)}
 #searchtoggle:hover{color:var(--blue)}
-#topbar2{display:flex;align-items:stretch;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
- border-top:1px solid var(--hair);padding-right:84px;margin:0 -16px;padding-left:16px}
-#topbar2::-webkit-scrollbar{display:none}
-#purpose{display:flex;flex:0 0 auto;margin:0;border:none;max-width:none}
+
 #purpose button{flex:0 0 auto;min-height:44px;padding:0 10px 0 0;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 #purpose button+button{border-left:none;padding-left:10px}
 #purpose .plabel{display:inline;font-size:14.5px}
 #purpose .pcount{display:inline;font-size:11.5px;margin-top:0;color:var(--blue)}
-#whenchips{display:flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;column-gap:16px;
- min-height:44px;max-width:none;padding:0 0 0 14px;margin-left:4px;border-left:1px solid var(--hair)}
+
 #whenchips .chip{font-size:15px;min-height:44px;padding:10px 0 8px}
 #whenchips #sortbtn{margin-left:0;color:var(--sub);font-size:13px}
-#filterbox>summary{position:absolute;right:16px;top:calc(38px + env(safe-area-inset-top));min-height:44px;padding:10px 0 8px;
- font-size:15px;font-weight:400;background:#fff;z-index:2}
+#filterbox>summary{font-size:15px;font-weight:400;background:#fff}
 #filterbox>summary::after{content:" ›";font-size:15px}
 #filterbox[open]>summary::after{content:" −"}
 .flinks{display:flex;gap:22px}
@@ -508,8 +496,7 @@ body.largefont .badge{font-size:15px}
 }
 @media(min-width:900px){
  #top{right:400px;padding-left:20px;padding-right:20px}
- #topbar2{margin:0 -20px;padding-left:20px}
- #filterbox>summary{right:20px}
+
  #maplegend{left:12px}
  #zoomctl{right:408px}
  #mapnotice{left:12px;bottom:16px}
@@ -562,21 +549,20 @@ html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
 @media(max-width:899px){#sheethead h2{font-size:15.5px;letter-spacing:-.02em;flex:1 1 auto;min-width:0}}
 
 /* v21 目視修正: 絞り込みは題名行へ（2行目の横スクロールを入口3つ＋今日から見せる） */
-#filterbox>summary{top:calc(2px + env(safe-area-inset-top));right:58px;min-height:36px;padding:6px 0}
-#topbar2{padding-right:16px}
-@media(min-width:900px){#filterbox>summary{right:64px}}
+
+@media(min-width:900px){}
 @media(max-width:899px){
  #sheethead{flex-wrap:nowrap;gap:4px}
  #sheethead h2{font-size:15px}
  #sheetinfo{width:28px}
  #sheetexpand{white-space:nowrap}
 }
-#filterbox>summary{height:36px;align-items:center;padding:0}
+
 #purpose button{padding-right:6px}
 #purpose button+button{padding-left:8px}
 #purpose .plabel{font-size:14px}
 #purpose .pcount{font-size:11px}
-#whenchips{padding-left:10px;column-gap:14px}
+
 @media(max-width:899px){
  #sheethead{flex-wrap:wrap}
  #sheethead h2{font-size:14.5px;letter-spacing:-.03em}
@@ -605,7 +591,6 @@ html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
 .admcell b{font-size:16px;font-variant-numeric:tabular-nums}
 .reportnote{display:block;font-size:13px;color:var(--sub);margin-top:6px;line-height:1.6}
 
-
 /* v27 地域別申込状況タブ（本人指示2026-12-18「タブを新しくつくって、地域別申込状況的な感じでもっと一括でもみれるように」） */
 #purpose a{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;min-height:44px;
  padding:0 10px 0 12px;border-left:1px solid var(--hair);text-decoration:none}
@@ -619,8 +604,7 @@ html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
  #purpose button{padding-right:5px;gap:0}
  #purpose button+button{padding-left:5px}
  #purpose .plabel{font-size:13px;letter-spacing:-.02em}
- #topbar2{padding-right:76px}
- #whenchips{padding-left:10px;column-gap:14px}
+
 }
 
 /* v34: 詳しく見るを開いてスクロールしても×が常に見える（2026-12-18 本人指摘・再発修正）
@@ -635,10 +619,10 @@ html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
  margin:-8px -16px 6px;padding:10px 8px 8px 16px;box-shadow:0 1px 0 var(--hair)}
 .datechip{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.datechip input{border:0;background:transparent;font:inherit;color:inherit;max-width:132px}
 @media(max-width:640px){#purpose button{padding:10px 8px 10px 0;min-height:52px}#purpose button+button{padding-left:8px}#purpose .plabel{font-size:14px}#purpose .pcount{display:none}.datechip{gap:4px}.datechip input{max-width:112px;font-size:13px}}
-@media(max-width:640px){#topbar2{flex-wrap:wrap;overflow-x:visible;padding-right:16px}#whenchips{border-left:none;padding-left:0;margin-left:0;column-gap:14px}.datechip input{max-width:124px}}
+@media(max-width:640px){.datechip input{max-width:124px}}
 
 @media(min-width:900px){#purposechips{flex-wrap:wrap}}
-@media(min-width:900px) and (max-width:1500px){#topbar2{padding-right:8px}#purpose button{padding-right:6px}#purpose button+button{padding-left:6px}#whenchips{column-gap:10px;padding-left:10px}.datechip input{max-width:118px}}
+@media(min-width:900px) and (max-width:1500px){#purpose button{padding-right:6px}#purpose button+button{padding-left:6px}.datechip input{max-width:118px}}
 @media(min-width:900px) and (max-width:1500px){.datechip input{max-width:104px;font-size:13px}#purpose .plabel{font-size:14px}#whenchips .chip{font-size:14px}}
 
 /* v46: 日付だけ表示し、クリックでカレンダー。年/月/日は出さない */
@@ -675,27 +659,26 @@ html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
    原因2: 中間幅では入口＋日付が横スクロール1行に入り、日付が右へ押し出されて見えなかった。
    対策: 日付行は横スクロールに入れず、入らない幅では2行目に折り返す。
          シート全開でも上部（題名・入口・日付）の下までしか伸ばさない。 */
-#topbar2{flex-wrap:wrap;overflow-x:visible}
-#whenchips{flex:0 0 auto;overflow-x:visible}
+
 .datechip.on{font-weight:600;border-bottom:3px solid;border-image:var(--grad) 1}
 @media(max-width:899px){
  #sheet.expanded{height:calc(100dvh - var(--topbottom,140px));max-height:calc(100dvh - var(--topbottom,140px))}
 }
 @media(max-width:640px){
- #whenchips{flex:1 1 100%}
+ 
 }
 
 /* v48追補: 上部高さはJS実測（--topbottom）に追従。文字拡大・折返し・向き変更でも日付行を覆わない */
 /* v48追補2: 狭幅でも「並び」を操作できるようにする（Codex最終再確認の必須修正）。
    入らない幅では日付群の中で折り返し、上部高さは--topbottom実測に追従する。 */
 @media(max-width:640px){
- #whenchips{flex-wrap:wrap}
+ 
  #whenchips #sortbtn{display:inline-flex;align-items:center}
 }
 /* v48追補3: 320pxで入口行が切れず、ズーム・凡例が上部に隠れない（Codex必須修正）。
    入口は折り返し可、ズームと凡例は上部実測下端（--topbottom）の下に置く。 */
 @media(max-width:640px){
- #purpose{flex-wrap:wrap}
+ 
 }
 @media(max-width:899px){
  #zoomctl{top:calc(var(--topbottom,140px) + 8px);transform:none}
@@ -723,15 +706,12 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:break-word}
 }
 
 /* v51: 上部2行削除。検索ボタンだけ右に残す */
-#top .toprow{display:flex;justify-content:flex-end;align-items:center;min-height:36px;margin:0}
 
 /* v52: 上部の空き行をなくす（2026-12-19 本人実画面「この余白もいらない」）。
    題字を消した後に残った「絞り込み＋検索だけの行」を、入口・日付の行へ重ねる。 */
-#top .toprow{position:absolute;top:calc(2px + env(safe-area-inset-top));right:16px;min-height:0;z-index:3}
-#topbar2{padding-right:118px}
+
 @media(max-width:640px){
- #topbar2{padding-right:16px}
- #purpose{padding-right:104px}
+
  #purpose button{padding-right:4px;min-height:44px}
  #purpose button+button{padding-left:6px}
  #purpose a{padding:0 4px 0 6px}
@@ -739,10 +719,9 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:break-word}
  #whenchips .chip{min-height:40px;padding:8px 0 6px}
 }
 @media(min-width:900px){
- #top .toprow{right:20px}
- #topbar2{padding-right:124px}
+
 }
-@media(max-width:640px){#purpose{flex:1 1 auto;min-width:0}}
+@media(max-width:640px){}
 @media(max-width:640px){
  #purpose .plabel{font-size:12.5px;letter-spacing:-.02em}
  #purpose button{padding-right:3px}
@@ -750,7 +729,7 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:break-word}
  #purpose a{padding:0 2px 0 5px}
 }
 @media(max-width:640px){
- #purpose{padding-right:112px}
+ 
  #purpose .plabel{font-size:12px}
 }
 
@@ -783,21 +762,19 @@ body,.evrow,.evrow .judge .j.wrapj,.iwjudge .j.wrapj,.iw h3,.iw p,.iwsec,.iwev,.
 .iwfresh a{white-space:nowrap}
 @media(max-width:640px){
  #whenchips #sortbtn{display:none}
- #topbar2{flex-wrap:nowrap}
+ 
  #purpose a{padding:0 8px 0 0}
- #whenchips{column-gap:14px;padding-right:76px}
+ 
 }
 
 @media(max-width:640px){
- #topbar2{display:flex;flex-wrap:wrap;overflow-x:visible}
- #whenchips{order:1;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;padding-right:0;column-gap:16px}
- #purpose{order:2;display:flex;gap:20px}
+
  #purpose a{min-height:36px;padding:4px 0}
  #sheethead .locnote{display:none}
 }
 
 @media(max-width:640px){
- #whenchips{padding-right:118px}
+ 
  #purpose a{border-left:none}
 }
 
@@ -817,25 +794,23 @@ body.largefont .evrow .tmsess{font-size:17px}
 
 /* v91精査修正: 390pxで「施設」チップと「絞り込み」が重ならないよう狭幅で詰める */
 @media(max-width:640px){
- #whenchips{column-gap:10px;padding-left:0}
+ 
  #whenchips .chip{font-size:14px}
- #filterbox>summary{background:#fff;padding-left:6px}
+ #filterbox>summary{background:#fff}
 }
 
 /* v92: タブ（申込状況・児童館・イベント・誰でも通園・病児保育）は一列に */
-#purpose{display:flex;flex-wrap:nowrap;gap:0;width:100%}
+
 #purpose a{flex:1 1 0;min-width:0;justify-content:center;text-align:center;padding:0 2px;white-space:nowrap}
 #purpose a .plabel{white-space:nowrap}
 #purpose a.on{box-shadow:inset 0 -3px 0 var(--blue-deep)}
 #purpose a.on .plabel{color:var(--blue-deep)}
 @media(max-width:640px){
- #topbar2{flex-wrap:wrap;overflow-x:visible}
- #whenchips{order:1;flex:1 1 100%}
- #purpose{order:2;flex:1 1 100%;flex-wrap:nowrap;gap:0;padding-right:0}
+
  #purpose a{flex:1 1 0;min-width:0;min-height:40px;padding:0 1px;border-left:none}
  #purpose a .plabel{font-size:13.5px;letter-spacing:-.03em}
 }
-@media(min-width:641px){#purpose{max-width:760px}}
+@media(min-width:641px){}
 
 #eventfilter{padding:0 20px;display:flex;gap:20px;border-bottom:1px solid #ddd}
 #eventfilter[hidden]{display:none}
@@ -847,3 +822,22 @@ body.largefont .evrow .tmsess{font-size:17px}
 @media(max-width:600px){#eventfilter{padding:0 12px;gap:0;justify-content:space-between;flex-wrap:nowrap}#eventfilter button{font-size:13px;white-space:nowrap}}
 
 .evrow .station{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
+
+/* v101: 上部の並びはここ1か所で決める。絞り込み・検索は重ねず、通常の並び（格子）に置く。
+   640px以下＝1段目：日付・絞り込み・検索／2段目：タブ。641px以上＝1段目：タブ・絞り込み・検索／2段目：日付。 */
+#top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:4px;align-items:start}
+#top>*{grid-column:1/-1;min-width:0}
+#topbar2{display:contents}
+#purpose{grid-column:1;grid-row:1;display:flex;width:100%;max-width:760px}
+#whenchips{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;min-height:44px}
+#filterbox{grid-column:2;grid-row:1}
+#filterbox>summary{display:flex;align-items:center;gap:2px;height:44px;min-height:44px;padding:0;white-space:nowrap;font-size:15px;font-weight:400;background:#fff}
+#top .toprow{grid-column:3;grid-row:1;display:flex;align-items:center;height:44px}
+@media(max-width:640px){
+ #whenchips{grid-column:1;grid-row:1;column-gap:8px}
+ #purpose{grid-column:1/-1;grid-row:2;border-top:1px solid var(--hair)}
+}
+@media(min-width:641px){
+ #filterbody{position:absolute;left:0;right:0;top:100%;z-index:8;background:#fff;padding:4px 20px 16px;border-bottom:1px solid var(--line)}
+}
+@media(max-width:360px){#purpose a .plabel{font-size:12px}}
