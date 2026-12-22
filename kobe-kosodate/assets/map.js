@@ -1,7 +1,7 @@
 // 関西子育てマップ 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.22-98";
+var SITE_VERSION="2026.12.22-99";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -521,8 +521,13 @@ function evQ(e){if(e._q==null)e._q=normQ(e.title+" "+(e.note||"")+" "+(e.booking
 var OUTING_CATEGORIES=["親子イベント会場","図書館","生涯学習プラザ（公民館相当）","公民館","子どもの博物館・あそび場","科学館","博物館","美術館・博物館","水族館","動物園","公園施設","体験施設","あそびひろば（屋外冒険遊び場）","交流センター","青少年施設・図書室","子どもの本の施設","生涯学習センター","環境学習施設"];
 function isOuting(f){return OUTING_CATEGORIES.indexOf(f.category||"")>=0&&!f.jidokan&&!f.en&&!f.hiroba&&!/児童館|児童センター|保育園|保育所|幼稚園|こども園|子育て支援センター|子育てひろば/.test(f.name||"")}
 var eventFilter=/^(jido|other|outing)$/.test(qs.get("eventType")||"")?qs.get("eventType"):"all";
+var dareNoAge=[]; // 年齢で絞ったとき除いた「年齢区分の公式記載なし」の施設
+function dareNoAgeNote(){if(state.when!=="daretsu"||!dareNoAge.length)return"";
+ var cs=dareNoAge.map(function(f){return f.city}).filter(function(c,i,a){return a.indexOf(c)===i});
+ return"<div class='secnote'>※年齢区分の公式記載がない"+dareNoAge.length+"施設（"+esc(cs.join("・"))+"）は、"+esc(state.age)+"歳の絞り込みから除いています。「年齢問わず」にすると表示します。</div>"}
 function rows(){
  var out=[],nq=state.q?normQ(state.q):"";
+ dareNoAge=[];
  FAC.forEach(function(f){
   if(state.when==="events"&&eventFilter!=="all"){var isJido=!!f.jidokan||/児童館|児童センター|子ども・子育てプラザ/.test((f.category||"")+f.name);if(eventFilter==="outing"?!isOuting(f):((eventFilter==="jido")!==isJido))return;}
   if(state.city&&f.city!==state.city)return;
@@ -541,11 +546,15 @@ function rows(){
    if(state.when==="jidokan"&&!isJ)return;
    if(state.when==="daretsu"&&!isD)return;
    if(state.when==="byouji"&&!isB)return;
-   if(state.when==="daretsu"&&state.age&&!dareAgeMatch(f,state.age))return;
+   // 誰でも通園タブの年齢絞り込みは全市の対象年齢で判定する。公式記載が無い施設は推測で対象にせず、件数を注記する
+   var byAge=state.when==="daretsu"&&/^[012]$/.test(state.age),ages=byAge?f.daretsu.accepted_ages||f.daretsu.age_list:null;
+   if(byAge){if(ages&&ages.indexOf(+state.age)<0)return}
+   else if(state.when==="daretsu"&&state.age&&!dareAgeMatch(f,state.age))return;
    // 当該施設に収録された行事の日付で絞る。開館・空き状況とは異なる。
    if(state.period!=="all"&&!periodEvents(f,state.period).some(function(x){
     return evMatch(x.e)&&ageMatch(x.e,state.age)!==false&&(!state.freeOnly||bookingClass(x.e)==="free")&&(!state.indoorOnly||indoorEvent(x.e,f));
    }))return;
+   if(byAge&&!ages){dareNoAge.push(f);return}
    out.push({f:f,date:null,e:null,kind:state.when==="jidokan"?"児童館":state.when==="daretsu"?"誰でも通園":"病児保育",dist:d,facility:true});
    return}
   if(state.when==="facility"){
@@ -1601,11 +1610,11 @@ function render(){
   var sd=selectedDate();if(sd&&HOL.has(iso(sd)))extra+="<br>この日は祝日・年末年始のため休館が多くなります。行く前に施設へご確認ください。";
   if(state.ward)extra+="<br>"+esc(state.ward)+"の行事はまだ載せていないものもあります。園・誰でも通園・児童館・子育てひろばの施設は地図・一覧で探せます。";
    if(state.q&&state.when==="today")extra+="<br>「"+esc(state.q)+"」は今日の行事にはありません。「施設を探す」で施設名から探せる場合があります。";
-  if(FACILITY_CITIES.indexOf(state.city)>=0&&(state.freeOnly||state.indoorOnly||state.age))extra+="<br>"+esc(state.city)+"の施設は、予約不要・室内・年齢の条件では絞れません（公式一覧にその情報がないため）。条件を消すと表示されます。";
+  if(state.when!=="daretsu"&&FACILITY_CITIES.indexOf(state.city)>=0&&(state.freeOnly||state.indoorOnly||state.age))extra+="<br>"+esc(state.city)+"の施設は、予約不要・室内・年齢の条件では絞れません（公式一覧にその情報がないため）。条件を消すと表示されます。";
   // v74: 空結果でも日ごとの0件注記を出す。今週末は selectedDate() が null のため、
   // 汎用の0件文では土日どちらの日付も付かなかった。thinCityNotes(rs) に任せると
   // 両日0件でも土日それぞれの日付付き0件文と市公式導線が出る（単日・7日以内も同じ経路）。
-  list.innerHTML="<div class='none'>条件に合うものがありません。日付を変えるか「施設を探す」に切り替えるか、絞り込みの「条件をすべて消す」を押してみてください。"+extra+"</div>"+thinCityNotes(rs)+footHtml();
+  list.innerHTML="<div class='none'>条件に合うものがありません。日付を変えるか「施設を探す」に切り替えるか、絞り込みの「条件をすべて消す」を押してみてください。"+extra+"</div>"+dareNoAgeNote()+thinCityNotes(rs)+footHtml();
  }else{
   var endedShown=false,regularShown=false,openShown=false,farShown=false;
   // 表示順: 日付確認済み行事 → 開いている場所 → 曜日定例（施設行・日付未確定は末尾側の元の順）
@@ -1630,7 +1639,7 @@ function render(){
   }
   var _locHint=home?"":"<div class='lochint'><button type='button' id='listlocbtn'>住所を登録すると近い順になります</button></div>";
   var _thin=thinCityNotes(rs);
-  list.innerHTML=_thin+_locHint+items.slice(0,state.limit||60).map(function(it,i){
+  list.innerHTML=dareNoAgeNote()+_thin+_locHint+items.slice(0,state.limit||60).map(function(it,i){
    if(it.head==="open"){
     var dlab=selectedDate()?lab(selectedDate()):"";
     return "<div class='sechead'><button type='button' id='opentoggle' aria-expanded='"+openExpanded+"'>"+
