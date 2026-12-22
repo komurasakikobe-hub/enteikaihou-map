@@ -1,7 +1,7 @@
 // 関西子育てマップ 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.22-97";
+var SITE_VERSION="2026.12.22-98";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -381,6 +381,23 @@ function ageRankRow(r){ // 生年月から出した年齢に合う行を先に�
  if(r.f.en&&enVisible(r.f))return enAgeMatch(r.f,age)?0:2;
  if(r.f.hiroba)return hirobaAgeMatch(r.f,age)?0:2;
  return 1}
+function dareText(d){if(!d)return"";var a=d.accepted_ages||d.age_list;if(a===undefined)return"";
+ var u=(d.usage_types&&d.usage_types.join("・"))||d.use_label||"利用方式の記載なし";
+ var t=a?"対象 "+(a.length===1?a[0]+"\u2060歳のみ":a.map(function(x){return x+"\u2060歳"}).join("・"))+(d.age_extra?"（"+d.age_extra+"）":""):"年齢区分は公式一覧に記載なし";
+ return"誰でも通園："+t+"・"+u}
+// 病児・病後児保育の利用条件（各市公式ページ 2026-12-22確認）
+var BYOUJI_COND={
+ "神戸市":["小学6年生まで（市内在住。市内の園・学校に通う、または保護者が市内勤務の市外の方も対象）","1日2,000円（昼食・おやつ代は別途）。減免あり","利用登録票による事前登録が必要","https://www.city.kobe.lg.jp/a65174/kosodate/shien/support/byouji.html"],
+ "芦屋市":["生後6か月〜小学6年生（市内在住または市内の保育所等に在籍）","1日2,000円（給食費500円）。減免あり","","https://www.city.ashiya.lg.jp/kodomo/byouji.html"],
+ "豊中市":["満1歳〜小学4年生（1歳未満・小学5年生以上は各施設に相談）","市民は1日2,000円（給食費など別途）。減免あり","病児保育室ごと・年度ごとの事前登録が必要","https://www.city.toyonaka.osaka.jp/kosodate/hoikusho/byouji2017.html"],
+ "東大阪市":["市内在住で保育所・幼稚園等に通う児童と小学1〜3年生（もりっこは小学6年生まで）","料金は公式ページでご確認ください","","https://www.city.higashiosaka.lg.jp/kosodate/0000006023.html"],
+ "姫路市":["乳幼児〜小学生（施設により異なります）","世帯の課税状況などで異なります","利用条件・方法は施設へお問い合わせください","https://www.city.himeji.lg.jp/waku2child/0000013391.html"],
+ "宝塚市":["エンジェルスマイルは満4か月〜小学6年生、ひまわりルームは市内在住の満10か月〜小学6年生","料金は公式ページでご確認ください","電話で予約","https://www.city.takarazuka.hyogo.jp/1060680/1060698/1061552/1062057.html"],
+ "明石市":["生後6か月〜小学6年生（保護者の都合で家庭で保育できない場合）","世帯の課税状況で決まります","施設への事前登録と、医療機関の「利用連絡書」が必要","https://www.city.akashi.lg.jp/kodomo/ikusei_shitsu/hoiku/byoji-byogoji.html"]};
+function byoujiHtml(f){var c=BYOUJI_COND[f.city];if(!c||!(f.byouji||(f.services||[]).some(function(x){return /病児|病後児/.test(x.label||"")})))return"";
+ return"<div class='iwsec'><b>病児・病後児保育の利用条件</b>（市の案内）<br>対象："+esc(c[0])+"<br>利用料："+esc(c[1])+(c[2]?"<br>申込み："+esc(c[2]):"")+"<br><a href='"+esc(c[3])+"' target='_blank' rel='noopener'>"+esc(f.city)+"公式「病児・病後児保育」</a></div>"}
+function jidoHtml(f){if(!f.jidokan||f.city!=="神戸市"||(f.category&&f.category.indexOf("児童館")<0))return"";
+ return"<div class='iwsec'><b>児童館の利用対象</b><br>18歳未満のこどもと保護者（乳幼児は保護者の同伴が必要）。利用は無料（催しによっては参加費あり）<br><a href='https://www.city.kobe.lg.jp/a64411/kosodate/chiiki/jidokan/jidoukan/index.html' target='_blank' rel='noopener'>神戸市公式「児童館」</a></div>"}
 function dareAgeMatch(f,age){if(!age)return true;if(age==="elem"||age==="3")return false;
  if(!f.daretsu.accepted_ages)return true; // 受入年齢が施設ごとに違う市は絞り込みで落とさない
  return f.daretsu.accepted_ages.indexOf(+age)>=0}
@@ -677,7 +694,8 @@ function judgeLine(r){
   parts.push("<span class='j'>"+esc(cityLabel(r.f))+"</span>");
  }else if(r.kind==="誰でも通園"){
   parts.push("<span class='j req'>申込み・面談が必要</span>");
-  if(r.f.daretsu.accepted_ages)parts.push("<span class='j wrapj'>受入 "+r.f.daretsu.accepted_ages.map(function(a){return a+"歳"}).join("・")+"</span>");
+  if(dareText(r.f.daretsu))parts.push("<span class='j wrapj'>"+esc(dareText(r.f.daretsu))+"</span>");
+  else if(r.f.daretsu.accepted_ages)parts.push("<span class='j wrapj'>受入 "+r.f.daretsu.accepted_ages.map(function(a){return a+"歳"}).join("・")+"</span>");
   else if(r.f.daretsu.target)parts.push("<span class='j wrapj'>対象 "+esc(r.f.daretsu.target)+"</span>");
   if(r.f.daretsu.schedule)parts.push("<span class='j wrapj'>"+esc(r.f.daretsu.schedule)+"</span>");
   parts.push("<span class='j citysmall'>"+esc(cityLabel(r.f))+"</span>");
@@ -1010,10 +1028,11 @@ function detailHtml(f,ctx,inIW){
    (sum.e.time?"　"+esc(sum.e.time):"")+"</div>";
   h+="<div class='iwjudge'>"+eventJudge(f,sum)+
    (isRegular(sum.e,sum.date)?"<span class='jsep'>・</span><span class='j unknown'>毎週の行事</span>":"")+"</div>";
+  if(dareVisible(f)&&dareText(f.daretsu))h+="<div class='iwjudge'>"+esc(dareText(f.daretsu))+"</div>";
  }else if(dareVisible(f)){
   h+="<div class='iwstatus'>こども誰でも通園</div>";
-  h+="<div class='iwjudge'>申込み・面談が必要"+
-   (f.daretsu.accepted_ages?"<span class='jsep'>・</span>受入 "+f.daretsu.accepted_ages.map(function(a){return a+"歳"}).join("・")
+  h+=(dareText(f.daretsu)?"<div class='iwjudge'>"+esc(dareText(f.daretsu))+"</div>":"")+"<div class='iwjudge'>申込み・面談が必要"+
+   (dareText(f.daretsu)?"":f.daretsu.accepted_ages?"<span class='jsep'>・</span>受入 "+f.daretsu.accepted_ages.map(function(a){return a+"歳"}).join("・")
     :f.daretsu.target?"<span class='jsep'>・</span>対象 "+esc(f.daretsu.target):"")+
    (f.daretsu.schedule?"<span class='jsep'>・</span>"+esc(f.daretsu.schedule):"")+"</div>";
  }else if(f.en){
@@ -1088,6 +1107,7 @@ function detailHtml(f,ctx,inIW){
  if(f.hyogo&&f.hyogo.coord_level==="town")more+="<div class='iwsec'><small>ピンの位置は町名・丁目レベルの概略です。</small></div>";
  if(f.hyogo&&f.hyogo.coord_level==="block")more+="<div class='iwsec'><small>ピンの位置は街区（番）レベルの概略です。</small></div>";
  if(f.hyogo&&!f.lat)more+="<div class='iwsec'><small>住所が分からないため、地図には出していません。</small></div>";
+ more+=byoujiHtml(f)+jidoHtml(f);
  if(dareVisible(f)){var d=f.daretsu;
   if(d.accepted_ages){
   more+="<div class='iwsec'><b>こども誰でも通園</b>（預ける制度。申込み・面談が必要）<br>受入年齢："+d.accepted_ages.map(function(a){return a+"歳児"}).join("・")+
@@ -1098,6 +1118,7 @@ function detailHtml(f,ctx,inIW){
   "<br>受入年齢は歳児クラス（年度基準）です。空き状況は載せていません。園へお問い合わせください。</div>"
   }else{
   more+="<div class='iwsec'><b>こども誰でも通園</b>（預ける制度。申込み・面談が必要）"+
+  (dareText(d)?"<br>"+esc(dareText(d)):"")+
   (d.target?"<br>対象："+esc(d.target):"")+
   (d.schedule?"<br>実施日・時間："+esc(d.schedule):"")+
   (d.fee?"<br>料金："+esc(d.fee):"")+
