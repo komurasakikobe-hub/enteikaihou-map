@@ -845,3 +845,5 @@ body.largefont .evrow .tmsess{font-size:17px}
 #whenchips #periodall[hidden]{display:none}
 
 @media(max-width:600px){#eventfilter{padding:0 12px;gap:0;justify-content:space-between;flex-wrap:nowrap}#eventfilter button{font-size:13px;white-space:nowrap}}
+
+.evrow .station{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}

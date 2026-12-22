@@ -1,3 +1,4 @@
+function stn(f) { var s = window.stationText ? window.stationText(f.lat, f.lng) : ""; return s ? "<br>" + s : ""; }
 // 神戸市子育て地域サイト 試作 共通JS
 // データは build.py が data/*.json と各ページ埋め込みJSONの両方を生成する。
 // http配信時は data/*.json を優先し、file:// では埋め込みJSONを読む。
@@ -58,7 +59,7 @@
   function distText(m) {
     if (m == null) return "";
     var d = m < 1000 ? Math.round(m / 10) * 10 + "m" : (m / 1000).toFixed(1) + "km";
-    return d + "（直線・徒歩約" + Math.max(1, Math.round(m / 80)) + "分）";
+    return d + "（直線）";
   }
   function normQ(s) { return String(s || "").toLowerCase().replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }).replace(/[Ａ-Ｚａ-ｚ０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[\s　・･\-ー]/g, ""); }
 
@@ -138,7 +139,7 @@
         (e.time ? "　" + esc(e.time) : "") + "　" + esc(e.booking) +
         "　対象：" + esc(ages) + (regularLabel ? "　" + esc(regularLabel) : "") + "</div>" +
         (e.note ? "<div class=\"ev-note\">" + esc(e.note) + "</div>" : "") +
-        "<div class=\"ev-note\">" + esc(f.address) + "　電話 " +
+        "<div class=\"ev-note\">" + (esc(f.address) + stn(f)) + "　電話 " +
         "<a href=\"tel:" + esc(f.phone) + "\">" + esc(f.phone) + "</a>　" +
         "<a href=\"" + esc(e.source) + "\" target=\"_blank\" rel=\"noopener\">出典</a></div>" +
         "</div></li>";
@@ -189,7 +190,7 @@
         : "<span class=\"unconfirmed\">園のホームページは分かりません</span>";
       var dm = distM(place, f);
       return "<div class=\"facility\"><h3>" + esc(f.name) + "</h3>" +
-        "<p class=\"addr\">" + esc(f.ward) + "　" + esc(f.category) + "　" + esc(f.address) +
+        "<p class=\"addr\">" + esc(f.ward) + "　" + esc(f.category) + "　" + (esc(f.address) + stn(f)) +
         (dm != null ? "　<span class=\"dist\">" + distText(dm) + "</span>" : "") + "</p>" +
         "<p class=\"fmeta\">受入年齢：" + esc(ages) + "　利用方式：" + esc(f.usage_types.join("・")) +
         "　実施方法：" + esc(f.implementation_methods.join("・")) + "<br>" + esc(meal) +
@@ -233,7 +234,7 @@
       }
       cmpMount.innerHTML = "<h3>比較（" + sel.length + "施設）</h3><div class=\"cmp-wrap\"><table class=\"cmp\">" +
         row("施設", function (f) { return "<strong>" + esc(f.name) + "</strong><br>" + esc(f.ward); }) +
-        row("住所", function (f) { return esc(f.address); }) +
+        row("住所", function (f) { return (esc(f.address) + stn(f)); }) +
         (place ? row("登録地点から", function (f) { return distText(distM(place, f)); }) : "") +
         row("受入年齢", function (f) { return f.accepted_ages.map(function (x) { return x + "歳児"; }).join("・"); }) +
         row("利用方式", function (f) { return esc(f.usage_types.join("・")); }) +
@@ -278,7 +279,7 @@
         : "<span class=\"unconfirmed\">館のホームページは分かりません</span>";
       return "<div class=\"facility\"><h3>" + esc(f.name) + "</h3>" +
         "<p class=\"addr\">" + esc(f.ward) + "　" +
-        (f.postal_code ? "〒" + esc(f.postal_code) + "　" : "") + esc(f.address) +
+        (f.postal_code ? "〒" + esc(f.postal_code) + "　" : "") + (esc(f.address) + stn(f)) +
         "　電話 <a href=\"tel:" + esc(f.phone) + "\">" + esc(f.phone) + "</a>" +
         (distM(place, f) != null ? "　<span class=\"dist\">" + distText(distM(place, f)) + (f.coord_approx ? "・概略位置" : "") + "</span>" : "") + "</p>" +
         "<p class=\"fmeta\">運営：" +

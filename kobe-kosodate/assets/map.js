@@ -1,7 +1,7 @@
 // 関西子育てマップ 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.22-96";
+var SITE_VERSION="2026.12.22-97";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -465,8 +465,7 @@ function distM(a,b){var R=6371000,p=Math.PI/180;var x=(b.lng-a.lng)*p*Math.cos((
 function durLabel(min){min=Math.max(1,Math.round(min));if(min<60)return min+"分";
  var h=Math.floor(min/60),r=min%60;if(r===0)return h+"時間";if(r===30)return h+"時間半";return h+"時間"+r+"分"}
 function distText(m){return m<1000?Math.round(m/10)*10+"m":(m/1000).toFixed(1)+"km"}
-function distLabel(m){if(m==null)return"";
- return "徒歩約"+durLabel(m/80)+"<small>直線"+distText(m)+"</small>"}
+function stationLabel(f){return f.lat&&window.stationText?window.stationText(f.lat,f.lng):""}
 
 function isRegular(e,d){return !!(e.days&&e.days.length&&(e.dates||[]).indexOf(iso(d))<0)}
 function periodEvents(f,period){
@@ -648,11 +647,7 @@ function judgeLine(r){
   else if(r.date&&iso(r.date)===iso(BASE)){
    var now=NOW.getHours()*60+NOW.getMinutes(),_nx=nextSessionStart(resolveTime(r.e,r.date),now),left=_nx==null?null:_nx-now;
    if(left!=null&&left>0&&left<=120){
-    if(r.dist!=null){var walk=Math.max(1,Math.round(r.dist/80)),margin=left-walk;
-     parts.push(margin>=15?"<span class='j reach wrapj'><span class='nb'>あと約"+durLabel(left)+"</span>・<span class='nb'>徒歩約"+durLabel(walk)+"で</span><span class='nb'>間に合う目安</span></span>"
-      :margin>=0?"<span class='j soon wrapj'><span class='nb'>あと約"+durLabel(left)+"</span>・<span class='nb'>急げば間に合うかも</span></span>"
-      :"<span class='j ended wrapj'><span class='nb'>あと約"+durLabel(left)+"</span>・<span class='nb'>開始には間に合わない目安</span></span>")}
-    else parts.push("<span class='j soon wrapj'><span class='nb'>あと約"+durLabel(left)+"で</span><span class='nb'>開始</span></span>")}}
+    parts.push("<span class='j soon wrapj'><span class='nb'>あと約"+durLabel(left)+"で</span><span class='nb'>開始</span></span>")}}
   if(r.e.paid)parts.push("<span class='j paid'>有料</span>");
   var bc=bookingClass(r.e);
   if(bc==="free")parts.push("<span class='j free'>予約不要</span>");
@@ -1037,8 +1032,7 @@ function detailHtml(f,ctx,inIW){
   h+="<div class='iwjudge'>"+esc(f.hyogo.category||"子育て施設")+
    (f.hyogo.hours?"<span class='jsep'>・</span>"+esc(f.hyogo.hours):"")+"</div>";
  }
- h+="<div class='iwaddr'>"+esc(f.address||"住所は公式ページでご確認ください")+(f.city==="神戸市"&&f.ward?"（"+esc(f.ward)+"）":"")+
-  (home&&f.lat?"　登録地点から "+distLabel(distM(home,f)).replace("<small>","（").replace("</small>","）"):"")+"</div>";
+ h+="<div class='iwaddr'>"+esc(f.address||"住所は公式ページでご確認ください")+(f.city==="神戸市"&&f.ward?"（"+esc(f.ward)+"）":"")+"</div>"+(stationLabel(f)?"<div class='iwaddr station'>"+esc(stationLabel(f))+"</div>":"");
   var _src=(sum&&safeUrl(sum.e.source))||safeUrl(f.source_url)||facLinks(f).hp;
   var _fresh=recordedLabel(f),_stale=staleNote(f);
   if(_fresh||_src)h+="<div class='iwfresh'>"+esc(_fresh)+
@@ -1460,7 +1454,7 @@ function footHtml(){
  "区から探す："+wards.map(function(w){return"<a href='index.html?ward="+encodeURIComponent(w)+"'>"+w+"</a>"}).join("。")+"<br>"+
  "出典：各市の公式ページと各施設の公式情報です。尼崎市・明石市の施設一覧は各市オープンデータ、大阪市の拠点一覧等は大阪市公式ページ（出典記載で利用可）をもとにしています。座標は国土地理院住所検索で住所から付けたものです。<br>"+
  ""+
- "登録した地点・生年月・お気に入りはこの端末の中だけに保存されます。住所検索の入力は、検索のためにGoogle／国土地理院へ送信されます。閲覧状況の把握にGoogle Analyticsを利用し、Cookie等で端末を識別します。登録地点・住所入力・生年月は解析に送信しません。距離は直線距離、徒歩時間は分速80mの目安です。<br>"+
+ "登録した地点・生年月・お気に入りはこの端末の中だけに保存されます。住所検索の入力は、検索のためにGoogle／国土地理院へ送信されます。閲覧状況の把握にGoogle Analyticsを利用し、Cookie等で端末を識別します。登録地点・住所入力・生年月は解析に送信しません。距離は直線距離です。最寄駅の徒歩分は、駅から施設までの直線距離を分速80mで割った目安です。駅データは国土数値情報（鉄道データ、国土交通省）を加工して作成。<br>"+
  (function(){var seen=false;try{seen=localStorage.getItem("kosodate-homescreen-hint")==="1"}catch(e){}
    var standalone=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches;
    return seen||standalone?"":"よく使う場合はブラウザのメニューから「ホーム画面に追加」すると、地点・年齢を覚えたまま開けます。<button type='button' id='homescreen-close'>閉じる</button><br>"})()+
@@ -1562,7 +1556,7 @@ function render(){
  else if(openRows.length)subParts.push("開いている場所"+openRows.length+"件");
  if(isPurposeTab()&&state.when!=="events"&&state.period!=="all")subParts.push("収録した行事がある施設のみ。開館・利用可能日や空き状況は施設に確認してください");
  if(ended)subParts.push("本日終了"+ended+"件");
- if(home)subParts.push("「"+(home.name||"自宅")+"」から"+(state.sort==="dist"?"近い順":"時間順")+"（徒歩は直線の目安）");
+ if(home)subParts.push("「"+(home.name||"自宅")+"」から"+(state.sort==="dist"?"近い順":"時間順")+"（距離は直線）");
  if(FACILITY_CITIES.indexOf(state.city)>=0)subParts.push("行事は公式に日付が確認できた分だけ載せています（載っていない＝行事が無い、ではありません）");
   if(hasRegular)subParts.push(state.sort==="dist"&&home?"曜日定例も距離順に表示します。その日に行われるかは施設にご確認ください":"曜日で繰り返す行事は下段です");
  if(openRows.length&&state.when!=="facility"){
@@ -1672,7 +1666,7 @@ function render(){
    if(home&&r.dist!=null){
     var dt=distText(r.dist),dnum=dt.replace(/(m|km)$/,""),dunit=dt.slice(dnum.length);
     leftHtml="<span class='tm distcol'><span class='distnum'>"+dnum+"<small>"+dunit+"</small></span>"+
-     "<span class='distwalk'>徒歩約"+durLabel(r.dist/80)+"</span></span>";
+     "<span class='distwalk'>直線</span></span>";
     if(timeMeta)judgeHtml="<span class='j evtime"+(rawTime?" raw":"")+"'>"+esc(timeMeta)+"</span>"+
      (judgeHtml?"<span class='jsep'>・</span>"+judgeHtml:"");
    }else{leftHtml="<span class='tm'>"+tmHtml+"</span>";
@@ -1680,7 +1674,9 @@ function render(){
      (judgeHtml?"<span class='jsep'>・</span>"+judgeHtml:"")}
    return divider+"<div class='evrow"+(r.ts==="ended"?" ended":"")+(far?" far":"")+(state.facility===r.f.id?" selected":"")+"' role='button' tabindex='0' data-i='"+i+"' data-fid='"+esc(r.f.id)+"'>"+
     leftHtml+"<div class='evmain'><span class='evtitle'>"+title+"</span>"+
-    "<span class='judge'>"+judgeHtml+"</span></div></div>"}).join("")+
+    "<span class='judge'>"+judgeHtml+"</span>"+
+    (stationLabel(r.f)?"<span class='station'>"+esc(stationLabel(r.f))+"</span>"
+     :r.f.address?"<span class='station'>"+esc(r.f.address)+"</span>":"")+"</div></div>"}).join("")+
    (items.length>(state.limit||60)?"<div class='none'><button class='chip' id='morebtn'>もっと見る（残り"+(items.length-(state.limit||60))+"件）</button></div>":"")+footHtml()}
  Array.prototype.forEach.call(list.querySelectorAll(".evrow"),function(el){
   function go(){var it=items[+el.dataset.i];if(!it||!it.r)return;var r=it.r;openFacility(r.f,r.e?r:null)}
