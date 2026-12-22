@@ -19033,11 +19033,11 @@
    "roles": {
     "daretsu": {
      "schedule": "",
-     "target": "0歳6か月〜満3歳未満（未就園児）",
+     "target": "0～2歳児",
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：余裕活用型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": null,
+     "age_list": [0, 1, 2],
      "use_label": null
     },
     "en": {
@@ -19763,11 +19763,11 @@
    "roles": {
     "daretsu": {
      "schedule": "",
-     "target": "0歳6か月〜満3歳未満（未就園児）",
+     "target": "1・2歳児",
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：一般型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": null,
+     "age_list": [1, 2],
      "use_label": null
     },
     "en": {
@@ -20715,11 +20715,11 @@
    "roles": {
     "daretsu": {
      "schedule": "",
-     "target": "0歳6か月〜満3歳未満（未就園児）",
+     "target": "2歳児",
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：余裕活用型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": null,
+     "age_list": [2],
      "use_label": null
     },
     "en": {
@@ -22332,11 +22332,11 @@
    "roles": {
     "daretsu": {
      "schedule": "",
-     "target": "0歳6か月〜満3歳未満（未就園児）",
+     "target": "0～2歳児",
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：余裕活用型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": null,
+     "age_list": [0, 1, 2],
      "use_label": null
     },
     "en": {
@@ -22996,11 +22996,11 @@
    "roles": {
     "daretsu": {
      "schedule": "",
-     "target": "0歳6か月〜満3歳未満（未就園児）",
+     "target": "0～2歳児",
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：余裕活用型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": null,
+     "age_list": [0, 1, 2],
      "use_label": null
     },
     "en": {
@@ -24625,11 +24625,11 @@
    "roles": {
     "daretsu": {
      "schedule": "",
-     "target": "0歳6か月〜満3歳未満（未就園児）",
+     "target": "0～2歳児",
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：一般型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": null,
+     "age_list": [0, 1, 2],
      "use_label": null
     },
     "en": {
@@ -25270,11 +25270,11 @@
    "roles": {
     "daretsu": {
      "schedule": "",
-     "target": "0歳6か月〜満3歳未満（未就園児）",
+     "target": "0～2歳児",
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：余裕活用型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": null,
+     "age_list": [0, 1, 2],
      "use_label": null
     },
     "en": {
@@ -25669,11 +25669,11 @@
    "roles": {
     "daretsu": {
      "schedule": "",
-     "target": "0歳6か月〜満3歳未満（未就園児）",
+     "target": "0～2歳児",
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：一般型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": null,
+     "age_list": [0, 1, 2],
      "use_label": null
     },
     "en": {
@@ -25890,11 +25890,11 @@
    "roles": {
     "daretsu": {
      "schedule": "",
-     "target": "0歳6か月〜満3歳未満（未就園児）",
+     "target": "0～2歳児",
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：余裕活用型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": null,
+     "age_list": [0, 1, 2],
      "use_label": null
     },
     "en": {
@@ -27245,11 +27245,11 @@
    "roles": {
     "daretsu": {
      "schedule": "",
-     "target": "0歳6か月〜満3歳未満（未就園児）",
+     "target": "2歳児",
      "fee": "1時間300円程度（施設により異なります）",
      "note": "類型：一般型。",
      "source_url": "https://www.nishi.or.jp/kosodate/kosodate/azuketaitoki/kodomodaredemo.html",
-     "age_list": null,
+     "age_list": [2],
      "use_label": null
     },
     "en": {
