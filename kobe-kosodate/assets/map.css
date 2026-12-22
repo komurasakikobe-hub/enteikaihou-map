@@ -843,3 +843,5 @@ body.largefont .evrow .tmsess{font-size:17px}
 #eventfilter button[aria-pressed="true"]{border-bottom-color:#0a4fd6;color:#0a4fd6;font-weight:600}
 
 #whenchips #periodall[hidden]{display:none}
+
+@media(max-width:600px){#eventfilter{padding:0 12px;gap:0;justify-content:space-between;flex-wrap:nowrap}#eventfilter button{font-size:13px;white-space:nowrap}}

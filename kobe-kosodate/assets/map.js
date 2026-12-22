@@ -501,11 +501,14 @@ function indoorEvent(e,f){if(!e)return false;var n=(e.note||"")+" "+(e.title||""
  return /図書館|つどいのひろば|つどいの広場|子育てひろば|地域子育て支援拠点|子ども・子育てプラザ|児童センター|児童館|公民館|生涯学習プラザ|すこやかプラザ|博物館|美術館|科学館|水族館/.test(f.category||"")}
 function facQ(f){if(f._q==null)f._q=normQ(f.name+f.address+f.ward+f.city+(f.category||"")+(f.hyogo?f.hyogo.category:"")+(f.en?f.en.category+f.en.name+((f.en.profile&&((f.en.profile.lines||[]).join("")+(f.en.profile.lines2||[]).join("")))||""):"")+(f.hiroba?f.hiroba.category+"子育てひろば":"")+(f.other?f.other.category:"")+((f.services||[]).map(function(s){return s.label}).join("")));return f._q}
 function evQ(e){if(e._q==null)e._q=normQ(e.title+" "+(e.note||"")+" "+(e.booking||"")+" "+e.kind);return e._q}
-var eventFilter=/^(jido|other)$/.test(qs.get("eventType")||"")?qs.get("eventType"):"all";
+// おでかけ先として明示されたカテゴリだけを対象にし、園・支援拠点等との複合施設を除外。
+var OUTING_CATEGORIES=["親子イベント会場","図書館","生涯学習プラザ（公民館相当）","公民館","子どもの博物館・あそび場","科学館","博物館","美術館・博物館","水族館","動物園","公園施設","体験施設","あそびひろば（屋外冒険遊び場）","交流センター","青少年施設・図書室","子どもの本の施設","生涯学習センター","環境学習施設"];
+function isOuting(f){return OUTING_CATEGORIES.indexOf(f.category||"")>=0&&!f.jidokan&&!f.en&&!f.hiroba&&!/児童館|児童センター|保育園|保育所|幼稚園|こども園|子育て支援センター|子育てひろば/.test(f.name||"")}
+var eventFilter=/^(jido|other|outing)$/.test(qs.get("eventType")||"")?qs.get("eventType"):"all";
 function rows(){
  var out=[],nq=state.q?normQ(state.q):"";
  FAC.forEach(function(f){
-  if(state.when==="events"&&eventFilter!=="all"){var isJido=!!f.jidokan||/児童館|児童センター|子ども・子育てプラザ/.test((f.category||"")+f.name);if((eventFilter==="jido")!==isJido)return;}
+  if(state.when==="events"&&eventFilter!=="all"){var isJido=!!f.jidokan||/児童館|児童センター|子ども・子育てプラザ/.test((f.category||"")+f.name);if(eventFilter==="outing"?!isOuting(f):((eventFilter==="jido")!==isJido))return;}
   if(state.city&&f.city!==state.city)return;
   if(state.ward&&f.ward!==state.ward)return;
   var facMatch=!nq||facQ(f).indexOf(nq)>=0;
