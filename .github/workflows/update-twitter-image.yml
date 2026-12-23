@@ -1,0 +1,47 @@
+name: Update twitter:image domain (temporary)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check and update twitter:image urls
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          old = 'https://komurasakikobe-hub.github.io/enteikaihou-map/kobe-kosodate/'
+          new = 'https://kosodate.sobamil.com/'
+          root = pathlib.Path('kobe-kosodate')
+          tw_re = re.compile(r'<meta\b[^>]*(?:property|name)=["\']twitter:image["\'][^>]*>', re.I)
+          tot_tags = tot_old = tot_new = 0
+          changed = []
+          for p in sorted(root.rglob('*.html')):
+              t = p.read_text(encoding='utf-8', errors='ignore')
+              tags = tw_re.findall(t)
+              if tags:
+                  tot_tags += len(tags)
+                  tot_old += sum(x.count(old) for x in tags)
+                  tot_new += sum(x.count(new) for x in tags)
+              nt = tw_re.sub(lambda m: m.group(0).replace(old, new), t)
+              if nt != t:
+                  p.write_text(nt, encoding='utf-8'); changed.append(str(p))
+              rest = nt.count(old)
+              if rest:
+                  print(p, 'remaining_old_total', rest)
+          print('twitter:image tags', tot_tags, 'old', tot_old, 'already_new', tot_new, 'changed files', len(changed))
+          PY
+      - name: Commit and remove temporary workflow
+        run: |
+          rm -f .github/workflows/update-twitter-image.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A kobe-kosodate .github/workflows
+          git diff --cached --stat
+          git commit -m 'Update twitter:image urls to kosodate.sobamil.com'
+          git push
