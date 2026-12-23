@@ -1075,7 +1075,7 @@ function detailHtml(f,ctx,inIW){
  // 以前は公式とイベントが同じURLだと公式ボタンを消し「イベント」だけ出していたため、
  // 住之江児童館など39館で公式ページが見えなかった。同じURLならイベント側を省く。
  var sameLink=lk.hp&&lk.ev&&lk.hp===lk.ev;
- var evBtn=(lk.ev&&!sameLink)?"<a class='iwbtn' target='_blank' rel='noopener' href='"+esc(lk.ev)+"'>"+esc(lk.evLabel)+"</a>":"";
+ var evBtn=(lk.ev&&!sameLink)?"<button type='button' class='iwbtn' data-evlist='1' data-evurl='"+esc(lk.ev)+"'>"+esc(lk.evLabel)+"</button>":"";
  var hpBtn=lk.hp?"<a class='iwbtn"+(sum?"":" primary")+"' target='_blank' rel='noopener' href='"+esc(lk.hp)+"'>"+esc(lk.hpLabel)+"</a>"
   :(lk.src?"<a class='iwbtn"+(sum?"":" primary")+"' target='_blank' rel='noopener' href='"+esc(lk.src)+"'>"+esc(f.city)+"公式ページ</a>":"");
  var newsUrl=f.jidokan&&safeUrl(f.jidokan.newsletter_url);
@@ -1208,7 +1208,7 @@ function bindDetail(root){
   b.addEventListener("click",function(){setAdmCity(b.dataset.admswitch);render();
    var f=FAC.filter(function(x){return x.id===state.facility})[0];
    if(f)openFacility(f)})});
- Array.prototype.forEach.call(root.querySelectorAll("[data-admtab]"),function(b){
+ Array.prototype.forEach.call(root.querySelectorAll('[data-evlist]'),function(b){if(b.dataset.evBound)return;b.dataset.evBound='1';b.addEventListener('click',function(){var d=root.querySelector('details');if(d){d.open=true;if(window.innerWidth<900&&typeof setSheet==='function'){try{setSheet('full')}catch(e){}}setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'})},50);}else if(b.dataset.evurl){window.open(b.dataset.evurl,'_blank','noopener');}});});Array.prototype.forEach.call(root.querySelectorAll("[data-admtab]"),function(b){
   if(b.dataset.admBound)return;b.dataset.admBound="1";
   b.addEventListener("click",function(){
    var sec=b.closest(".admsec");if(!sec)return;
