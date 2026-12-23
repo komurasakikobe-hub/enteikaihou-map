@@ -56,3 +56,16 @@ function gtag(){dataLayer.push(arguments)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hidePast);
   else hidePast();
 })();
+
+/* h1が無いページ（トップ等）に、見た目を変えずh1を補う。生成側でh1が入ったら不要。 */
+(function(){
+  function addH1(){
+    if(document.querySelector('h1')||!document.body)return;
+    var h=document.createElement('h1');
+    h.textContent=(document.title||'関西子育てマップ').split('｜')[0];
+    h.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+    document.body.insertBefore(h,document.body.firstChild);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addH1);
+  else addH1();
+})();
