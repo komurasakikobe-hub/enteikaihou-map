@@ -1,0 +1,84 @@
+name: Update canonical domain (temporary)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: check or apply
+        required: true
+        default: check
+        type: choice
+        options: [check, apply]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect and optionally update canonical, og:url, sitemap
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          python3 - <<'PY'
+          import os, re, pathlib
+          old = 'https://komurasakikobe-hub.github.io/enteikaihou-map/kobe-kosodate/'
+          new = 'https://kosodate.sobamil.com/'
+          root = pathlib.Path('kobe-kosodate')
+          mode = os.environ['MODE']
+          print('MODE', mode)
+          targets = sorted(root.rglob('*.html'))
+          for extra in ['sitemap.xml', 'robots.txt']:
+              p = root / extra
+              if p.exists():
+                  targets.append(p)
+          tag_re = re.compile(r'<(?:link|meta)\b[^>]*(?:rel=["\']canonical["\']|(?:property|name)=["\']og:url["\'])[^>]*>', re.I)
+          changed = []
+          for p in targets:
+              text = p.read_text(encoding='utf-8', errors='ignore')
+              n_old = text.count(old)
+              if n_old == 0:
+                  continue
+              tags = tag_re.findall(text)
+              n_tag_old = sum(t.count(old) for t in tags)
+              print(f'FILE {p} old_total={n_old} canonical_og_tags={len(tags)} old_in_tags={n_tag_old}')
+              for t in tags:
+                  if old in t:
+                      print('  TAG', t[:300])
+              if p.name == 'sitemap.xml':
+                  print('  SITEMAP old urls:', n_old)
+              if p.name == 'robots.txt':
+                  for line in text.splitlines():
+                      if old in line:
+                          print('  ROBOTS', line)
+              # Show old-url occurrences outside canonical/og tags (excluding sitemap/robots)
+              if p.suffix == '.html':
+                  stripped = tag_re.sub('', text)
+                  rest = stripped.count(old)
+                  if rest:
+                      print(f'  OTHER_OLD_OCCURRENCES {rest}')
+                      for m in list(re.finditer(re.escape(old), stripped))[:5]:
+                          s = max(0, m.start()-80); e = m.end()+80
+                          print('   OTHER_CTX', stripped[s:e].replace(chr(10),' ')[:220])
+              if mode == 'apply':
+                  if p.name == 'sitemap.xml':
+                      new_text = text.replace(old, new)
+                  elif p.name == 'robots.txt':
+                      new_text = re.sub(r'(?im)^(Sitemap:\s*)' + re.escape(old), r'\g<1>' + new, text)
+                  else:
+                      new_text = tag_re.sub(lambda m: m.group(0).replace(old, new), text)
+                  if new_text != text:
+                      p.write_text(new_text, encoding='utf-8')
+                      changed.append(str(p))
+          print('CHANGED', changed)
+          PY
+      - name: Commit changes
+        if: inputs.mode == 'apply'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add kobe-kosodate
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'Update canonical, og:url and sitemap to kosodate.sobamil.com' && git push; fi
