@@ -21,3 +21,38 @@ function gtag(){dataLayer.push(arguments)}
  gtag("js",new Date());
  gtag("config","G-F4VJ1LXXWG");
 })();
+
+/* 共通の小整備（2026-12-24）: favicon指定と、市別ページ「近い日程」の過ぎた日付を隠す。
+   生成側で同じ処理が入ったら、この塊は削除してよい。 */
+(function(){
+  if(!document.querySelector('link[rel="icon"]')){
+    var l=document.createElement('link');
+    l.rel='icon';l.type='image/svg+xml';l.href='favicon.svg';
+    (document.head||document.documentElement).appendChild(l);
+  }
+  function hidePast(){
+    var now=new Date();
+    var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    document.querySelectorAll('.city-events').forEach(function(ul){
+      var visible=0;
+      ul.querySelectorAll('li').forEach(function(li){
+        var el=li.querySelector('.city-date');
+        var m=el&&el.textContent.match(/(\d{1,2})\/(\d{1,2})/);
+        if(!m){visible++;return;}
+        var d=new Date(today.getFullYear(),Number(m[1])-1,Number(m[2]));
+        var diff=(d-today)/86400000;
+        if(diff<-182)d.setFullYear(d.getFullYear()+1);
+        else if(diff>182)d.setFullYear(d.getFullYear()-1);
+        if(d<today)li.remove();else visible++;
+      });
+      if(!visible&&!ul.dataset.ksEmpty){
+        ul.dataset.ksEmpty='1';
+        var li=document.createElement('li');
+        li.textContent='近い日程の行事は現在ありません。';
+        ul.appendChild(li);
+      }
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hidePast);
+  else hidePast();
+})();
