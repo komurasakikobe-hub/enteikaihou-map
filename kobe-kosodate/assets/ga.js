@@ -69,3 +69,14 @@ function gtag(){dataLayer.push(arguments)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addH1);
   else addH1();
 })();
+
+/* manifest参照を正しい実ファイル名 manifest.webmanifest にそろえる。
+   参照が無いページ（トップ等）には補い、manifest.json を指していたら直す。
+   生成側で静的に入ったら不要。 */
+(function(){
+  var m=document.querySelector('link[rel="manifest"]');
+  if(m){if(/manifest\.json($|\?)/.test(m.getAttribute('href')||''))m.href='manifest.webmanifest';return;}
+  var l=document.createElement('link');
+  l.rel='manifest';l.href='manifest.webmanifest';
+  (document.head||document.documentElement).appendChild(l);
+})();
