@@ -1,0 +1,28 @@
+name: Inspect evBtn (temporary)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+      - name: Print evBtn code
+        run: |
+          git log --oneline -15 -- kobe-kosodate/assets/map.js
+          python3 - <<'PY'
+          import pathlib, re
+          t = pathlib.Path('kobe-kosodate/assets/map.js').read_text(encoding='utf-8')
+          for kw in ['evBtn', 'sameLink', '詳しく見る', '今後の日程', 'newsBtn']:
+              for m in re.finditer(re.escape(kw), t):
+                  s = t[max(0,m.start()-900):m.start()+900]
+                  print('===', kw, m.start())
+                  for i in range(0, len(s), 350):
+                      print(s[i:i+350].replace(chr(10),' '))
+          PY
