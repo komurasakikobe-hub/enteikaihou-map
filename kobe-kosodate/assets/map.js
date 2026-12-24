@@ -3,7 +3,7 @@
 function ksSaved(){var h=history.state;return typeof window.ksQuery==="string"?window.ksQuery:(h&&typeof h.ksq==="string"?h.ksq:location.search)}
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.24-105";
+var SITE_VERSION="2026.12.24-106";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
