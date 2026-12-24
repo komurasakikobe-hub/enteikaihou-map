@@ -1,7 +1,9 @@
 // 関西子育てマップ 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
+// 画面の復元に使うクエリ。ga.js は配信時に defer されるため、window.ksQuery がまだ無ければ ga.js が保存した history.state を読む（634）
+function ksSaved(){var h=history.state;return typeof window.ksQuery==="string"?window.ksQuery:(h&&typeof h.ksq==="string"?h.ksq:location.search)}
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.24-103";
+var SITE_VERSION="2026.12.24-104";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -10,7 +12,7 @@ function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate
 function parseISO(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||""));if(!m)return new Date(NaN);var d=new Date(+m[1],+m[2]-1,+m[3]);return(d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3])?d:new Date(NaN)}
 function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function cleanNote(n){if(!n)return"";var a=String(n).split("。").filter(function(x){return x&&!/抽出|取得|転記|未確認|テキスト|だより|確認でき|市の定例情報|各日の実施|記載なし|明記なし|出典は|収録|要再確認|推測/.test(x)});return a.length?a.join("。")+"。":""}
-function today(){var m=/[?&]today=(\d{4}-\d{2}-\d{2})/.exec(window.ksQuery||location.search);var d=m?parseISO(m[1]):new Date();if(isNaN(d.getTime()))d=new Date();d.setHours(0,0,0,0);return d}
+function today(){var m=/[?&]today=(\d{4}-\d{2}-\d{2})/.exec(ksSaved());var d=m?parseISO(m[1]):new Date();if(isNaN(d.getTime()))d=new Date();d.setHours(0,0,0,0);return d}
 var BASE=today(), NOW=new Date();
 function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
 function lab(d){return (d.getMonth()+1)+"/"+d.getDate()+"（"+WD[d.getDay()]+")"}
@@ -456,7 +458,7 @@ function hirobaAgeMatch(f,age){if(!age||!f.hiroba)return true;var a=f.hiroba.age
  return true}
 
 // ---- 状態（URL・端末内保存） ----
-var qs=new URLSearchParams(window.ksQuery||location.search);
+var qs=new URLSearchParams(ksSaved());
 var state={when:qs.get("when")||"today",kinds:{},age:qs.get("age")||"",ward:qs.get("ward")||"",city:qs.get("city")||"",q:qs.get("q")||"",
  freeOnly:qs.get("free")==="1",indoorOnly:qs.get("indoor")==="1",favOnly:qs.get("fav")==="1",sort:"time",radius:qs.get("radius")||"",facility:qs.get("facility")||"",ageBoost:"",shareDate:qs.get("date")||"",shareEvent:qs.get("event")||""};
 (qs.get("kind")||"").split(",").forEach(function(k){if(k)state.kinds[k]=true});
@@ -516,7 +518,7 @@ function syncUrl(){var p=new URLSearchParams();
  if(state.age)p.set("age",state.age);if(state.q)p.set("q",state.q);
  var ks=Object.keys(state.kinds).filter(function(k){return state.kinds[k]});if(ks.length)p.set("kind",ks.join(","));
  if(state.freeOnly)p.set("free","1");if(state.indoorOnly)p.set("indoor","1");if(state.favOnly)p.set("fav","1");if(state.radius)p.set("radius",state.radius);if(state.facility)p.set("facility",state.facility);
- var t=/[?&]today=(\d{4}-\d{2}-\d{2})/.exec(window.ksQuery||location.search);if(t)p.set("today",t[1]);
+ var t=/[?&]today=(\d{4}-\d{2}-\d{2})/.exec(ksSaved());if(t)p.set("today",t[1]);
  if(window.ksReplace)ksReplace(p.toString())}
 
 function distM(a,b){var R=6371000,p=Math.PI/180;var x=(b.lng-a.lng)*p*Math.cos((a.lat+b.lat)/2*p),y=(b.lat-a.lat)*p;return Math.sqrt(x*x+y*y)*R}
@@ -2256,6 +2258,6 @@ ga("entry",{page:"top",when:state.when,city:state.city||"all"});
 if(birthValue())applyBirth();
 if(state.facility){var _df=FAC.filter(function(f){return f.id===state.facility||(f.en&&f.en.id===state.facility)})[0];if(_df)setTimeout(function(){openFacility(_df);if(qs.get("adm")==="1"||qs.get("prof")==="1")setTimeout(function(){var d=document.querySelector(".iwmore");if(d)d.open=true;var s=document.querySelector(qs.get("prof")==="1"?".profsec":".admsec");if(s)s.scrollIntoView({block:"start"})},700)},600)}
 setInterval(function(){var n=new Date();
- if(iso(n)!==iso(BASE)&&!/[?&]today=/.test(window.ksQuery||location.search)){location.reload();return}
+ if(iso(n)!==iso(BASE)&&!/[?&]today=/.test(ksSaved())){location.reload();return}
  NOW=n;render()},300000);
 })();

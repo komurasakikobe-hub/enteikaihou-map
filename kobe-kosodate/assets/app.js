@@ -1,4 +1,6 @@
 function stn(f) { var s = window.stationText ? window.stationText(f.lat, f.lng) : ""; return s ? "<br>" + s : ""; }
+// 画面の復元に使うクエリ。ga.js は配信時に defer されるため、window.ksQuery がまだ無ければ ga.js が保存した history.state を読む（634）
+function ksSaved(){var h=history.state;return typeof window.ksQuery==="string"?window.ksQuery:(h&&typeof h.ksq==="string"?h.ksq:location.search)}
 // 神戸市子育て地域サイト 試作 共通JS
 // データは build.py が data/*.json と各ページ埋め込みJSONの両方を生成する。
 // http配信時は data/*.json を優先し、file:// では埋め込みJSONを読む。
@@ -16,13 +18,13 @@ function stn(f) { var s = window.stationText ? window.stationText(f.lat, f.lng) 
   }
   // 検証用: ?today=2027-01-07 で基準日を差し替えられる（通常は端末の日付）
   function today() {
-    var m = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(window.ksQuery||location.search);
+    var m = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(ksSaved());
     var d = m ? parseISO(m[1]) : new Date();
     d.setHours(0, 0, 0, 0);
     return d;
   }
   function queryParam(name) {
-    var m = new RegExp("[?&]" + name + "=([^&]+)").exec(window.ksQuery||location.search);
+    var m = new RegExp("[?&]" + name + "=([^&]+)").exec(ksSaved());
     return m ? decodeURIComponent(m[1]) : "";
   }
   function embedded(id) {
