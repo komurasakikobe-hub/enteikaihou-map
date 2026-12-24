@@ -3,7 +3,7 @@
 function ksSaved(){var h=history.state;return typeof window.ksQuery==="string"?window.ksQuery:(h&&typeof h.ksq==="string"?h.ksq:location.search)}
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.24-104";
+var SITE_VERSION="2026.12.24-105";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -1597,6 +1597,64 @@ function thinCityNotes(rs){
   var n=rs.filter(function(r){return r.e&&!r.undated&&r.date&&iso(r.date)===iso(d)}).length;
   if(n===0)html+=thinCityNoteHtml([d],true);else if(n<=2)html+=thinCityNoteHtml([d],false)});
  return html}
+// 行事が0件のときの案内（項目635）。件数は一覧と同じ rows() の条件で数える。
+var NY_FROM="2026-12-28",NY_TO="2027-01-04";
+var EVENT_KINDS={};FAC.forEach(function(f){f.events.forEach(function(e){EVENT_KINDS[e.kind]=1})});
+function guideTarget(){
+ var p=state.when==="events"?state.period:state.when,dow=BASE.getDay(),out=[],i,n;
+ if(p==="today")return[BASE];
+ if(p==="tomorrow")return[addDays(BASE,1)];
+ if(p==="weekend")return dow===0?[BASE]:[addDays(BASE,6-dow),addDays(BASE,7-dow)];
+ if(/^date:/.test(p))return[parseISO(p.slice(5))];
+ n=p==="week"?6:(state.when==="events"&&p==="all")?60:-1;
+ for(i=0;i<=n;i++)out.push(addDays(BASE,i));
+ return out.length?out:null}
+function rowsAs(when,period){
+ var w=state.when,p=state.period;state.when=when;state.period=period;
+ try{return rows()}finally{state.when=w;state.period=p}}
+function nextEventDay(after){
+ var days={},last=iso(after),d,keys,i,rr,k;
+ FAC.forEach(function(f){f.events.forEach(function(e){(e.dates||[]).forEach(function(x){if(x>last)days[x]=1})})});
+ for(d=addDays(after,1);iso(d)<=REGULAR_UNTIL;d=addDays(d,1))days[iso(d)]=1;
+ keys=Object.keys(days).sort();
+ for(i=0;i<keys.length;i++){k="date:"+keys[i];
+  rr=(state.when==="events"?rowsAs("events",k):rowsAs(k,"all")).filter(function(r){return r.e&&!r.undated});
+  if(rr.length)return{date:parseISO(keys[i]),n:rr.filter(function(r){return !r.regular}).length,m:rr.filter(function(r){return r.regular}).length}}
+ return null}
+function emptyGuideHtml(rs){
+ var dates=guideTarget();if(!dates)return "";
+ var allPeriod=state.when==="events"&&state.period==="all";
+ if(rs.some(function(r){return r.e&&(allPeriod||!r.undated)}))return "";
+ var ks=Object.keys(state.kinds).filter(function(k){return state.kinds[k]});
+ if(ks.length&&!ks.some(function(k){return EVENT_KINDS[k]}))return "";
+ var filtered=!!(ks.length||state.age||state.q||state.freeOnly||state.indoorOnly||state.favOnly||state.radius||(state.when==="events"&&eventFilter!=="all"));
+ var ny=dates.length<=7&&dates.some(function(d){var k=iso(d);return k>=NY_FROM&&k<=NY_TO});
+ var scope=[dates.length>1?"この期間":"この日"];
+ if(state.ward)scope.push("この区");else if(state.city)scope.push("この市");
+ if(filtered||(!state.city&&!state.ward))scope.push("この条件");
+ var lines=[];
+ if(ny)lines.push("年末年始はお休みの施設が多くなります。行く前に施設へご確認ください。");
+ else if(dates.length===1&&HOL.has(iso(dates[0])))lines.push("この日は祝日のため休館が多くなります。行く前に施設へご確認ください。");
+ lines.push(scope.join("・")+"で登録されている行事はありません。");
+ var nx=nextEventDay(dates[dates.length-1]);
+ var link=function(attr,label){return "<button type='button' "+attr+" style='display:block;background:none;border:0;padding:8px 0;font:inherit;color:inherit;text-decoration:underline;text-align:left;cursor:pointer'>"+label+"</button>"};
+ var next;
+ if(nx)next="次に登録されている行事がある日："+lab(nx.date)+(nx.n?"　行事"+nx.n+"件":"")+(nx.m?"　曜日定例"+nx.m+"件":"")+
+  link("data-guide='date' data-date='"+iso(nx.date)+"'",lab(nx.date)+"を表示する");
+ else next="収録しているデータの範囲では、この後に登録されている行事はありません。<br>";
+ var a=function(href,label){return "<a href='"+href+"' style='display:block;padding:8px 0'>"+label+"</a>"};
+ var go=rowsAs("daretsu","all").length?link("data-guide='daretsu'","こども誰でも通園の施設を見る"):a("daretsu.html","こども誰でも通園の一覧を見る");
+ go+=rowsAs("jidokan","all").length?link("data-guide='jidokan'","児童館の一覧を見る"):
+  rowsAs("facility","all").length?link("data-guide='facility'","施設の一覧を見る"):a("cities.html","市ごとの入口を見る");
+ if(CITY_OFFICIAL[state.city])go+=a(CITY_OFFICIAL[state.city]+"' target='_blank' rel='noopener",esc(state.city)+"公式ページを見る");
+ return "<div class='none' id='emptyguide'>"+lines.join("<br>")+"<br>"+next+go+"</div>"}
+function bindEmptyGuide(list){
+ Array.prototype.forEach.call(list.querySelectorAll("[data-guide]"),function(b){b.addEventListener("click",function(){
+  var g=b.getAttribute("data-guide");
+  if(g==="daretsu"||g==="jidokan"){var t=document.querySelector("#purpose a[href*='when="+g+"']");if(t)t.click();return}
+  clearDetailSelection();setPeriod(g==="date"?"date:"+b.getAttribute("data-date"):"facility");syncPurposeTabs();
+  var wd=document.getElementById("whendate");if(wd)wd.value=g==="date"?b.getAttribute("data-date"):"";
+  syncDateLabel();ga("when_select",{when:g==="date"?"date":"facility"});render();resetListScroll();fitVisible()})})}
 function render(){
  syncUrl();
  var filterEl=document.getElementById("eventfilter");filterEl.hidden=state.when!=="events";
@@ -1649,16 +1707,17 @@ function render(){
   mapFailed?"地図を読み込めませんでした。一覧から探せます。行をタップすると詳細が開きます。":
   eveningDefault&&state.when==="tomorrow"?"17時を過ぎたため、明日の予定を表示しています（「今日」で本日分に戻れます）。":"";
  var list=document.getElementById("list");
+ var guide=emptyGuideHtml(rs);
  if(!rs.length&&!(openRows.length&&state.when!=="facility")){
   var extra="";
-  var sd=selectedDate();if(sd&&HOL.has(iso(sd)))extra+="<br>この日は祝日・年末年始のため休館が多くなります。行く前に施設へご確認ください。";
+  var sd=selectedDate();if(!guide&&sd&&HOL.has(iso(sd)))extra+="<br>この日は祝日・年末年始のため休館が多くなります。行く前に施設へご確認ください。";
   if(state.ward)extra+="<br>"+esc(state.ward)+"の行事はまだ載せていないものもあります。園・誰でも通園・児童館・子育てひろばの施設は地図・一覧で探せます。";
    if(state.q&&state.when==="today")extra+="<br>「"+esc(state.q)+"」は今日の行事にはありません。「施設を探す」で施設名から探せる場合があります。";
   if(state.when!=="daretsu"&&FACILITY_CITIES.indexOf(state.city)>=0&&(state.freeOnly||state.indoorOnly||state.age))extra+="<br>"+esc(state.city)+"の施設は、予約不要・室内・年齢の条件では絞れません（公式一覧にその情報がないため）。条件を消すと表示されます。";
   // v74: 空結果でも日ごとの0件注記を出す。今週末は selectedDate() が null のため、
   // 汎用の0件文では土日どちらの日付も付かなかった。thinCityNotes(rs) に任せると
   // 両日0件でも土日それぞれの日付付き0件文と市公式導線が出る（単日・7日以内も同じ経路）。
-  list.innerHTML="<div class='none'>条件に合うものがありません。日付を変えるか「施設を探す」に切り替えるか、絞り込みの「条件をすべて消す」を押してみてください。"+extra+"</div>"+dareNoAgeNote()+thinCityNotes(rs)+footHtml();
+  list.innerHTML=guide?guide+(extra?"<div class='none'>"+extra.replace(/^<br>/,"")+"</div>":"")+footHtml():"<div class='none'>条件に合うものがありません。日付を変えるか「施設を探す」に切り替えるか、絞り込みの「条件をすべて消す」を押してみてください。"+extra+"</div>"+dareNoAgeNote()+thinCityNotes(rs)+footHtml();
  }else{
   var endedShown=false,regularShown=false,openShown=false,farShown=false;
   // 表示順: 日付確認済み行事 → 開いている場所 → 曜日定例（施設行・日付未確定は末尾側の元の順）
@@ -1682,8 +1741,8 @@ function render(){
   rs.forEach(function(r){if(r.regular)items.push({r:r})});
   }
   var _locHint=home?"":"<div class='lochint'><button type='button' id='listlocbtn'>住所を登録すると近い順になります</button></div>";
-  var _thin=thinCityNotes(rs);
-  list.innerHTML=dareNoAgeNote()+_thin+_locHint+items.slice(0,state.limit||60).map(function(it,i){
+  var _thin=guide?"":thinCityNotes(rs);
+  list.innerHTML=dareNoAgeNote()+guide+_thin+_locHint+items.slice(0,state.limit||60).map(function(it,i){
    if(it.head==="open"){
     var dlab=selectedDate()?lab(selectedDate()):"";
     return "<div class='sechead'><button type='button' id='opentoggle' aria-expanded='"+openExpanded+"'>"+
@@ -1764,6 +1823,7 @@ function render(){
   var _hsb=document.getElementById("homescreen-close");
   if(_hsb)_hsb.addEventListener("click",function(){
    try{localStorage.setItem("kosodate-homescreen-hint","1")}catch(e){}render()});
+ bindEmptyGuide(list);
  var ot=document.getElementById("opentoggle");
  if(ot)ot.addEventListener("click",function(){state.openExpanded=!openExpanded;render()});
  var mb=document.getElementById("morebtn");if(mb)mb.addEventListener("click",function(){state.limit=(state.limit||60)+150;render()});
