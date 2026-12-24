@@ -1,7 +1,7 @@
 // 関西子育てマップ 地図中心トップ（v14 実相談反映：集約・ピン上限・淡い点 2026-12-17）
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.24-102";
+var SITE_VERSION="2026.12.24-103";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -369,12 +369,52 @@ function deadlineRisk(date,e){ // 申込締切が今日以前に来ている行�
  if(/当日可|当日朝可|当日参加可/.test((e&&e.booking)||""))return false;
  if(diff===1)return bookingClass(e)==="required"&&/前日|申込|予約/.test((e&&e.booking)||"");
  return /前日|2日前|前月|申込開始|要予約|電話申込|電話予約|申込制/.test((e&&e.booking)||"")}
-function ageMatch(e,age){ // age: "0","1","2","3","elem" / 戻り: true=対象, false=対象外, null=記載なし
+function ageBucketsFromText(ages){
+ var set={},unknown={};
+ function addYear(y){ if(y<=2)set[String(y)]=1; else if(y<=5)set["3"]=1; else if(y<=12)set.elem=1; }
+ function addRange(lo,hi){ for(var y=lo;y<=hi&&y<=12;y++)addYear(y); }
+ (ages||[]).forEach(function(raw){
+  var s=String(raw).replace(/[～~]/g,"〜"),m;
+  if(s==="0〜2歳"){addRange(0,2);return}
+  if(s==="3歳〜就学前"){set["3"]=1;return}
+  if(s==="小学生"){set.elem=1;return}
+  if(/年齢制限なし/.test(s)){addRange(0,12);return}
+  if(/未就学児・小中学生/.test(s)){addRange(0,12);return}
+  // 「主に乳幼児（0〜3歳頃。区により「概ね3歳未満」）」は3歳を含むか表記上確定しないため、
+  // 0〜2歳だけを対象とし、3歳（3歳〜就学前枠）は不明として残す
+  if(/0〜3歳頃/.test(s)){addRange(0,2);unknown["3"]=1;return}
+  // 数値範囲: 0〜3歳 / 0歳〜3歳 / 1歳〜概ね3歳未満 / 3か月〜1歳 / 生後6か月〜12歳 など
+  m=s.match(/(\d+)(か月|歳)?(?:児)?〜(?:概ね|おおむね)?(\d+)歳(未満)?/);
+  if(m){var lo=m[2]==="か月"?0:+m[1],hi=+m[3]-(m[4]?1:0);addRange(lo,hi);return}
+  // 上限が就学前・就園前・未就学・入園前・未入園: 0歳〜就学前 / 1歳〜就学前 など
+  m=s.match(/(\d+)歳(?:児)?〜(?:就学前|就園前|未就学|入園前|未入園)/);
+  if(m){addRange(+m[1],5);return}
+  m=s.match(/(\d+)歳〜小学生/);
+  if(m){addRange(+m[1],12);return}
+  // おおむね4歳未満 / 概ね3歳未満 / 1歳未満
+  m=s.match(/(\d+)歳未満/);
+  if(m){addRange(0,+m[1]-1);return}
+  // 単独・列挙: 0歳 / 0・1歳 / プレママ・0歳（列挙は各数字を拾う）
+  if(/^\d+(・\d+)*歳$/.test(s)||/・\d+歳$/.test(s)){
+   s.match(/\d+/g).forEach(function(n){addYear(+n)});return}
+  // 下限のみ: 0歳〜 / 0歳から / 2歳児以上 / 3歳〜
+  // 上限が書かれていないため、就学前までを対象とし、小学生枠は不明として残す
+  // （「年齢制限なし」と明記されたものは上で全対象にしている）
+  m=s.match(/(\d+)歳(?:児)?(?:〜|から|以上)/);
+  if(m){addRange(+m[1],5);unknown.elem=1;return}
+  // 就学前・就園前・未就園児・乳幼児など、年齢の数字が無い表記は推測しない。
+  // ただし「就学前」「未就園」等と書かれていれば小学生枠だけは対象外と読み取れる
+  unknown["0"]=unknown["1"]=unknown["2"]=unknown["3"]=1;
+  if(!/就学前|就園前|未就園|未就学|入園前|乳幼児/.test(s))unknown.elem=1;
+ });
+ return {set:set,unknown:unknown};
+}
+function ageMatch(e,age){ // age: "0","1","2","3","elem" / 戻り: true=対象, false=対象外, null=不明（表示を残す）
  if(!age)return true;var ages=e.ages||[];if(!ages.length)return null;
  if(e.age_set)return e.age_set.indexOf(String(age))>=0;
- if(age==="elem")return ages.indexOf("小学生")>=0;
- if(age==="3")return ages.indexOf("3歳〜就学前")>=0;
- return ages.indexOf("0〜2歳")>=0}
+ var r=ageBucketsFromText(ages);
+ if(r.set[String(age)])return true;
+ return r.unknown[String(age)]?null:false}
 function ageRankRow(r){ // 生年月から出した年齢に合う行を先に（対象外も消さない）
  var age=state.ageBoost;if(!age||state.age)return 1;
  if(r.e){var m=ageMatch(r.e,age);return m===true?0:m===null?1:2}
