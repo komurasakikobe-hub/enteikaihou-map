@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "2026.12.22-94",
+  "version": "2026.12.24-102",
   "checked": "2026-12-22",
   "note": "v94候補：行事追加・イベント絞り込み。公開前検証用。"
  },
@@ -112,6 +112,38 @@
      "ages": [],
      "booking_status": "required",
      "deadline_days_before": 2
+    },
+    {
+     "title": "1月の園庭開放",
+     "kind": "園庭開放",
+     "time": "",
+     "dates": [
+      "2027-01-12"
+     ],
+     "days": [],
+     "booking": "要申込",
+     "booking_status": "required",
+     "note": "無料。申込期間1/4〜1/8。掲示板に表示されていた日付のみ収録。 （2026-12-24確認）",
+     "source": "https://pc.tamemap.net/2810101/event/165513",
+     "ages": [],
+     "valid_until": "2027-01-12"
+    },
+    {
+     "title": "第3回 すくすくベビー",
+     "kind": "親子活動",
+     "time": "",
+     "dates": [
+      "2027-01-08"
+     ],
+     "days": [],
+     "booking": "要申込",
+     "booking_status": "required",
+     "note": "無料・先着順。掲示板に表示されていた日付のみ収録。 （2026-12-24確認）",
+     "source": "https://pc.tamemap.net/2810101/event/161807",
+     "ages": [
+      "0〜2歳"
+     ],
+     "valid_until": "2027-01-08"
     }
    ],
    "city": "神戸市"
@@ -342,11 +374,60 @@
      ],
      "days": [],
      "booking": "前日までに電話申込",
-     "note": "電話は平日10〜15時。雨天中止。12月は16・24日（12/13収録時点）。2027年1月分は未公表（12/13収録時点）。",
+     "note": "電話は平日10〜15時。雨天中止。12月は16・24日（12/13収録時点）。",
      "source": "https://pc.tamemap.net/2810101/event/162617?locale=ja",
      "ages": [],
      "booking_status": "required",
      "deadline_days_before": 1
+    },
+    {
+     "title": "お母さんと赤ちゃんのためのリフレッシュヨガ",
+     "kind": "親子活動",
+     "time": "",
+     "dates": [
+      "2027-01-18"
+     ],
+     "days": [],
+     "booking": "要申込",
+     "booking_status": "required",
+     "note": "無料。申込期間1/4〜1/15。 （2026-12-24確認）",
+     "source": "https://pc.tamemap.net/2810101/event/165165",
+     "ages": [
+      "0〜2歳"
+     ],
+     "valid_until": "2027-01-18"
+    },
+    {
+     "title": "お母さんとあかちゃんのためのリフレッシュヨガ",
+     "kind": "親子活動",
+     "time": "",
+     "dates": [
+      "2027-01-25"
+     ],
+     "days": [],
+     "booking": "要申込",
+     "booking_status": "required",
+     "note": "無料。申込期間1/4〜1/22。 （2026-12-24確認）",
+     "source": "https://pc.tamemap.net/2810101/event/165167",
+     "ages": [
+      "0〜2歳"
+     ],
+     "valid_until": "2027-01-25"
+    },
+    {
+     "title": "絵本の読み聞かせ",
+     "kind": "親子活動",
+     "time": "",
+     "dates": [
+      "2027-01-26"
+     ],
+     "days": [],
+     "booking": "要申込",
+     "booking_status": "required",
+     "note": "無料。 （2026-12-24確認）",
+     "source": "https://pc.tamemap.net/2810101/event/165171",
+     "ages": [],
+     "valid_until": "2027-01-26"
     }
    ],
    "city": "神戸市"
@@ -819,6 +900,36 @@
      "source": "https://pc.tamemap.net/2810101/event/164012?locale=ja",
      "ages": [],
      "booking_status": "required"
+    },
+    {
+     "title": "1月 園庭開放だより",
+     "kind": "園庭開放",
+     "time": "",
+     "dates": [
+      "2027-01-07"
+     ],
+     "days": [],
+     "booking": "要申込",
+     "booking_status": "required",
+     "note": "無料。掲示板に表示されていた日付のみ収録。他の日は施設にご確認ください。 （2026-12-24確認）",
+     "source": "https://pc.tamemap.net/2810101/event/165586",
+     "ages": [],
+     "valid_until": "2027-01-07"
+    },
+    {
+     "title": "誕生日カード プレゼント",
+     "kind": "親子活動",
+     "time": "",
+     "dates": [
+      "2027-01-07"
+     ],
+     "days": [],
+     "booking": "要申込",
+     "booking_status": "required",
+     "note": "無料。掲示板に表示されていた日付のみ収録。 （2026-12-24確認）",
+     "source": "https://pc.tamemap.net/2810101/event/158183",
+     "ages": [],
+     "valid_until": "2027-01-07"
     }
    ],
    "city": "神戸市"
@@ -1183,6 +1294,23 @@
      "source": "https://www.city.kobe.lg.jp/documents/3559/20260511_higasinada.pdf",
      "ages": [],
      "booking_status": "unknown"
+    },
+    {
+     "title": "ベビーマッサージ＆ランチ会",
+     "kind": "親子活動",
+     "time": "",
+     "dates": [
+      "2027-01-15"
+     ],
+     "days": [],
+     "booking": "要申込",
+     "booking_status": "required",
+     "note": "1,000円。申込期間12/23〜1/14（電話）。 （2026-12-24確認）",
+     "source": "https://pc.tamemap.net/2810101/event/165578",
+     "ages": [
+      "0〜2歳"
+     ],
+     "valid_until": "2027-01-15"
     }
    ],
    "city": "神戸市"
@@ -2770,6 +2898,116 @@
      "source": "https://www.city.kobe.lg.jp/b66042/kuyakusho/higashinadaku/oshirase/oyakohurattohiroba.html",
      "time": "午後のみ",
      "title": "助産師相談"
+    },
+    {
+     "title": "身長・体重測定",
+     "kind": "子育て相談",
+     "time": "",
+     "dates": [
+      "2027-01-06",
+      "2027-01-13",
+      "2027-01-20",
+      "2027-01-27"
+     ],
+     "days": [],
+     "booking": "予約の要否は施設にご確認ください",
+     "booking_status": "unknown",
+     "note": "毎週水曜日。 （2026-12-24確認）",
+     "source": "https://www.city.kobe.lg.jp/b66042/kuyakusho/higashinadaku/oshirase/oyakohurattohiroba.html",
+     "ages": [
+      "0〜2歳"
+     ],
+     "valid_until": "2027-01-27"
+    },
+    {
+     "title": "子育て講座",
+     "kind": "親子活動",
+     "time": "9:15–11:30",
+     "dates": [
+      "2027-01-07",
+      "2027-01-14",
+      "2027-01-21"
+     ],
+     "days": [],
+     "booking": "事前申込抽選制",
+     "booking_status": "required",
+     "note": "9:15–10:00は個別相談、10:30–11:30が講座。 （2026-12-24確認）",
+     "source": "https://www.city.kobe.lg.jp/b66042/kuyakusho/higashinadaku/oshirase/oyakohurattohiroba.html",
+     "ages": [
+      "0〜2歳"
+     ],
+     "valid_until": "2027-01-21"
+    },
+    {
+     "title": "おやこふらっとひろば東灘ぷち（オンライン）",
+     "kind": "親子活動",
+     "time": "9:30–10:00",
+     "dates": [
+      "2027-01-07",
+      "2027-01-14",
+      "2027-01-21"
+     ],
+     "days": [],
+     "booking": "予約制",
+     "booking_status": "required",
+     "note": "0か月〜3か月くらいの赤ちゃんの保護者向け。 （2026-12-24確認）",
+     "source": "https://www.city.kobe.lg.jp/b66042/kuyakusho/higashinadaku/oshirase/oyakohurattohiroba.html",
+     "ages": [
+      "0〜2歳"
+     ],
+     "valid_until": "2027-01-21"
+    },
+    {
+     "title": "助産師相談",
+     "kind": "子育て相談",
+     "time": "午後",
+     "dates": [
+      "2027-01-08",
+      "2027-01-19"
+     ],
+     "days": [],
+     "booking": "事前予約制",
+     "booking_status": "required",
+     "note": "（2026-12-24確認）",
+     "source": "https://www.city.kobe.lg.jp/b66042/kuyakusho/higashinadaku/oshirase/oyakohurattohiroba.html",
+     "ages": [
+      "0〜2歳"
+     ],
+     "valid_until": "2027-01-19"
+    },
+    {
+     "title": "ちょっと防災",
+     "kind": "親子活動",
+     "time": "",
+     "dates": [
+      "2027-01-18"
+     ],
+     "days": [],
+     "booking": "予約の要否は施設にご確認ください",
+     "booking_status": "unknown",
+     "note": "（2026-12-24確認）",
+     "source": "https://www.city.kobe.lg.jp/b66042/kuyakusho/higashinadaku/oshirase/oyakohurattohiroba.html",
+     "ages": [
+      "0〜2歳"
+     ],
+     "valid_until": "2027-01-18"
+    },
+    {
+     "title": "終日自由に遊べるひろば",
+     "kind": "自由遊び",
+     "time": "",
+     "dates": [
+      "2027-01-28"
+     ],
+     "days": [],
+     "booking": "予約の要否は施設にご確認ください",
+     "booking_status": "unknown",
+     "note": "（2026-12-24確認）",
+     "source": "https://www.city.kobe.lg.jp/b66042/kuyakusho/higashinadaku/oshirase/oyakohurattohiroba.html",
+     "ages": [
+      "0〜2歳"
+     ],
+     "valid_until": "2027-01-28"
     }
    ],
    "id": "tmp-higashinada-oyako-furatto",
@@ -8138,6 +8376,21 @@
       "3歳〜就学前",
       "小学生"
      ]
+    },
+    {
+     "title": "親子たいそう",
+     "kind": "児童館",
+     "time": "",
+     "dates": [
+      "2027-01-18"
+     ],
+     "days": [],
+     "booking": "要申込",
+     "booking_status": "required",
+     "note": "無料。申込は1/15まで（電話）。 （2026-12-24確認）",
+     "source": "https://pc.tamemap.net/2810101/event/163668",
+     "ages": [],
+     "valid_until": "2027-01-18"
     }
    ],
    "city": "神戸市"
@@ -20553,6 +20806,21 @@
      "source": "https://www.nishi.or.jp/access/koen/kidspark/event-annai.html",
      "ages": [],
      "valid_until": "2026-12-19"
+    },
+    {
+     "title": "たこをつくろう",
+     "kind": "親子イベント",
+     "time": "受付10:00–11:30",
+     "dates": [
+      "2027-01-16"
+     ],
+     "days": [],
+     "booking": "材料が無くなり次第受付終了",
+     "booking_status": "unknown",
+     "note": "（2026-12-24確認）",
+     "source": "https://www.nishi.or.jp/access/koen/kidspark/event-annai.html",
+     "ages": [],
+     "valid_until": "2027-01-16"
     }
    ],
    "coord_level": "exact",
@@ -65772,6 +66040,38 @@
      "source": "https://www.city.kobe.lg.jp/a61721/465114914736.html",
      "ages": [],
      "valid_until": "2026-12-27"
+    },
+    {
+     "title": "2027年オリジナルカレンダープレゼント",
+     "kind": "親子イベント",
+     "time": "",
+     "dates": [
+      "2027-01-02",
+      "2027-01-03",
+      "2027-01-04"
+     ],
+     "days": [],
+     "booking": "予約の要否は施設にご確認ください",
+     "booking_status": "unknown",
+     "note": "入園ゲート前。各日先着1,000組。 （2026-12-24確認）",
+     "source": "https://www.city.kobe.lg.jp/a61721/465114914736.html",
+     "ages": [],
+     "valid_until": "2027-01-04"
+    },
+    {
+     "title": "ふれあい広場のヒツジ検定",
+     "kind": "親子イベント",
+     "time": "13:30–16:00",
+     "dates": [
+      "2027-01-03"
+     ],
+     "days": [],
+     "booking": "予約の要否は施設にご確認ください",
+     "booking_status": "unknown",
+     "note": "受付はふれあい広場前。 （2026-12-24確認）",
+     "source": "https://www.city.kobe.lg.jp/a61721/465114914736.html",
+     "ages": [],
+     "valid_until": "2027-01-03"
     }
    ],
    "coord_level": "approx",
@@ -67457,6 +67757,21 @@
      "ages": [],
      "valid_until": "2027-01-11",
      "undated": true
+    },
+    {
+     "title": "星と音楽のプラネタリウム",
+     "kind": "親子イベント",
+     "time": "時間未確認",
+     "dates": [
+      "2027-01-16"
+     ],
+     "days": [],
+     "booking": "料金・予約要否・対象年齢は未確認です。",
+     "booking_status": "unknown",
+     "note": "（2026-12-24確認）",
+     "source": "https://www.am12.jp/",
+     "ages": [],
+     "valid_until": "2027-01-16"
     }
    ],
    "coord_level": "approx",
