@@ -3,7 +3,7 @@
 function ksSaved(){var h=history.state;return typeof window.ksQuery==="string"?window.ksQuery:(h&&typeof h.ksq==="string"?h.ksq:location.search)}
 (function(){
 "use strict";
-var SITE_VERSION="2026.12.25-108";
+var SITE_VERSION="2026.12.27-109";
 var WD=["日","月","火","水","木","金","土"];
 var HOL=new Set(["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22"]);
 var REGULAR_UNTIL="2027-01-31"; // 曜日定例の投影上限（出典確認済み期間を超えて無期限に出さない）
@@ -84,6 +84,13 @@ var JIDO_OPEN_UNKNOWN_SUN=["鶴甲児童館","すずらんだい児童館"];
 function nthSunday(d){return Math.floor((d.getDate()-1)/7)+1}
 function openStatus(f,d){ // "open"|"closed"|"unknown"|null(対象外)
  var k=iso(d),dow=d.getDay(),hol=HOL.has(k);
+ if(f.name==="北須磨児童館"&&k==="2026-12-28")return"closed"; // 館だより2026年12月号：大掃除で休み
+ if(f.name==="桃山台児童館"&&k==="2026-12-28")return"closed"; // 館だより2026年12月号：12/28～1/3閉館
+ if(f.name==="本多聞児童館"&&k==="2026-12-28")return"closed"; // 館だより2026年12月号：なかよし広場はお休み
+ if(f.name==="すずらんだい児童館"&&(k==="2026-12-28"||k==="2027-01-04"))return"closed"; // 館だより2026年12月号：12/28～1/4休館
+ if(f.name==="新開地アートひろば「てててパーク」"&&(k==="2026-12-28"||k==="2027-01-04"))return"closed"; // 神戸市の施設案内：12/28～1/4休館
+ if(f.name==="おやこふらっとひろば東灘"&&k==="2026-12-28")return"unknown"; // 東灘区の案内：午前中のみ
+ if(f.name==="おやこふらっとひろば東灘"&&k==="2027-01-04")return"closed"; // 東灘区の案内：年始は1/5の13時から
  var openInfo=(f.hiroba&&f.hiroba.open)||(f.jidokan&&f.jidokan.open);
  if(openInfo){
   if(f.name.indexOf("こべっこランド")>=0&&HOL.has(iso(addDays(d,-1)))&&addDays(d,-1).getDay()===1)return"closed"; // 月曜祝日の翌日は休み
