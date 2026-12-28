@@ -1,8 +1,8 @@
 {
  "meta": {
-  "version": "2026.12.27-109",
-  "checked": "2026-12-25",
-  "note": "v94候補：行事追加・イベント絞り込み。公開前検証用。"
+  "version": "2026.12.29-110",
+  "checked": "2026-12-29",
+  "note": "尼崎・芦屋の2027年1月の行事を24施設に追加"
  },
  "facilities": [
   {
@@ -30314,7 +30314,7 @@
    "phone": "0797-31-2000",
    "lat": 34.74305,
    "lng": 135.310043,
-   "checked": "2026-12-18",
+   "checked": "2026-12-29",
    "category": "こども誰でも通園",
    "roles": {
     "daretsu": {
@@ -30334,7 +30334,26 @@
     }
    },
    "services": [],
-   "events": [],
+   "events": [
+    {
+     "title": "園庭開放",
+     "kind": "園庭開放",
+     "time": "10:00–11:30",
+     "dates": [],
+     "days": [
+      4
+     ],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "毎週木曜。園の公式サイトの「あゆみ保育園からのお知らせ」による。",
+     "source": "https://ashiya-ayumi.com/",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-31"
+    }
+   ],
    "coord_level": "exact",
    "coord_source": "国土地理院住所検索API（2026-12-19、住所照合）",
    "hp_url": "https://ashiya-ayumi.com/",
@@ -34469,7 +34488,7 @@
    "phone": "06-6416-3184",
    "lat": 34.7348,
    "lng": 135.3958,
-   "checked": "2026-12-18",
+   "checked": "2026-12-29",
    "category": "市立保育所",
    "roles": {
     "en": {
@@ -34483,16 +34502,19 @@
      "kind": "園庭開放",
      "time": "10:00–12:00",
      "dates": [],
-     "days": [],
+     "days": [
+      2,
+      3,
+      4
+     ],
      "booking": "不要（実施日に直接受付、初回登録）",
      "booking_status": "free",
-     "note": "実施曜日は施設へお問い合わせください。基本的には雨天中止（室内実施の所もあり）。曜日確定前に日付列挙しない。無料。",
-     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/009/286/R8_kosodatetirashi.pdf",
+     "note": "令和8年度の実施曜日表による。基本的に雨天中止。実施日に保育所で受付（初回は参加申込書に記入）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/103/R8_kosodatesien.pdf",
      "ages": [
       "0〜2歳",
       "3歳〜就学前"
      ],
-     "undated": true,
      "valid_until": "2027-01-31"
     }
    ],
@@ -34536,7 +34558,7 @@
    "phone": "06-6481-0315",
    "lat": 34.7315324,
    "lng": 135.4076165,
-   "checked": "2026-12-18",
+   "checked": "2026-12-29",
    "category": "こども誰でも通園",
    "roles": {
     "en": {
@@ -34563,16 +34585,19 @@
      "kind": "園庭開放",
      "time": "10:00–11:30",
      "dates": [],
-     "days": [],
+     "days": [
+      2,
+      3,
+      4
+     ],
      "booking": "不要（実施日に直接受付、初回登録）",
      "booking_status": "free",
-     "note": "実施曜日は施設へお問い合わせください。基本的には雨天中止（室内実施の所もあり）。曜日確定前に日付列挙しない。無料。",
-     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/009/286/R8_kosodatetirashi.pdf",
+     "note": "令和8年度の実施曜日表による。基本的に雨天中止。実施日に保育所で受付（初回は参加申込書に記入）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/103/R8_kosodatesien.pdf",
      "ages": [
       "0〜2歳",
       "3歳〜就学前"
      ],
-     "undated": true,
      "valid_until": "2027-01-31"
     }
    ],
@@ -34624,7 +34649,7 @@
    "phone": "06-6401-0913",
    "lat": 34.719,
    "lng": 135.4345,
-   "checked": "2026-12-18",
+   "checked": "2026-12-29",
    "category": "市立保育所",
    "roles": {
     "en": {
@@ -34638,16 +34663,19 @@
      "kind": "園庭開放",
      "time": "10:00–11:30",
      "dates": [],
-     "days": [],
+     "days": [
+      2,
+      3,
+      4
+     ],
      "booking": "不要（実施日に直接受付、初回登録）",
      "booking_status": "free",
-     "note": "実施曜日は施設へお問い合わせください。基本的には雨天中止（室内実施の所もあり）。曜日確定前に日付列挙しない。無料。",
-     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/009/286/R8_kosodatetirashi.pdf",
+     "note": "令和8年度の実施曜日表による。基本的に雨天中止。実施日に保育所で受付（初回は参加申込書に記入）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/103/R8_kosodatesien.pdf",
      "ages": [
       "0〜2歳",
       "3歳〜就学前"
      ],
-     "undated": true,
      "valid_until": "2027-01-31"
     }
    ],
@@ -34664,7 +34692,7 @@
    "phone": "6491-9400",
    "lat": 34.761384,
    "lng": 135.442655,
-   "checked": "2026-12-19",
+   "checked": "2026-12-29",
    "category": "市立幼稚園",
    "roles": {
     "en": {
@@ -34689,6 +34717,42 @@
      "booking_status": "free",
      "valid_until": "2027-01-31",
      "undated": true
+    },
+    {
+     "title": "ふれあいランド：お正月遊びをやってみよう",
+     "kind": "親子活動",
+     "time": "9:30–10:30",
+     "dates": [
+      "2027-01-20"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "0歳〜就学前の子どもと保護者。予定は変更になる場合があります。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/156/R9.1.fureai.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-20"
+    },
+    {
+     "title": "ふれあいランド：ミュージカルを鑑賞しよう",
+     "kind": "親子活動",
+     "time": "10:00–11:30",
+     "dates": [
+      "2027-01-22"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "0歳〜就学前の子どもと保護者。予定は変更になる場合があります。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/156/R9.1.fureai.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-22"
     }
    ],
    "coord_level": "csv",
@@ -34704,7 +34768,7 @@
    "phone": "06-6491-6838",
    "lat": 34.756068,
    "lng": 135.430651,
-   "checked": "2026-12-19",
+   "checked": "2026-12-29",
    "category": "こども誰でも通園",
    "roles": {
     "en": {
@@ -34731,16 +34795,19 @@
      "kind": "園庭開放",
      "time": "10:00–12:00",
      "dates": [],
-     "days": [],
+     "days": [
+      2,
+      3,
+      4
+     ],
      "booking": "不要（実施日に直接受付、初回登録）",
      "booking_status": "free",
-     "note": "実施曜日は施設へお問い合わせください。基本的には雨天中止（室内実施の所もあり）。曜日確定前に日付列挙しない。無料。",
-     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/009/286/R8_kosodatetirashi.pdf",
+     "note": "令和8年度の実施曜日表による。基本的に雨天中止。実施日に保育所で受付（初回は参加申込書に記入）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/103/R8_kosodatesien.pdf",
      "ages": [
       "0〜2歳",
       "3歳〜就学前"
      ],
-     "undated": true,
      "valid_until": "2027-01-31"
     }
    ],
@@ -34780,7 +34847,7 @@
    "phone": "6491-8686",
    "lat": 34.754724,
    "lng": 135.433144,
-   "checked": "2026-12-19",
+   "checked": "2026-12-29",
    "category": "市立幼稚園",
    "roles": {
     "en": {
@@ -34805,6 +34872,60 @@
      "booking_status": "free",
      "valid_until": "2027-01-31",
      "undated": true
+    },
+    {
+     "title": "ふれあいランド：リトミックであそぼう",
+     "kind": "親子活動",
+     "time": "10:30–12:00",
+     "dates": [
+      "2027-01-15"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "0歳〜就学前の子どもと保護者。予定は変更になる場合があります。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/156/R9.1.fureai.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-15"
+    },
+    {
+     "title": "ふれあいランド：こま名人と遊ぼう",
+     "kind": "親子活動",
+     "time": "9:30–10:30",
+     "dates": [
+      "2027-01-19"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "0歳〜就学前の子どもと保護者。予定は変更になる場合があります。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/156/R9.1.fureai.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-19"
+    },
+    {
+     "title": "わくわくランド：音で遊ぼう",
+     "kind": "親子活動",
+     "time": "11:00–12:00",
+     "dates": [
+      "2027-01-21"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "0歳〜就学前の子どもと保護者。予定は変更になる場合があります。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/156/R9.1.wakuwaku.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-21"
     }
    ],
    "coord_level": "csv",
@@ -34880,7 +35001,7 @@
    "phone": "06-6421-0175",
    "lat": 34.756622,
    "lng": 135.420194,
-   "checked": "2026-12-18",
+   "checked": "2026-12-29",
    "category": "市立保育所",
    "roles": {
     "en": {
@@ -34892,18 +35013,21 @@
     {
      "title": "園庭開放",
      "kind": "園庭開放",
-     "time": "09:45–12:00",
+     "time": "9:45–12:00",
      "dates": [],
-     "days": [],
+     "days": [
+      2,
+      3,
+      4
+     ],
      "booking": "不要（実施日に直接受付、初回登録）",
      "booking_status": "free",
-     "note": "実施曜日は施設へお問い合わせください。基本的には雨天中止（室内実施の所もあり）。曜日確定前に日付列挙しない。無料。",
-     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/009/286/R8_kosodatetirashi.pdf",
+     "note": "令和8年度の実施曜日表による。基本的に雨天中止。実施日に保育所で受付（初回は参加申込書に記入）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/103/R8_kosodatesien.pdf",
      "ages": [
       "0〜2歳",
       "3歳〜就学前"
      ],
-     "undated": true,
      "valid_until": "2027-01-31"
     }
    ],
@@ -34920,7 +35044,7 @@
    "phone": "6421-1681",
    "lat": 34.757715,
    "lng": 135.413069,
-   "checked": "2026-12-19",
+   "checked": "2026-12-29",
    "category": "市立幼稚園",
    "roles": {
     "en": {
@@ -34964,6 +35088,42 @@
      "undated": true,
      "paid": true,
      "fee": "入会金1,000円・月会費2,000円"
+    },
+    {
+     "title": "ふれあいランド：ミュージカルを鑑賞しよう",
+     "kind": "親子活動",
+     "time": "10:30–11:30",
+     "dates": [
+      "2027-01-20"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "0歳〜就学前の子どもと保護者。予定は変更になる場合があります。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/156/R9.1.fureai.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-20"
+    },
+    {
+     "title": "わくわくランド：わくわくエプロンシアター",
+     "kind": "親子活動",
+     "time": "9:30–11:00",
+     "dates": [
+      "2027-01-22"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "0歳〜就学前の子どもと保護者。予定は変更になる場合があります。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/156/R9.1.wakuwaku.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-22"
     }
    ],
    "coord_level": "csv",
@@ -34979,7 +35139,7 @@
    "phone": "6416-0693",
    "lat": 34.732447,
    "lng": 135.385894,
-   "checked": "2026-12-19",
+   "checked": "2026-12-29",
    "category": "市立幼稚園",
    "roles": {
     "en": {
@@ -35004,6 +35164,60 @@
      "booking_status": "free",
      "valid_until": "2027-01-31",
      "undated": true
+    },
+    {
+     "title": "ふれあいランド：リトミックであそぼう",
+     "kind": "親子活動",
+     "time": "10:30–11:30",
+     "dates": [
+      "2027-01-14"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "0歳〜就学前の子どもと保護者。予定は変更になる場合があります。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/156/R9.1.fureai.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-14"
+    },
+    {
+     "title": "ふれあいランド：ブラックライトシアター（大庄地域課共催）",
+     "kind": "親子活動",
+     "time": "10:00–11:00",
+     "dates": [
+      "2027-01-28"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "0歳〜就学前の子どもと保護者。予定は変更になる場合があります。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/156/R9.1.fureai.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-28"
+    },
+    {
+     "title": "わくわくランド：鬼のお面をつくって遊ぼう",
+     "kind": "親子活動",
+     "time": "10:00–11:30",
+     "dates": [
+      "2027-01-21"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "0歳〜就学前の子どもと保護者。予定は変更になる場合があります。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/156/R9.1.wakuwaku.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-21"
     }
    ],
    "coord_level": "csv",
@@ -35019,7 +35233,7 @@
    "phone": "06-6417-3890",
    "lat": 34.7199,
    "lng": 135.3919,
-   "checked": "2026-12-18",
+   "checked": "2026-12-29",
    "category": "市立保育所",
    "roles": {
     "en": {
@@ -35033,16 +35247,18 @@
      "kind": "園庭開放",
      "time": "10:00–12:00",
      "dates": [],
-     "days": [],
+     "days": [
+      2,
+      3
+     ],
      "booking": "不要（実施日に直接受付、初回登録）",
      "booking_status": "free",
-     "note": "実施曜日は施設へお問い合わせください。基本的には雨天中止（室内実施の所もあり）。曜日確定前に日付列挙しない。無料。",
-     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/009/286/R8_kosodatetirashi.pdf",
+     "note": "令和8年度の実施曜日表による。基本的に雨天中止。実施日に保育所で受付（初回は参加申込書に記入）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/103/R8_kosodatesien.pdf",
      "ages": [
       "0〜2歳",
       "3歳〜就学前"
      ],
-     "undated": true,
      "valid_until": "2027-01-31"
     }
    ],
@@ -35082,7 +35298,7 @@
    "phone": "06-6429-6731",
    "lat": 34.7449479,
    "lng": 135.4046591,
-   "checked": "2026-12-18",
+   "checked": "2026-12-29",
    "category": "市立保育所",
    "roles": {
     "en": {
@@ -35096,16 +35312,21 @@
      "kind": "園庭開放",
      "time": "10:00–11:30",
      "dates": [],
-     "days": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
      "booking": "不要（実施日に直接受付、初回登録）",
      "booking_status": "free",
-     "note": "実施曜日は施設へお問い合わせください。基本的には雨天中止（室内実施の所もあり）。曜日確定前に日付列挙しない。無料。",
-     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/009/286/R8_kosodatetirashi.pdf",
+     "note": "令和8年度の実施曜日表による。基本的に雨天中止。実施日に保育所で受付（初回は参加申込書に記入）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/103/R8_kosodatesien.pdf",
      "ages": [
       "0〜2歳",
       "3歳〜就学前"
      ],
-     "undated": true,
      "valid_until": "2027-01-31"
     }
    ],
@@ -35798,7 +36019,7 @@
    "phone": "06-6488-2574",
    "lat": 34.731003,
    "lng": 135.434586,
-   "checked": "2026-12-19",
+   "checked": "2026-12-29",
    "category": "生涯学習プラザ（公民館相当）",
    "roles": {
     "other": {
@@ -35827,6 +36048,24 @@
      ],
      "booking_status": "required",
      "valid_until": "2026-12-21"
+    },
+    {
+     "title": "親子リトミックTONTON",
+     "kind": "親子活動",
+     "time": "①10:00–10:40 ②11:00–11:40",
+     "dates": [
+      "2027-01-21"
+     ],
+     "days": [],
+     "booking": "要申込・先着・800円",
+     "booking_status": "required",
+     "note": "①1歳以上の就学前児と保護者 ②0歳児と保護者。各8組・800円。1/5から電話か直接申込（06-6488-2574、水曜休館）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/022/895/2701/shihou2701.p20-25.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-21"
     }
    ],
    "coord_level": "exact",
@@ -35973,7 +36212,7 @@
    "phone": "06-6422-6741",
    "lat": 34.756165,
    "lng": 135.411499,
-   "checked": "2026-12-19",
+   "checked": "2026-12-29",
    "category": "生涯学習プラザ（公民館相当）",
    "roles": {
     "other": {
@@ -35983,7 +36222,26 @@
     }
    },
    "services": [],
-   "events": [],
+   "events": [
+    {
+     "title": "豆まきあそび 鬼は外！福は内！",
+     "kind": "親子活動",
+     "time": "10:00–11:30",
+     "dates": [
+      "2027-01-24"
+     ],
+     "days": [],
+     "booking": "要申込・先着・1組500円",
+     "booking_status": "required",
+     "note": "2歳以上の就学前児と保護者。先着10組・1組500円。1/5から電話か直接申込（06-6422-6741）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/022/895/2701/shihou2701.p20-25.pdf",
+     "ages": [
+      "3歳〜就学前",
+      "0〜2歳"
+     ],
+     "valid_until": "2027-01-24"
+    }
+   ],
    "coord_level": "block",
    "coord_source": "国土地理院住所検索API（2026-12-19、住所照合）",
    "hp_url": "https://www.city.amagasaki.hyogo.jp/shisei/si_mirai/kyodo_sikumi/1013327/index.html",
@@ -36118,7 +36376,7 @@
    "phone": "06-6499-2230",
    "lat": 34.7374,
    "lng": 135.4535,
-   "checked": "2026-12-19",
+   "checked": "2026-12-29",
    "category": "市立保育所",
    "roles": {
     "en": {
@@ -36132,16 +36390,19 @@
      "kind": "園庭開放",
      "time": "10:00–12:00",
      "dates": [],
-     "days": [],
+     "days": [
+      2,
+      3,
+      4
+     ],
      "booking": "不要（実施日に直接受付、初回登録）",
      "booking_status": "free",
-     "note": "実施曜日は施設へお問い合わせください。基本的には雨天中止（室内実施の所もあり）。曜日確定前に日付列挙しない。無料。",
-     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/009/286/R8_kosodatetirashi.pdf",
+     "note": "令和8年度の実施曜日表による。基本的に雨天中止。実施日に保育所で受付（初回は参加申込書に記入）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/103/R8_kosodatesien.pdf",
      "ages": [
       "0〜2歳",
       "3歳〜就学前"
      ],
-     "undated": true,
      "valid_until": "2027-01-31"
     }
    ],
@@ -36204,7 +36465,7 @@
    "phone": "06-6481-0483",
    "lat": 34.7219,
    "lng": 135.4365,
-   "checked": "2026-12-18",
+   "checked": "2026-12-29",
    "category": "市立保育所",
    "roles": {
     "en": {
@@ -36216,18 +36477,21 @@
     {
      "title": "園庭開放",
      "kind": "園庭開放",
-     "time": "09:30–11:30",
+     "time": "9:30–11:30",
      "dates": [],
-     "days": [],
+     "days": [
+      2,
+      3,
+      4
+     ],
      "booking": "不要（実施日に直接受付、初回登録）",
      "booking_status": "free",
-     "note": "実施曜日は施設へお問い合わせください。基本的には雨天中止（室内実施の所もあり）。曜日確定前に日付列挙しない。無料。",
-     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/009/286/R8_kosodatetirashi.pdf",
+     "note": "令和8年度の実施曜日表による。基本的に雨天中止。実施日に保育所で受付（初回は参加申込書に記入）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/103/R8_kosodatesien.pdf",
      "ages": [
       "0〜2歳",
       "3歳〜就学前"
      ],
-     "undated": true,
      "valid_until": "2027-01-31"
     }
    ],
@@ -36244,7 +36508,7 @@
    "phone": "06-6499-2220",
    "lat": 34.7398,
    "lng": 135.4379,
-   "checked": "2026-12-18",
+   "checked": "2026-12-29",
    "category": "市立保育所",
    "roles": {
     "en": {
@@ -36258,16 +36522,18 @@
      "kind": "園庭開放",
      "time": "10:00–12:00",
      "dates": [],
-     "days": [],
+     "days": [
+      2,
+      4
+     ],
      "booking": "不要（実施日に直接受付、初回登録）",
      "booking_status": "free",
-     "note": "実施曜日は施設へお問い合わせください。基本的には雨天中止（室内実施の所もあり）。曜日確定前に日付列挙しない。無料。",
-     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/009/286/R8_kosodatetirashi.pdf",
+     "note": "令和8年度の実施曜日表による。基本的に雨天中止。実施日に保育所で受付（初回は参加申込書に記入）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/103/R8_kosodatesien.pdf",
      "ages": [
       "0〜2歳",
       "3歳〜就学前"
      ],
-     "undated": true,
      "valid_until": "2027-01-31"
     }
    ],
@@ -36328,7 +36594,7 @@
    "phone": "06-6437-5529",
    "lat": 34.7469,
    "lng": 135.3793,
-   "checked": "2026-12-18",
+   "checked": "2026-12-29",
    "category": "市立保育所",
    "roles": {
     "en": {
@@ -36342,16 +36608,19 @@
      "kind": "園庭開放",
      "time": "11:00–12:00",
      "dates": [],
-     "days": [],
+     "days": [
+      2,
+      3,
+      4
+     ],
      "booking": "不要（実施日に直接受付、初回登録）",
      "booking_status": "free",
-     "note": "実施曜日は施設へお問い合わせください。基本的には雨天中止（室内実施の所もあり）。曜日確定前に日付列挙しない。無料。",
-     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/009/286/R8_kosodatetirashi.pdf",
+     "note": "令和8年度の実施曜日表による。基本的に雨天中止。実施日に保育所で受付（初回は参加申込書に記入）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/103/R8_kosodatesien.pdf",
      "ages": [
       "0〜2歳",
       "3歳〜就学前"
      ],
-     "undated": true,
      "valid_until": "2027-01-31"
     }
    ],
@@ -36391,7 +36660,7 @@
    "phone": "6431-0945",
    "lat": 34.758909,
    "lng": 135.380961,
-   "checked": "2026-12-19",
+   "checked": "2026-12-29",
    "category": "市立幼稚園",
    "roles": {
     "en": {
@@ -36416,6 +36685,60 @@
      "booking_status": "free",
      "valid_until": "2027-01-31",
      "undated": true
+    },
+    {
+     "title": "ふれあいランド：みんなで絵本を楽しもう",
+     "kind": "親子活動",
+     "time": "13:45–14:15",
+     "dates": [
+      "2027-01-25"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "0歳〜就学前の子どもと保護者。予定は変更になる場合があります。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/156/R9.1.fureai.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-25"
+    },
+    {
+     "title": "わくわくランド：ぺたぺたシール遊び",
+     "kind": "親子活動",
+     "time": "10:30–12:00",
+     "dates": [
+      "2027-01-19"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "0歳〜就学前の子どもと保護者。予定は変更になる場合があります。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/156/R9.1.wakuwaku.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-19"
+    },
+    {
+     "title": "わくわくランド：2月カレンダーをつくろう",
+     "kind": "親子活動",
+     "time": "10:30–12:00",
+     "dates": [
+      "2027-01-26"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "0歳〜就学前の子どもと保護者。予定は変更になる場合があります。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/156/R9.1.wakuwaku.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-26"
     }
    ],
    "coord_level": "csv",
@@ -36485,7 +36808,7 @@
    "phone": "06-6431-0218",
    "lat": 34.7665689,
    "lng": 135.3867151,
-   "checked": "2026-12-18",
+   "checked": "2026-12-29",
    "category": "市立保育所",
    "roles": {
     "en": {
@@ -36499,16 +36822,19 @@
      "kind": "園庭開放",
      "time": "10:00–12:00",
      "dates": [],
-     "days": [],
+     "days": [
+      2,
+      3,
+      4
+     ],
      "booking": "不要（実施日に直接受付、初回登録）",
      "booking_status": "free",
-     "note": "実施曜日は施設へお問い合わせください。基本的には雨天中止（室内実施の所もあり）。曜日確定前に日付列挙しない。無料。",
-     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/009/286/R8_kosodatetirashi.pdf",
+     "note": "令和8年度の実施曜日表による。基本的に雨天中止。実施日に保育所で受付（初回は参加申込書に記入）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/103/R8_kosodatesien.pdf",
      "ages": [
       "0〜2歳",
       "3歳〜就学前"
      ],
-     "undated": true,
      "valid_until": "2027-01-31"
     }
    ],
@@ -36547,7 +36873,7 @@
    "phone": "06-6436-8680",
    "lat": 34.7416,
    "lng": 135.3893,
-   "checked": "2026-12-18",
+   "checked": "2026-12-29",
    "category": "市立保育所",
    "roles": {
     "en": {
@@ -36561,16 +36887,21 @@
      "kind": "園庭開放",
      "time": "10:00–12:00",
      "dates": [],
-     "days": [],
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
      "booking": "不要（実施日に直接受付、初回登録）",
      "booking_status": "free",
-     "note": "実施曜日は施設へお問い合わせください。基本的には雨天中止（室内実施の所もあり）。曜日確定前に日付列挙しない。令和8年度案内の時刻は10:00～12:00で旧案内と異なるため、現在の曜日は未確定とし日付列挙しない。無料。",
-     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/009/286/R8_kosodatetirashi.pdf",
+     "note": "令和8年度の実施曜日表による。基本的に雨天中止。実施日に保育所で受付（初回は参加申込書に記入）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/103/R8_kosodatesien.pdf",
      "ages": [
       "0〜2歳",
       "3歳〜就学前"
      ],
-     "undated": true,
      "valid_until": "2027-01-31"
     }
    ],
@@ -36792,7 +37123,7 @@
    "phone": "6428-0115",
    "lat": 34.745116,
    "lng": 135.4052,
-   "checked": "2026-12-19",
+   "checked": "2026-12-29",
    "category": "市立幼稚園",
    "roles": {
     "en": {
@@ -36817,6 +37148,60 @@
      "booking_status": "free",
      "valid_until": "2027-01-31",
      "undated": true
+    },
+    {
+     "title": "ふれあいランド：こま・けん玉の先生とやってみよう",
+     "kind": "親子活動",
+     "time": "9:30–10:30",
+     "dates": [
+      "2027-01-12"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "0歳〜就学前の子どもと保護者。予定は変更になる場合があります。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/156/R9.1.fureai.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-12"
+    },
+    {
+     "title": "ふれあいランド：リトミックであそぼう",
+     "kind": "親子活動",
+     "time": "9:30–11:00",
+     "dates": [
+      "2027-01-13"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "0歳〜就学前の子どもと保護者。予定は変更になる場合があります。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/156/R9.1.fureai.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-13"
+    },
+    {
+     "title": "わくわくランド：幼稚園で遊ぼう・食育のお話・1月生まれの誕生会",
+     "kind": "親子活動",
+     "time": "10:00–11:30",
+     "dates": [
+      "2027-01-14"
+     ],
+     "days": [],
+     "booking": "予約不要・無料",
+     "booking_status": "free",
+     "note": "0歳〜就学前の子どもと保護者。予定は変更になる場合があります。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/156/R9.1.wakuwaku.pdf",
+     "ages": [
+      "0〜2歳",
+      "3歳〜就学前"
+     ],
+     "valid_until": "2027-01-14"
     }
    ],
    "coord_level": "csv",
@@ -36866,7 +37251,7 @@
    "phone": "06-6401-4000",
    "lat": 34.7111,
    "lng": 135.418,
-   "checked": "2026-12-19",
+   "checked": "2026-12-29",
    "category": "市立保育所",
    "roles": {
     "en": {
@@ -36880,16 +37265,19 @@
      "kind": "園庭開放",
      "time": "10:00–12:00",
      "dates": [],
-     "days": [],
+     "days": [
+      2,
+      3,
+      4
+     ],
      "booking": "不要（実施日に直接受付、初回登録）",
      "booking_status": "free",
-     "note": "実施曜日は施設へお問い合わせください。基本的には雨天中止（室内実施の所もあり）。曜日確定前に日付列挙しない。無料。",
-     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/009/286/R8_kosodatetirashi.pdf",
+     "note": "令和8年度の実施曜日表による。基本的に雨天中止。実施日に保育所で受付（初回は参加申込書に記入）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/103/R8_kosodatesien.pdf",
      "ages": [
       "0〜2歳",
       "3歳〜就学前"
      ],
-     "undated": true,
      "valid_until": "2027-01-31"
     }
    ],
@@ -36906,7 +37294,7 @@
    "phone": "06-6481-0573",
    "lat": 34.7228,
    "lng": 135.4227,
-   "checked": "2026-12-18",
+   "checked": "2026-12-29",
    "category": "市立保育所",
    "roles": {
     "en": {
@@ -36920,16 +37308,19 @@
      "kind": "園庭開放",
      "time": "10:00–11:30",
      "dates": [],
-     "days": [],
+     "days": [
+      2,
+      3,
+      4
+     ],
      "booking": "不要（実施日に直接受付、初回登録）",
      "booking_status": "free",
-     "note": "実施曜日は施設へお問い合わせください。基本的には雨天中止（室内実施の所もあり）。曜日確定前に日付列挙しない。無料。",
-     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/009/286/R8_kosodatetirashi.pdf",
+     "note": "令和8年度の実施曜日表による。基本的に雨天中止。実施日に保育所で受付（初回は参加申込書に記入）。",
+     "source": "https://www.city.amagasaki.hyogo.jp/_res/projects/default_project/_page_/001/003/103/R8_kosodatesien.pdf",
      "ages": [
       "0〜2歳",
       "3歳〜就学前"
      ],
-     "undated": true,
      "valid_until": "2027-01-31"
     }
    ],
